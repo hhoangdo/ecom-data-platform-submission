@@ -108,6 +108,8 @@ def test_mutation_scratch_keeps_the_authored_mutmut_contract(tmp_path: Path) -> 
     assert mutmut["only_mutate"] == scope["files"]
     assert scope_mod.OFFLINE_FILTER in (scratch / "mutation-addopts.txt").read_text(encoding="utf-8")
     assert "ci" in mutmut["also_copy"] and (scratch / "ci/Jenkinsfile").is_file()
+    # Prepared on Windows but read by Linux, where a trailing CR breaks every target name.
+    assert (scratch / "mutation-targets.txt").read_bytes() == b"vina_bim_shop.a.x_f__mutmut_*\n"
 
 
 def test_write_coverage_report_enforces_fail_under() -> None:

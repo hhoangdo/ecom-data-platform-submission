@@ -140,9 +140,9 @@ def _prepare_mutation_scratch(repo: Path, scratch: Path, scope: dict, config: Pa
             "also_copy": ["ci", "configs", "data/knowledge", "evidence", "notebooks/edai2", "scripts", "infra",
                           ".gitignore", "README.md", "docker-compose.yml", "compose"],
         }.items()
-    ) + "\n", encoding="utf-8")
-    (scratch / "mutation-addopts.txt").write_text(f'-k "{OFFLINE_FILTER}"\n', encoding="utf-8")
-    (scratch / "mutation-targets.txt").write_text("\n".join(scope["mutation_patterns"]) + "\n", encoding="utf-8")
+    ) + "\n", encoding="utf-8", newline="\n")
+    (scratch / "mutation-addopts.txt").write_text(f'-k "{OFFLINE_FILTER}"\n', encoding="utf-8", newline="\n")
+    (scratch / "mutation-targets.txt").write_text("\n".join(scope["mutation_patterns"]) + "\n", encoding="utf-8", newline="\n")
 
 
 def _git(repo: Path, *args: str) -> str:
