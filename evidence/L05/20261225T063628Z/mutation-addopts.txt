@@ -1,0 +1,1 @@
+-k "not live_mcp and not live_l05_citation_partial and not working_tree_scope"

@@ -1,0 +1,13 @@
+........................................................................ [ 64%]
+........................................                                 [100%]
+=============================== warnings summary ===============================
+../proj/.venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47
+  /home/hhoangdo/edai2-l05/proj/.venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+112 passed, 1 warning in 3.94s
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 1.32s
+RUNS [0, 0]

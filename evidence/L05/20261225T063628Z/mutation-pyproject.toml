@@ -1,0 +1,59 @@
+[project]
+name = "vina-bim-shop-coursework"
+version = "0.1.0"
+description = "Python-first coursework scaffold for the Vina Bim Shop data engineering and AI project."
+requires-python = ">=3.12"
+dependencies = [
+  "dbt-core>=1.8",
+  "dbt-duckdb>=1.8",
+  "confluent-kafka>=2.8",
+  "duckdb>=1.1",
+  "faker>=24.0",
+  "pandas>=2.2",
+  "pillow>=10.0",
+  "pyarrow>=19.0",
+  "pyyaml>=6.0",
+  "requests>=2.32",
+  "fastapi>=0.141.1",
+  "pydantic>=2.13.4",
+  "mcp>=1.29.0",
+  "feast>=0.65.0",
+  "psycopg[binary]>=3.3.4",
+  "pgvector>=0.5.0",
+  "sentence-transformers>=5.7.0",
+  "httpx>=0.28.1",
+  "prometheus-client>=0.24.1",
+  "opentelemetry-sdk>=1.44.0",
+  "opentelemetry-instrumentation-fastapi>=0.65b0",
+  "langfuse>=4.14.3",
+]
+
+[dependency-groups]
+dev = [
+  "crosshair-tool>=0.0.109",
+  "hypothesis>=6.165.2",
+  "locust>=2.46.3",
+  "mutmut>=3.7.0",
+  "nbconvert>=7.17.1",
+  "playwright>=1.62.0",
+  "pytest>=8.3",
+  "pytest-asyncio>=1.4.0",
+  "pytest-cov>=7.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vina_bim_shop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mutmut]
+source_paths = ["src", "scripts", "infra"]
+only_mutate = ["infra/feast/operations.py", "infra/orchestration/airflow/dags/rag_index_pipeline.py", "scripts/llm/build_index.py", "src/vina_bim_shop/datahub_lineage/emitter.py", "src/vina_bim_shop/datahub_lineage/rag.py", "src/vina_bim_shop/llm/adapters/feast_online.py", "src/vina_bim_shop/llm/adapters/feast_postgres.py", "src/vina_bim_shop/llm/adapters/kagent.py", "src/vina_bim_shop/llm/api/chat.py", "src/vina_bim_shop/llm/api/drift.py", "src/vina_bim_shop/llm/api/retrieval.py", "src/vina_bim_shop/llm/contracts.py", "src/vina_bim_shop/llm/coordinator.py", "src/vina_bim_shop/llm/drift.py", "src/vina_bim_shop/llm/indexing.py", "src/vina_bim_shop/llm/mcp/__init__.py", "src/vina_bim_shop/llm/mcp/drift.py", "src/vina_bim_shop/llm/mcp/retrieval.py", "src/vina_bim_shop/llm/operations_rag.py", "src/vina_bim_shop/llm/ports.py", "src/vina_bim_shop/llm/retrieval.py", "src/vina_bim_shop/llm/routing.py", "src/vina_bim_shop/llm/section03_ingestion.py", "src/vina_bim_shop/orchestration/operations_rag_runtime.py", "src/vina_bim_shop/orchestration/rag_index_pipeline.py"]
+paths_to_mutate = ["src/vina_bim_shop/llm", "src/vina_bim_shop/orchestration/rag_index_pipeline.py", "src/vina_bim_shop/orchestration/operations_rag_runtime.py", "src/vina_bim_shop/datahub_lineage/emitter.py", "src/vina_bim_shop/datahub_lineage/rag.py", "src/vina_bim_shop/orchestration/specs.py", "src/vina_bim_shop/kafka/bootstrap.py", "src/vina_bim_shop/kafka/topics.py", "src/vina_bim_shop/topic22_private.py"]
+pytest_add_cli_args_test_selection = ["tests/unit/llm", "tests/contract/llm", "tests/property/llm", "tests/integration/llm"]
+also_copy = ["ci", "configs", "data/knowledge", "evidence", "notebooks/edai2", "scripts", "infra", ".gitignore", "README.md", "docker-compose.yml", "compose"]
