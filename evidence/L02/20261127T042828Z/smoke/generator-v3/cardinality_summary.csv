@@ -1,0 +1,5 @@
+entity,id_column,row_count,approx_distinct_count,uniqueness_ratio
+customers,customer_id,800,695,0.86875
+products,product_id,600,629,1.0
+orders,order_id,1800,1572,0.87333
+events,event_id,25413,31929,1.0

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\configs\\generator\\base.yaml",
+    "sha256": "564F1C531E0EA2A541014201DAA64E2CC0DE78470C8D354600DC69770CBE450A",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\data\\gold\\vina_bim_shop.duckdb",
+    "sha256": "B0BB76A932BB1686259B332E50130FB70FB513CD6E1B6B731207C032CCB7B438",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\03_data_generator_improvement\\section03_manifest.json",
+    "sha256": "AF7189D00A187E539BB777D89111D2860A97822F34C2C911ADC3EADF6166F8AD",
+    "match": true
+  }
+]

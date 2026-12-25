@@ -1,0 +1,1163 @@
+{
+  "base": "0bcb2697eb09eff022217133580c4f5ee5b742fe",
+  "head": "0bcb2697eb09eff022217133580c4f5ee5b742fe",
+  "files": [
+    "infra/feast/operations.py",
+    "infra/orchestration/airflow/dags/rag_index_pipeline.py",
+    "scripts/llm/build_index.py",
+    "src/vina_bim_shop/datahub_lineage/emitter.py",
+    "src/vina_bim_shop/datahub_lineage/rag.py",
+    "src/vina_bim_shop/llm/adapters/feast_online.py",
+    "src/vina_bim_shop/llm/adapters/feast_postgres.py",
+    "src/vina_bim_shop/llm/adapters/kagent.py",
+    "src/vina_bim_shop/llm/api/chat.py",
+    "src/vina_bim_shop/llm/api/drift.py",
+    "src/vina_bim_shop/llm/api/retrieval.py",
+    "src/vina_bim_shop/llm/contracts.py",
+    "src/vina_bim_shop/llm/coordinator.py",
+    "src/vina_bim_shop/llm/drift.py",
+    "src/vina_bim_shop/llm/indexing.py",
+    "src/vina_bim_shop/llm/mcp/__init__.py",
+    "src/vina_bim_shop/llm/mcp/drift.py",
+    "src/vina_bim_shop/llm/mcp/retrieval.py",
+    "src/vina_bim_shop/llm/operations_rag.py",
+    "src/vina_bim_shop/llm/ports.py",
+    "src/vina_bim_shop/llm/retrieval.py",
+    "src/vina_bim_shop/llm/routing.py",
+    "src/vina_bim_shop/llm/section03_ingestion.py",
+    "src/vina_bim_shop/orchestration/operations_rag_runtime.py",
+    "src/vina_bim_shop/orchestration/rag_index_pipeline.py"
+  ],
+  "hashes": {
+    "infra/feast/operations.py": "cdc211be01ae045f477398a04d4a88d019643976c29838e530505a55b492b886",
+    "infra/orchestration/airflow/dags/rag_index_pipeline.py": "27fe5256781c9b9bfed7674927d8715064873aa2558d121e48ef832bc24b5c5b",
+    "scripts/llm/build_index.py": "8f1bacf63d0aaca0746947151ecc1c936d9d5a08d016f0ae36e2dee5fedbd0c0",
+    "src/vina_bim_shop/datahub_lineage/emitter.py": "dd9d54935bf7b68292060f15ac23d55472e08d7ddaef9b87f7719d55b705d226",
+    "src/vina_bim_shop/datahub_lineage/rag.py": "bfc71b2db9aefd48561901430d20f6cfbb70b7b77a14e281cf4919d78ada5061",
+    "src/vina_bim_shop/llm/adapters/feast_online.py": "c6755479bc517c0628d1af6a4cd9f3279bd6898528b57b8660e3e34e2bcd3b5e",
+    "src/vina_bim_shop/llm/adapters/feast_postgres.py": "39846c2f85083d8f91c3ddde2c6e9cb908ce333aa2bbd06fda0b6993d49c2a7d",
+    "src/vina_bim_shop/llm/adapters/kagent.py": "7e1a34649b026cafd3705b54b92297118304a2fbb14982ab3011ada8d720eaa2",
+    "src/vina_bim_shop/llm/api/chat.py": "6a5b0b34729999f7bc115b3ef56ac5455a82bf60b1cfadff4b54325daf88b26b",
+    "src/vina_bim_shop/llm/api/drift.py": "d3d1dcd46a59c33e33164bb8681338f9daf976d58536d1bf452b57d3d0cf37ce",
+    "src/vina_bim_shop/llm/api/retrieval.py": "7af311ddc63d3d78a5046618e9f227d9ef79eb2fce722fd0854617cee5fba522",
+    "src/vina_bim_shop/llm/contracts.py": "2fe32097d2f041b2105dcb64d7fccaecd7e19025db928d9e6a6c21320936a7d2",
+    "src/vina_bim_shop/llm/coordinator.py": "42b2d51b719c81123f2b3a61560b101a4fd79501ed3b2e54004a910a793a14da",
+    "src/vina_bim_shop/llm/drift.py": "4ca8af19f25c0c5c20ecafaae9a6f223956ccad3c0956487c8451047ca9701a9",
+    "src/vina_bim_shop/llm/indexing.py": "f8718a10b6d055983050ba23fa0ee3ad74296040c5eb0284f07d1657cc0df4ec",
+    "src/vina_bim_shop/llm/mcp/__init__.py": "d1df5a72894d3b8b7b992098e8cc5778f065e6c6c7f7b6fedc6d5222a8f491ec",
+    "src/vina_bim_shop/llm/mcp/drift.py": "2aba852899dc3d500fc527f488b07af2cdd8c6600afe50b14d86cde706b70814",
+    "src/vina_bim_shop/llm/mcp/retrieval.py": "202713c561f53f1e0863a545700d11924f33e55d006085172ef17faf65cd2346",
+    "src/vina_bim_shop/llm/operations_rag.py": "d7073dd6d727c456124e9e5a32f4431f9b8a45923aa1421b5094542a8217db3a",
+    "src/vina_bim_shop/llm/ports.py": "bb10648b13d2bde84700699f6540eae977c413feadcf6e78faad065b002d21ed",
+    "src/vina_bim_shop/llm/retrieval.py": "42082963b1c50f3febc8a042c7282067f76440f5a643708373bf69b27f84b8c2",
+    "src/vina_bim_shop/llm/routing.py": "943d36e2458acae8b71918cc41b6273174d88ccd2987978ae40dcaa3741e3ac0",
+    "src/vina_bim_shop/llm/section03_ingestion.py": "ca8db92f4c2c9d64a3a6c05f7dc7a17ae64a15c826d6bca734946a99256f297d",
+    "src/vina_bim_shop/orchestration/operations_rag_runtime.py": "1d962c6d42b2a9dfdcae6da5f081e3a2eb65ea154f24dc21a85dfe304908823f",
+    "src/vina_bim_shop/orchestration/rag_index_pipeline.py": "4559cd5ed14dd35f5ccaf020bf09f05cd70d34cfb53f4e46156f4a3e204f6234"
+  },
+  "excluded": {
+    "infra/orchestration/airflow/bootstrap/seed_coursework_metadata.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/analytics/benchmark_duckdb_index.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/analytics/run_section03_dbt.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/datahub/capture_evidence.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/flink/run_baseline_comparison.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/generate/finalize_section03_evidence.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/llm/benchmark_inference.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/llm/operational_evaluation.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/llm/operational_experiments.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/llm/run_evaluation.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/orchestration/run_section03_dp3.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/qa/verify_edai2_mutation_score.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/qa/verify_edai2_test_scope.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "scripts/spark/run_batch.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/datahub_lineage/coursework_pipelines.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/datahub_lineage/gx_assertions.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/datahub_lineage/spark_lineage.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/generators/labels.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/generators/offline/fulfillment.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/generators/writer.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/evidence.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/spark/constants.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/spark/executive_mart.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/spark/job.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/spark/runner.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/lakehouse/spark/sql.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "src/vina_bim_shop/orchestration/paths.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/contract/llm/test_api_contracts.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/contract/llm/test_mcp_contracts.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/contract/llm/test_section03_contract.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/integration/llm/test_airflow_datahub.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/integration/llm/test_feast_pgvector.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/integration/llm/test_section03_ingestion.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/integration/test_generator_cli.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/integration/test_section03_finalizer.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/load/llm/locustfile.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/load/llm/test_locust_contract.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_agent_manifests.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_coordinator.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_drift.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_evaluation.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_notebooks.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_operational_evaluation.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_operations_rag.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_quality_coverage.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/llm/test_scope_extend.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_datahub_coursework_lineage.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_deliverables_documentation.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_duckdb_index_benchmark.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_flink_baseline_experiment.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_orchestration_compose_profile.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_orchestration_runtime.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_section03_dbt_contract.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_spark_batch_runtime.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tests/unit/test_topic22_fourth_repair.py": "outside assistant production roots (coursework, test, or tooling code)",
+    "tmp/edai2-plan/.artifact-inspect/build-master.py": "removed code",
+    "tmp/edai2-plan/.artifact-inspect/validate-package.py": "removed code"
+  },
+  "changed_ranges": {
+    "infra/feast/operations.py": [
+      [
+        1,
+        6
+      ]
+    ],
+    "infra/orchestration/airflow/dags/rag_index_pipeline.py": [
+      [
+        8,
+        8
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        54,
+        55
+      ],
+      [
+        57,
+        57
+      ],
+      [
+        64,
+        69
+      ],
+      [
+        90,
+        90
+      ],
+      [
+        92,
+        92
+      ]
+    ],
+    "scripts/llm/build_index.py": [
+      [
+        23,
+        23
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        36,
+        38
+      ],
+      [
+        77,
+        80
+      ],
+      [
+        114,
+        118
+      ],
+      [
+        135,
+        143
+      ],
+      [
+        149,
+        149
+      ],
+      [
+        377,
+        382
+      ]
+    ],
+    "src/vina_bim_shop/datahub_lineage/emitter.py": [
+      [
+        138,
+        145
+      ],
+      [
+        162,
+        162
+      ],
+      [
+        168,
+        168
+      ],
+      [
+        170,
+        184
+      ],
+      [
+        197,
+        201
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        208,
+        227
+      ]
+    ],
+    "src/vina_bim_shop/datahub_lineage/rag.py": [
+      [
+        1,
+        164
+      ]
+    ],
+    "src/vina_bim_shop/llm/adapters/feast_online.py": [
+      [
+        1,
+        122
+      ]
+    ],
+    "src/vina_bim_shop/llm/adapters/feast_postgres.py": [
+      [
+        12,
+        12
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        123,
+        123
+      ],
+      [
+        127,
+        128
+      ],
+      [
+        149,
+        150
+      ],
+      [
+        160,
+        160
+      ],
+      [
+        240,
+        242
+      ],
+      [
+        250,
+        250
+      ],
+      [
+        261,
+        262
+      ],
+      [
+        290,
+        290
+      ],
+      [
+        357,
+        357
+      ],
+      [
+        508,
+        508
+      ],
+      [
+        510,
+        510
+      ],
+      [
+        567,
+        582
+      ],
+      [
+        771,
+        786
+      ],
+      [
+        811,
+        811
+      ]
+    ],
+    "src/vina_bim_shop/llm/adapters/kagent.py": [
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        28,
+        125
+      ],
+      [
+        167,
+        167
+      ],
+      [
+        175,
+        180
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "src/vina_bim_shop/llm/api/chat.py": [
+      [
+        20,
+        20
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        42,
+        42
+      ],
+      [
+        45,
+        55
+      ]
+    ],
+    "src/vina_bim_shop/llm/api/drift.py": [
+      [
+        6,
+        6
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        29,
+        43
+      ],
+      [
+        53,
+        55
+      ],
+      [
+        57,
+        67
+      ],
+      [
+        69,
+        70
+      ],
+      [
+        109,
+        109
+      ],
+      [
+        111,
+        115
+      ],
+      [
+        122,
+        124
+      ],
+      [
+        144,
+        148
+      ]
+    ],
+    "src/vina_bim_shop/llm/api/retrieval.py": [
+      [
+        6,
+        6
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        44,
+        59
+      ],
+      [
+        138,
+        152
+      ],
+      [
+        174,
+        174
+      ],
+      [
+        202,
+        233
+      ],
+      [
+        253,
+        260
+      ],
+      [
+        274,
+        277
+      ]
+    ],
+    "src/vina_bim_shop/llm/contracts.py": [
+      [
+        63,
+        65
+      ],
+      [
+        88,
+        89
+      ],
+      [
+        195,
+        196
+      ],
+      [
+        200,
+        200
+      ],
+      [
+        210,
+        224
+      ],
+      [
+        243,
+        243
+      ],
+      [
+        268,
+        268
+      ],
+      [
+        270,
+        277
+      ],
+      [
+        285,
+        285
+      ],
+      [
+        302,
+        302
+      ],
+      [
+        309,
+        309
+      ],
+      [
+        318,
+        321
+      ],
+      [
+        328,
+        330
+      ],
+      [
+        341,
+        341
+      ]
+    ],
+    "src/vina_bim_shop/llm/coordinator.py": [
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        63,
+        64
+      ],
+      [
+        67,
+        67
+      ],
+      [
+        97,
+        117
+      ],
+      [
+        120,
+        120
+      ],
+      [
+        122,
+        122
+      ],
+      [
+        125,
+        128
+      ],
+      [
+        130,
+        145
+      ],
+      [
+        149,
+        234
+      ],
+      [
+        243,
+        253
+      ]
+    ],
+    "src/vina_bim_shop/llm/drift.py": [
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        27,
+        29
+      ],
+      [
+        33,
+        66
+      ],
+      [
+        79,
+        80
+      ],
+      [
+        85,
+        88
+      ],
+      [
+        95,
+        95
+      ],
+      [
+        97,
+        105
+      ],
+      [
+        107,
+        109
+      ],
+      [
+        112,
+        113
+      ],
+      [
+        116,
+        116
+      ],
+      [
+        118,
+        118
+      ],
+      [
+        124,
+        124
+      ],
+      [
+        126,
+        155
+      ],
+      [
+        161,
+        161
+      ],
+      [
+        173,
+        179
+      ],
+      [
+        183,
+        184
+      ],
+      [
+        186,
+        187
+      ],
+      [
+        189,
+        189
+      ],
+      [
+        194,
+        194
+      ],
+      [
+        199,
+        199
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        213,
+        221
+      ],
+      [
+        223,
+        223
+      ],
+      [
+        234,
+        234
+      ],
+      [
+        248,
+        248
+      ],
+      [
+        251,
+        257
+      ],
+      [
+        260,
+        264
+      ],
+      [
+        267,
+        271
+      ]
+    ],
+    "src/vina_bim_shop/llm/indexing.py": [
+      [
+        35,
+        41
+      ],
+      [
+        215,
+        218
+      ],
+      [
+        240,
+        294
+      ],
+      [
+        337,
+        344
+      ],
+      [
+        347,
+        358
+      ],
+      [
+        473,
+        474
+      ],
+      [
+        484,
+        484
+      ],
+      [
+        508,
+        508
+      ],
+      [
+        510,
+        510
+      ],
+      [
+        604,
+        607
+      ],
+      [
+        631,
+        633
+      ],
+      [
+        646,
+        646
+      ],
+      [
+        651,
+        653
+      ],
+      [
+        843,
+        845
+      ]
+    ],
+    "src/vina_bim_shop/llm/mcp/__init__.py": [
+      [
+        3,
+        9
+      ]
+    ],
+    "src/vina_bim_shop/llm/mcp/drift.py": [
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        26,
+        30
+      ],
+      [
+        35,
+        45
+      ]
+    ],
+    "src/vina_bim_shop/llm/mcp/retrieval.py": [
+      [
+        8,
+        9
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        38,
+        48
+      ]
+    ],
+    "src/vina_bim_shop/llm/operations_rag.py": [
+      [
+        1,
+        343
+      ]
+    ],
+    "src/vina_bim_shop/llm/ports.py": [
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        62,
+        67
+      ],
+      [
+        100,
+        100
+      ]
+    ],
+    "src/vina_bim_shop/llm/retrieval.py": [
+      [
+        16,
+        16
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        97,
+        97
+      ],
+      [
+        136,
+        140
+      ],
+      [
+        144,
+        160
+      ],
+      [
+        171,
+        171
+      ],
+      [
+        182,
+        189
+      ],
+      [
+        215,
+        216
+      ],
+      [
+        233,
+        234
+      ]
+    ],
+    "src/vina_bim_shop/llm/routing.py": [
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        36
+      ],
+      [
+        42,
+        42
+      ],
+      [
+        48,
+        49
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        54,
+        59
+      ],
+      [
+        61,
+        61
+      ]
+    ],
+    "src/vina_bim_shop/llm/section03_ingestion.py": [
+      [
+        95,
+        100
+      ],
+      [
+        111,
+        111
+      ]
+    ],
+    "src/vina_bim_shop/orchestration/operations_rag_runtime.py": [
+      [
+        1,
+        212
+      ]
+    ],
+    "src/vina_bim_shop/orchestration/rag_index_pipeline.py": [
+      [
+        312,
+        354
+      ]
+    ]
+  },
+  "mutation_patterns": [
+    "infra.orchestration.airflow.dags.rag_index_pipeline.x__run__mutmut_*",
+    "scripts.llm.build_index.x_parse_args__mutmut_*",
+    "scripts.llm.build_index.x_build_report__mutmut_*",
+    "scripts.llm.build_index.x_main__mutmut_*",
+    "vina_bim_shop.datahub_lineage.emitter.xǁDataHubLineageEmitterǁemit_dataset_properties__mutmut_*",
+    "vina_bim_shop.datahub_lineage.emitter.xǁDataHubLineageEmitterǁemit_schema__mutmut_*",
+    "vina_bim_shop.datahub_lineage.emitter.xǁDataHubLineageEmitterǁemit_data_contract__mutmut_*",
+    "vina_bim_shop.datahub_lineage.rag.x__assets__mutmut_*",
+    "vina_bim_shop.datahub_lineage.rag.x__candidate_job__mutmut_*",
+    "vina_bim_shop.datahub_lineage.rag.x_publish_candidate__mutmut_*",
+    "vina_bim_shop.datahub_lineage.rag.x_read_candidate__mutmut_*",
+    "vina_bim_shop.datahub_lineage.rag.x_publish_active__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.x_feature_objects__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.xǁFeastOnlineǁ__init____mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.xǁFeastOnlineǁpublish__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.xǁFeastOnlineǁchunks__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.xǁFeastOnlineǁcustomer__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_online.xǁFeastOnlineǁ_lookup__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁupsert_candidate__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁcandidate_complete__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁcompare_and_swap_active__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁ_search_exact__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁread_feature_health__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.xǁFeastPostgresAdapterǁread_published_feature_health__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.x__verify_persisted_candidate__mutmut_*",
+    "vina_bim_shop.llm.adapters.feast_postgres.x__candidate_digest__mutmut_*",
+    "vina_bim_shop.llm.adapters.kagent.xǁKagentHttpTransportǁ__init____mutmut_*",
+    "vina_bim_shop.llm.adapters.kagent.xǁKagentHttpTransportǁis_ready__mutmut_*",
+    "vina_bim_shop.llm.adapters.kagent.xǁKagentHttpTransportǁ__call____mutmut_*",
+    "vina_bim_shop.llm.adapters.kagent.x__utc_window__mutmut_*",
+    "vina_bim_shop.llm.adapters.kagent.xǁKagentCoordinatorAdapterǁchat__mutmut_*",
+    "vina_bim_shop.llm.api.chat.x_create_coordinator_from_environment__mutmut_*",
+    "vina_bim_shop.llm.api.drift.x_create_drift_service_from_environment__mutmut_*",
+    "vina_bim_shop.llm.api.retrieval.x_create_retrieval_service_from_environment__mutmut_*",
+    "vina_bim_shop.llm.coordinator.xǁCommerceAgentCoordinatorǁ__init____mutmut_*",
+    "vina_bim_shop.llm.coordinator.xǁCommerceAgentCoordinatorǁ_abstain__mutmut_*",
+    "vina_bim_shop.llm.coordinator.xǁCommerceAgentCoordinatorǁchat__mutmut_*",
+    "vina_bim_shop.llm.coordinator.xǁCommerceAgentCoordinatorǁ_render_evidence__mutmut_*",
+    "vina_bim_shop.llm.coordinator.xǁCommerceAgentCoordinatorǁ_verified_drift__mutmut_*",
+    "vina_bim_shop.llm.coordinator.x__missing_result__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁFeatureUnavailableErrorǁ__init____mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ__init____mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁdetect__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ_customer_context__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁread_section03_join__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁis_ready__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ_validate_windows__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ_validate_published_points__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ_dependency__mutmut_*",
+    "vina_bim_shop.llm.drift.xǁDriftDetectionServiceǁ_status__mutmut_*",
+    "vina_bim_shop.llm.drift.x_drift_result_hash__mutmut_*",
+    "vina_bim_shop.llm.indexing.x_vector_sha256__mutmut_*",
+    "vina_bim_shop.llm.indexing.x_parse_operations_sources__mutmut_*",
+    "vina_bim_shop.llm.indexing.x_operations_index_version__mutmut_*",
+    "vina_bim_shop.llm.indexing.x_build_chunks__mutmut_*",
+    "vina_bim_shop.llm.indexing.x__parse_record__mutmut_*",
+    "vina_bim_shop.llm.indexing.xǁRagIndexPipelineǁparse_candidate_sources__mutmut_*",
+    "vina_bim_shop.llm.indexing.xǁRagIndexPipelineǁembed_query__mutmut_*",
+    "vina_bim_shop.llm.indexing.xǁRagIndexPipelineǁbuild_candidate_report__mutmut_*",
+    "vina_bim_shop.llm.indexing.x__source_root__mutmut_*",
+    "vina_bim_shop.llm.mcp.x_private_transport__mutmut_*",
+    "vina_bim_shop.llm.mcp.drift.x_detect_customer_order_drift__mutmut_*",
+    "vina_bim_shop.llm.mcp.drift.x_create_mcp__mutmut_*",
+    "vina_bim_shop.llm.mcp.retrieval.x_search_ecommerce_knowledge__mutmut_*",
+    "vina_bim_shop.llm.mcp.retrieval.x_create_mcp__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x_verified_bundle__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x_verified_model__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x_embedding_config_sha256__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x_operations_pipeline__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x__instant__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.x_match_from_row__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁ__init____mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁis_validated__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁfrom_environment__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁlookup_customer__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁcustomer_lookup_ready__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁchunk_lookup_ready__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁcandidate_rows__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁpublish__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁsearch_verified_index__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁcheck_online_rows__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁget_verified_chunk__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁlookup_chunk__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁvalidate_release__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁcases__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁcustomer_examples__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁrecord_governance__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁpublish_active_if_current__mutmut_*",
+    "vina_bim_shop.llm.operations_rag.xǁOperationsStoreǁactivate__mutmut_*",
+    "vina_bim_shop.llm.ports.xǁFeastPortǁread_published_feature_health__mutmut_*",
+    "vina_bim_shop.llm.ports.xǁFeastPortǁcustomer_lookup_ready__mutmut_*",
+    "vina_bim_shop.llm.ports.xǁCoordinatorAgentPortǁchat__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁ__init____mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁsearch__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁis_ready__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁlookup_customer__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁlookup_chunk__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁ_retrieve_with_one_retry__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁ_retrieve_once__mutmut_*",
+    "vina_bim_shop.llm.retrieval.xǁFeastRetrievalServiceǁ_active_index_version__mutmut_*",
+    "vina_bim_shop.llm.routing.x_comparison_dates__mutmut_*",
+    "vina_bim_shop.llm.routing.xǁRouteStrategyǁroute__mutmut_*",
+    "vina_bim_shop.llm.routing.xǁKeywordRouteStrategyǁroute__mutmut_*",
+    "vina_bim_shop.llm.section03_ingestion.xǁSection03ManifestReaderǁ_verifier__mutmut_*",
+    "vina_bim_shop.llm.section03_ingestion.xǁSection03ManifestReaderǁread_verified__mutmut_*",
+    "vina_bim_shop.orchestration.operations_rag_runtime.x__save__mutmut_*",
+    "vina_bim_shop.orchestration.operations_rag_runtime.x_run_stage__mutmut_*",
+    "vina_bim_shop.orchestration.operations_rag_runtime.x__execute__mutmut_*",
+    "vina_bim_shop.orchestration.operations_rag_runtime.x_readback__mutmut_*",
+    "vina_bim_shop.orchestration.rag_index_pipeline.x_operations_run_config__mutmut_*"
+  ],
+  "unsupported": {
+    "infra/feast/operations.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "infra/orchestration/airflow/dags/rag_index_pipeline.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "scripts/llm/build_index.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/datahub_lineage/emitter.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/datahub_lineage/rag.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/adapters/feast_online.py": [
+      "_online_dependency: decorated symbol",
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/adapters/feast_postgres.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/adapters/kagent.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/api/chat.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/api/drift.py": [
+      "lifespan: decorated symbol",
+      "detect: decorated symbol",
+      "readyz: decorated symbol",
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/api/retrieval.py": [
+      "lifespan: decorated symbol",
+      "lookup_customer: decorated symbol",
+      "lookup_chunk: decorated symbol",
+      "search: decorated symbol",
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/contracts.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/coordinator.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/drift.py": [
+      "DriftPublication.from_verified: decorated symbol",
+      "DriftPublication.metadata: decorated symbol",
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/indexing.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/mcp/__init__.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/mcp/drift.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/mcp/retrieval.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/operations_rag.py": [
+      "OperationsStore._connection: decorated symbol",
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/ports.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/retrieval.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/llm/routing.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/orchestration/operations_rag_runtime.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ],
+    "src/vina_bim_shop/orchestration/rag_index_pipeline.py": [
+      "changed lines outside selected function bodies (including declarations and imports)"
+    ]
+  },
+  "api_hashes": {
+    "src/vina_bim_shop/llm/api/__init__.py": "05510b2aa884774fbb931210855ca557115b9db9d19007facdb8642ba527f731",
+    "src/vina_bim_shop/llm/api/chat.py": "6a5b0b34729999f7bc115b3ef56ac5455a82bf60b1cfadff4b54325daf88b26b",
+    "src/vina_bim_shop/llm/api/common.py": "a175ca700ecdb68360da66db01e6e2ce756b743c9e0da0232995cb83d35355cc",
+    "src/vina_bim_shop/llm/api/drift.py": "d3d1dcd46a59c33e33164bb8681338f9daf976d58536d1bf452b57d3d0cf37ce",
+    "src/vina_bim_shop/llm/api/retrieval.py": "7af311ddc63d3d78a5046618e9f227d9ef79eb2fce722fd0854617cee5fba522"
+  }
+}

@@ -109,7 +109,11 @@ def seed_coursework_metadata(
     for connection in _connection_specs(environ):
         _upsert_connection(connection_model, connection)
         log(f"Seeded connection {connection['conn_id']} at {connection['host']}:{connection['port']}.")
-    for key, value in _variable_specs(environ).items():
+    variables = _variable_specs(environ)
+    candidate = environ.get("VBS_SECTION03_CANDIDATE_MANIFEST")
+    if candidate:
+        variables["vbs_section03_candidate_manifest"] = candidate
+    for key, value in variables.items():
         variable_model.set(key, value, serialize_json=isinstance(value, list))
         log(f"Seeded variable {key}.")
 
@@ -128,6 +132,7 @@ def main() -> None:
         "VBS_KAFKA_BOOTSTRAP_SERVERS": "kafka:29092",
         "VBS_DATAHUB_GMS_URL": "http://datahub-gms:8080",
         "VBS_RAW_ROOT": "/workspace/data/raw",
+        "VBS_SECTION03_CANDIDATE_MANIFEST": "",
         "VBS_BRONZE_BUCKET": "bronze",
         "VBS_SPARK_EVIDENCE_ROOT": "/workspace/evidence/08_airflow_gx/coursework_pipeline",
     }

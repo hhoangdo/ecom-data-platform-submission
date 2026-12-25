@@ -1,0 +1,331 @@
+{
+  "duration": 6237,
+  "end-time": -1,
+  "isStoppable": false,
+  "jid": "667a5a82a955e60534efed7adbe1cdf9",
+  "maxParallelism": -1,
+  "name": "vina-bim-shop-flink-baseline",
+  "now": 1795777265280,
+  "plan": {
+    "jid": "667a5a82a955e60534efed7adbe1cdf9",
+    "name": "vina-bim-shop-flink-baseline",
+    "nodes": [
+      {
+        "description": "Window(TumblingEventTimeWindows(60000, 0), EventTimeTrigger, _WindowBridge)<br/>:- Filter, Map<br/>:  +- Sink: Unnamed<br/>:- Filter, Map<br/>:  :- Sink: Unnamed<br/>:  +- Sink: Writer<br/>:     +- Sink: Committer<br/>+- Filter, Map<br/>   :- Sink: Unnamed<br/>   +- Sink: Writer<br/>      +- Sink: Committer<br/>",
+        "id": "856750a8ac1f93c68c7fe8a46c1abb97",
+        "inputs": [
+          {
+            "exchange": "pipelined_bounded",
+            "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+            "num": 0,
+            "ship_strategy": "HASH"
+          }
+        ],
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      },
+      {
+        "description": "Source: Kafka commerce_events<br/>+- Map, Extract-Timestamp<br/>   +- Timestamps/Watermarks<br/>      +- Remove-Timestamp<br/>         +- _stream_key_by_map_operator<br/>",
+        "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      },
+      {
+        "description": "Filter, Map<br/>:- Sink: Unnamed<br/>+- Sink: Writer<br/>   +- Sink: Committer<br/>",
+        "id": "b57213dcc0e200de7d27e9bc436aafb5",
+        "inputs": [
+          {
+            "exchange": "pipelined_bounded",
+            "id": "6cdc5bb954874d922eaee11a8e7b5dd5",
+            "num": 0,
+            "ship_strategy": "FORWARD"
+          },
+          {
+            "exchange": "pipelined_bounded",
+            "id": "2963852293169ba90d9d1e7d6308db5c",
+            "num": 1,
+            "ship_strategy": "FORWARD"
+          },
+          {
+            "exchange": "pipelined_bounded",
+            "id": "1171dea6747ab509fdaefbe74f7195af",
+            "num": 2,
+            "ship_strategy": "FORWARD"
+          }
+        ],
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      },
+      {
+        "description": "Source: Kafka ops_events<br/>+- Map, Extract-Timestamp<br/>   +- Timestamps/Watermarks<br/>      +- Remove-Timestamp<br/>",
+        "id": "6cdc5bb954874d922eaee11a8e7b5dd5",
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      },
+      {
+        "description": "Source: Kafka catalog_events<br/>+- Map, Extract-Timestamp<br/>   +- Timestamps/Watermarks<br/>      +- Remove-Timestamp<br/>",
+        "id": "2963852293169ba90d9d1e7d6308db5c",
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      },
+      {
+        "description": "Source: Kafka fulfillment_events<br/>+- Map, Extract-Timestamp<br/>   +- Timestamps/Watermarks<br/>      +- Remove-Timestamp<br/>",
+        "id": "1171dea6747ab509fdaefbe74f7195af",
+        "operator": "",
+        "operator_strategy": "",
+        "optimizer_properties": {},
+        "parallelism": 1
+      }
+    ],
+    "type": "STREAMING"
+  },
+  "start-time": 1795777259043,
+  "state": "RUNNING",
+  "status-counts": {
+    "CANCELED": 0,
+    "CANCELING": 0,
+    "CREATED": 0,
+    "DEPLOYING": 0,
+    "FAILED": 0,
+    "FINISHED": 0,
+    "INITIALIZING": 6,
+    "RECONCILING": 0,
+    "RUNNING": 0,
+    "SCHEDULED": 0
+  },
+  "timestamps": {
+    "CANCELED": 0,
+    "CANCELLING": 0,
+    "CREATED": 1795777259196,
+    "FAILED": 0,
+    "FAILING": 0,
+    "FINISHED": 0,
+    "INITIALIZING": 1795777259043,
+    "RECONCILING": 0,
+    "RESTARTING": 0,
+    "RUNNING": 1795777260720,
+    "SUSPENDED": 0
+  },
+  "vertices": [
+    {
+      "duration": 4325,
+      "end-time": -1,
+      "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "Source: Kafka commerce_events -> Map, Extract-Timestamp -> Timestamps/Watermarks -> Remove-Timestamp -> _stream_key_by_map_operator",
+      "parallelism": 1,
+      "start-time": 1795777260955,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    },
+    {
+      "duration": 4292,
+      "end-time": -1,
+      "id": "6cdc5bb954874d922eaee11a8e7b5dd5",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "Source: Kafka ops_events -> Map, Extract-Timestamp -> Timestamps/Watermarks -> Remove-Timestamp",
+      "parallelism": 1,
+      "start-time": 1795777260988,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    },
+    {
+      "duration": 4290,
+      "end-time": -1,
+      "id": "2963852293169ba90d9d1e7d6308db5c",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "Source: Kafka catalog_events -> Map, Extract-Timestamp -> Timestamps/Watermarks -> Remove-Timestamp",
+      "parallelism": 1,
+      "start-time": 1795777260990,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    },
+    {
+      "duration": 4289,
+      "end-time": -1,
+      "id": "1171dea6747ab509fdaefbe74f7195af",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "Source: Kafka fulfillment_events -> Map, Extract-Timestamp -> Timestamps/Watermarks -> Remove-Timestamp",
+      "parallelism": 1,
+      "start-time": 1795777260991,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    },
+    {
+      "duration": 4312,
+      "end-time": -1,
+      "id": "856750a8ac1f93c68c7fe8a46c1abb97",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "TumblingEventTimeWindows -> (Filter, Map -> Sink: Unnamed, Filter, Map -> (Sink: Unnamed, Sink: Writer -> Sink: Committer), Filter, Map -> (Sink: Unnamed, Sink: Writer -> Sink: Committer))",
+      "parallelism": 1,
+      "start-time": 1795777260968,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    },
+    {
+      "duration": 4287,
+      "end-time": -1,
+      "id": "b57213dcc0e200de7d27e9bc436aafb5",
+      "maxParallelism": 128,
+      "metrics": {
+        "accumulated-backpressured-time": 0,
+        "accumulated-busy-time": "NaN",
+        "accumulated-idle-time": 0,
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "write-records": 0,
+        "write-records-complete": true
+      },
+      "name": "Filter, Map -> (Sink: Unnamed, Sink: Writer -> Sink: Committer)",
+      "parallelism": 1,
+      "start-time": 1795777260993,
+      "status": "INITIALIZING",
+      "tasks": {
+        "CANCELED": 0,
+        "CANCELING": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "FAILED": 0,
+        "FINISHED": 0,
+        "INITIALIZING": 1,
+        "RECONCILING": 0,
+        "RUNNING": 0,
+        "SCHEDULED": 0
+      }
+    }
+  ]
+}

@@ -37,6 +37,7 @@ CORE_GOLD_TABLES = (
     "dim_customer",
     "dim_seller",
     "dim_product",
+    "dim_product_price_history",
     "dim_category",
     "dim_date",
     "dim_payment_method",
@@ -210,14 +211,8 @@ def coursework_pipeline_entities(env: str = ENVIRONMENT) -> dict[str, object]:
     """Return deterministic DataFlow/DataJob specs without importing the SDK."""
     bronze_outputs = [s3_urn("bronze.batch", env=env), s3_urn("bronze.events", env=env)]
     dp1_inputs = [
-        kafka_urn(topic, env=env)
-        for topic in (
-            "commerce_events",
-            "catalog_events",
-            "fulfillment_events",
-            "ops_events",
-            "dead_letter_events",
-        )
+        f"urn:li:dataset:(urn:li:dataPlatform:file,{source},{env})"
+        for source in ("generator/raw/batch/*.parquet", "generator/raw/kafka_topics/*/events.jsonl")
     ]
     dp2_outputs = [*(ice_urn(table, env=env) for table in SILVER_TABLES), *(ice_urn(table, env=env) for table in CORE_GOLD_TABLES)]
     dp3_inputs = [
@@ -316,7 +311,9 @@ def emit_coursework_pipeline(*, gms_url: str = "http://datahub-gms:8080", env: s
     return emit_coursework_pipeline_metadata(emitter=DataHubLineageEmitter(gms_url), env=env)
 
 
-def coursework_assertion_specs(run_root: Path) -> list[dict[str, object]]:
+def coursework_assertion_specs(
+    run_root: Path, *, expected_run_id: str | None = None,
+) -> list[dict[str, object]]:
     """Translate one successful six-stage run into stable dataset assertions."""
     validation_files = {
         "dp1_raw_to_bronze": ("dp1_validate.json", "coursework_bronze_contract.json"),
@@ -334,6 +331,10 @@ def coursework_assertion_specs(run_root: Path) -> list[dict[str, object]]:
         run_id = stage.get("run_id")
         if not isinstance(run_id, str) or not run_id:
             raise ValueError(f"Coursework validation is missing run_id for {job_id}")
+        if expected_run_id is None:
+            expected_run_id = run_id
+        if run_id != expected_run_id:
+            raise ValueError(f"Coursework validation run_id differs for {job_id}: {run_id}")
         run_ids[job_id] = run_id
 
     specs: list[dict[str, object]] = []

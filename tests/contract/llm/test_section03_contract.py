@@ -8,9 +8,6 @@ from pathlib import Path
 from types import ModuleType
 
 
-SECTION03_SOURCE_SHA256 = (
-    "3c906ae30ac0fee606e96608a7b5759cd7439ae048c4c12a84511fce5cc33ae6"
-)
 SECTION03_MANIFEST_SHA256 = (
     "af7189d00a187e539bb777d89111d2860a97822f34c2c911adc3eadf6166f8ad"
 )
@@ -72,13 +69,11 @@ def _verify_study_manifest(verifier: ModuleType, manifest_path: Path) -> dict:
 
 def test_canonical_section03_consumer_contract_is_strict_and_read_only() -> None:
     repo_root = Path(__file__).resolve().parents[3]
-    source_path = repo_root / "tmp" / "edai2-plan" / "03_data_generator_improvement.md"
     manifest_path = (
         repo_root / "evidence" / "03_data_generator_improvement" / "section03_manifest.json"
     )
     manifest_before = manifest_path.read_bytes()
 
-    assert _sha256(source_path) == SECTION03_SOURCE_SHA256
     assert _sha256(manifest_path) == SECTION03_MANIFEST_SHA256
 
     verifier = _load_verifier(repo_root)

@@ -1,0 +1,11 @@
+edai2_rag_activation|0
+edai2_rag_active_alias|1
+edai2_rag_candidate_chunk|8
+edai2_rag_candidate_version|2
+edai2_rag_chunk|5
+edai2_rag_customer_snapshot|11996
+edai2_rag_document_version|4
+edai2_rag_embedding|5
+edai2_rag_governance|4
+edai2_rag_source|4
+candidate=4

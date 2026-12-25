@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\orchestration\run_section03_dp3.py", line 253, in run_section03_dp3
+    raise RuntimeError(f"Airflow DAG run failed with state {run_state.get('state')!r}.")
+RuntimeError: Airflow DAG run failed with state 'failed'.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\orchestration\run_section03_dp3.py", line 344, in <module>
+    main()
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\orchestration\run_section03_dp3.py", line 325, in main
+    result = run_section03_dp3(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\orchestration\run_section03_dp3.py", line 297, in run_section03_dp3
+    raise RuntimeError(str(exc)) from exc
+RuntimeError: Airflow DAG run failed with state 'failed'.

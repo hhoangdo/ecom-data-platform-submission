@@ -1,0 +1,102 @@
+.F..F..............                                                      [100%]
+================================== FAILURES ===================================
+___________________ test_wrapper_derives_exact_medium_vars ____________________
+
+    def test_wrapper_derives_exact_medium_vars() -> None:
+        wrapper = _load_wrapper()
+    
+        actual = wrapper.build_section03_vars(
+            ROOT / "configs" / "generator" / "base.yaml",
+            "medium",
+        )
+    
+>       assert actual == {
+            "drift_start_ts": "2026-04-11T08:23:00Z",
+            "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+            "label_end_ts": "2026-05-01T23:59:00Z",
+            "baseline_date": "2026-04-10",
+            "psi_warning": 0.1,
+            "psi_alert": 0.15,
+            "psi_epsilon": 1e-6,
+            "psi_quantile_bins": 10,
+        }
+E       AssertionError: assert {'baseline_da...:23:00Z', ...} == {'baseline_da...:59:00Z', ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Left contains 2 more items:
+E         {'batch_end_ts': '2026-05-01T23:59:00Z',
+E          'batch_start_ts': '2026-03-03T23:59:00Z'}
+E         Use -v to get more diff
+
+tests\unit\test_section03_dbt_contract.py:81: AssertionError
+_____ test_wrapper_builds_parent_inclusive_command_and_propagates_status ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D9063BF200>
+
+    def test_wrapper_builds_parent_inclusive_command_and_propagates_status(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        wrapper = _load_wrapper()
+        captured: dict[str, object] = {}
+    
+        def fake_run(command, **kwargs):
+            captured["command"] = command
+            captured["kwargs"] = kwargs
+            return SimpleNamespace(returncode=37)
+    
+        monkeypatch.setattr(wrapper.shutil, "which", lambda name: "C:/tools/dbt.exe")
+        monkeypatch.setattr(wrapper.subprocess, "run", fake_run)
+    
+        return_code = wrapper.main(
+            [
+                "--config",
+                "configs/generator/base.yaml",
+                "--scale",
+                "medium",
+                "--project-dir",
+                "infra/analytics/dbt",
+                "--profiles-dir",
+                "infra/analytics/dbt",
+            ]
+        )
+    
+        expected_vars = {
+            "baseline_date": "2026-04-10",
+            "drift_start_ts": "2026-04-11T08:23:00Z",
+            "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+            "label_end_ts": "2026-05-01T23:59:00Z",
+            "psi_alert": 0.15,
+            "psi_epsilon": 1e-6,
+            "psi_quantile_bins": 10,
+            "psi_warning": 0.1,
+        }
+        assert return_code == 37
+>       assert captured["command"] == [
+            "C:/tools/dbt.exe",
+            "build",
+            "--project-dir",
+            "infra/analytics/dbt",
+            "--profiles-dir",
+            "infra/analytics/dbt",
+            "--vars",
+            json.dumps(expected_vars, sort_keys=True, separators=(",", ":")),
+            "--select",
+            *DEFAULT_SELECTORS,
+        ]
+E       assert ['C:/tools/db...ics/dbt', ...] == ['C:/tools/db...ics/dbt', ...]
+E         
+E         At index 7 diff: '{"baseline_date":"2026-04-10","batch_end_ts":"2026-05-01T23:59:00Z","batch_start_ts":"2026-03-03T23:59:00Z","drift_start_ts":"2026-04-11T08:23:00Z","feature_cutoff_ts":"2026-04-24T23:59:00Z","label_end_ts":"2026-05-01T23:59:00Z","psi_alert":0.15,"psi_epsilon":1e-06,"psi_quantile_bins":10,"psi_warning":0.1}' != '{"baseline_date":"2026-04-10","drift_start_ts":"2026-04-11T08:23:00Z","feature_cutoff_ts":"2026-04-24T23:59:00Z","label_end_ts":"2026-05-01T23:59:00Z","psi_alert":0.15,"psi_epsilon":1e-06,"psi_quantile_bins":10,"psi_warning":0.1}'
+E         Use -v to get more diff
+
+tests\unit\test_section03_dbt_contract.py:167: AssertionError
+---------------------------- Captured stdout call -----------------------------
+config=configs/generator/base.yaml
+scale=medium
+drift_start_ts=2026-04-11T08:23:00Z
+feature_cutoff_ts=2026-04-24T23:59:00Z
+label_end_ts=2026-05-01T23:59:00Z
+baseline_date=2026-04-10
+=========================== short test summary info ===========================
+FAILED tests/unit/test_section03_dbt_contract.py::test_wrapper_derives_exact_medium_vars
+FAILED tests/unit/test_section03_dbt_contract.py::test_wrapper_builds_parent_inclusive_command_and_propagates_status
+2 failed, 17 passed in 3.35s

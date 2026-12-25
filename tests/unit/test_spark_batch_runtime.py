@@ -903,6 +903,7 @@ def test_required_gold_table_inventory_matches_adr03_scope() -> None:
         "dim_customer",
         "dim_seller",
         "dim_product",
+        "dim_product_price_history",
         "dim_category",
         "dim_date",
         "dim_payment_method",
@@ -1415,3 +1416,12 @@ def test_section03_spark_capture_writes_recursive_identity_inventory(tmp_path: P
     assert manifest["candidate_bundle_id"] == "b" * 64
     assert manifest["artifacts"]
     assert all(set(entry) == {"path", "size_bytes", "sha256"} for entry in manifest["artifacts"])
+
+
+
+def test_core_gold_includes_product_price_history():
+    from vina_bim_shop.lakehouse.spark.sql import ordered_core_gold_queries
+
+    queries = dict(ordered_core_gold_queries())
+    assert "dim_product_price_history" in queries
+    assert "price_changed" in queries["dim_product_price_history"]

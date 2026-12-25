@@ -14,11 +14,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--generator-config", default="configs/generator/base.yaml")
     parser.add_argument("--generator-scale", default="medium")
     parser.add_argument("--section03-manifest")
+    parser.add_argument("--raw-root")
+    parser.add_argument("--duckdb-path")
+    parser.add_argument("--executive-duckdb-path")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    output_paths = {
+        option: value
+        for option in ("raw_root", "duckdb_path", "executive_duckdb_path")
+        if (value := getattr(args, option)) is not None
+    }
     summary = run_batch_pipeline(
         start_ts=args.start_ts,
         end_ts=args.end_ts,
@@ -27,6 +35,7 @@ def main() -> None:
         generator_scale=args.generator_scale,
         section03_manifest=args.section03_manifest,
         evidence_root=args.evidence_root,
+        **output_paths,
     )
     window = summary["window"]
     print(

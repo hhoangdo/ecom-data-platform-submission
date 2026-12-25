@@ -1,0 +1,19 @@
+2.10.5
+Python versions above 3.11 are not actively tested with yet. Please use Python 3.11 for now.
+DataHub CLI version: 1.6.0.14
+Models: bundled
+Python version: 3.12.9 (main, Feb  6 2025, 22:37:05) [GCC 12.2.0]
+Core:
+  - installed: 1.12.7
+
+  The latest version of dbt-core could not be determined!
+  Make sure that the following URL is accessible:
+  https://pypi.org/pypi/dbt-core/json
+
+Plugins:
+  - duckdb: 1.11.1 - Could not determine latest version
+
+
+[0m11:01:13  dbt v2 is available, and is the default for new installations. This is dbt Core v1.
+          New project - install v2: https://docs.getdbt.com/docs/local/install-dbt?utm_source=dbt-cli
+          Existing v1 project - upgrade guide: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?utm_source=dbt-cli

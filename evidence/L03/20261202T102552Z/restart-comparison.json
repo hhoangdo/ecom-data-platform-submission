@@ -1,0 +1,25 @@
+{
+  "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "active_index_version": null,
+  "customers": {
+    "known": {
+      "created": "2026-04-24 23:59:00+00:00",
+      "event_timestamp": "2026-04-24 23:59:00+00:00",
+      "f_customer_avg_order_value_90d": 3641000.0,
+      "f_customer_distinct_categories_90d": 1,
+      "f_customer_paid_revenue_90d": 3641000.0,
+      "f_customer_total_orders_90d": 2,
+      "f_stream_add_to_cart_60m": 0,
+      "f_stream_cart_to_purchase_ratio_60m": 0.0,
+      "f_stream_checkout_started_60m": 0,
+      "f_stream_order_placed_60m": 0,
+      "f_stream_views_60m": 0,
+      "id": "CUS-BDG-00000004",
+      "manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53"
+    },
+    "unknown": null
+  },
+  "matched_chunk_and_vector_hashes": 4,
+  "cited_queries_equal": 3,
+  "restarted_without_materialization": true
+}

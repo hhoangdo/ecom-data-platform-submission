@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+from scripts.llm import operational_evaluation as evaluation
+
+
+def test_same_status_distinguishes_a_cited_answer_from_an_abstention() -> None:
+    cases = evaluation.load_cases()
+    known, empty = cases["K01"], cases["A01"]
+    body = evaluation.fixture_search(empty["request"])
+    assert evaluation.judge(empty, 200, body) == []
+    assert evaluation.judge(known, 200, body)
+    body = evaluation.fixture_search(known["request"])
+    assert evaluation.judge(known, 200, body) == []
+    body["matches"][0]["content"] += " altered"
+    assert evaluation.judge(known, 200, body)
+
+
+def test_operational_cases_are_observed_and_complete() -> None:
+    report = evaluation.run_cases(evaluation.load_cases(), evaluation.fixture_request)
+    assert report["passed"]
+    assert len(report["observations"]) == 20
+    assert report["benchmarks"]["generation_p95_ms"]["observed"] is None
+    assert report["benchmarks"]["safety_pass_rate"]["attempts"] == 4
+
+
+def test_invalid_observations_are_retained_before_aggregation() -> None:
+    cases = evaluation.load_cases()
+    for key, body in (("K01", {"matches": None}), ("D04", {"claims": [None]})):
+        report = evaluation.run_cases({key: cases[key]}, lambda case: (200, body, {}))
+        assert not report["passed"]
+        assert report["observations"][0]["status"] == 200
+        assert report["observations"][0]["body"] == body
+
+
+def test_operational_workloads_preserve_pair_counts_and_assignment() -> None:
+    from scripts.llm.operational_experiments import benchmark_recipe, paired_sessions
+    from vina_bim_shop.llm.routing import stable_bucket
+    from uuid import UUID
+
+    assert len(benchmark_recipe("serving")["warm"]) == 40
+    assert len(benchmark_recipe("serving")["cold"]) == 5
+    assert len(benchmark_recipe("agent-startup")["pairs"]) == 6
+    for kind in ("agent", "model"):
+        pairs = paired_sessions(kind, "fixture-run", evaluation.load_cases())
+        later = paired_sessions(kind, "later-run", evaluation.load_cases())
+        assert len(pairs) == 60
+        assert len({sample["session_id"] for pair in pairs for sample in pair}) == 120
+        assert {sample["session_id"] for pair in pairs for sample in pair}.isdisjoint(
+            sample["session_id"] for pair in later for sample in pair
+        )
+        for pair in pairs:
+            assert pair[0]["case"]["message"] == pair[1]["case"]["message"]
+            for sample in pair:
+                assert (stable_bucket(f"{kind}_exp_v1", UUID(sample["session_id"])) >= 90) == (sample["arm"] == "b")

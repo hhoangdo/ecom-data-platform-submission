@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\tmp\l02\20261127T042828Z\observe-flink-burst.py", line 46, in <module>
+    comparison._prepare_fresh_variant_state(profile)
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\flink\run_baseline_comparison.py", line 179, in _prepare_fresh_variant_state
+    raise RuntimeError(f"Flink experiment object prefix is in use: {bucket}/{prefix}")
+RuntimeError: Flink experiment object prefix is in use: checkpoints/flink-experiments/baseline

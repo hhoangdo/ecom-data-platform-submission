@@ -68,7 +68,7 @@ C:/Users/hhoangdo/Documents/Personal Projects/FSDS/ecom-data-platform-submission
 C:/Users/hhoangdo/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-plan/execution-v2/local/L07-architecture-readiness.md
 
 Invoke $grill-with-docs using:
-C:/Users/hhoangdo/.agents/skills/grill-with-docs/SKILL.md
+C:/Users/hhoangdo/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/grill-with-docs/SKILL.md
 It invokes grilling and domain-modeling. If no Skill tool exists, read those named SKILL.md files and follow them.
 
 Inspect the brief's code/evidence and relevant reference files first:

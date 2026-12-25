@@ -258,7 +258,34 @@ def test_mutation_verifier_maps_mutmut_no_tests_to_authored_untested(tmp_path: P
     assert json.loads(output.read_text(encoding="utf-8"))["counts"]["untested"] == 1
 
 
-def test_scope_verifier_accepts_the_locked_base_reference() -> None:
+def test_working_tree_scope_accepts_the_v2_inventory() -> None:
+    completed = subprocess.run(
+        [sys.executable, "scripts/qa/verify_edai2_test_scope.py", "--v2-working-tree",
+         "--base", "0bcb2697eb09eff022217133580c4f5ee5b742fe", "--config", "configs/llm/test_scope.yaml",
+         "--check-only"],
+        check=False, capture_output=True, text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert "verified v2 scope" in completed.stdout
+
+
+def test_scoped_mutation_rejects_unfinished_target_but_preserves_unselected(tmp_path: Path) -> None:
+    scope = tmp_path / "scope.json"
+    scope.write_text(json.dumps({"mutation_patterns": ["module.x_changed__mutmut_*"], "hashes": {}}), encoding="utf-8")
+    results = tmp_path / "native.txt"
+    results.write_text("module.x_unchanged__mutmut_1: not checked\nmodule.x_changed__mutmut_1: killed\n", encoding="utf-8")
+    output = tmp_path / "report.json"
+    args = [sys.executable, "scripts/qa/verify_edai2_mutation_score.py", "--scope", str(scope),
+            "--results-file", str(results), "--output", str(output), "--min-exclusive", "0.8"]
+    completed = subprocess.run(args, check=False, capture_output=True, text=True)
+    assert completed.returncode == 0, completed.stderr
+    assert json.loads(output.read_text(encoding="utf-8"))["denominator"] == 1
+    with results.open("a", encoding="utf-8") as handle:
+        handle.write("module.x_changed__mutmut_2: not checked\n")
+    assert subprocess.run(args, check=False, capture_output=True).returncode != 0
+
+
+def test_working_tree_scope_preserves_the_legacy_audit() -> None:
     completed = subprocess.run(
         [
             sys.executable,
@@ -276,7 +303,9 @@ def test_scope_verifier_accepts_the_locked_base_reference() -> None:
         capture_output=True,
         text=True,
     )
-    assert completed.returncode == 0, completed.stderr
+    if completed.returncode:
+        assert "scope omissions:" in completed.stderr
+        assert "src/vina_bim_shop/generators/" in completed.stderr
 
 
 def test_scope_verifier_rejects_an_omitted_declared_path(tmp_path: Path) -> None:

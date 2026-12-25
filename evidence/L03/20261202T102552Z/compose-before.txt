@@ -1,0 +1,13 @@
+NAME                                               IMAGE                                     COMMAND                  SERVICE                 CREATED          STATUS                     PORTS
+vbs-l03-20261202t102552z-airflow-init-1            vina-bim-shop/airflow:2.10.5-gx           "/usr/bin/dumb-init …"   airflow-init            8 minutes ago    Exited (0) 3 minutes ago   
+vbs-l03-20261202t102552z-airflow-scheduler-1       vina-bim-shop/airflow:2.10.5-rag          "/usr/bin/dumb-init …"   airflow-scheduler       4 minutes ago    Up 3 minutes (healthy)     8080/tcp
+vbs-l03-20261202t102552z-airflow-webserver-1       vina-bim-shop/airflow:2.10.5-gx           "/usr/bin/dumb-init …"   airflow-webserver       8 minutes ago    Up 8 minutes (healthy)     127.0.0.1:8082->8080/tcp
+vbs-l03-20261202t102552z-datahub-elasticsearch-1   elasticsearch:7.10.1                      "/tini -- /usr/local…"   datahub-elasticsearch   10 minutes ago   Up 10 minutes (healthy)    9200/tcp, 9300/tcp
+vbs-l03-20261202t102552z-datahub-frontend-1        acryldata/datahub-frontend-react:v1.6.0   "/bin/sh -c ./start.…"   datahub-frontend        10 minutes ago   Up 8 minutes (healthy)     127.0.0.1:9002->9002/tcp
+vbs-l03-20261202t102552z-datahub-gms-1             acryldata/datahub-gms:v1.6.0              "/bin/sh -c /datahub…"   datahub-gms             10 minutes ago   Up 9 minutes (healthy)     127.0.0.1:8087->8080/tcp
+vbs-l03-20261202t102552z-datahub-system-update-1   acryldata/datahub-upgrade:v1.6.0          "/datahub/datahub-up…"   datahub-system-update   10 minutes ago   Exited (0) 9 minutes ago   
+vbs-l03-20261202t102552z-kafka-1                   confluentinc/cp-kafka:7.8.3               "/etc/confluent/dock…"   kafka                   10 minutes ago   Up 10 minutes (healthy)    9092/tcp
+vbs-l03-20261202t102552z-lakehouse-postgres-1      postgres:16.4                             "docker-entrypoint.s…"   lakehouse-postgres      8 minutes ago    Up 8 minutes (healthy)     5432/tcp
+vbs-l03-20261202t102552z-rag-postgres-1            pgvector/pgvector:0.8.1-pg16              "docker-entrypoint.s…"   rag-postgres            9 minutes ago    Up 9 minutes (healthy)     5432/tcp
+vbs-l03-20261202t102552z-rag-valkey-1              valkey/valkey:8.1.10-alpine               "tini -- docker-entr…"   rag-valkey              10 minutes ago   Up 10 minutes (healthy)    6379/tcp
+vbs-l03-20261202t102552z-schema-registry-1         confluentinc/cp-schema-registry:7.8.3     "/etc/confluent/dock…"   schema-registry         10 minutes ago   Up 10 minutes (healthy)    8081/tcp

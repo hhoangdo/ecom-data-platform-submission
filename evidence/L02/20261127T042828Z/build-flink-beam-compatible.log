@@ -1,0 +1,263 @@
+ Image vina-bim-shop/flink:1.19.2-py311 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.24kB 0.0s done
+#2 DONE 0.1s
+
+#3 [auth] library/flink:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/flink:1.19.2-scala_2.12-java17
+#4 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+
+#6 [1/8] FROM docker.io/library/flink:1.19.2-scala_2.12-java17@sha256:2539a037cd35a80fcdebc2b59bacadb3a13b888845a4242676d0aaaba4419893
+#6 resolve docker.io/library/flink:1.19.2-scala_2.12-java17@sha256:2539a037cd35a80fcdebc2b59bacadb3a13b888845a4242676d0aaaba4419893 0.1s done
+#6 DONE 0.1s
+
+#7 [2/8] RUN apt-get update   && apt-get install -y --no-install-recommends python3 python3-pip curl ca-certificates coreutils   && ln -sf /usr/bin/python3 /usr/local/bin/python   && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/8] RUN python3 -m pip install --no-cache-dir --timeout 60   "apache-flink==1.19.2"   "numpy==1.24.4"   "confluent-kafka>=2.8"   "minio>=7.2"   "pandas==2.2.3"   "pyyaml>=6.0"   "requests>=2.32"
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 201B done
+#9 DONE 0.1s
+
+#8 [3/8] RUN python3 -m pip install --no-cache-dir --timeout 60   "apache-flink==1.19.2"   "numpy==1.24.4"   "confluent-kafka>=2.8"   "minio>=7.2"   "pandas==2.2.3"   "pyyaml>=6.0"   "requests>=2.32"
+#8 1.426 Collecting apache-flink==1.19.2
+#8 1.622   Downloading apache_flink-1.19.2-cp310-cp310-manylinux1_x86_64.whl (2.6 MB)
+#8 1.881      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 10.2 MB/s eta 0:00:00
+#8 2.977 Collecting numpy==1.24.4
+#8 3.021   Downloading numpy-1.24.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#8 3.749      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 24.5 MB/s eta 0:00:00
+#8 4.264 Collecting confluent-kafka>=2.8
+#8 4.316   Downloading confluent_kafka-2.16.2-cp310-cp310-manylinux_2_28_x86_64.whl (5.0 MB)
+#8 4.535      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 23.0 MB/s eta 0:00:00
+#8 4.637 Collecting minio>=7.2
+#8 4.674   Downloading minio-7.2.20-py3-none-any.whl (93 kB)
+#8 4.682      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 93.8/93.8 KB 17.2 MB/s eta 0:00:00
+#8 5.165 Collecting pandas==2.2.3
+#8 5.202   Downloading pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+#8 5.781      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 23.9 MB/s eta 0:00:00
+#8 5.975 Collecting pyyaml>=6.0
+#8 6.013   Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+#8 6.043      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 KB 29.8 MB/s eta 0:00:00
+#8 6.133 Collecting requests>=2.32
+#8 6.171   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 6.178      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 KB 38.5 MB/s eta 0:00:00
+#8 6.663 Collecting pyarrow>=5.0.0
+#8 6.702   Downloading pyarrow-25.0.1-cp310-cp310-manylinux_2_28_x86_64.whl (50.1 MB)
+#8 8.794      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.1/50.1 MB 21.0 MB/s eta 0:00:00
+#8 8.921 Collecting py4j==0.10.9.7
+#8 8.956   Downloading py4j-0.10.9.7-py2.py3-none-any.whl (200 kB)
+#8 8.969      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.5/200.5 KB 20.1 MB/s eta 0:00:00
+#8 9.024 Collecting apache-flink-libraries<1.19.3,>=1.19.2
+#8 9.070   Downloading apache-flink-libraries-1.19.2.tar.gz (230.4 MB)
+#8 18.96      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 230.4/230.4 MB 25.4 MB/s eta 0:00:00
+#8 22.77   Preparing metadata (setup.py): started
+#8 22.98   Preparing metadata (setup.py): finished with status 'done'
+#8 23.39 Collecting apache-beam<2.49.0,>=2.43.0
+#8 23.43   Downloading apache_beam-2.48.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.3 MB)
+#8 24.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.3/14.3 MB 22.7 MB/s eta 0:00:00
+#8 24.11 Collecting httplib2>=0.19.0
+#8 24.15   Downloading httplib2-0.32.1-py3-none-any.whl (92 kB)
+#8 24.15      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.3/92.3 KB 35.3 MB/s eta 0:00:00
+#8 24.70 Collecting protobuf>=3.19.0
+#8 24.74   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#8 24.76      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 KB 27.6 MB/s eta 0:00:00
+#8 25.17 Collecting ruamel.yaml>=0.18.4
+#8 25.21   Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+#8 25.22      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 KB 25.4 MB/s eta 0:00:00
+#8 25.27 Collecting avro-python3!=1.9.2,>=1.8.1
+#8 25.30   Downloading avro-python3-1.10.2.tar.gz (38 kB)
+#8 25.31   Preparing metadata (setup.py): started
+#8 28.90   Preparing metadata (setup.py): finished with status 'done'
+#8 28.96 Collecting python-dateutil<3,>=2.8.0
+#8 29.00   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#8 29.01      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 KB 37.1 MB/s eta 0:00:00
+#8 29.14 Collecting pytz>=2018.3
+#8 29.17   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#8 29.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 KB 31.2 MB/s eta 0:00:00
+#8 29.32 Collecting pemja==0.4.1
+#8 29.36   Downloading pemja-0.4.1-cp310-cp310-manylinux1_x86_64.whl (64 kB)
+#8 29.36      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.1/64.1 KB 71.5 MB/s eta 0:00:00
+#8 29.43 Collecting cloudpickle>=2.2.0
+#8 29.46   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#8 29.92 Collecting fastavro!=1.8.0,>=1.1.0
+#8 29.95   Downloading fastavro-1.12.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+#8 30.10      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 23.0 MB/s eta 0:00:00
+#8 30.29 Collecting tzdata>=2022.7
+#8 30.33   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 30.35      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 KB 19.8 MB/s eta 0:00:00
+#8 30.42 Collecting find-libpython
+#8 30.45   Downloading find_libpython-0.5.1-py3-none-any.whl (9.2 kB)
+#8 30.90 Collecting typing-extensions
+#8 30.93   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 30.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 KB 151.6 MB/s eta 0:00:00
+#8 31.01 Collecting certifi
+#8 31.05   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 31.05      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 KB 32.3 MB/s eta 0:00:00
+#8 31.15 Collecting urllib3
+#8 31.20   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 31.20      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 KB 27.8 MB/s eta 0:00:00
+#8 31.55 Collecting pycryptodome
+#8 31.59   Downloading pycryptodome-4.6.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+#8 31.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 28.0 MB/s eta 0:00:00
+#8 31.80 Collecting argon2-cffi
+#8 31.84   Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#8 32.36 Collecting charset_normalizer<4,>=2
+#8 32.40   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#8 32.42      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 KB 22.1 MB/s eta 0:00:00
+#8 32.48 Collecting idna<4,>=2.5
+#8 32.52   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 32.53      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 KB 48.1 MB/s eta 0:00:00
+#8 32.68 Collecting hdfs<3.0.0,>=2.1.0
+#8 32.72   Downloading hdfs-2.7.3.tar.gz (43 kB)
+#8 32.73      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.5/43.5 KB 29.1 MB/s eta 0:00:00
+#8 32.74   Preparing metadata (setup.py): started
+#8 32.95   Preparing metadata (setup.py): finished with status 'done'
+#8 33.89 Collecting orjson<4.0
+#8 33.93   Downloading orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+#8 33.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.7/130.7 KB 38.7 MB/s eta 0:00:00
+#8 33.96 Collecting cloudpickle>=2.2.0
+#8 33.99   Downloading cloudpickle-2.2.1-py3-none-any.whl (25 kB)
+#8 34.05 Collecting objsize<0.7.0,>=0.6.1
+#8 34.09   Downloading objsize-0.6.1-py3-none-any.whl (9.3 kB)
+#8 34.14 Collecting pydot<2,>=1.2.0
+#8 34.18   Downloading pydot-1.4.2-py2.py3-none-any.whl (21 kB)
+#8 35.83 Collecting regex>=2020.6.8
+#8 35.87   Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (797 kB)
+#8 35.91      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 KB 26.8 MB/s eta 0:00:00
+#8 35.96 Collecting dill<0.3.2,>=0.3.1.1
+#8 36.01   Downloading dill-0.3.1.1.tar.gz (151 kB)
+#8 36.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 152.0/152.0 KB 28.1 MB/s eta 0:00:00
+#8 36.04   Preparing metadata (setup.py): started
+#8 36.27   Preparing metadata (setup.py): finished with status 'done'
+#8 36.34 Collecting fasteners<1.0,>=0.3
+#8 36.39   Downloading fasteners-0.20-py3-none-any.whl (18 kB)
+#8 36.69 Collecting zstandard<1,>=0.18.0
+#8 36.74   Downloading zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+#8 36.97      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 25.0 MB/s eta 0:00:00
+#8 38.14 Collecting pymongo<5.0.0,>=3.8.0
+#8 38.18   Downloading pymongo-4.18.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.1 MB)
+#8 38.22      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 27.3 MB/s eta 0:00:00
+#8 38.26 Collecting protobuf>=3.19.0
+#8 38.30   Downloading protobuf-4.23.4-cp37-abi3-manylinux2014_x86_64.whl (304 kB)
+#8 38.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 304.5/304.5 KB 32.9 MB/s eta 0:00:00
+#8 38.32 Collecting pyarrow>=5.0.0
+#8 38.37   Downloading pyarrow-11.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.9 MB)
+#8 39.88      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.9/34.9 MB 23.5 MB/s eta 0:00:00
+#8 40.02 Collecting proto-plus<2,>=1.7.1
+#8 40.07   Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+#8 40.07      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 KB 60.5 MB/s eta 0:00:00
+#8 40.09 Collecting httplib2>=0.19.0
+#8 40.13   Downloading httplib2-0.22.0-py3-none-any.whl (96 kB)
+#8 40.13      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.9/96.9 KB 31.5 MB/s eta 0:00:00
+#8 40.18 Collecting crcmod<2.0,>=1.7
+#8 40.22   Downloading crcmod-1.7.tar.gz (89 kB)
+#8 40.23      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.7/89.7 KB 24.1 MB/s eta 0:00:00
+#8 40.25   Preparing metadata (setup.py): started
+#8 40.46   Preparing metadata (setup.py): finished with status 'done'
+#8 43.03 Collecting grpcio!=1.48.0,<2,>=1.33.1
+#8 43.07   Downloading grpcio-1.85.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#8 43.43      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 20.6 MB/s eta 0:00:00
+#8 43.62 Collecting pyparsing!=3.0.0,!=3.0.1,!=3.0.2,!=3.0.3,<4,>=2.4.2
+#8 43.67   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#8 43.68      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 KB 32.4 MB/s eta 0:00:00
+#8 43.76 Collecting six>=1.5
+#8 43.80   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#8 43.93 Collecting argon2-cffi-bindings
+#8 43.97   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#8 44.06 Collecting docopt
+#8 44.10   Downloading docopt-0.6.2.tar.gz (25 kB)
+#8 44.12   Preparing metadata (setup.py): started
+#8 44.39   Preparing metadata (setup.py): finished with status 'done'
+#8 44.49 Collecting proto-plus<2,>=1.7.1
+#8 44.52   Downloading proto_plus-1.28.4-py3-none-any.whl (50 kB)
+#8 44.53      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 KB 23.1 MB/s eta 0:00:00
+#8 44.59   Downloading proto_plus-1.28.3-py3-none-any.whl (50 kB)
+#8 44.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 KB 21.2 MB/s eta 0:00:00
+#8 44.65   Downloading proto_plus-1.28.2-py3-none-any.whl (50 kB)
+#8 44.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 KB 15.5 MB/s eta 0:00:00
+#8 44.73   Downloading proto_plus-1.28.1-py3-none-any.whl (50 kB)
+#8 44.74      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.4/50.4 KB 86.1 MB/s eta 0:00:00
+#8 44.79   Downloading proto_plus-1.28.0-py3-none-any.whl (50 kB)
+#8 44.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.4/50.4 KB 180.6 MB/s eta 0:00:00
+#8 44.84   Downloading proto_plus-1.27.2-py3-none-any.whl (50 kB)
+#8 44.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 KB 33.4 MB/s eta 0:00:00
+#8 44.90   Downloading proto_plus-1.27.1-py3-none-any.whl (50 kB)
+#8 44.90      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 KB 23.2 MB/s eta 0:00:00
+#8 45.14 Collecting dnspython<3.0.0,>=2.7.0
+#8 45.19   Downloading dnspython-2.8.0-py3-none-any.whl (331 kB)
+#8 45.21      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 331.1/331.1 KB 19.0 MB/s eta 0:00:00
+#8 45.74 Collecting cffi>=1.0.1
+#8 45.78   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+#8 45.79      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 KB 26.9 MB/s eta 0:00:00
+#8 45.88 Collecting pycparser
+#8 45.93   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+#8 45.93      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 KB 92.0 MB/s eta 0:00:00
+#8 46.00 Building wheels for collected packages: apache-flink-libraries, avro-python3, crcmod, dill, hdfs, docopt
+#8 46.00   Building wheel for apache-flink-libraries (setup.py): started
+#8 65.00   Building wheel for apache-flink-libraries (setup.py): finished with status 'done'
+#8 65.42   Created wheel for apache-flink-libraries: filename=apache_flink_libraries-1.19.2-py2.py3-none-any.whl size=230455345 sha256=af3fc0e5826e342b2a86e466a736a90424bd5ce1f898ecc3c652c6e8ca244f16
+#8 65.43   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/b6/ee/fc/cf7a1e4117e6d894de80fa74bcb656e1ef79a594227cdef14a
+#8 65.43   Building wheel for avro-python3 (setup.py): started
+#8 66.00   Building wheel for avro-python3 (setup.py): finished with status 'done'
+#8 66.00   Created wheel for avro-python3: filename=avro_python3-1.10.2-py3-none-any.whl size=44010 sha256=69e80067185b493e96ff8fafa50ee3d47792261f753e9d05e78797cb19a8f5cb
+#8 66.00   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/bc/85/62/6cdd81c56f923946b401cecff38055b94c9b766927f7d8ca82
+#8 66.00   Building wheel for crcmod (setup.py): started
+#8 66.47   Building wheel for crcmod (setup.py): finished with status 'done'
+#8 66.47   Created wheel for crcmod: filename=crcmod-1.7-py3-none-any.whl size=18850 sha256=cdaad51e6a39d13c1f74b9d1b3dcb182f82b09a689a8321e25a86177363121de
+#8 66.47   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/85/4c/07/72215c529bd59d67e3dac29711d7aba1b692f543c808ba9e86
+#8 66.48   Building wheel for dill (setup.py): started
+#8 66.96   Building wheel for dill (setup.py): finished with status 'done'
+#8 66.97   Created wheel for dill: filename=dill-0.3.1.1-py3-none-any.whl size=78544 sha256=0fe4642420e700fefc3d4b19d6b26eac0ba9f0ae91af42ce6c22d8bce17295c8
+#8 66.97   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/ea/e2/86/64980d90e297e7bf2ce588c2b96e818f5399c515c4bb8a7e4f
+#8 66.97   Building wheel for hdfs (setup.py): started
+#8 67.41   Building wheel for hdfs (setup.py): finished with status 'done'
+#8 67.41   Created wheel for hdfs: filename=hdfs-2.7.3-py3-none-any.whl size=34347 sha256=086af5ffdedc46a5a43fecf1af0144a622e9b41c8ae7c862fb1314d2c228db66
+#8 67.41   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/e5/8d/b6/99c1c0a3ac5788c866b0ecd3f48b0134a5910e6ed26011800b
+#8 67.41   Building wheel for docopt (setup.py): started
+#8 67.86   Building wheel for docopt (setup.py): finished with status 'done'
+#8 67.86   Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13723 sha256=e065e2dbc14cc1e9a32ff0301bf6fd81a6463b0e53e579a7b2b1ad5a70a7bfa2
+#8 67.86   Stored in directory: /tmp/pip-ephem-wheel-cache-047zwk7p/wheels/fc/ab/d4/5da2067ac95b36618c629a5f93f809425700506f72c9732fac
+#8 67.86 Successfully built apache-flink-libraries avro-python3 crcmod dill hdfs docopt
+#8 69.65 Installing collected packages: pytz, py4j, docopt, crcmod, zstandard, urllib3, tzdata, typing-extensions, six, ruamel.yaml, regex, pyyaml, pyparsing, pycryptodome, pycparser, protobuf, orjson, objsize, numpy, idna, find-libpython, fasteners, fastavro, dnspython, dill, cloudpickle, charset_normalizer, certifi, avro-python3, apache-flink-libraries, requests, python-dateutil, pymongo, pydot, pyarrow, proto-plus, pemja, httplib2, grpcio, confluent-kafka, cffi, pandas, hdfs, argon2-cffi-bindings, argon2-cffi, apache-beam, minio, apache-flink
+#8 105.8 Successfully installed apache-beam-2.48.0 apache-flink-1.19.2 apache-flink-libraries-1.19.2 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 avro-python3-1.10.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cloudpickle-2.2.1 confluent-kafka-2.16.2 crcmod-1.7 dill-0.3.1.1 dnspython-2.8.0 docopt-0.6.2 fastavro-1.12.2 fasteners-0.20 find-libpython-0.5.1 grpcio-1.85.4 hdfs-2.7.3 httplib2-0.22.0 idna-3.20 minio-7.2.20 numpy-1.24.4 objsize-0.6.1 orjson-3.13.0 pandas-2.2.3 pemja-0.4.1 proto-plus-1.27.1 protobuf-4.23.4 py4j-0.10.9.7 pyarrow-11.0.0 pycparser-3.11 pycryptodome-4.6.0 pydot-1.4.2 pymongo-4.18.3 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.6 pyyaml-6.0.4 regex-2026.9.29 requests-2.34.2 ruamel.yaml-0.19.1 six-1.17.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 zstandard-0.25.0
+#8 105.8 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 DONE 108.0s
+
+#10 [4/8] RUN mkdir -p /opt/flink/usrlib /opt/flink/plugins/s3-fs-hadoop
+#10 DONE 1.1s
+
+#11 [5/8] RUN curl -fsSL -o /opt/flink/usrlib/flink-sql-connector-kafka-3.2.0-1.19.jar     https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-kafka/3.2.0-1.19/flink-sql-connector-kafka-3.2.0-1.19.jar   && curl -fsSL -o /opt/flink/plugins/s3-fs-hadoop/s3-fs-hadoop-1.19.2.jar     https://repo1.maven.org/maven2/org/apache/flink/flink-s3-fs-hadoop/1.19.2/flink-s3-fs-hadoop-1.19.2.jar
+#11 DONE 5.3s
+
+#12 [6/8] COPY infra/flink/bin/submit-jobs.sh /opt/flink/bin/submit-jobs.sh
+#12 DONE 0.4s
+
+#13 [7/8] COPY infra/flink/bin/run-with-time-limit.sh /opt/flink/bin/run-with-time-limit.sh
+#13 DONE 0.4s
+
+#14 [8/8] RUN chmod +x /opt/flink/bin/submit-jobs.sh /opt/flink/bin/run-with-time-limit.sh
+#14 DONE 0.8s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 82.0s done
+#15 exporting manifest sha256:e0e70d3f7f544d4e64b9a749c7b15d57c53c25a7787b39077d04a48f2d1bf60b 0.0s done
+#15 exporting config sha256:2e4f7f79e1e225f10b1266f8394ba50d188d8d5f76e431a7fc3c2021c64caf30 0.0s done
+#15 exporting attestation manifest sha256:4777bec9f1e5252ed6be0ddaa619d462514d7907f655bc32fb4ba7bb6bbe8176
+#15 exporting attestation manifest sha256:4777bec9f1e5252ed6be0ddaa619d462514d7907f655bc32fb4ba7bb6bbe8176 0.0s done
+#15 exporting manifest list sha256:81732103cf3adc975bacfda68d9c7e60b29278a160c11ebc0b87bd2289ca7876 0.0s done
+#15 naming to docker.io/vina-bim-shop/flink:1.19.2-py311 done
+#15 unpacking to docker.io/vina-bim-shop/flink:1.19.2-py311
+failed to execute bake: exit status 0xffffffff

@@ -1,0 +1,1 @@
+{'mutmut': False, 'pytest': False, 'yaml': True, 'pydantic': False, 'vina_bim_shop': False}

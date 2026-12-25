@@ -1,0 +1,273 @@
+---
+# Source: service-agent/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: coordinator
+  namespace: edai2
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: coordinator
+  policyTypes: [Ingress, Egress]
+  ingress: [{}]
+  egress: [{}]
+
+---
+# Source: service-agent/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: edai2-coordinator
+  namespace: edai2
+automountServiceAccountToken: true
+
+---
+# Source: service-agent/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: coordinator
+  namespace: edai2
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: coordinator
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+
+---
+# Source: service-agent/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coordinator
+  namespace: edai2
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: coordinator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: coordinator
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: edai2-coordinator
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: service
+          image: "us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-coordinator/edai2-coordinator:4f36cb1d770586fb51bdc065ac9dce0d88b24420"
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: EDAI2_ENVIRONMENT
+              value: gke
+            - name: EDAI2_COORDINATOR_A2A_URL
+              value: http://edai2-private-gateway.edai2.svc.cluster.local:8080/a2a/coordinator/edai2
+            - name: EDAI2_COORDINATOR_A2A_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: authorization
+                  name: facade-gateway-key
+            - name: EDAI2_SECTION03_MANIFEST
+              value: /data/section03/manifest.json
+            - name: EDAI2_OTEL_ENDPOINT
+              value: http://tempo.edai2.svc.cluster.local:4318/v1/traces
+            - name: LANGFUSE_HOST
+              value: http://langfuse-web.edai2.svc.cluster.local:3000
+            - name: LANGFUSE_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: public-key
+                  name: langfuse-api
+            - name: LANGFUSE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: secret-key
+                  name: langfuse-api
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          command: ["uvicorn","vina_bim_shop.llm.api.chat:app","--host","0.0.0.0","--port","8080"]
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - mountPath: /evidence
+              name: rate-limit-evidence
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - configMap:
+            name: chat-rate-limit-evidence
+            optional: true
+          name: rate-limit-evidence
+
+---
+# Source: service-agent/templates/sandboxagent.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: SandboxAgent
+metadata:
+  name: coordinator-v1-primary
+  namespace: edai2
+  labels:
+    edai2.logical-agent: "coordinator"
+    edai2.runtime-variant: "v1-primary"
+spec:
+  platform: substrate
+  type: Declarative
+  declarative:
+    runtime: go
+    modelConfig: "default-model-config"
+    a2aConfig:
+      skills:
+        - id: coordinator
+          name: coordinator
+    systemMessage: |
+      You coordinate the read-only Vina Bim Shop data operations assistant.
+      The input is JSON with route, question, and optional drift_arguments.
+      Use the support agent for support, the drift agent for drift, and both for combined.
+      Send only the supplied drift_arguments to the drift agent. If the arguments are absent, request dates without calling it.
+      Return only JSON. Put the unmodified retrieval result in knowledge_evidence and the unmodified drift result in drift_evidence.
+      Set the failed part to null and keep any successful part. Include observed tool_calls with tool, status, duration_ms, error_code, and actual call_id. Never invent tool activity.
+      The successful tool result's request_id is its call_id for evidence correlation.
+    tools:
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: support }
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: drift }
+  substrate:
+    workerPoolRef: 
+      name: edai2-agents
+    snapshotsConfig:
+      location: "gs://l04-static-render/agent-substrate/coordinator/v1-primary/"
+
+---
+# Source: service-agent/templates/sandboxagent.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: SandboxAgent
+metadata:
+  name: coordinator-v2-primary
+  namespace: edai2
+  labels:
+    edai2.logical-agent: "coordinator"
+    edai2.runtime-variant: "v2-primary"
+spec:
+  platform: substrate
+  type: Declarative
+  declarative:
+    runtime: go
+    modelConfig: "default-model-config"
+    a2aConfig:
+      skills:
+        - id: coordinator
+          name: coordinator
+    systemMessage: |
+      You coordinate the read-only Vina Bim Shop data operations assistant.
+      The input is JSON with route, question, and optional drift_arguments.
+      Use the support agent for support, the drift agent for drift, and both for combined.
+      Send only the supplied drift_arguments to the drift agent. If the arguments are absent, request dates without calling it.
+      Return only JSON. Put the unmodified retrieval result in knowledge_evidence and the unmodified drift result in drift_evidence.
+      Set the failed part to null and keep any successful part. Include observed tool_calls with tool, status, duration_ms, error_code, and actual call_id. Never invent tool activity.
+      The successful tool result's request_id is its call_id for evidence correlation.
+    tools:
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: support }
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: drift }
+  substrate:
+    workerPoolRef: 
+      name: edai2-agents
+    snapshotsConfig:
+      location: "gs://l04-static-render/agent-substrate/coordinator/v2-primary/"
+
+---
+# Source: service-agent/templates/sandboxagent.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: SandboxAgent
+metadata:
+  name: coordinator-v1-comparison
+  namespace: edai2
+  labels:
+    edai2.logical-agent: "coordinator"
+    edai2.runtime-variant: "v1-comparison"
+spec:
+  platform: substrate
+  type: Declarative
+  declarative:
+    runtime: go
+    modelConfig: "edai2-comparison"
+    a2aConfig:
+      skills:
+        - id: coordinator
+          name: coordinator
+    systemMessage: |
+      You coordinate the read-only Vina Bim Shop data operations assistant.
+      The input is JSON with route, question, and optional drift_arguments.
+      Use the support agent for support, the drift agent for drift, and both for combined.
+      Send only the supplied drift_arguments to the drift agent. If the arguments are absent, request dates without calling it.
+      Return only JSON. Put the unmodified retrieval result in knowledge_evidence and the unmodified drift result in drift_evidence.
+      Set the failed part to null and keep any successful part. Include observed tool_calls with tool, status, duration_ms, error_code, and actual call_id. Never invent tool activity.
+      The successful tool result's request_id is its call_id for evidence correlation.
+    tools:
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: support }
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: drift }
+  substrate:
+    workerPoolRef: 
+      name: edai2-agents
+    snapshotsConfig:
+      location: "gs://l04-static-render/agent-substrate/coordinator/v1-comparison/"
+
+---
+# Source: service-agent/templates/scaledobject.yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: coordinator
+  namespace: edai2
+spec:
+  scaleTargetRef:
+    name: coordinator
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - metadata:
+        metricName: edai2_chat_rps
+        query: sum(rate(edai2_chat_requests_total[1m]))
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+      type: prometheus

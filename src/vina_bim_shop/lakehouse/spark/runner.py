@@ -247,6 +247,9 @@ def run_batch_pipeline(
     generator_config: str | Path = "configs/generator/base.yaml",
     generator_scale: str = "medium",
     section03_manifest: str | Path | None = None,
+    raw_root: str | Path | None = None,
+    duckdb_path: str | Path | None = None,
+    executive_duckdb_path: str | Path | None = None,
     run_command: RunCommand = _run_command,
     capture_evidence_fn: CaptureEvidence = capture_evidence,
 ) -> dict[str, Any]:
@@ -290,9 +293,14 @@ def run_batch_pipeline(
         generator_config=generator_config,
         generator_scale=generator_scale,
     )
+    if raw_root is not None:
+        dbt_command.extend(["--raw-root", str(raw_root)])
+    if duckdb_path is not None:
+        dbt_command.extend(["--duckdb-path", str(duckdb_path)])
     dbt_result = run_command(dbt_command)
+    parity_paths = {"duckdb_path": duckdb_path} if duckdb_path is not None else {}
     if section03_manifest is None:
-        parity_report = run_parity_checks(evidence_root=evidence_root)
+        parity_report = run_parity_checks(evidence_root=evidence_root, **parity_paths)
     else:
         parity_report = run_parity_checks(
             evidence_root=evidence_root,
@@ -301,9 +309,11 @@ def run_batch_pipeline(
             generator_scale=generator_scale,
             dbt_command=dbt_command,
             spark_command=spark_submit,
+            **parity_paths,
         )
     trino_smoke = run_gold_smoke_queries(evidence_root=evidence_root)
-    executive_mart = export_executive_mart(evidence_root=evidence_root)
+    export_paths = {"duckdb_path": executive_duckdb_path} if executive_duckdb_path is not None else {}
+    executive_mart = export_executive_mart(evidence_root=evidence_root, **export_paths)
     summary = {
         "window": {
             "start_ts": window.start_ts.isoformat().replace("+00:00", "Z"),
@@ -367,8 +377,17 @@ def run_spark_stage(
         section03_manifest=section03_manifest,
     )
     result = run_command(command)
+    application_id = next(
+        (
+            line.removeprefix("Spark application ID: ").strip()
+            for line in result.stdout.splitlines()
+            if line.startswith("Spark application ID: ")
+        ),
+        None,
+    )
     return {
         "stage": stage,
+        "spark_application_id": application_id,
         "window": {
             "start_ts": window.start_ts.isoformat().replace("+00:00", "Z"),
             "end_ts": window.end_ts.isoformat().replace("+00:00", "Z"),

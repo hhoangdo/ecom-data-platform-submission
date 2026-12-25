@@ -1,0 +1,137 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 638B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/confluentinc/cp-kafka-connect:7.8.3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [plugin-builder 1/2] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 resolve docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a 0.0s done
+#4 CACHED
+
+#5 [stage-1 2/3] RUN yum install -y ca-certificates   && update-ca-trust   && yum clean all   && rm -rf /var/cache/yum
+#5 1.950 Red Hat Universal Base Image 8 (RPMs) - BaseOS  1.5 MB/s | 735 kB     00:00    
+#5 2.707 Red Hat Universal Base Image 8 (RPMs) - AppStre 6.6 MB/s | 3.8 MB     00:00    
+#5 4.011 Red Hat Universal Base Image 8 (RPMs) - CodeRea 1.8 MB/s | 687 kB     00:00    
+#5 4.668 Package ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarch is already installed.
+#5 4.709 Dependencies resolved.
+#5 4.711 ================================================================================
+#5 4.711  Package         Arch   Version                         Repository         Size
+#5 4.711 ================================================================================
+#5 4.711 Upgrading:
+#5 4.711  ca-certificates noarch 2026.2.92_v9.0.319-81.3.el8_10  ubi-8-baseos-rpms 1.0 M
+#5 4.711 
+#5 4.711 Transaction Summary
+#5 4.711 ================================================================================
+#5 4.711 Upgrade  1 Package
+#5 4.711 
+#5 4.712 Total download size: 1.0 M
+#5 4.712 Downloading Packages:
+#5 4.994 ca-certificates-2026.2.92_v9.0.319-81.3.el8_10. 3.7 MB/s | 1.0 MB     00:00    
+#5 4.995 --------------------------------------------------------------------------------
+#5 4.996 Total                                           3.6 MB/s | 1.0 MB     00:00     
+#5 5.015 Running transaction check
+#5 5.031 Transaction check succeeded.
+#5 5.031 Running transaction test
+#5 5.071 Transaction test succeeded.
+#5 5.076 Running transaction
+#5 5.249   Preparing        :                                                        1/1 
+#5 5.261   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 5.404   Upgrading        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 5.422   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 7.592   Cleanup          : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#5 7.609   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   2/2 
+#5 9.852   Verifying        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 9.852   Verifying        : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#5 9.876 
+#5 9.876 Upgraded:
+#5 9.876   ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarch                         
+#5 9.876 
+#5 9.876 Complete!
+#5 ...
+
+#6 [plugin-builder 2/2] RUN yum install -y ca-certificates   && update-ca-trust   && mkdir -p /opt/connect-plugins   && confluent-hub install --no-prompt --component-dir /opt/connect-plugins confluentinc/kafka-connect-s3:10.6.4   && yum clean all   && rm -rf /var/cache/yum
+#6 1.898 Red Hat Universal Base Image 8 (RPMs) - BaseOS  1.7 MB/s | 735 kB     00:00    
+#6 2.713 Red Hat Universal Base Image 8 (RPMs) - AppStre 6.1 MB/s | 3.8 MB     00:00    
+#6 4.053 Red Hat Universal Base Image 8 (RPMs) - CodeRea 1.6 MB/s | 687 kB     00:00    
+#6 4.702 Package ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarch is already installed.
+#6 4.730 Dependencies resolved.
+#6 4.731 ================================================================================
+#6 4.731  Package         Arch   Version                         Repository         Size
+#6 4.731 ================================================================================
+#6 4.731 Upgrading:
+#6 4.731  ca-certificates noarch 2026.2.92_v9.0.319-81.3.el8_10  ubi-8-baseos-rpms 1.0 M
+#6 4.731 
+#6 4.731 Transaction Summary
+#6 4.731 ================================================================================
+#6 4.731 Upgrade  1 Package
+#6 4.731 
+#6 4.732 Total download size: 1.0 M
+#6 4.732 Downloading Packages:
+#6 5.423 ca-certificates-2026.2.92_v9.0.319-81.3.el8_10. 1.5 MB/s | 1.0 MB     00:00    
+#6 5.424 --------------------------------------------------------------------------------
+#6 5.425 Total                                           1.5 MB/s | 1.0 MB     00:00     
+#6 5.444 Running transaction check
+#6 5.461 Transaction check succeeded.
+#6 5.461 Running transaction test
+#6 5.487 Transaction test succeeded.
+#6 5.493 Running transaction
+#6 5.673   Preparing        :                                                        1/1 
+#6 5.688   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#6 5.904   Upgrading        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#6 5.927   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#6 8.211   Cleanup          : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#6 8.230   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   2/2 
+#6 10.52   Verifying        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#6 10.52   Verifying        : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#6 10.55 
+#6 10.55 Upgraded:
+#6 10.55   ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarch                         
+#6 10.55 
+#6 10.55 Complete!
+#6 ...
+
+#5 [stage-1 2/3] RUN yum install -y ca-certificates   && update-ca-trust   && yum clean all   && rm -rf /var/cache/yum
+#5 12.60 26 files removed
+#5 DONE 12.9s
+
+#6 [plugin-builder 2/2] RUN yum install -y ca-certificates   && update-ca-trust   && mkdir -p /opt/connect-plugins   && confluent-hub install --no-prompt --component-dir /opt/connect-plugins confluentinc/kafka-connect-s3:10.6.4   && yum clean all   && rm -rf /var/cache/yum
+#6 13.89 Running in a "--no-prompt" mode 
+#6 18.32 Implicit acceptance of the license below:  
+#6 18.32 Confluent Community License 
+#6 18.32 http://www.confluent.io/confluent-community-license 
+#6 18.32 Downloading component Kafka Connect S3 10.6.4, provided by Confluent, Inc. from Confluent Hub and installing into /opt/connect-plugins 
+#6 29.39 Adding installation directory to plugin path in the following files: 
+#6 29.39   /etc/kafka/connect-distributed.properties 
+#6 29.61   /etc/kafka/connect-standalone.properties 
+#6 29.62   /etc/schema-registry/connect-avro-distributed.properties 
+#6 29.64   /etc/schema-registry/connect-avro-standalone.properties 
+#6 29.67  
+#6 29.67 Completed 
+#6 30.50 26 files removed
+#6 DONE 31.6s
+
+#7 [stage-1 3/3] COPY --from=plugin-builder /opt/connect-plugins /usr/share/confluent-hub-components
+#7 DONE 0.7s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 7.0s done
+#8 exporting manifest sha256:0618d9319b19369fa2e3b9ab1d27f5011cc25428a519f9a5aa16b6d72082d7fe 0.1s done
+#8 exporting config sha256:a7d8fb3b791833ee6be39eb0491305b73445c23e6ccdea9bd54dc64ca03f7293 0.1s done
+#8 exporting attestation manifest sha256:abcb38c39a8aa4cb6ee4b8c908e23885c3cb36ce99ed4b98fe8148edc42e6a67
+#8 exporting attestation manifest sha256:abcb38c39a8aa4cb6ee4b8c908e23885c3cb36ce99ed4b98fe8148edc42e6a67 0.1s done
+#8 exporting manifest list sha256:f2ac2166aff967fe974d292a7ed5fdccbce5ab080fe961d6a558a1e884e9a1db 0.1s done
+#8 naming to docker.io/l02/connect-optimized:20261127t042828z
+#8 naming to docker.io/l02/connect-optimized:20261127t042828z 0.0s done
+#8 unpacking to docker.io/l02/connect-optimized:20261127t042828z
+#8 unpacking to docker.io/l02/connect-optimized:20261127t042828z 2.3s done
+#8 DONE 10.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zqqnr6myhcuiu4ftmlipvd4yq

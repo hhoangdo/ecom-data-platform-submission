@@ -1,0 +1,313 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 04:49:46 INFO SparkContext: Running Spark version 4.0.0
+26/11/27 04:49:46 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/11/27 04:49:46 INFO SparkContext: Java version 17.0.15
+26/11/27 04:49:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 04:49:46 INFO ResourceUtils: ==============================================================
+26/11/27 04:49:46 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/27 04:49:46 INFO ResourceUtils: ==============================================================
+26/11/27 04:49:46 INFO SparkContext: Submitted application: vina-bim-shop-optimization-high-cardinality-baseline
+26/11/27 04:49:46 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/27 04:49:46 INFO ResourceProfile: Limiting resource is cpu
+26/11/27 04:49:46 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/27 04:49:46 INFO SecurityManager: Changing view acls to: spark
+26/11/27 04:49:46 INFO SecurityManager: Changing modify acls to: spark
+26/11/27 04:49:46 INFO SecurityManager: Changing view acls groups to: spark
+26/11/27 04:49:46 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/27 04:49:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/27 04:49:47 INFO Utils: Successfully started service 'sparkDriver' on port 33915.
+26/11/27 04:49:47 INFO SparkEnv: Registering MapOutputTracker
+26/11/27 04:49:47 INFO SparkEnv: Registering BlockManagerMaster
+26/11/27 04:49:47 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/27 04:49:47 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/27 04:49:47 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/27 04:49:47 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-352455b0-312d-40fa-b928-ee1499c572aa
+26/11/27 04:49:47 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/27 04:49:47 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/27 04:49:47 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/27 04:49:47 INFO SecurityManager: Changing view acls to: spark
+26/11/27 04:49:47 INFO SecurityManager: Changing modify acls to: spark
+26/11/27 04:49:47 INFO SecurityManager: Changing view acls groups to: spark
+26/11/27 04:49:47 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/27 04:49:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/27 04:49:47 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/27 04:49:48 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.5:7077 after 32 ms (0 ms spent in bootstraps)
+26/11/27 04:49:48 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261127044948-0002
+26/11/27 04:49:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261127044948-0002/0 on worker-20261127044714-172.19.0.10-36369 (172.19.0.10:36369) with 2 core(s)
+26/11/27 04:49:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261127044948-0002/0 on hostPort 172.19.0.10:36369 with 2 core(s), 1024.0 MiB RAM
+26/11/27 04:49:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41989.
+26/11/27 04:49:48 INFO NettyBlockTransferService: Server created on 50fd1a779e75:41989
+26/11/27 04:49:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/27 04:49:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 50fd1a779e75, 41989, None)
+26/11/27 04:49:48 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261127044948-0002/0 is now RUNNING
+26/11/27 04:49:48 INFO BlockManagerMasterEndpoint: Registering block manager 50fd1a779e75:41989 with 434.4 MiB RAM, BlockManagerId(driver, 50fd1a779e75, 41989, None)
+26/11/27 04:49:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 50fd1a779e75, 41989, None)
+26/11/27 04:49:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 50fd1a779e75, 41989, None)
+26/11/27 04:49:48 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/11/27 04:49:48 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/11/27 04:49:48 INFO MetricsSystemImpl: s3a-file-system metrics system started
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/27 04:49:50 INFO UploadContentProviders: Stream recreated: ByteArrayContentProvider{buffer with length=0, offset=0} BaseContentProvider{size=0, initiated at 2026-11-27T04:49:50.216922504, streamCreationCount=2, currentStream=null}
+26/11/27 04:49:50 INFO UploadContentProviders: Stream recreated: FileWithOffsetContentProvider{file=/tmp/hadoop-spark/s3a/s3ablock-0001-11021370668533226609.tmp, offset=0} BaseContentProvider{size=0, initiated at 2026-11-27T04:49:50.337571400, streamCreationCount=2, currentStream=null}
+26/11/27 04:49:50 INFO RollingEventLogFilesWriter: Logging events to s3a://checkpoints/spark-events/eventlog_v2_app-20261127044948-0002/events_1_app-20261127044948-0002.zstd
+26/11/27 04:49:50 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to spark-events/eventlog_v2_app-20261127044948-0002/events_1_app-20261127044948-0002.zstd. This is Unsupported
+26/11/27 04:49:50 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/27 04:49:51 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.19.0.10:39268) with ID 0, ResourceProfileId 0
+26/11/27 04:49:52 INFO BlockManagerMasterEndpoint: Registering block manager 172.19.0.10:46695 with 434.4 MiB RAM, BlockManagerId(0, 172.19.0.10, 46695, None)
+26/11/27 04:49:53 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/11/27 04:49:53 INFO SharedState: Warehouse path is 'file:/workspace/spark-warehouse'.
+26/11/27 04:49:57 INFO CodeGenerator: Code generated in 225.486804 ms
+26/11/27 04:49:57 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/11/27 04:49:57 INFO CodeGenerator: Code generated in 66.881484 ms
+26/11/27 04:49:58 INFO CodeGenerator: Code generated in 78.845115 ms
+26/11/27 04:49:58 INFO CodeGenerator: Code generated in 111.398744 ms
+26/11/27 04:49:58 INFO CodeGenerator: Code generated in 30.739752 ms
+26/11/27 04:49:58 INFO SparkContext: Starting job: collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122
+26/11/27 04:49:58 INFO DAGScheduler: Registering RDD 3 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) as input to shuffle 0
+26/11/27 04:49:58 INFO DAGScheduler: Registering RDD 11 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) as input to shuffle 1
+26/11/27 04:49:58 INFO DAGScheduler: Got job 0 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) with 8 output partitions
+26/11/27 04:49:58 INFO DAGScheduler: Final stage: ResultStage 2 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122)
+26/11/27 04:49:58 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/11/27 04:49:58 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 1)
+26/11/27 04:49:58 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122), which has no missing parents
+26/11/27 04:49:58 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/27 04:49:58 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 31.5 KiB, free 434.4 MiB)
+26/11/27 04:49:58 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 11.6 KiB, free 434.4 MiB)
+26/11/27 04:49:59 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:49:59 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) (first 15 tasks are for partitions Vector(0, 1))
+26/11/27 04:49:59 INFO TaskSchedulerImpl: Adding task set 0.0 with 2 tasks resource profile 0
+26/11/27 04:49:59 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.19.0.10,executor 0, partition 0, PROCESS_LOCAL, 9759 bytes) 
+26/11/27 04:49:59 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (172.19.0.10,executor 0, partition 1, PROCESS_LOCAL, 9759 bytes) 
+26/11/27 04:50:01 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 2331 ms on 172.19.0.10 (executor 0) (1/2)
+26/11/27 04:50:01 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 2374 ms on 172.19.0.10 (executor 0) (2/2)
+26/11/27 04:50:01 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+26/11/27 04:50:01 INFO DAGScheduler: ShuffleMapStage 0 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) finished in 2683 ms
+26/11/27 04:50:01 INFO DAGScheduler: looking for newly runnable stages
+26/11/27 04:50:01 INFO DAGScheduler: running: HashSet()
+26/11/27 04:50:01 INFO DAGScheduler: waiting: HashSet(ShuffleMapStage 1, ResultStage 2)
+26/11/27 04:50:01 INFO DAGScheduler: failed: HashSet()
+26/11/27 04:50:01 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[11] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122), which has no missing parents
+26/11/27 04:50:01 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 35.0 KiB, free 434.3 MiB)
+26/11/27 04:50:01 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 15.8 KiB, free 434.3 MiB)
+26/11/27 04:50:01 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:01 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[11] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/11/27 04:50:01 INFO TaskSchedulerImpl: Adding task set 1.0 with 8 tasks resource profile 0
+26/11/27 04:50:01 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (172.19.0.10,executor 0, partition 0, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:01 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 3) (172.19.0.10,executor 0, partition 1, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:01 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.19.0.10:39268
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 2.0 in stage 1.0 (TID 4) (172.19.0.10,executor 0, partition 2, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 863 ms on 172.19.0.10 (executor 0) (1/8)
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 3.0 in stage 1.0 (TID 5) (172.19.0.10,executor 0, partition 3, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 883 ms on 172.19.0.10 (executor 0) (2/8)
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 4.0 in stage 1.0 (TID 6) (172.19.0.10,executor 0, partition 4, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 5) in 136 ms on 172.19.0.10 (executor 0) (3/8)
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 6.0 in stage 1.0 (TID 7) (172.19.0.10,executor 0, partition 6, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 4) in 350 ms on 172.19.0.10 (executor 0) (4/8)
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 5.0 in stage 1.0 (TID 8) (172.19.0.10,executor 0, partition 5, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 4.0 in stage 1.0 (TID 6) in 240 ms on 172.19.0.10 (executor 0) (5/8)
+26/11/27 04:50:02 INFO TaskSetManager: Starting task 7.0 in stage 1.0 (TID 9) (172.19.0.10,executor 0, partition 7, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 5.0 in stage 1.0 (TID 8) in 55 ms on 172.19.0.10 (executor 0) (6/8)
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 7.0 in stage 1.0 (TID 9) in 54 ms on 172.19.0.10 (executor 0) (7/8)
+26/11/27 04:50:02 INFO TaskSetManager: Finished task 6.0 in stage 1.0 (TID 7) in 246 ms on 172.19.0.10 (executor 0) (8/8)
+26/11/27 04:50:02 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+26/11/27 04:50:02 INFO DAGScheduler: ShuffleMapStage 1 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) finished in 1492 ms
+26/11/27 04:50:02 INFO DAGScheduler: looking for newly runnable stages
+26/11/27 04:50:02 INFO DAGScheduler: running: HashSet()
+26/11/27 04:50:02 INFO DAGScheduler: waiting: HashSet(ResultStage 2)
+26/11/27 04:50:02 INFO DAGScheduler: failed: HashSet()
+26/11/27 04:50:02 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[16] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122), which has no missing parents
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 29.8 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 13.2 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:03 INFO DAGScheduler: Submitting 8 missing tasks from ResultStage 2 (MapPartitionsRDD[16] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Adding task set 2.0 with 8 tasks resource profile 0
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 10) (172.19.0.10,executor 0, partition 1, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 11) (172.19.0.10,executor 0, partition 3, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.19.0.10:39268
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 12) (172.19.0.10,executor 0, partition 6, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 13) (172.19.0.10,executor 0, partition 7, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 11) in 216 ms on 172.19.0.10 (executor 0) (1/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 10) in 219 ms on 172.19.0.10 (executor 0) (2/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 14) (172.19.0.10,executor 0, partition 0, PROCESS_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 15) (172.19.0.10,executor 0, partition 2, PROCESS_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 12) in 30 ms on 172.19.0.10 (executor 0) (3/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 13) in 29 ms on 172.19.0.10 (executor 0) (4/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 16) (172.19.0.10,executor 0, partition 4, PROCESS_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 14) in 25 ms on 172.19.0.10 (executor 0) (5/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 17) (172.19.0.10,executor 0, partition 5, PROCESS_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 15) in 27 ms on 172.19.0.10 (executor 0) (6/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 16) in 27 ms on 172.19.0.10 (executor 0) (7/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 17) in 25 ms on 172.19.0.10 (executor 0) (8/8)
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Removed TaskSet 2.0 whose tasks have all completed, from pool 
+26/11/27 04:50:03 INFO DAGScheduler: ResultStage 2 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) finished in 317 ms
+26/11/27 04:50:03 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Canceling stage 2
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+26/11/27 04:50:03 INFO DAGScheduler: Job 0 finished: collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122, took 4614.436141 ms
+26/11/27 04:50:03 INFO SparkContext: Starting job: collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122
+26/11/27 04:50:03 INFO DAGScheduler: Registering RDD 17 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) as input to shuffle 2
+26/11/27 04:50:03 INFO DAGScheduler: Got job 1 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) with 6 output partitions
+26/11/27 04:50:03 INFO DAGScheduler: Final stage: ResultStage 6 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122)
+26/11/27 04:50:03 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 5)
+26/11/27 04:50:03 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 5)
+26/11/27 04:50:03 INFO DAGScheduler: Submitting ShuffleMapStage 5 (MapPartitionsRDD[17] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122), which has no missing parents
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 29.9 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 13.4 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:03 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 5 (MapPartitionsRDD[17] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Adding task set 5.0 with 8 tasks resource profile 0
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 18) (172.19.0.10,executor 0, partition 1, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 19) (172.19.0.10,executor 0, partition 3, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 20) (172.19.0.10,executor 0, partition 6, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 19) in 100 ms on 172.19.0.10 (executor 0) (1/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 21) (172.19.0.10,executor 0, partition 7, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 18) in 103 ms on 172.19.0.10 (executor 0) (2/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 22) (172.19.0.10,executor 0, partition 0, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 20) in 31 ms on 172.19.0.10 (executor 0) (3/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 23) (172.19.0.10,executor 0, partition 2, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 21) in 31 ms on 172.19.0.10 (executor 0) (4/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 24) (172.19.0.10,executor 0, partition 4, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 23) in 23 ms on 172.19.0.10 (executor 0) (5/8)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 25) (172.19.0.10,executor 0, partition 5, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 22) in 29 ms on 172.19.0.10 (executor 0) (6/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 25) in 20 ms on 172.19.0.10 (executor 0) (7/8)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 24) in 24 ms on 172.19.0.10 (executor 0) (8/8)
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Removed TaskSet 5.0 whose tasks have all completed, from pool 
+26/11/27 04:50:03 INFO DAGScheduler: ShuffleMapStage 5 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) finished in 205 ms
+26/11/27 04:50:03 INFO DAGScheduler: looking for newly runnable stages
+26/11/27 04:50:03 INFO DAGScheduler: running: HashSet()
+26/11/27 04:50:03 INFO DAGScheduler: waiting: HashSet(ResultStage 6)
+26/11/27 04:50:03 INFO DAGScheduler: failed: HashSet()
+26/11/27 04:50:03 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[20] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122), which has no missing parents
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 28.2 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 12.6 KiB, free 434.3 MiB)
+26/11/27 04:50:03 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:03 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 6 (MapPartitionsRDD[20] at collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Adding task set 6.0 with 6 tasks resource profile 0
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 26) (172.19.0.10,executor 0, partition 0, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 1.0 in stage 6.0 (TID 27) (172.19.0.10,executor 0, partition 1, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.19.0.10:39268
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 2.0 in stage 6.0 (TID 28) (172.19.0.10,executor 0, partition 2, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 3.0 in stage 6.0 (TID 29) (172.19.0.10,executor 0, partition 3, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 1.0 in stage 6.0 (TID 27) in 106 ms on 172.19.0.10 (executor 0) (1/6)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 26) in 108 ms on 172.19.0.10 (executor 0) (2/6)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 4.0 in stage 6.0 (TID 30) (172.19.0.10,executor 0, partition 4, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 3.0 in stage 6.0 (TID 29) in 21 ms on 172.19.0.10 (executor 0) (3/6)
+26/11/27 04:50:03 INFO TaskSetManager: Starting task 5.0 in stage 6.0 (TID 31) (172.19.0.10,executor 0, partition 5, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 2.0 in stage 6.0 (TID 28) in 26 ms on 172.19.0.10 (executor 0) (4/6)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 4.0 in stage 6.0 (TID 30) in 21 ms on 172.19.0.10 (executor 0) (5/6)
+26/11/27 04:50:03 INFO TaskSetManager: Finished task 5.0 in stage 6.0 (TID 31) in 24 ms on 172.19.0.10 (executor 0) (6/6)
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool 
+26/11/27 04:50:03 INFO DAGScheduler: ResultStage 6 (collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122) finished in 170 ms
+26/11/27 04:50:03 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Canceling stage 6
+26/11/27 04:50:03 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+26/11/27 04:50:03 INFO DAGScheduler: Job 1 finished: collect at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:122, took 386.569015 ms
+26/11/27 04:50:04 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/27 04:50:04 INFO CodeGenerator: Code generated in 24.723324 ms
+26/11/27 04:50:04 INFO CodeGenerator: Code generated in 25.522954 ms
+26/11/27 04:50:04 INFO CodeGenerator: Code generated in 19.77031 ms
+26/11/27 04:50:04 INFO SparkContext: Starting job: first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248
+26/11/27 04:50:04 INFO DAGScheduler: Registering RDD 32 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) as input to shuffle 3
+26/11/27 04:50:04 INFO DAGScheduler: Registering RDD 36 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) as input to shuffle 4
+26/11/27 04:50:04 INFO DAGScheduler: Got job 2 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) with 1 output partitions
+26/11/27 04:50:04 INFO DAGScheduler: Final stage: ResultStage 10 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248)
+26/11/27 04:50:04 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 9)
+26/11/27 04:50:04 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 9)
+26/11/27 04:50:04 INFO DAGScheduler: Submitting ShuffleMapStage 8 (MapPartitionsRDD[32] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248), which has no missing parents
+26/11/27 04:50:04 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 73.1 KiB, free 434.2 MiB)
+26/11/27 04:50:04 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 22.7 KiB, free 434.2 MiB)
+26/11/27 04:50:04 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:04 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 8 (MapPartitionsRDD[32] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/11/27 04:50:04 INFO TaskSchedulerImpl: Adding task set 8.0 with 8 tasks resource profile 0
+26/11/27 04:50:04 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 32) (172.19.0.10,executor 0, partition 0, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:04 INFO TaskSetManager: Starting task 1.0 in stage 8.0 (TID 33) (172.19.0.10,executor 0, partition 1, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Starting task 2.0 in stage 8.0 (TID 34) (172.19.0.10,executor 0, partition 2, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Finished task 1.0 in stage 8.0 (TID 33) in 905 ms on 172.19.0.10 (executor 0) (1/8)
+26/11/27 04:50:05 INFO TaskSetManager: Starting task 3.0 in stage 8.0 (TID 35) (172.19.0.10,executor 0, partition 3, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 32) in 1231 ms on 172.19.0.10 (executor 0) (2/8)
+26/11/27 04:50:05 INFO TaskSetManager: Starting task 4.0 in stage 8.0 (TID 36) (172.19.0.10,executor 0, partition 4, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Finished task 3.0 in stage 8.0 (TID 35) in 239 ms on 172.19.0.10 (executor 0) (3/8)
+26/11/27 04:50:05 INFO TaskSetManager: Starting task 5.0 in stage 8.0 (TID 37) (172.19.0.10,executor 0, partition 5, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Finished task 2.0 in stage 8.0 (TID 34) in 566 ms on 172.19.0.10 (executor 0) (4/8)
+26/11/27 04:50:05 INFO TaskSetManager: Starting task 6.0 in stage 8.0 (TID 38) (172.19.0.10,executor 0, partition 6, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:05 INFO TaskSetManager: Finished task 5.0 in stage 8.0 (TID 37) in 26 ms on 172.19.0.10 (executor 0) (5/8)
+26/11/27 04:50:06 INFO TaskSetManager: Starting task 7.0 in stage 8.0 (TID 39) (172.19.0.10,executor 0, partition 7, PROCESS_LOCAL, 9624 bytes) 
+26/11/27 04:50:06 INFO TaskSetManager: Finished task 4.0 in stage 8.0 (TID 36) in 456 ms on 172.19.0.10 (executor 0) (6/8)
+26/11/27 04:50:06 INFO TaskSetManager: Finished task 7.0 in stage 8.0 (TID 39) in 24 ms on 172.19.0.10 (executor 0) (7/8)
+26/11/27 04:50:06 INFO TaskSetManager: Finished task 6.0 in stage 8.0 (TID 38) in 582 ms on 172.19.0.10 (executor 0) (8/8)
+26/11/27 04:50:06 INFO TaskSchedulerImpl: Removed TaskSet 8.0 whose tasks have all completed, from pool 
+26/11/27 04:50:06 INFO DAGScheduler: ShuffleMapStage 8 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) finished in 2099 ms
+26/11/27 04:50:06 INFO DAGScheduler: looking for newly runnable stages
+26/11/27 04:50:06 INFO DAGScheduler: running: HashSet()
+26/11/27 04:50:06 INFO DAGScheduler: waiting: HashSet(ShuffleMapStage 9, ResultStage 10)
+26/11/27 04:50:06 INFO DAGScheduler: failed: HashSet()
+26/11/27 04:50:06 INFO DAGScheduler: Submitting ShuffleMapStage 9 (MapPartitionsRDD[36] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248), which has no missing parents
+26/11/27 04:50:06 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 108.3 KiB, free 434.2 MiB)
+26/11/27 04:50:06 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 31.5 KiB, free 434.2 MiB)
+26/11/27 04:50:06 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:06 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 9 (MapPartitionsRDD[36] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/11/27 04:50:06 INFO TaskSchedulerImpl: Adding task set 9.0 with 8 tasks resource profile 0
+26/11/27 04:50:06 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 40) (172.19.0.10,executor 0, partition 0, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:06 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 41) (172.19.0.10,executor 0, partition 1, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:06 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.19.0.10:39268
+26/11/27 04:50:07 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 42) (172.19.0.10,executor 0, partition 2, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:07 INFO TaskSetManager: Starting task 3.0 in stage 9.0 (TID 43) (172.19.0.10,executor 0, partition 3, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:07 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 40) in 1369 ms on 172.19.0.10 (executor 0) (1/8)
+26/11/27 04:50:07 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 41) in 1369 ms on 172.19.0.10 (executor 0) (2/8)
+26/11/27 04:50:08 INFO TaskSetManager: Starting task 4.0 in stage 9.0 (TID 44) (172.19.0.10,executor 0, partition 4, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:08 INFO TaskSetManager: Finished task 3.0 in stage 9.0 (TID 43) in 1209 ms on 172.19.0.10 (executor 0) (3/8)
+26/11/27 04:50:09 INFO TaskSetManager: Starting task 5.0 in stage 9.0 (TID 45) (172.19.0.10,executor 0, partition 5, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:09 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 42) in 1252 ms on 172.19.0.10 (executor 0) (4/8)
+26/11/27 04:50:10 INFO TaskSetManager: Starting task 6.0 in stage 9.0 (TID 46) (172.19.0.10,executor 0, partition 6, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:10 INFO TaskSetManager: Finished task 4.0 in stage 9.0 (TID 44) in 1156 ms on 172.19.0.10 (executor 0) (5/8)
+26/11/27 04:50:10 INFO TaskSetManager: Starting task 7.0 in stage 9.0 (TID 47) (172.19.0.10,executor 0, partition 7, NODE_LOCAL, 9624 bytes) 
+26/11/27 04:50:10 INFO TaskSetManager: Finished task 5.0 in stage 9.0 (TID 45) in 1134 ms on 172.19.0.10 (executor 0) (6/8)
+26/11/27 04:50:10 INFO TaskSetManager: Finished task 6.0 in stage 9.0 (TID 46) in 822 ms on 172.19.0.10 (executor 0) (7/8)
+26/11/27 04:50:10 INFO TaskSetManager: Finished task 7.0 in stage 9.0 (TID 47) in 807 ms on 172.19.0.10 (executor 0) (8/8)
+26/11/27 04:50:10 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+26/11/27 04:50:10 INFO DAGScheduler: ShuffleMapStage 9 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) finished in 4584 ms
+26/11/27 04:50:10 INFO DAGScheduler: looking for newly runnable stages
+26/11/27 04:50:10 INFO DAGScheduler: running: HashSet()
+26/11/27 04:50:10 INFO DAGScheduler: waiting: HashSet(ResultStage 10)
+26/11/27 04:50:10 INFO DAGScheduler: failed: HashSet()
+26/11/27 04:50:10 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[39] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248), which has no missing parents
+26/11/27 04:50:10 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 24.6 KiB, free 434.1 MiB)
+26/11/27 04:50:10 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 9.4 KiB, free 434.1 MiB)
+26/11/27 04:50:10 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1676
+26/11/27 04:50:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 10 (MapPartitionsRDD[39] at first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) (first 15 tasks are for partitions Vector(0))
+26/11/27 04:50:10 INFO TaskSchedulerImpl: Adding task set 10.0 with 1 tasks resource profile 0
+26/11/27 04:50:10 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 48) (172.19.0.10,executor 0, partition 0, NODE_LOCAL, 9635 bytes) 
+26/11/27 04:50:11 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 172.19.0.10:39268
+26/11/27 04:50:11 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 48) in 58 ms on 172.19.0.10 (executor 0) (1/1)
+26/11/27 04:50:11 INFO TaskSchedulerImpl: Removed TaskSet 10.0 whose tasks have all completed, from pool 
+26/11/27 04:50:11 INFO DAGScheduler: ResultStage 10 (first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248) finished in 75 ms
+26/11/27 04:50:11 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/27 04:50:11 INFO TaskSchedulerImpl: Canceling stage 10
+26/11/27 04:50:11 INFO TaskSchedulerImpl: Killing all running tasks in stage 10: Stage finished
+26/11/27 04:50:11 INFO DAGScheduler: Job 2 finished: first at /workspace/src/vina_bim_shop/lakehouse/spark/optimization_experiments.py:248, took 6777.731848 ms
+26/11/27 04:50:11 INFO MapPartitionsRDD: Removing RDD 6 from persistence list
+26/11/27 04:50:11 INFO BlockManager: Removing RDD 6
+26/11/27 04:50:11 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+26/11/27 04:50:11 INFO SparkUI: Stopped Spark web UI at http://50fd1a779e75:4040
+26/11/27 04:50:11 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/11/27 04:50:11 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/11/27 04:50:11 INFO UploadContentProviders: Stream recreated: FileWithOffsetContentProvider{file=/tmp/hadoop-spark/s3a/s3ablock-0001-16641832709524867641.tmp, offset=0} BaseContentProvider{size=86425, initiated at 2026-11-27T04:50:11.176418084, streamCreationCount=2, currentStream=null}
+26/11/27 04:50:11 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/11/27 04:50:11 INFO MemoryStore: MemoryStore cleared
+26/11/27 04:50:11 INFO BlockManager: BlockManager stopped
+26/11/27 04:50:11 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/11/27 04:50:11 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/11/27 04:50:11 INFO SparkContext: Successfully stopped SparkContext
+Completed high-cardinality-baseline as app-20261127044948-0002.
+26/11/27 04:50:11 INFO ShutdownHookManager: Shutdown hook called
+26/11/27 04:50:11 INFO ShutdownHookManager: Deleting directory /tmp/spark-11f00d4e-ddee-4b48-8b8e-f49a769862cf/pyspark-39917cef-0d54-4caf-a0fa-45a4583efbe5
+26/11/27 04:50:11 INFO ShutdownHookManager: Deleting directory /workspace/artifacts/spark-fabe6fc7-2ef0-49fd-a06e-3cd4b1dd6714
+26/11/27 04:50:11 INFO ShutdownHookManager: Deleting directory /tmp/spark-31710e03-e7f8-40cd-9fd6-3b5258c311eb
+26/11/27 04:50:11 INFO ShutdownHookManager: Deleting directory /tmp/spark-11f00d4e-ddee-4b48-8b8e-f49a769862cf
+26/11/27 04:50:11 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+26/11/27 04:50:11 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+26/11/27 04:50:11 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.

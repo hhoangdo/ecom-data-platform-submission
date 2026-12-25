@@ -3,6 +3,7 @@ strategy: RouteStrategy
 routes:
   support: retrieval-specialist
   drift: drift-specialist
+  combined: [retrieval-specialist, drift-specialist]
   abstain: safe-abstention
 experiments:
   agent:

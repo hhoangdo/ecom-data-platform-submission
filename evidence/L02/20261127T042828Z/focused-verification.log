@@ -1,0 +1,22 @@
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
+============================== warnings summary ===============================
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\labels.py:246: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_total_orders_90d"] = features.pop("orders").fillna(0).astype("int64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\labels.py:247: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_distinct_categories_90d"] = features.pop("categories").fillna(0).astype("int64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\labels.py:278: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_paid_revenue_90d"] = features.pop("revenue").fillna(0.0).astype("float64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\labels.py:279: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    paid_orders = features.pop("paid_orders").fillna(0).astype("int64")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+215 passed, 4 warnings in 207.35s (0:03:27)

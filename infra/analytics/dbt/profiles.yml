@@ -3,6 +3,6 @@ vina_bim_shop:
   outputs:
     dev:
       type: duckdb
-      path: data/gold/vina_bim_shop.duckdb
+      path: "{{ env_var('VBS_DBT_DUCKDB_PATH', 'data/gold/vina_bim_shop.duckdb') }}"
       schema: main
       threads: 1

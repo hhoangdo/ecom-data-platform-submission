@@ -1,0 +1,8 @@
+{
+  "run_id": "l03-20261202T102552Z-unreachable-probe",
+  "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "endpoint": "http://127.0.0.1:1",
+  "publication": "failed",
+  "exception_type": "OperationalError",
+  "message": "('Unable to emit metadata to DataHub GMS', {'message': \"HTTPConnectionPool(host='127.0.0.1', port=1): Max retries exceeded with url: /aspects?action=ingestProposal (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x77cf91353b00>: Failed to establish a new connection: [Errno 111] Connection refused'))\"})"
+}

@@ -597,8 +597,9 @@ def _post_promotion_cleanup(
     previous_id: str | None,
     clean: bool,
     consumed_pointer: tuple[str, str],
+    keep_candidate: bool,
 ) -> None:
-    if not candidate_manifest.exists():
+    if keep_candidate or not candidate_manifest.exists():
         return
     try:
         if _pointer_state(candidate_manifest) != consumed_pointer:
@@ -652,9 +653,12 @@ def finalize_section03_evidence(
     airflow_root: Path,
     datahub_root: Path,
     clean: bool = False,
+    keep_candidate: bool = False,
 ) -> Path:
     """Strictly promote a candidate plus three runtime captures atomically."""
 
+    if clean and keep_candidate:
+        raise ValueError("clean and keep_candidate are mutually exclusive")
     candidate_manifest = Path(candidate_manifest)
     active_manifest = Path(active_manifest)
     spark_root = Path(spark_root)
@@ -747,6 +751,7 @@ def finalize_section03_evidence(
                     previous_id=previous_manifest.get("previous_bundle_id"),
                     clean=clean,
                     consumed_pointer=consumed_pointer,
+                    keep_candidate=keep_candidate,
                 )
                 return active_manifest
 
@@ -784,6 +789,7 @@ def finalize_section03_evidence(
             previous_id=final_manifest.get("previous_bundle_id"),
             clean=clean,
             consumed_pointer=consumed_pointer,
+            keep_candidate=keep_candidate,
         )
         return active_manifest
 
@@ -795,7 +801,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--spark-root", required=True)
     parser.add_argument("--airflow-root", required=True)
     parser.add_argument("--datahub-root", required=True)
-    parser.add_argument("--clean", action="store_true")
+    cleanup = parser.add_mutually_exclusive_group()
+    cleanup.add_argument("--clean", action="store_true")
+    cleanup.add_argument("--keep-candidate", action="store_true", help="Preserve the candidate pointer and bundle.")
     return parser.parse_args(argv)
 
 
@@ -809,6 +817,7 @@ def main(argv: list[str] | None = None) -> int:
             airflow_root=Path(args.airflow_root),
             datahub_root=Path(args.datahub_root),
             clean=args.clean,
+            keep_candidate=args.keep_candidate,
         )
     except Exception as exc:
         print(f"section03 finalizer: FAIL: {exc}", file=sys.stderr)

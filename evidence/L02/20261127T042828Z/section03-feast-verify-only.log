@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\llm\section03_ingestion.py", line 122, in verify_only
+    manifest = Section03ManifestReader(self.manifest_path).read_verified()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\llm\section03_ingestion.py", line 108, in read_verified
+    verifier = self._verifier(repo_root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\llm\section03_ingestion.py", line 101, in _verifier
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\L02\\20261127T042828Z\\medium\\scripts\\generate\\verify_section03_manifest.py'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\feast\load_section03.py", line 335, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\feast\load_section03.py", line 245, in main
+    verified = Section03Loader(args.manifest).verify_only()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\llm\section03_ingestion.py", line 147, in verify_only
+    raise ValueError(f"invalid verified Section 03 bundle: {error}") from error
+ValueError: invalid verified Section 03 bundle: [Errno 2] No such file or directory: 'C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\L02\\20261127T042828Z\\medium\\scripts\\generate\\verify_section03_manifest.py'

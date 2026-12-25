@@ -129,8 +129,9 @@ async def test_invalid_event_creates_one_redacted_deterministic_dlq_per_group() 
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("store", [FakeWriterStore(fail_destination=True), FakeWriterStore(fail_dlq=True)])
-async def test_checkpoint_does_not_advance_when_destination_acknowledgement_fails(store: FakeWriterStore) -> None:
+@pytest.mark.parametrize("failure", ["fail_destination", "fail_dlq"])
+async def test_checkpoint_does_not_advance_when_destination_acknowledgement_fails(failure: str) -> None:
+    store = FakeWriterStore(**{failure: True})
     writer = OfflineWriterContract(store)
     payload = _event() if store.fail_destination else {"id": "customer-1"}
     with pytest.raises(RuntimeError):

@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_operational_workloads_preserve_pair_counts_and_assignment ________
+
+    def test_operational_workloads_preserve_pair_counts_and_assignment() -> None:
+>       from scripts.llm.operational_experiments import benchmark_recipe, paired_sessions
+E       ModuleNotFoundError: No module named 'scripts.llm.operational_experiments'
+
+tests\unit\llm\test_operational_evaluation.py:27: ModuleNotFoundError
+___ test_scoped_mutation_rejects_unfinished_target_but_preserves_unselected ___
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-485/test_scoped_mutation_rejects_u0')
+
+    def test_scoped_mutation_rejects_unfinished_target_but_preserves_unselected(tmp_path: Path) -> None:
+        scope = tmp_path / "scope.json"
+        scope.write_text(json.dumps({"mutation_patterns": ["module.x_changed__mutmut_*"], "hashes": {}}), encoding="utf-8")
+        results = tmp_path / "native.txt"
+        results.write_text("module.x_unchanged__mutmut_1: not checked\nmodule.x_changed__mutmut_1: killed\n", encoding="utf-8")
+        output = tmp_path / "report.json"
+        args = [sys.executable, "scripts/qa/verify_edai2_mutation_score.py", "--scope", str(scope),
+                "--results-file", str(results), "--output", str(output), "--min-exclusive", "0.8"]
+        completed = subprocess.run(args, check=False, capture_output=True, text=True)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: usage: verify_edai2_mutation_score.py [-h] [--results-file RESULTS_FILE]
+E                                               --min-exclusive MIN_EXCLUSIVE --output
+E                                               OUTPUT
+E         verify_edai2_mutation_score.py: error: unrecognized arguments: --scope C:\Users\hhoangdo\AppData\Local\Temp\pytest-of-hhoangdo\pytest-485\test_scoped_mutation_rejects_u0\scope.json
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\.venv\...\Users\\hhoangdo\\AppData\\Local\\Temp\\pytest-of-hhoangdo\\pytest-485\\test_scoped_mutation_rejects_u0\\scope.json\n').returncode
+
+tests\unit\llm\test_evaluation.py:281: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/llm/test_operational_evaluation.py::test_operational_workloads_preserve_pair_counts_and_assignment
+FAILED tests/unit/llm/test_evaluation.py::test_scoped_mutation_rejects_unfinished_target_but_preserves_unselected
+2 failed in 1.10s

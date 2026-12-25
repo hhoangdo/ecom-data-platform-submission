@@ -55,6 +55,9 @@ testpaths = ["tests"]
 paths_to_mutate = [
   "src/vina_bim_shop/llm",
   "src/vina_bim_shop/orchestration/rag_index_pipeline.py",
+  "src/vina_bim_shop/orchestration/operations_rag_runtime.py",
+  "src/vina_bim_shop/datahub_lineage/emitter.py",
+  "src/vina_bim_shop/datahub_lineage/rag.py",
   "src/vina_bim_shop/orchestration/specs.py",
   "src/vina_bim_shop/kafka/bootstrap.py",
   "src/vina_bim_shop/kafka/topics.py",
@@ -69,9 +72,9 @@ pytest_add_cli_args_test_selection = [
 also_copy = [
   "configs",
   "data/knowledge/ecommerce",
+  "data/knowledge/operations",
   "evidence/03_data_generator_improvement",
   "infra",
   "notebooks/edai2",
   "scripts",
-  "tmp/edai2-plan/03_data_generator_improvement.md",
 ]

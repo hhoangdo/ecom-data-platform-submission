@@ -1,0 +1,21 @@
+customer_id,anonymous_id,signup_ts,created_ts,country,region,city,city_code,segment,marketing_opt_in,preferred_device,acquisition_channel
+CUS-DNA-00000001,ANON-00000001,2025-07-17 15:46:34,2025-07-17 16:34:13,VN,Southeast,Dong Nai,DNA,fashion_browser,True,app_android,organic
+CUS-HAN-00000002,ANON-00000002,2025-07-16 03:50:45,2025-07-16 04:28:48,VN,Red River Delta,Ha Noi,HAN,loyal_fmcg_repeat_buyer,True,app_android,organic
+CUS-HUI-00000003,ANON-00000003,2025-07-27 17:27:54,2025-07-27 18:18:59,VN,Central Coast,Hue,HUI,home_improver,False,app_android,affiliate
+CUS-BDG-00000004,ANON-00000004,2025-05-12 06:36:05,2025-05-12 07:27:54,VN,Southeast,Binh Duong,BDG,occasional_high_value_elha_buyer,False,app_android,ads
+CUS-HCM-00000005,ANON-00000005,2025-04-23 13:42:59,2025-04-23 14:04:01,VN,Southeast,Ho Chi Minh City,HCM,budget_shopper,False,desktop_web,organic
+CUS-OVN-00000006,ANON-00000006,2025-08-11 21:05:52,2025-08-11 21:08:20,VN,Other,Other VN,OVN,budget_shopper,False,app_android,affiliate
+CUS-DNA-00000007,ANON-00000007,2025-04-22 15:50:54,2025-04-22 16:11:40,VN,Southeast,Dong Nai,DNA,occasional_high_value_elha_buyer,True,app_android,organic
+CUS-DNA-00000008,ANON-00000008,2025-06-26 11:22:06,2025-06-26 11:30:48,VN,Southeast,Dong Nai,DNA,budget_shopper,False,app_android,organic
+CUS-HCM-00000009,ANON-00000009,2025-10-17 04:32:40,2025-10-17 05:04:39,VN,Southeast,Ho Chi Minh City,HCM,loyal_fmcg_repeat_buyer,True,app_android,organic
+CUS-DAD-00000010,ANON-00000010,2025-12-06 08:10:32,2025-12-06 08:19:19,VN,Central Coast,Da Nang,DAD,home_improver,True,app_android,organic
+CUS-HAN-00000011,ANON-00000011,2025-12-11 20:21:57,2025-12-11 21:17:15,VN,Red River Delta,Ha Noi,HAN,budget_shopper,False,desktop_web,referral
+CUS-OVN-00000012,ANON-00000012,2025-11-07 05:10:12,2025-11-07 05:46:20,VN,Other,Other VN,OVN,budget_shopper,False,app_ios,organic
+CUS-CTO-00000013,ANON-00000013,2025-10-13 15:44:04,2025-10-13 15:59:14,VN,Mekong Delta,Can Tho,CTO,home_improver,False,app_android,ads
+CUS-HUI-00000014,ANON-00000014,2025-07-11 11:37:20,2025-07-11 12:32:36,VN,Central Coast,Hue,HUI,occasional_high_value_elha_buyer,True,app_android,organic
+CUS-HAN-00000015,ANON-00000015,2025-09-29 07:41:03,2025-09-29 08:27:13,VN,Red River Delta,Ha Noi,HAN,budget_shopper,False,app_android,referral
+CUS-HCM-00000016,ANON-00000016,2025-08-07 17:10:59,2025-08-07 17:37:14,VN,Southeast,Ho Chi Minh City,HCM,home_improver,True,app_android,ads
+CUS-HPH-00000017,ANON-00000017,2026-03-30 08:40:28,2026-03-30 08:49:15,VN,Red River Delta,Hai Phong,HPH,fashion_browser,False,app_ios,ads
+CUS-HCM-00000018,ANON-00000018,2025-12-23 06:51:50,2025-12-23 07:12:27,VN,Southeast,Ho Chi Minh City,HCM,loyal_fmcg_repeat_buyer,False,app_android,organic
+CUS-HUI-00000019,ANON-00000019,2025-05-02 12:41:07,2025-05-02 13:16:09,VN,Central Coast,Hue,HUI,occasional_high_value_elha_buyer,True,app_ios,referral
+CUS-CTO-00000020,ANON-00000020,2025-05-17 18:10:06,2025-05-17 18:56:03,VN,Mekong Delta,Can Tho,CTO,budget_shopper,False,mobile_web,ads

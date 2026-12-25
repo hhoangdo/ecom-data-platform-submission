@@ -292,9 +292,9 @@
   },
   "bundle": {
     "root": "evidence/04_2_llm_design",
-    "generated_at_utc": "2026-10-23T16:00:42.592130+00:00",
+    "generated_at_utc": "2026-11-23T11:01:09.152382+00:00",
     "file_count": 111,
-    "total_size_bytes": 4277959,
+    "total_size_bytes": 4278955,
     "excludes": [
       "evidence/04_2_llm_design/run_manifest.json"
     ],
@@ -661,8 +661,8 @@
       },
       {
         "path": "evidence/04_2_llm_design/README.md",
-        "sha256": "b37da03dbca3c5eefe1cb80058a7a7e9c118962f17976d932af9485c5dddc814",
-        "size_bytes": 2328
+        "sha256": "7284f2f678212db8196ec23c1dd4759d05352e56b68e7b589c6d86f889118d73",
+        "size_bytes": 3324
       },
       {
         "path": "evidence/04_2_llm_design/rollbacks/jenkins_helm_stage.json",
@@ -855,6 +855,6 @@
         "size_bytes": 19913
       }
     ],
-    "bundle_sha256": "3b923dbf9ef4f02e71beb2d9caf314825320b43fbd1220e24af12b258d5a740f"
+    "bundle_sha256": "e74dea1595edcdfbfcb29c5284a387a793aa2a815530e39205832e415db9b043"
   }
 }

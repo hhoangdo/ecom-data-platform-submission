@@ -1,0 +1,1166 @@
+{
+  "status": "success",
+  "mode": "section03",
+  "gms_url": "http://localhost:8087",
+  "frontend_url": "http://localhost:9002",
+  "runtime_inputs": {
+    "airflow_capture": "evidence\\L02\\20261127T042828Z\\airflow-resumed",
+    "section03_manifest": "evidence\\L02\\20261127T042828Z\\medium\\rederived-v2\\section03\\section03_candidate_manifest.json"
+  },
+  "emitted": {
+    "coursework_pipeline": {
+      "status": "success",
+      "dataflow_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "datajobs_emitted": 3,
+      "input_output_edges": {
+        "dp1_raw_to_bronze": {
+          "inputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/kafka_topics/*/events.jsonl,PROD)"
+          ],
+          "outputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+          ]
+        },
+        "dp2_bronze_to_silver_gold": {
+          "inputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+          ],
+          "outputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_sellers,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_products,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_product_category_map,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_inventory_snapshots,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_promotions,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_orders,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_order_items,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_payments,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_shipments,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_catalog_events,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_fulfillment_events,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_ops_events,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_bad_snapshots,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_seller,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product_price_history,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_category,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_date,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_payment_method,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_order_status,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipment_status,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipping_method,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_promotion,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.bridge_product_category,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order_item,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_shipment,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_inventory_snapshot,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_promotion_application,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.obt_order_performance,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_hourly_reconciled_kpi,PROD)"
+          ]
+        },
+        "dp3_offline_features": {
+          "inputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)"
+          ],
+          "outputs": [
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)"
+          ]
+        }
+      }
+    },
+    "spark_lineage": {
+      "dim_customer": "success",
+      "dim_seller": "success",
+      "dim_product": "success",
+      "dim_product_price_history": "success",
+      "dim_category": "success",
+      "dim_payment_method": "success",
+      "dim_order_status": "success",
+      "dim_shipment_status": "success",
+      "dim_shipping_method": "success",
+      "dim_promotion": "success",
+      "fact_order": "success",
+      "fact_order_item": "success",
+      "fact_payment_attempt": "success",
+      "fact_shipment": "success",
+      "fact_inventory_snapshot": "success",
+      "fact_promotion_application": "success",
+      "obt_order_performance": "success",
+      "agg_hourly_reconciled_kpi": "success",
+      "feat_customer_90d": "success",
+      "feat_stream_60m": "success",
+      "feat_customer_unified": "success",
+      "ml_customer_label": "success",
+      "agg_feature_health_daily": "success",
+      "feature_drift_alerts": "success",
+      "ml_customer_purchase_training": "success"
+    },
+    "coursework_assertions": {
+      "status": "success",
+      "source_run_id": "l02-20261127T042828Z",
+      "source_run_root": "evidence\\L02\\20261127T042828Z\\medium\\stages\\l02-20261127T042828Z",
+      "assertions_emitted": 10,
+      "contracts": {
+        "dp1_raw_to_bronze": {
+          "urn": "urn:li:dataContract:coursework_dp1_raw_to_bronze",
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+          "assertions": [
+            "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+            "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1"
+          ]
+        },
+        "dp2_bronze_to_silver_gold": {
+          "urn": "urn:li:dataContract:coursework_dp2_bronze_to_silver_gold",
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+          "assertions": [
+            "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+          ]
+        },
+        "dp3_offline_features": {
+          "urn": "urn:li:dataContract:coursework_dp3_offline_features",
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+          "assertions": [
+            "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time"
+          ]
+        }
+      },
+      "assertion_urns": [
+        "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+        "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+        "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+        "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+        "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+        "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+        "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+        "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+        "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+        "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold"
+      ]
+    }
+  },
+  "dataflow": {
+    "status": "success",
+    "expected_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+    "dataflow": {
+      "urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "properties": {
+        "name": "Mini Coursework Pipeline",
+        "description": "Airflow TaskGroups for the DP1, DP2, and DP3 coursework stages."
+      }
+    }
+  },
+  "datajobs": {
+    "dp1_raw_to_bronze": {
+      "status": "success",
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp1_raw_to_bronze)",
+      "dataflow_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "expected_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/kafka_topics/*/events.jsonl,PROD)"
+      ],
+      "actual_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/kafka_topics/*/events.jsonl,PROD)"
+      ],
+      "expected_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+      ],
+      "actual_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+      ],
+      "error": null
+    },
+    "dp2_bronze_to_silver_gold": {
+      "status": "success",
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp2_bronze_to_silver_gold)",
+      "dataflow_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "expected_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+      ],
+      "actual_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+      ],
+      "expected_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_hourly_reconciled_kpi,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.bridge_product_category,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_category,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_date,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_order_status,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_payment_method,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product_price_history,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_promotion,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_seller,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipment_status,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipping_method,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_inventory_snapshot,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order_item,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_promotion_application,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_shipment,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.obt_order_performance,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_bad_snapshots,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_catalog_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_fulfillment_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_inventory_snapshots,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_ops_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_order_items,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_orders,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_payments,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_product_category_map,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_products,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_promotions,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_sellers,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_shipments,PROD)"
+      ],
+      "actual_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_hourly_reconciled_kpi,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.bridge_product_category,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_category,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_date,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_order_status,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_payment_method,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_product_price_history,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_promotion,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_seller,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipment_status,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_shipping_method,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_inventory_snapshot,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order_item,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_promotion_application,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_shipment,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.obt_order_performance,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_bad_snapshots,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_catalog_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_fulfillment_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_inventory_snapshots,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_ops_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_order_items,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_orders,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_payments,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_product_category_map,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_products,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_promotions,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_sellers,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_shipments,PROD)"
+      ],
+      "error": null
+    },
+    "dp3_offline_features": {
+      "status": "success",
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp3_offline_features)",
+      "dataflow_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "expected_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)"
+      ],
+      "actual_inputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)"
+      ],
+      "expected_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)"
+      ],
+      "actual_outputs": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)"
+      ],
+      "error": null
+    }
+  },
+  "datasets": {
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+      "fields": [
+        {
+          "fieldPath": "customer_id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "event_timestamp",
+          "nativeDataType": "timestamp(6) with time zone"
+        },
+        {
+          "fieldPath": "f_customer_total_orders_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_customer_paid_revenue_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_avg_order_value_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_distinct_categories_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "created",
+          "nativeDataType": "timestamp(6) with time zone"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+      "fields": [
+        {
+          "fieldPath": "customer_id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "event_timestamp",
+          "nativeDataType": "timestamp(6) with time zone"
+        },
+        {
+          "fieldPath": "f_stream_views_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_add_to_cart_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_checkout_started_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_order_placed_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_cart_to_purchase_ratio_60m",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "created",
+          "nativeDataType": "timestamp(6) with time zone"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+      "fields": [
+        {
+          "fieldPath": "customer_id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "event_timestamp",
+          "nativeDataType": "timestamp(6) with time zone"
+        },
+        {
+          "fieldPath": "f_customer_total_orders_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_customer_paid_revenue_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_avg_order_value_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_distinct_categories_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_views_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_add_to_cart_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_checkout_started_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_order_placed_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_cart_to_purchase_ratio_60m",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "created",
+          "nativeDataType": "timestamp(6) with time zone"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+      "fields": [
+        {
+          "fieldPath": "id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "label",
+          "nativeDataType": "integer"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+      "fields": [
+        {
+          "fieldPath": "monitoring_date",
+          "nativeDataType": "date"
+        },
+        {
+          "fieldPath": "feature_name",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "window_days",
+          "nativeDataType": "integer"
+        },
+        {
+          "fieldPath": "baseline_date",
+          "nativeDataType": "date"
+        },
+        {
+          "fieldPath": "customer_count",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "mean_value",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "stddev_value",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "psi_vs_baseline",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "drift_status",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "warning_flag",
+          "nativeDataType": "boolean"
+        },
+        {
+          "fieldPath": "alert_flag",
+          "nativeDataType": "boolean"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+      "fields": [
+        {
+          "fieldPath": "alert_date",
+          "nativeDataType": "date"
+        },
+        {
+          "fieldPath": "feature_name",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "psi_value",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "threshold",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "action",
+          "nativeDataType": "varchar"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+      "fields": [
+        {
+          "fieldPath": "id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "event_timestamp",
+          "nativeDataType": "timestamp(6) with time zone"
+        },
+        {
+          "fieldPath": "label",
+          "nativeDataType": "integer"
+        },
+        {
+          "fieldPath": "f_customer_total_orders_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_customer_paid_revenue_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_avg_order_value_90d",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "f_customer_distinct_categories_90d",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_views_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_add_to_cart_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_checkout_started_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_order_placed_60m",
+          "nativeDataType": "bigint"
+        },
+        {
+          "fieldPath": "f_stream_cart_to_purchase_ratio_60m",
+          "nativeDataType": "double"
+        },
+        {
+          "fieldPath": "created",
+          "nativeDataType": "timestamp(6) with time zone"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+      "fields": [
+        {
+          "fieldPath": "path",
+          "nativeDataType": "string"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)",
+      "fields": [
+        {
+          "fieldPath": "path",
+          "nativeDataType": "string"
+        }
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+      "fields": [
+        {
+          "fieldPath": "order_id",
+          "nativeDataType": "varchar"
+        },
+        {
+          "fieldPath": "official_paid_revenue",
+          "nativeDataType": "double"
+        }
+      ],
+      "error": null
+    }
+  },
+  "edges": {
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_commerce_events,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)"
+      ],
+      "error": null
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)": {
+      "status": "success",
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+      "expected_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)"
+      ],
+      "actual_parents": [
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)"
+      ],
+      "error": null
+    }
+  },
+  "assertions": {
+    "coursework_dp3_ml_customer_label_unique": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp3_ml_customer_label_binary": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp3_ml_customer_purchase_training_point_in_time": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp3_agg_feature_health_daily_psi_finite": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp3_feature_drift_alerts_alert_threshold": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp1_bronze_batch_path_not_null": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp1_bronze_batch_object_count_min_1": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp1_bronze_events_path_not_null": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp1_bronze_events_object_count_min_1": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    },
+    "coursework_dp2_fact_order_rows_min_1": {
+      "status": "success",
+      "urn": "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+      "assertee_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+      "run_id": "l02-20261127T042828Z",
+      "result": "SUCCESS",
+      "error": null
+    }
+  },
+  "indexed_search": {
+    "dataflow": {
+      "status": "success",
+      "expected_urn": "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)",
+      "found_urns": [
+        "urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local)"
+      ],
+      "total": 1,
+      "error": null
+    },
+    "datajobs": {
+      "dp1_raw_to_bronze": {
+        "status": "success",
+        "expected_urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp1_raw_to_bronze)",
+        "found_urns": [
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp1_raw_to_bronze)",
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp2_bronze_to_silver_gold)"
+        ],
+        "total": 2,
+        "error": null
+      },
+      "dp2_bronze_to_silver_gold": {
+        "status": "success",
+        "expected_urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp2_bronze_to_silver_gold)",
+        "found_urns": [
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp2_bronze_to_silver_gold)",
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp1_raw_to_bronze)",
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp3_offline_features)"
+        ],
+        "total": 3,
+        "error": null
+      },
+      "dp3_offline_features": {
+        "status": "success",
+        "expected_urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp3_offline_features)",
+        "found_urns": [
+          "urn:li:dataJob:(urn:li:dataFlow:(airflow,mini_coursework_pipeline,vina-bim-shop-local),dp3_offline_features)"
+        ],
+        "total": 1,
+        "error": null
+      }
+    },
+    "datasets": {
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)"
+        ],
+        "total": 7,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)"
+        ],
+        "total": 3,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_stream_60m,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)"
+        ],
+        "total": 7,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)"
+        ],
+        "total": 6,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_hourly_reconciled_kpi,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)"
+        ],
+        "total": 3,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feature_drift_alerts,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.agg_feature_health_daily,PROD)"
+        ],
+        "total": 2,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_purchase_training,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_customer,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_90d,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.feat_customer_unified,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.ml_customer_label,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_customers,PROD)"
+        ],
+        "total": 6,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)"
+        ],
+        "total": 1,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.events,PROD)"
+        ],
+        "total": 1,
+        "error": null
+      },
+      "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)": {
+        "status": "success",
+        "expected_urn": "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+        "found_urns": [
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_order_item,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.dim_order_status,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_inventory_snapshot,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_payment_attempt,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_promotion_application,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.fact_shipment,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.obt_order_performance,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_order_items,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.stg_orders,PROD)"
+        ],
+        "total": 10,
+        "error": null
+      }
+    },
+    "assertions": {
+      "coursework_dp3_ml_customer_label_unique": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp3_ml_customer_label_binary": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp3_ml_customer_purchase_training_point_in_time": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp3_agg_feature_health_daily_psi_finite": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp3_feature_drift_alerts_alert_threshold": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp1_bronze_batch_path_not_null": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp1_bronze_batch_object_count_min_1": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp1_bronze_events_path_not_null": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp1_bronze_events_object_count_min_1": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique"
+        ],
+        "total": 10,
+        "error": null
+      },
+      "coursework_dp2_fact_order_rows_min_1": {
+        "status": "success",
+        "expected_urn": "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+        "found_urns": [
+          "urn:li:assertion:coursework_dp2_fact_order_rows_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_events_object_count_min_1",
+          "urn:li:assertion:coursework_dp1_bronze_batch_path_not_null",
+          "urn:li:assertion:coursework_dp1_bronze_events_path_not_null",
+          "urn:li:assertion:coursework_dp3_agg_feature_health_daily_psi_finite",
+          "urn:li:assertion:coursework_dp3_feature_drift_alerts_alert_threshold",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_binary",
+          "urn:li:assertion:coursework_dp3_ml_customer_label_unique",
+          "urn:li:assertion:coursework_dp3_ml_customer_purchase_training_point_in_time"
+        ],
+        "total": 10,
+        "error": null
+      }
+    },
+    "status": "success",
+    "error": null,
+    "attempts": 1
+  }
+}

@@ -357,6 +357,27 @@ def test_finalize_promotes_fourteen_artifact_manifest_and_rebinds_paths(tmp_path
     assert "Pending" not in report
 
 
+def test_finalize_keep_candidate_preserves_original_pointer_and_bundle(tmp_path: Path) -> None:
+    evidence_root = tmp_path / "evidence"
+    candidate = _write_candidate(evidence_root)
+    spark_root, airflow_root, datahub_root = _runtime_roots(tmp_path, candidate["manifest_data"])
+    active_manifest = evidence_root / "section03_manifest.json"
+    original_pointer = candidate["manifest"].read_bytes()
+
+    for _ in range(2):
+        result = finalizer.finalize_section03_evidence(
+            candidate_manifest=candidate["manifest"],
+            active_manifest=active_manifest,
+            spark_root=spark_root,
+            airflow_root=airflow_root,
+            datahub_root=datahub_root,
+            keep_candidate=True,
+        )
+        assert result == active_manifest
+        assert candidate["manifest"].read_bytes() == original_pointer
+        assert (evidence_root / "runs" / candidate["bundle_id"]).is_dir()
+
+
 def test_finalize_keeps_active_and_previous_verified_bundles(tmp_path: Path) -> None:
     evidence_root = tmp_path / "evidence"
     active_manifest = evidence_root / "section03_manifest.json"

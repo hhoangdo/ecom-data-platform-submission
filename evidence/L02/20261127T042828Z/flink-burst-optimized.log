@@ -1,0 +1,3 @@
+%3|1795777479.420|FAIL|rdkafka#producer-1| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Unknown error (after 2022ms in state CONNECT)
+%3|1795777481.507|FAIL|rdkafka#producer-1| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Unknown error (after 2024ms in state CONNECT, 1 identical error(s) suppressed)
+Ready for native capture: optimized 58da5950a5a2dfee8fef259fbaa12546 (213 metrics, 1 alerts)

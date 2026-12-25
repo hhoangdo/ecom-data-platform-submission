@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "job_id": "667a5a82a955e60534efed7adbe1cdf9",
+    "replay_sha256": "d472361b0040473cbf5ea1468873cacfe0e682b8ae5f11b742f2deecdc51e53e",
+    "source_window_records": 299,
+    "commerce_records_read_by_window": 300,
+    "producer_records_acknowledged": 301,
+    "metric_rows": 213,
+    "metric_sha256": "5a63204df73faae15fba2f2cb10186eef9c038a2f19189935913284658e7c3f7",
+    "alert_id": "KEVT-OPS-TRAFFIC-BURST-DETECTED-20260304-0000000001",
+    "checkpoint_count_at_readback": 0,
+    "backpressured_ms": 0,
+    "seconds_until_first_observed_output": 16.687
+  },
+  "optimized": {
+    "job_id": "58da5950a5a2dfee8fef259fbaa12546",
+    "replay_sha256": "d472361b0040473cbf5ea1468873cacfe0e682b8ae5f11b742f2deecdc51e53e",
+    "source_window_records": 299,
+    "commerce_records_read_by_window": 300,
+    "producer_records_acknowledged": 301,
+    "metric_rows": 213,
+    "metric_sha256": "9df43a862e62031761f78a6ca6bd7bf3cb8b14b2d51c1496220fb5bcce7c3c81",
+    "alert_id": "KEVT-OPS-TRAFFIC-BURST-DETECTED-20260304-0000000001",
+    "checkpoint_count_at_readback": 1,
+    "backpressured_ms": 0,
+    "seconds_until_first_observed_output": 20.437
+  },
+  "comparison": {
+    "key_sets_match": true,
+    "baseline_only_keys": [],
+    "optimized_only_keys": [],
+    "field_mismatches": {
+      "late_event_count": 19
+    },
+    "delivery_protocol": "Identical ordered input batches with Kafka acks=all",
+    "interpretation": "Window profile semantics differ. An equal row count does not prove equal metric values."
+  }
+}

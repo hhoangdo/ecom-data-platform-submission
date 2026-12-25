@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    "baseline_explain.txt",
+    "indexed_explain.txt",
+    "baseline_explain_analyze.txt",
+    "indexed_explain_analyze.txt",
+    "index_benchmark.json",
+    "report.md",
+    "run_manifest.json"
+  ],
+  "benchmark_db": "D:\\Codex-L02-20261127T042828Z\\medium\\dbt-v2\\index-proof.duckdb",
+  "index_column": "order_id",
+  "index_name": "idx_benchmark_fact_order_order_id",
+  "source_db": "D:\\Codex-L02-20261127T042828Z\\medium\\dbt-v2\\coursework.duckdb",
+  "source_sha256": "1c8ec5b5c301513f5193ba6a899411c63826f783ec5e03b10307ae95db69631f"
+}

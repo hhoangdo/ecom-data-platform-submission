@@ -1,7 +1,27 @@
 schema_version: 1
+v2:
+  api_root: src/vina_bim_shop/llm/api
+  mutation_roots:
+    - src/vina_bim_shop/llm
+    - src/vina_bim_shop/orchestration/rag_index_pipeline.py
+    - src/vina_bim_shop/orchestration/operations_rag_runtime.py
+    - src/vina_bim_shop/datahub_lineage/emitter.py
+    - src/vina_bim_shop/datahub_lineage/rag.py
+    - infra/feast/operations.py
+    - infra/orchestration/airflow/dags/rag_index_pipeline.py
+    - scripts/llm/build_index.py
+  fixture_paths:
+    - evidence/03_data_generator_improvement
+    - evidence/04_2_llm_design
+    - evidence/L02/20261127T042828Z/medium/rederived-v2/section03
+    - evidence/L03/20261202T102552Z/lookup-after.json
+    - evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json
 production_roots:
   - src/vina_bim_shop/llm
   - src/vina_bim_shop/orchestration/rag_index_pipeline.py
+  - src/vina_bim_shop/orchestration/operations_rag_runtime.py
+  - src/vina_bim_shop/datahub_lineage/emitter.py
+  - src/vina_bim_shop/datahub_lineage/rag.py
   - src/vina_bim_shop/orchestration/specs.py
   - src/vina_bim_shop/kafka/bootstrap.py
   - src/vina_bim_shop/kafka/topics.py

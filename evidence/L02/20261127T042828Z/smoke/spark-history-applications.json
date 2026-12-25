@@ -1,0 +1,91 @@
+[ {
+  "id" : "app-20261127050843-0005",
+  "name" : "vina-bim-shop-batch",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T05:08:42.346GMT",
+    "endTime" : "2026-11-27T05:09:24.883GMT",
+    "lastUpdated" : "2026-11-27T05:09:24.973GMT",
+    "duration" : 42537,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795756122346,
+    "endTimeEpoch" : 1795756164883,
+    "lastUpdatedEpoch" : 1795756164973
+  } ]
+}, {
+  "id" : "app-20261127050643-0004",
+  "name" : "vina-bim-shop-batch",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T05:06:41.828GMT",
+    "endTime" : "2026-11-27T05:08:14.391GMT",
+    "lastUpdated" : "2026-11-27T05:08:14.562GMT",
+    "duration" : 92563,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795756001828,
+    "endTimeEpoch" : 1795756094391,
+    "lastUpdatedEpoch" : 1795756094562
+  } ]
+}, {
+  "id" : "app-20261127045018-0003",
+  "name" : "vina-bim-shop-optimization-high-cardinality-optimized",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T04:50:16.764GMT",
+    "endTime" : "2026-11-27T04:50:43.383GMT",
+    "lastUpdated" : "2026-11-27T04:50:43.446GMT",
+    "duration" : 26619,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795755016764,
+    "endTimeEpoch" : 1795755043383,
+    "lastUpdatedEpoch" : 1795755043446
+  } ]
+}, {
+  "id" : "app-20261127044948-0002",
+  "name" : "vina-bim-shop-optimization-high-cardinality-baseline",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T04:49:46.405GMT",
+    "endTime" : "2026-11-27T04:50:11.135GMT",
+    "lastUpdated" : "2026-11-27T04:50:11.189GMT",
+    "duration" : 24730,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795754986405,
+    "endTimeEpoch" : 1795755011135,
+    "lastUpdatedEpoch" : 1795755011189
+  } ]
+}, {
+  "id" : "app-20261127044922-0001",
+  "name" : "vina-bim-shop-optimization-skew-optimized",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T04:49:20.586GMT",
+    "endTime" : "2026-11-27T04:49:40.226GMT",
+    "lastUpdated" : "2026-11-27T04:49:40.284GMT",
+    "duration" : 19640,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795754960586,
+    "endTimeEpoch" : 1795754980226,
+    "lastUpdatedEpoch" : 1795754980284
+  } ]
+}, {
+  "id" : "app-20261127044856-0000",
+  "name" : "vina-bim-shop-optimization-skew-baseline",
+  "attempts" : [ {
+    "startTime" : "2026-11-27T04:48:54.965GMT",
+    "endTime" : "2026-11-27T04:49:14.647GMT",
+    "lastUpdated" : "2026-11-27T04:49:14.712GMT",
+    "duration" : 19682,
+    "sparkUser" : "spark",
+    "completed" : true,
+    "appSparkVersion" : "4.0.0",
+    "startTimeEpoch" : 1795754934965,
+    "endTimeEpoch" : 1795754954647,
+    "lastUpdatedEpoch" : 1795754954712
+  } ]
+} ]

@@ -1,0 +1,86 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________________ test_generator_cli_runs_smoke_full_mode ___________________
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-447/test_generator_cli_runs_smoke_0')
+
+    def test_generator_cli_runs_smoke_full_mode(tmp_path: Path) -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+    
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(repo_root / "scripts" / "generate" / "run_generator.py"),
+                "--config",
+                str(repo_root / "configs" / "generator" / "base.yaml"),
+                "--scale",
+                "smoke",
+                "--mode",
+                "full",
+                "--clean",
+                "--seed",
+                "77",
+                "--raw-root",
+                str(tmp_path / "raw"),
+                "--evidence-root",
+                str(tmp_path / "evidence"),
+            ],
+            cwd=repo_root,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+    
+        assert completed.returncode == 0, completed.stderr
+        assert "Generated Section 01 data" in completed.stdout
+        assert "Section 03 evidence:" in completed.stdout
+        assert (tmp_path / "raw" / "orders").exists()
+        assert not (tmp_path / "raw" / "stream_events").exists()
+        assert (tmp_path / "raw" / "kafka_topics" / "commerce_events" / "events.jsonl").is_file()
+        assert (tmp_path / "evidence" / "run_manifest.json").is_file()
+        candidate = tmp_path / "evidence" / "section03" / "section03_candidate_manifest.json"
+        assert str(candidate) in completed.stdout
+        assert candidate.is_file()
+    
+        import pyarrow as pa
+        import pyarrow.parquet as parquet
+    
+        shipments = parquet.read_table(tmp_path / "raw" / "shipments" / "part-000.parquet")
+        for field in ("handoff_ts", "estimated_delivery_ts"):
+>           assert shipments.schema.field(field).type == pa.timestamp("us")
+E           assert DataType(int64) == TimestampType(timestamp[us])
+E            +  where DataType(int64) = pyarrow.Field<handoff_ts: int64>.type
+E            +    where pyarrow.Field<handoff_ts: int64> = field('handoff_ts')
+E            +      where field = shipment_id: string\norder_id: string\ncustomer_id: string\nshipping_city: string\nshipping_region: string\nshipping_method...: timestamp[us]\n-- schema metadata --\npandas: '{"index_columns": [], "column_indexes": [], "columns": [{"name":' + 1356.field
+E            +        where shipment_id: string\norder_id: string\ncustomer_id: string\nshipping_city: string\nshipping_region: string\nshipping_method...: timestamp[us]\n-- schema metadata --\npandas: '{"index_columns": [], "column_indexes": [], "columns": [{"name":' + 1356 = pyarrow.Table\nshipment_id: string\norder_id: string\ncustomer_id: string\nshipping_city: string\nshipping_region: string\ns...08.000000,2026-04-27 17:16:50.000000,2026-04-20 17:56:07.000000,2026-04-28 20:00:51.000000,2026-04-29 15:00:29.000000]].schema
+E            +  and   TimestampType(timestamp[us]) = <cyfunction timestamp at 0x0000024AC0A32820>('us')
+E            +    where <cyfunction timestamp at 0x0000024AC0A32820> = <module 'pyarrow' from 'C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\.venv\\Lib\\site-packages\\pyarrow\\__init__.py'>.timestamp
+
+tests\integration\test_generator_cli.py:49: AssertionError
+_____ test_finalize_keep_candidate_preserves_original_pointer_and_bundle ______
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-447/test_finalize_keep_candidate_p0')
+
+    def test_finalize_keep_candidate_preserves_original_pointer_and_bundle(tmp_path: Path) -> None:
+        evidence_root = tmp_path / "evidence"
+        candidate = _write_candidate(evidence_root)
+        spark_root, airflow_root, datahub_root = _runtime_roots(tmp_path, candidate["manifest_data"])
+        active_manifest = evidence_root / "section03_manifest.json"
+        original_pointer = candidate["manifest"].read_bytes()
+    
+        for _ in range(2):
+>           result = finalizer.finalize_section03_evidence(
+                candidate_manifest=candidate["manifest"],
+                active_manifest=active_manifest,
+                spark_root=spark_root,
+                airflow_root=airflow_root,
+                datahub_root=datahub_root,
+                keep_candidate=True,
+            )
+E           TypeError: finalize_section03_evidence() got an unexpected keyword argument 'keep_candidate'
+
+tests\integration\test_section03_finalizer.py:368: TypeError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_generator_cli.py::test_generator_cli_runs_smoke_full_mode
+FAILED tests/integration/test_section03_finalizer.py::test_finalize_keep_candidate_preserves_original_pointer_and_bundle
+2 failed, 22 deselected in 53.96s

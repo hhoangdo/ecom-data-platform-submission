@@ -5,7 +5,17 @@ metadata:
   name: {{ .name }}
   namespace: {{ $.Values.namespace }}
 spec:
+  description: {{ printf "Read-only %s tool" .name | quote }}
   protocol: {{ .transport }}
   url: {{ .url | quote }}
+  {{- with .credential }}
+  {{- $credential := index $.Values.credentialReferences . }}
+  headersFrom:
+    - name: Authorization
+      valueFrom:
+        type: Secret
+        name: {{ $credential.secretName | quote }}
+        key: {{ $credential.key | quote }}
+  {{- end }}
 ---
 {{- end }}

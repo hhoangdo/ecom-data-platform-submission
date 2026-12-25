@@ -66,6 +66,22 @@ def test_derive_scope_rejects_unknown_ref() -> None:
             scope_mod.derive_scope(repo, "0" * 40, "HEAD", ROOT / "configs/llm/test_scope.yaml")
 
 
+def test_working_tree_scope_records_untracked_code_and_excluded_paths(tmp_path: Path) -> None:
+    scope_mod = _load_script()
+    repo = _git_repo(tmp_path)
+    package = repo / "src/vina_bim_shop/llm"
+    package.mkdir()
+    (package / "new.py").write_text("def added():\n    return 1\n", encoding="utf-8")
+    config = ROOT / "configs/llm/test_scope.yaml"
+    scope = scope_mod.working_tree_scope(repo, "HEAD~1", config)
+    target = "src/vina_bim_shop/llm/new.py"
+    assert scope["files"] == [target]
+    assert scope["mutation_patterns"] == ["vina_bim_shop.llm.new.x_added__mutmut_*"]
+    assert len(scope["hashes"][target]) == 64
+    assert scope["excluded"]["src/vina_bim_shop/a.py"]
+    assert scope["excluded"]["src/vina_bim_shop/generated/b.py"]
+
+
 def test_write_coverage_report_enforces_fail_under() -> None:
     scope_mod = _load_script()
     import tempfile

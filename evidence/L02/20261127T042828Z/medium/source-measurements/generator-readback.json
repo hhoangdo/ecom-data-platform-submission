@@ -1,0 +1,323 @@
+{
+  "captured_at": "2026-11-27T05:24:17.529473+00:00",
+  "source": "D:\\Codex-L02-20261127T042828Z\\medium\\raw",
+  "product_cutover": "2026-03-29T23:59:00",
+  "results": {
+    "cities": {
+      "sql": "SELECT city, count(*) AS rows, round(100.0*count(*)/sum(count(*)) over (), 2) AS percent FROM customers GROUP BY 1 ORDER BY 2 DESC",
+      "columns": [
+        "city",
+        "rows",
+        "percent"
+      ],
+      "rows": [
+        [
+          "Ho Chi Minh City",
+          3284,
+          27.37
+        ],
+        [
+          "Ha Noi",
+          2152,
+          17.93
+        ],
+        [
+          "Da Nang",
+          1077,
+          8.98
+        ],
+        [
+          "Other VN",
+          1059,
+          8.82
+        ],
+        [
+          "Binh Duong",
+          854,
+          7.12
+        ],
+        [
+          "Can Tho",
+          849,
+          7.08
+        ],
+        [
+          "Hai Phong",
+          843,
+          7.03
+        ],
+        [
+          "Dong Nai",
+          706,
+          5.88
+        ],
+        [
+          "Hue",
+          603,
+          5.03
+        ],
+        [
+          "Nha Trang",
+          573,
+          4.78
+        ]
+      ]
+    },
+    "categories": {
+      "sql": "SELECT primary_category, count(*) AS rows, round(100.0*count(*)/sum(count(*)) over (), 2) AS percent FROM products GROUP BY 1 ORDER BY 2 DESC",
+      "columns": [
+        "primary_category",
+        "rows",
+        "percent"
+      ],
+      "rows": [
+        [
+          "FMCG",
+          2140,
+          35.67
+        ],
+        [
+          "ELHA",
+          1876,
+          31.27
+        ],
+        [
+          "Fashion",
+          1177,
+          19.62
+        ],
+        [
+          "Home & Living",
+          807,
+          13.45
+        ]
+      ]
+    },
+    "offline_cutover": {
+      "sql": "SELECT created_ts < TIMESTAMP '2026-03-29T23:59:00' AS before_cutover, count(*) AS rows,\n               count(*) FILTER (WHERE category_attributes IS NULL) AS missing_category_attributes,\n               count(*) FILTER (WHERE fulfillment_channel IS NULL) AS missing_fulfillment_channel,\n               count(*) FILTER (WHERE brand IS NULL) AS missing_brand\n        FROM products GROUP BY 1 ORDER BY 1 DESC",
+      "columns": [
+        "before_cutover",
+        "rows",
+        "missing_category_attributes",
+        "missing_fulfillment_channel",
+        "missing_brand"
+      ],
+      "rows": [
+        [
+          true,
+          2625,
+          2625,
+          2625,
+          54
+        ],
+        [
+          false,
+          3375,
+          97,
+          97,
+          72
+        ]
+      ]
+    },
+    "arrival_delay": {
+      "sql": "SELECT count(*) AS records, count(*) FILTER (WHERE arrival_delay_seconds >= 300) AS five_minute_or_more,\n               min(arrival_delay_seconds), quantile_cont(arrival_delay_seconds, [0.50,0.90,0.95,0.99]), max(arrival_delay_seconds)\n        FROM commerce",
+      "columns": [
+        "records",
+        "five_minute_or_more",
+        "min(arrival_delay_seconds)",
+        "quantile_cont(arrival_delay_seconds, main.list_value(0.50, 0.90, 0.95, 0.99))",
+        "max(arrival_delay_seconds)"
+      ],
+      "rows": [
+        [
+          442451,
+          46477,
+          0,
+          [
+            0.0,
+            408.0,
+            1561.0,
+            2471.0
+          ],
+          2719
+        ]
+      ]
+    },
+    "arrival_examples": {
+      "sql": "SELECT event_id, event_type, event_timestamp, created_ts, arrival_delay_seconds\n        FROM commerce WHERE arrival_delay_seconds BETWEEN 300 AND 2700\n        ORDER BY arrival_delay_seconds, event_id LIMIT 8",
+      "columns": [
+        "event_id",
+        "event_type",
+        "event_timestamp",
+        "created_ts",
+        "arrival_delay_seconds"
+      ],
+      "rows": [
+        [
+          "KEVT-COM-EVT-ADD-20260429-00294193",
+          "add_to_cart",
+          "2026-04-29 19:38:21",
+          "2026-04-29 19:43:21",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260406-00146233",
+          "checkout_started",
+          "2026-04-06 07:20:56",
+          "2026-04-06 07:25:56",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260406-00146233",
+          "checkout_started",
+          "2026-04-06 07:20:56",
+          "2026-04-06 07:25:56",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260408-00157189",
+          "checkout_started",
+          "2026-04-08 17:09:35",
+          "2026-04-08 17:14:35",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260412-00181967",
+          "checkout_started",
+          "2026-04-12 23:52:02",
+          "2026-04-12 23:57:02",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260416-00209002",
+          "checkout_started",
+          "2026-04-16 22:41:54",
+          "2026-04-16 22:46:54",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-CHE-20260427-00280665",
+          "checkout_started",
+          "2026-04-27 19:40:17",
+          "2026-04-27 19:45:17",
+          300
+        ],
+        [
+          "KEVT-COM-EVT-ORD-20260305-00005402",
+          "order_placed",
+          "2026-03-05 08:02:40",
+          "2026-03-05 08:07:40",
+          300
+        ]
+      ]
+    },
+    "burst_windows": {
+      "sql": "WITH per_minute AS (\n            SELECT date_trunc('minute', event_timestamp) AS minute, count(*) AS records\n            FROM commerce GROUP BY 1\n        ), minutes AS (\n            SELECT minute FROM generate_series(\n                (SELECT min(minute) FROM per_minute), (SELECT max(minute) FROM per_minute), INTERVAL 1 MINUTE\n            ) times(minute)\n        ), grouped AS (\n            SELECT CASE WHEN hour(m.minute) IN (12,20) AND minute(m.minute) <= 20 THEN 'configured window'\n                        WHEN hour(m.minute) IN (12,20) AND minute(m.minute) BETWEEN 21 AND 41 THEN 'adjacent reference window'\n                   END AS period, coalesce(p.records,0) AS records\n            FROM minutes m LEFT JOIN per_minute p USING(minute)\n        )\n        SELECT period, count(*) AS minutes, sum(records) AS records, round(avg(records),4) AS records_per_minute\n        FROM grouped WHERE period IS NOT NULL GROUP BY 1 ORDER BY 1",
+      "columns": [
+        "period",
+        "minutes",
+        "records",
+        "records_per_minute"
+      ],
+      "rows": [
+        [
+          "adjacent reference window",
+          2478,
+          20664,
+          8.339
+        ],
+        [
+          "configured window",
+          2478,
+          21861,
+          8.822
+        ]
+      ]
+    },
+    "customers_cardinality": {
+      "sql": "SELECT count(*) AS records, count(distinct customer_id) AS exact_distinct,\n               approx_count_distinct(customer_id) AS approximate_distinct,\n               count(*) - count(distinct customer_id) AS repeated_rows FROM customers",
+      "columns": [
+        "records",
+        "exact_distinct",
+        "approximate_distinct",
+        "repeated_rows"
+      ],
+      "rows": [
+        [
+          12000,
+          12000,
+          12422,
+          0
+        ]
+      ]
+    },
+    "products_cardinality": {
+      "sql": "SELECT count(*) AS records, count(distinct product_id) AS exact_distinct,\n               approx_count_distinct(product_id) AS approximate_distinct,\n               count(*) - count(distinct product_id) AS repeated_rows FROM products",
+      "columns": [
+        "records",
+        "exact_distinct",
+        "approximate_distinct",
+        "repeated_rows"
+      ],
+      "rows": [
+        [
+          6000,
+          6000,
+          7538,
+          0
+        ]
+      ]
+    },
+    "orders_cardinality": {
+      "sql": "SELECT count(*) AS records, count(distinct order_id) AS exact_distinct,\n               approx_count_distinct(order_id) AS approximate_distinct,\n               count(*) - count(distinct order_id) AS repeated_rows FROM orders",
+      "columns": [
+        "records",
+        "exact_distinct",
+        "approximate_distinct",
+        "repeated_rows"
+      ],
+      "rows": [
+        [
+          45000,
+          45000,
+          45880,
+          0
+        ]
+      ]
+    },
+    "order_items_cardinality": {
+      "sql": "SELECT count(*) AS records, count(distinct order_item_id) AS exact_distinct,\n               approx_count_distinct(order_item_id) AS approximate_distinct,\n               count(*) - count(distinct order_item_id) AS repeated_rows FROM order_items",
+      "columns": [
+        "records",
+        "exact_distinct",
+        "approximate_distinct",
+        "repeated_rows"
+      ],
+      "rows": [
+        [
+          168496,
+          165193,
+          159831,
+          3303
+        ]
+      ]
+    },
+    "commerce_cardinality": {
+      "sql": "SELECT count(*) AS records, count(distinct event_id) AS exact_distinct,\n               approx_count_distinct(event_id) AS approximate_distinct,\n               count(*) - count(distinct event_id) AS repeated_rows FROM commerce",
+      "columns": [
+        "records",
+        "exact_distinct",
+        "approximate_distinct",
+        "repeated_rows"
+      ],
+      "rows": [
+        [
+          442451,
+          437811,
+          523604,
+          4640
+        ]
+      ]
+    }
+  }
+}

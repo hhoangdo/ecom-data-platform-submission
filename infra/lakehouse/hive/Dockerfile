@@ -2,7 +2,8 @@ FROM apache/hive:3.1.3
 
 USER root
 
-RUN apt-get update \
+RUN sed -i 's|http://deb.debian.org/debian-security|https://archive.debian.org/debian-security|g' /etc/apt/sources.list \
+  && apt-get update \
   && apt-get install -y --no-install-recommends postgresql-client \
   && rm -rf /var/lib/apt/lists/*
 

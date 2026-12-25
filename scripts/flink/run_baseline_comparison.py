@@ -30,6 +30,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--bootstrap-servers", default="localhost:9092")
     parser.add_argument("--flink-api-url", default="http://localhost:8086")
     parser.add_argument("--poll-timeout-seconds", type=int, default=240)
+    parser.add_argument("--fresh-state", action="store_true", help="Require unused topics, groups, and object prefixes.")
+    parser.add_argument("--hold-for-capture", action="store_true", help="Wait for Enter while the job is on screen.")
     parser.add_argument("--execute-job", action="store_true", help="Run inside the submitted PyFlink process.")
     return parser.parse_args()
 
@@ -43,10 +45,21 @@ def main() -> None:
     evidence_root = Path(args.evidence_root)
     evidence_root.mkdir(parents=True, exist_ok=True)
     profile = load_experiment_profile(args.variant)
-    replay_path = Path(args.replay_path) if args.replay_path else evidence_root / "replay.ndjson"
+    replay_path = evidence_root / "replay.ndjson"
+    if args.replay_path:
+        replay_bytes = Path(args.replay_path).read_bytes()
+        if replay_path.exists():
+            if replay_path.read_bytes() != replay_bytes:
+                raise ValueError("Existing evidence replay bytes differ from the requested replay")
+        else:
+            with replay_path.open("xb") as handle:
+                handle.write(replay_bytes)
     replay_manifest = _ensure_replay(replay_path, evidence_root / "replay_manifest.json")
     _assert_no_canonical_jobs(args.flink_api_url)
-    _reset_variant_state(profile)
+    if args.fresh_state:
+        _prepare_fresh_variant_state(profile)
+    else:
+        _reset_variant_state(profile)
     job_id = _submit_variant(profile)
     _wait_for_job_state(job_id, "RUNNING", args.flink_api_url, args.poll_timeout_seconds)
 
@@ -66,11 +79,15 @@ def main() -> None:
         timeout_seconds=args.poll_timeout_seconds,
     )
     metrics = _build_metrics(profile, job_id, replay_manifest, initial_rows, rows, args.flink_api_url)
+    metrics_path = evidence_root / f"{profile.variant}_metrics.json"
+    metrics["job_timing_at_capture"] = job_summary(_get_job(job_id, args.flink_api_url))
+    _write_json(metrics_path, metrics)
+    if args.hold_for_capture:
+        input(f"Job {job_id} is ready for capture. Press Enter to cancel it. ")
     _cancel_job(job_id, args.flink_api_url, args.poll_timeout_seconds)
     terminal_job = _get_job(job_id, args.flink_api_url)
     metrics["terminal_job_state"] = terminal_job.get("state", "UNKNOWN")
     metrics["job_timing"] = job_summary(terminal_job)
-    metrics_path = evidence_root / f"{profile.variant}_metrics.json"
     _write_json(metrics_path, metrics)
     _finalize_comparison(evidence_root)
     print(f"Captured {profile.variant} Flink experiment metrics for job {job_id}.")
@@ -80,6 +97,7 @@ def _ensure_replay(replay_path: Path, manifest_path: Path) -> dict[str, Any]:
     if replay_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
         manifest["replay_sha256"] = hashlib.sha256(replay_path.read_bytes()).hexdigest()
+        manifest["record_count"] = sum(bool(line.strip()) for line in replay_path.read_text(encoding="utf-8").splitlines())
     else:
         manifest = write_replay_fixture(replay_path)
     manifest["replay_path"] = str(replay_path)
@@ -134,6 +152,35 @@ def _reset_variant_state(profile: FlinkExperimentProfile) -> None:
             check=False,
         )
     time.sleep(2)
+    _create_variant_topics(topics)
+    _delete_minio_prefix(profile.checkpoint_bucket, profile.checkpoint_prefix)
+    _delete_minio_prefix(profile.curated_output_bucket, profile.curated_output_prefix)
+
+
+def _prepare_fresh_variant_state(profile: FlinkExperimentProfile) -> None:
+    topics = sorted({*profile.source_topics.values(), *profile.derived_topics.values()})
+    kafka = ["docker", "compose", "exec", "-T", "kafka"]
+    broker = ["--bootstrap-server", "kafka:29092"]
+    existing_topics = set(_run([*kafka, "kafka-topics", *broker, "--list"]).splitlines())
+    for topic in existing_topics.intersection(topics):
+        if _topic_count(topic):
+            raise RuntimeError(f"Flink experiment topic already contains records: {topic}")
+
+    existing_groups = set(_run([*kafka, "kafka-consumer-groups", *broker, "--list"]).splitlines())
+    already_used = existing_groups.intersection(profile.consumer_groups.values())
+    if already_used:
+        raise RuntimeError(f"Flink experiment consumer groups already exist: {', '.join(sorted(already_used))}")
+
+    for bucket, prefix in (
+        (profile.checkpoint_bucket, profile.checkpoint_prefix),
+        (profile.curated_output_bucket, profile.curated_output_prefix),
+    ):
+        if _list_minio_prefix(bucket, prefix, strict=True).strip():
+            raise RuntimeError(f"Flink experiment object prefix is in use: {bucket}/{prefix}")
+    _create_variant_topics(topics)
+
+
+def _create_variant_topics(topics: list[str]) -> None:
     for topic in topics:
         _run(
             [
@@ -157,8 +204,6 @@ def _reset_variant_state(profile: FlinkExperimentProfile) -> None:
                 "cleanup.policy=delete",
             ]
         )
-    _delete_minio_prefix(profile.checkpoint_bucket, profile.checkpoint_prefix)
-    _delete_minio_prefix(profile.curated_output_bucket, profile.curated_output_prefix)
 
 
 def _submit_variant(profile: FlinkExperimentProfile) -> str:
@@ -436,20 +481,23 @@ def _delete_minio_prefix(bucket: str, prefix: str) -> None:
     )
 
 
-def _list_minio_prefix(bucket: str, prefix: str) -> str:
+def _list_minio_prefix(bucket: str, prefix: str, *, strict: bool = False) -> str:
+    failure_handling = "" if strict else " 2>/dev/null || true"
     return _run(
         [
             "docker",
             "compose",
             "run",
             "--rm",
+            "--pull",
+            "never",
             "--no-deps",
             "--entrypoint",
             "/bin/sh",
             "minio-init",
             "-c",
             'mc alias set ALIAS http://minio:9000 "${MINIO_ROOT_USER}" "${MINIO_ROOT_PASSWORD}" >/dev/null '
-            f'&& mc ls --recursive "ALIAS/{bucket}/{prefix}" 2>/dev/null || true',
+            f'&& mc ls --recursive "ALIAS/{bucket}/{prefix}"{failure_handling}',
         ]
     )
 

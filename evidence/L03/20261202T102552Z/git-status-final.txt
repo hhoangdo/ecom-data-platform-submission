@@ -1,0 +1,805 @@
+ M .gitattributes
+ M .gitignore
+ M CONTEXT.md
+ M README.md
+ M compose/batch.spark.yml
+ M compose/lakehouse.yml
+ M compose/orchestration.airflow.yml
+ M configs/llm/coverage.ini
+ M configs/llm/test_scope.yaml
+ M deliverables/04.2_llm_design.md
+ M evidence/04_2_llm_design/README.md
+ M evidence/04_2_llm_design/run_manifest.json
+ M evidence/README.md
+ M infra/analytics/dbt/models/bronze/raw_kafka_catalog_events.sql
+ M infra/analytics/dbt/profiles.yml
+ M infra/feast/feature_store.yaml
+ M infra/flink/Dockerfile
+ M infra/governance/recipes/edai2_rag.yml
+ M infra/lakehouse/hive/Dockerfile
+ M infra/orchestration/airflow/Dockerfile
+ M infra/orchestration/airflow/bootstrap/seed_coursework_metadata.py
+ M infra/orchestration/airflow/dags/mini_coursework_pipeline.py
+ M infra/orchestration/airflow/dags/rag_index_pipeline.py
+ M pyproject.toml
+ M scripts/analytics/benchmark_duckdb_index.py
+ M scripts/analytics/run_section03_dbt.py
+ M scripts/datahub/capture_evidence.py
+ M scripts/flink/run_baseline_comparison.py
+ M scripts/generate/finalize_section03_evidence.py
+ M scripts/llm/build_index.py
+ M scripts/orchestration/run_section03_dp3.py
+ M scripts/spark/run_batch.py
+ M src/vina_bim_shop/datahub_lineage/coursework_pipelines.py
+ M src/vina_bim_shop/datahub_lineage/emitter.py
+ M src/vina_bim_shop/datahub_lineage/gx_assertions.py
+ M src/vina_bim_shop/datahub_lineage/spark_lineage.py
+ M src/vina_bim_shop/generators/labels.py
+ M src/vina_bim_shop/generators/offline/fulfillment.py
+ M src/vina_bim_shop/generators/writer.py
+ M src/vina_bim_shop/lakehouse/evidence.py
+ M src/vina_bim_shop/lakehouse/spark/constants.py
+ M src/vina_bim_shop/lakehouse/spark/executive_mart.py
+ M src/vina_bim_shop/lakehouse/spark/job.py
+ M src/vina_bim_shop/lakehouse/spark/runner.py
+ M src/vina_bim_shop/lakehouse/spark/sql.py
+ M src/vina_bim_shop/llm/adapters/feast_postgres.py
+ M src/vina_bim_shop/llm/api/retrieval.py
+ M src/vina_bim_shop/llm/contracts.py
+ M src/vina_bim_shop/llm/indexing.py
+ M src/vina_bim_shop/llm/retrieval.py
+ M src/vina_bim_shop/llm/section03_ingestion.py
+ M src/vina_bim_shop/orchestration/mini_coursework_pipeline.py
+ M src/vina_bim_shop/orchestration/paths.py
+ M src/vina_bim_shop/orchestration/rag_index_pipeline.py
+ M tests/contract/llm/test_section03_contract.py
+ M tests/integration/llm/test_airflow_datahub.py
+ M tests/integration/llm/test_feast_pgvector.py
+ M tests/integration/llm/test_section03_ingestion.py
+ M tests/integration/test_generator_cli.py
+ M tests/integration/test_section03_finalizer.py
+ M tests/unit/llm/test_quality_coverage.py
+ M tests/unit/test_datahub_coursework_lineage.py
+ M tests/unit/test_deliverables_documentation.py
+ M tests/unit/test_duckdb_index_benchmark.py
+ M tests/unit/test_flink_baseline_experiment.py
+ M tests/unit/test_orchestration_compose_profile.py
+ M tests/unit/test_orchestration_runtime.py
+ M tests/unit/test_section03_dbt_contract.py
+ M tests/unit/test_spark_batch_runtime.py
+ M tests/unit/test_topic22_fourth_repair.py
+ D tmp/edai2-plan/.artifact-inspect/build-master.py
+ D tmp/edai2-plan/.artifact-inspect/validate-package.py
+ D tmp/edai2-plan/03_data_generator_improvement.md
+ D tmp/edai2-plan/04.2_llm_design.md
+ D tmp/edai2-plan/CONTINUATION.md
+ D tmp/edai2-plan/execution-v1/00-master-session-prompts.md
+ D tmp/edai2-plan/execution-v1/final/32-documentation-rubric-finalization.md
+ D tmp/edai2-plan/execution-v1/local/00-workstation-toolchain-context-safety.md
+ D tmp/edai2-plan/execution-v1/local/01-section03-config-drift-sampler.md
+ D tmp/edai2-plan/execution-v1/local/02-section03-labels-psi-candidate-evidence.md
+ D tmp/edai2-plan/execution-v1/local/03-section03-dbt-gold-contracts.md
+ D tmp/edai2-plan/execution-v1/local/04-section03-spark-gold-parity.md
+ D tmp/edai2-plan/execution-v1/local/05-section03-airflow-datahub-governance.md
+ D tmp/edai2-plan/execution-v1/local/06-section03-docs-schema-finalizer.md
+ D tmp/edai2-plan/execution-v1/local/07-section03-canonical-runtime-promotion.md
+ D tmp/edai2-plan/execution-v1/local/08-edai2-prerequisite-contracts.md
+ D tmp/edai2-plan/execution-v1/local/09-rag-source-chunking-embeddings.md
+ D tmp/edai2-plan/execution-v1/local/10-rag-index-feast-airflow-datahub.md
+ D tmp/edai2-plan/execution-v1/local/11-retrieval-api-mcp-safety.md
+ D tmp/edai2-plan/execution-v1/local/12-section03-loader-drift-api-mcp.md
+ D tmp/edai2-plan/execution-v1/local/13-coordinator-inference-routing-telemetry.md
+ D tmp/edai2-plan/execution-v1/local/14-agent-security-registry-notebooks.md
+ D tmp/edai2-plan/execution-v1/local/15-evaluation-test-quality-load.md
+ D tmp/edai2-plan/execution-v1/local/16-images-jenkins-ci.md
+ D tmp/edai2-plan/execution-v1/local/17-terraform-vault-iac-static.md
+ D tmp/edai2-plan/execution-v1/local/18-platform-helm-kustomize.md
+ D tmp/edai2-plan/execution-v1/local/19-workload-charts-streaming-keda-experiments.md
+ D tmp/edai2-plan/execution-v1/local/20-observability-ingress-screenshot-contracts.md
+ D tmp/edai2-plan/execution-v1/local/21-kind-lean-preflight.md
+ M tmp/edai2-plan/execution-v2/README.md
+ M tmp/edai2-plan/execution-v2/gcp/G01-cloud-foundation.md
+ M tmp/edai2-plan/execution-v2/gcp/G02-official-deployment.md
+ M tmp/edai2-plan/execution-v2/gcp/G03-proof-runs.md
+ M tmp/edai2-plan/execution-v2/gcp/G04-submission-teardown.md
+ M tmp/edai2-plan/execution-v2/local/L01-baseline-cleanup-tools.md
+ M tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md
+ M tmp/edai2-plan/execution-v2/local/L03-rag-knowledge-lifecycle.md
+ M tmp/edai2-plan/execution-v2/local/L04-drift-agents-chat.md
+ M tmp/edai2-plan/execution-v2/local/L05-tests-experiments.md
+ M tmp/edai2-plan/execution-v2/local/L06-release-preparation.md
+ M tmp/edai2-plan/execution-v2/local/L07-architecture-readiness.md
+ M tmp/edai2-plan/execution-v2/rubric-map.md
+?? compose/rag.local.yml
+?? data/knowledge/operations/customer-order-frequency-contract.md
+?? data/knowledge/operations/customer-order-frequency-runbook.md
+?? data/knowledge/operations/customer-order-frequency.md
+?? docs/l02-mini-coursework-evidence.md
+?? docs/l03-rag-knowledge-evidence.md
+?? evidence/L01/rehearsal/20261123T175449+0700/01-minio-object.png
+?? evidence/L01/rehearsal/20261123T175449+0700/02-duckdb-query.png
+?? evidence/L01/rehearsal/20261123T175449+0700/03-diagram-reopened.png
+?? evidence/L01/rehearsal/20261123T175449+0700/04-adapter-pattern.png
+?? evidence/L01/rehearsal/20261123T175449+0700/downloaded-run_manifest.json
+?? evidence/L01/rehearsal/20261123T175449+0700/duckdb-query.txt
+?? evidence/L01/rehearsal/20261123T175449+0700/mini-rehearsal.excalidraw
+?? evidence/L01/rehearsal/20261123T175449+0700/mini-roundtrip.excalidraw.svg
+?? evidence/L01/rehearsal/20261123T175449+0700/minio-roundtrip.txt
+?? evidence/L02/20261127T042828Z/airflow-attach-medium.log
+?? evidence/L02/20261127T042828Z/airflow-resumed/airflow_task_instances.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp1_validate.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp2_transform.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp2_validate.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp3_compute.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/dp3_validate.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/quality/coursework_feature_contract.json
+?? evidence/L02/20261127T042828Z/airflow-resumed/run_manifest.json
+?? evidence/L02/20261127T042828Z/airflow-trigger-medium-rederived-v2.log
+?? evidence/L02/20261127T042828Z/airflow/run_manifest.json
+?? evidence/L02/20261127T042828Z/base-connect-digest.txt
+?? evidence/L02/20261127T042828Z/build-airflow-coursework-runtime.log
+?? evidence/L02/20261127T042828Z/build-airflow-cpu.log
+?? evidence/L02/20261127T042828Z/build-airflow-full-after-relocation.log
+?? evidence/L02/20261127T042828Z/build-airflow-full-v2.log
+?? evidence/L02/20261127T042828Z/build-airflow-full-v3.log
+?? evidence/L02/20261127T042828Z/build-airflow-full-v4.log
+?? evidence/L02/20261127T042828Z/build-airflow-hive.log
+?? evidence/L02/20261127T042828Z/build-airflow-sdk-patch.log
+?? evidence/L02/20261127T042828Z/build-airflow.log
+?? evidence/L02/20261127T042828Z/build-connect-baseline.log
+?? evidence/L02/20261127T042828Z/build-connect-optimized-v2.log
+?? evidence/L02/20261127T042828Z/build-connect-optimized.log
+?? evidence/L02/20261127T042828Z/build-flink-after-relocation.log
+?? evidence/L02/20261127T042828Z/build-flink-beam-compatible.log
+?? evidence/L02/20261127T042828Z/build-flink-retry.log
+?? evidence/L02/20261127T042828Z/build-flink.log
+?? evidence/L02/20261127T042828Z/build-hive-archive.log
+?? evidence/L02/20261127T042828Z/build-minio-spark.log
+?? evidence/L02/20261127T042828Z/connect-image-capture-v2.log
+?? evidence/L02/20261127T042828Z/continuation-regression.log
+?? evidence/L02/20261127T042828Z/datahub-capture.log
+?? evidence/L02/20261127T042828Z/datahub-dependencies-start.log
+?? evidence/L02/20261127T042828Z/datahub-governance-stop.log
+?? evidence/L02/20261127T042828Z/datahub-sdk-imports.log
+?? evidence/L02/20261127T042828Z/datahub-sdk-install.log
+?? evidence/L02/20261127T042828Z/datahub-sdk-venv.log
+?? evidence/L02/20261127T042828Z/datahub-start.log
+?? evidence/L02/20261127T042828Z/datahub/lineage.json
+?? evidence/L02/20261127T042828Z/datahub/run_manifest.json
+?? evidence/L02/20261127T042828Z/dbeaver-open.log
+?? evidence/L02/20261127T042828Z/dbt-build-medium-v2.log
+?? evidence/L02/20261127T042828Z/dbt-build-medium.log
+?? evidence/L02/20261127T042828Z/derive-from-persisted-v2.log
+?? evidence/L02/20261127T042828Z/derive-from-persisted.log
+?? evidence/L02/20261127T042828Z/disk-capacity-pause.txt
+?? evidence/L02/20261127T042828Z/docker-containers-after-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-containers-before-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-engine-after-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-images-after-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-images-before-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-relocation-verification.txt
+?? evidence/L02/20261127T042828Z/docker-volumes-after-relocation.txt
+?? evidence/L02/20261127T042828Z/docker-volumes-before-relocation.txt
+?? evidence/L02/20261127T042828Z/duckdb-index-medium.log
+?? evidence/L02/20261127T042828Z/duckdb-index/baseline_explain.txt
+?? evidence/L02/20261127T042828Z/duckdb-index/baseline_explain_analyze.txt
+?? evidence/L02/20261127T042828Z/duckdb-index/index_benchmark.json
+?? evidence/L02/20261127T042828Z/duckdb-index/indexed_explain.txt
+?? evidence/L02/20261127T042828Z/duckdb-index/indexed_explain_analyze.txt
+?? evidence/L02/20261127T042828Z/duckdb-index/report.md
+?? evidence/L02/20261127T042828Z/duckdb-index/run_manifest.json
+?? evidence/L02/20261127T042828Z/final-focused-regression.log
+?? evidence/L02/20261127T042828Z/final-historical-input-hashes.json
+?? evidence/L02/20261127T042828Z/flink-burst-baseline-start.log
+?? evidence/L02/20261127T042828Z/flink-burst-baseline-stop.log
+?? evidence/L02/20261127T042828Z/flink-burst-baseline-v2.log
+?? evidence/L02/20261127T042828Z/flink-burst-baseline-v3.log
+?? evidence/L02/20261127T042828Z/flink-burst-baseline.log
+?? evidence/L02/20261127T042828Z/flink-burst-optimized-start.log
+?? evidence/L02/20261127T042828Z/flink-burst-optimized-stop.log
+?? evidence/L02/20261127T042828Z/flink-burst-optimized.log
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/before.json
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/cancel-response.txt
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/flink-job.json
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/output.json
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/published.json
+?? evidence/L02/20261127T042828Z/flink-burst/baseline-v3/replay.jsonl
+?? evidence/L02/20261127T042828Z/flink-burst/baseline/replay.jsonl
+?? evidence/L02/20261127T042828Z/flink-burst/comparison.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/before.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/cancel-response.txt
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/checkpoints.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/flink-job.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/output.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/published.json
+?? evidence/L02/20261127T042828Z/flink-burst/optimized/replay.jsonl
+?? evidence/L02/20261127T042828Z/flink-canonical-start.log
+?? evidence/L02/20261127T042828Z/flink-image-runtime-imports.log
+?? evidence/L02/20261127T042828Z/flink-ops-running-job.json
+?? evidence/L02/20261127T042828Z/flink-ops-submit.log
+?? evidence/L02/20261127T042828Z/flink-replay-revalidation.txt
+?? evidence/L02/20261127T042828Z/focused-verification.log
+?? evidence/L02/20261127T042828Z/full-airflow-image-verify-v4.log
+?? evidence/L02/20261127T042828Z/generate-medium.log
+?? evidence/L02/20261127T042828Z/historical-input-hashes-recheck.txt
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_baseline.json
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_comparison.json
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_comparison.md
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_history_baseline.txt
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_history_optimized.txt
+?? evidence/L02/20261127T042828Z/images/kafka_connect_image_optimized.json
+?? evidence/L02/20261127T042828Z/images/run_manifest.json
+?? evidence/L02/20261127T042828Z/kafka-topic-bootstrap.json
+?? evidence/L02/20261127T042828Z/kafka-topic-bootstrap.log
+?? evidence/L02/20261127T042828Z/mc-version-and-marker.txt
+?? evidence/L02/20261127T042828Z/medium-airflow-rederived-v2-settings.log
+?? evidence/L02/20261127T042828Z/medium-compose.txt
+?? evidence/L02/20261127T042828Z/medium-minio-readiness.txt
+?? evidence/L02/20261127T042828Z/medium-parity-readback.log
+?? evidence/L02/20261127T042828Z/medium-source-measurements.log
+?? evidence/L02/20261127T042828Z/medium-storage-location.txt
+?? evidence/L02/20261127T042828Z/medium/compose-before-relocation.txt
+?? evidence/L02/20261127T042828Z/medium/dbt-v2-readback.json
+?? evidence/L02/20261127T042828Z/medium/executive-transacted.log
+?? evidence/L02/20261127T042828Z/medium/executive-transacted/executive_mart_export_manifest.json
+?? evidence/L02/20261127T042828Z/medium/executive-transacted/executive_mart_export_report.md
+?? evidence/L02/20261127T042828Z/medium/executive-transacted/full-row-readback.json
+?? evidence/L02/20261127T042828Z/medium/frequency-distributions.json
+?? evidence/L02/20261127T042828Z/medium/generator/cardinality_summary.csv
+?? evidence/L02/20261127T042828Z/medium/generator/event_topic_row_counts.csv
+?? evidence/L02/20261127T042828Z/medium/generator/issue_manifest.csv
+?? evidence/L02/20261127T042828Z/medium/generator/quality_metrics.csv
+?? evidence/L02/20261127T042828Z/medium/generator/quality_report.md
+?? evidence/L02/20261127T042828Z/medium/generator/row_counts.csv
+?? evidence/L02/20261127T042828Z/medium/generator/rubric_evidence_summary.md
+?? evidence/L02/20261127T042828Z/medium/generator/run_manifest.json
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/bad_snapshots.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/customers.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/inventory_snapshots.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/kafka_topic_catalog_events.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/kafka_topic_commerce_events.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/kafka_topic_dead_letter_events.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/kafka_topic_fulfillment_events.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/kafka_topic_ops_events.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/order_items.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/orders.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/payments.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/product_category_map.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/products.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/promotions.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/sellers.csv
+?? evidence/L02/20261127T042828Z/medium/generator/sample_rows/shipments.csv
+?? evidence/L02/20261127T042828Z/medium/generator/schema_summary.csv
+?? evidence/L02/20261127T042828Z/medium/generator/schema_version_summary.csv
+?? evidence/L02/20261127T042828Z/medium/generator/section03/section03.lock
+?? evidence/L02/20261127T042828Z/medium/gx/index.html
+?? evidence/L02/20261127T042828Z/medium/gx/reports/coursework_bronze_contract.html
+?? evidence/L02/20261127T042828Z/medium/gx/reports/coursework_core_gold_contract.html
+?? evidence/L02/20261127T042828Z/medium/gx/reports/coursework_feature_contract.html
+?? evidence/L02/20261127T042828Z/medium/parity-readback/dbt_parity_report.json
+?? evidence/L02/20261127T042828Z/medium/parity-readback/dbt_parity_report.md
+?? evidence/L02/20261127T042828Z/medium/parity-readback/fact-order-matched-totals.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/config_snapshot.yaml
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/airflow_task_instances.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp1_validate.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp2_transform.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp2_validate.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp3_compute.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/dp3_validate.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/quality/coursework_feature_contract.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/airflow/run_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/datahub/lineage.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/datahub/run_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/dbt_parity_report.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/dbt_parity_report.md
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/executive_mart_export_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/executive_mart_export_report.md
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/gx/validation_results.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/pyspark_validation_report.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/run_batch_summary.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/run_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/spark_history_applications.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/spark_job_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/spark_master_status.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/trino_gold_smoke_results.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/runtime/spark/version_matrix.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/sample_rows/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/sample_rows/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/sample_rows/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/sample_rows/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/section03_config_and_training_join.png
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/b4462598d25182718c436150463b389fca58909f5745b81afb34f4f75384492d/section03_report.md
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/config_snapshot.yaml
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/sample_rows/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/sample_rows/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/sample_rows/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/sample_rows/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/section03_config_and_training_join.png
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/runs/bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b/section03_report.md
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03.lock
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_candidate_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json
+?? evidence/L02/20261127T042828Z/medium/rederived/section03/section03.lock
+?? evidence/L02/20261127T042828Z/medium/restart-after-relocation.log
+?? evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json
+?? evidence/L02/20261127T042828Z/medium/section03-handoff-trino.log
+?? evidence/L02/20261127T042828Z/medium/source-measurements/generator-readback.json
+?? evidence/L02/20261127T042828Z/medium/source-measurements/persisted-source-inventory.csv
+?? evidence/L02/20261127T042828Z/medium/spark-compute-stop.log
+?? evidence/L02/20261127T042828Z/medium/spark-schema-dedup-trino.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp1_validate.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp2_transform.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp2_validate.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp3_compute.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/dp3_validate.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/quality/coursework_bronze_contract.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/quality/coursework_core_gold_contract.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/quality/coursework_feature_contract.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/run_manifest.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/spark_core/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/medium/stages/l02-20261127T042828Z/spark_features/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/medium/stop-after-verification.log
+?? evidence/L02/20261127T042828Z/medium/stop-for-relocation.log
+?? evidence/L02/20261127T042828Z/medium/window-boundary-trino.json
+?? evidence/L02/20261127T042828Z/minio-compose.txt
+?? evidence/L02/20261127T042828Z/minio-images.txt
+?? evidence/L02/20261127T042828Z/minio-initializer.log
+?? evidence/L02/20261127T042828Z/minio-readiness.txt
+?? evidence/L02/20261127T042828Z/minio-version.txt
+?? evidence/L02/20261127T042828Z/pinot-bootstrap.log
+?? evidence/L02/20261127T042828Z/pinot-input-publish.log
+?? evidence/L02/20261127T042828Z/pinot-input/flink_smoke_publish_summary.json
+?? evidence/L02/20261127T042828Z/pinot-input/kafka-alert-reader.log
+?? evidence/L02/20261127T042828Z/pinot-input/kafka-alerts.jsonl
+?? evidence/L02/20261127T042828Z/pinot-input/kafka-topic-end-offsets.txt
+?? evidence/L02/20261127T042828Z/pinot-serving-stop.log
+?? evidence/L02/20261127T042828Z/pinot-start.log
+?? evidence/L02/20261127T042828Z/pinot/alerts-create-response.json
+?? evidence/L02/20261127T042828Z/pinot/alerts-query.json
+?? evidence/L02/20261127T042828Z/pinot/alerts-segments.json
+?? evidence/L02/20261127T042828Z/pinot/alerts-table.json
+?? evidence/L02/20261127T042828Z/pinot/instances.json
+?? evidence/L02/20261127T042828Z/pinot/same-alert-query.json
+?? evidence/L02/20261127T042828Z/pull-connect-base.log
+?? evidence/L02/20261127T042828Z/pull-remaining-local-images-v2.log
+?? evidence/L02/20261127T042828Z/pull-remaining-local-images.log
+?? evidence/L02/20261127T042828Z/pull-schema-registry.log
+?? evidence/L02/20261127T042828Z/red-datahub-input-run.log
+?? evidence/L02/20261127T042828Z/red-flink-fresh-state.log
+?? evidence/L02/20261127T042828Z/red-shipment-finalizer.log
+?? evidence/L02/20261127T042828Z/section03-feast-verify-only-v2.log
+?? evidence/L02/20261127T042828Z/section03-feast-verify-only.log
+?? evidence/L02/20261127T042828Z/section03-finalize.log
+?? evidence/L02/20261127T042828Z/section03-release-hashes.json
+?? evidence/L02/20261127T042828Z/section03-verify-strict.log
+?? evidence/L02/20261127T042828Z/shots/01-compose.jpg
+?? evidence/L02/20261127T042828Z/shots/02-connect-images.jpg
+?? evidence/L02/20261127T042828Z/shots/03-generator-offline.jpg
+?? evidence/L02/20261127T042828Z/shots/04-generator-stream.jpg
+?? evidence/L02/20261127T042828Z/shots/05-smoke-bronze-orders.png
+?? evidence/L02/20261127T042828Z/shots/05a-minio-smoke-buckets.png
+?? evidence/L02/20261127T042828Z/shots/05b-smoke-bronze-commerce.png
+?? evidence/L02/20261127T042828Z/shots/06-spark-skew-baseline.png
+?? evidence/L02/20261127T042828Z/shots/06a-spark-applications.png
+?? evidence/L02/20261127T042828Z/shots/07-spark-skew-optimized.png
+?? evidence/L02/20261127T042828Z/shots/08-spark-cardinality-baseline.png
+?? evidence/L02/20261127T042828Z/shots/09-spark-cardinality-optimized.png
+?? evidence/L02/20261127T042828Z/shots/10-spark-schema-dedup.png
+?? evidence/L02/20261127T042828Z/shots/10a-spark-standalone.jpg.png
+?? evidence/L02/20261127T042828Z/shots/11-flink-baseline.png
+?? evidence/L02/20261127T042828Z/shots/12-flink-optimized.png
+?? evidence/L02/20261127T042828Z/shots/13-flink-checkpoints.png
+?? evidence/L02/20261127T042828Z/shots/14-flink-window-code.jpg
+?? evidence/L02/20261127T042828Z/shots/15-iceberg-files.jpg
+?? evidence/L02/20261127T042828Z/shots/16-duckdb-index.jpg
+?? evidence/L02/20261127T042828Z/shots/16a-storage-code.jpg
+?? evidence/L02/20261127T042828Z/shots/17-airflow-graph.png
+?? evidence/L02/20261127T042828Z/shots/17-smoke-airflow-graph.png
+?? evidence/L02/20261127T042828Z/shots/17a-medium-airflow-graph.png
+?? evidence/L02/20261127T042828Z/shots/18-airflow-grid.png
+?? evidence/L02/20261127T042828Z/shots/18-smoke-airflow-grid.png
+?? evidence/L02/20261127T042828Z/shots/19-airflow-validation.png
+?? evidence/L02/20261127T042828Z/shots/19a-airflow-negative.png
+?? evidence/L02/20261127T042828Z/shots/20-datahub-dp1-lineage.png
+?? evidence/L02/20261127T042828Z/shots/21-datahub-dp1-contract.png
+?? evidence/L02/20261127T042828Z/shots/21a-datahub-dp1-columns.png
+?? evidence/L02/20261127T042828Z/shots/22-datahub-dp2-lineage.png
+?? evidence/L02/20261127T042828Z/shots/23-datahub-dp2-contract.png
+?? evidence/L02/20261127T042828Z/shots/23a-datahub-dp2-columns.png
+?? evidence/L02/20261127T042828Z/shots/24-datahub-dp3-lineage.png
+?? evidence/L02/20261127T042828Z/shots/25-datahub-dp3-contract.png
+?? evidence/L02/20261127T042828Z/shots/25a-datahub-dp3-columns-v2.png
+?? evidence/L02/20261127T042828Z/shots/25a-datahub-dp3-columns.png
+?? evidence/L02/20261127T042828Z/shots/26-dbeaver-zones.jpg
+?? evidence/L02/20261127T042828Z/shots/27-dbeaver-price-history.jpg
+?? evidence/L02/20261127T042828Z/shots/28-dbeaver-feature-times.jpg
+?? evidence/L02/20261127T042828Z/shots/29-dbeaver-relationships.jpg
+?? evidence/L02/20261127T042828Z/shots/30-portable-parity.jpg
+?? evidence/L02/20261127T042828Z/shots/31-pinot-alert.png
+?? evidence/L02/20261127T042828Z/shots/31a-pinot-source.png
+?? evidence/L02/20261127T042828Z/shots/32-section03-config.jpg
+?? evidence/L02/20261127T042828Z/shots/33-section03-health.jpg
+?? evidence/L02/20261127T042828Z/shots/34-section03-label-join.jpg
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/airflow_task_instances.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp1_validate.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp2_transform.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp2_validate.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp3_compute.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/dp3_validate.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/quality/coursework_feature_contract.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-gx-retry/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-mc.txt
+?? evidence/L02/20261127T042828Z/smoke/airflow-negative-settings.log
+?? evidence/L02/20261127T042828Z/smoke/airflow-negative/airflow_task_instances.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-negative/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/airflow-settings.log
+?? evidence/L02/20261127T042828Z/smoke/airflow-trigger-authenticated.log
+?? evidence/L02/20261127T042828Z/smoke/airflow-trigger-gx-retry.log
+?? evidence/L02/20261127T042828Z/smoke/airflow-trigger-negative.log
+?? evidence/L02/20261127T042828Z/smoke/airflow-trigger.log
+?? evidence/L02/20261127T042828Z/smoke/airflow/airflow_task_instances.json
+?? evidence/L02/20261127T042828Z/smoke/airflow/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/candidate-v3-verification.log
+?? evidence/L02/20261127T042828Z/smoke/compose-before-stop.txt
+?? evidence/L02/20261127T042828Z/smoke/dbt-build-v2.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-build-v3-all-gold.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-build-v3-with-path.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-build-v3.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-build-window-matched.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-build.log
+?? evidence/L02/20261127T042828Z/smoke/dbt-readback.json
+?? evidence/L02/20261127T042828Z/smoke/dbt-window-matched-readback.json
+?? evidence/L02/20261127T042828Z/smoke/dp1-first-validation-error.log
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/baseline_explain.txt
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/baseline_explain_analyze.txt
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/index_benchmark.json
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/indexed_explain.txt
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/indexed_explain_analyze.txt
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/report.md
+?? evidence/L02/20261127T042828Z/smoke/duckdb-index/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generate-v3.log
+?? evidence/L02/20261127T042828Z/smoke/generator-v2.log
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/cardinality_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/event_topic_row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/issue_manifest.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/quality_metrics.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/quality_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/rubric_evidence_summary.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/bad_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/customers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/inventory_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/kafka_topic_catalog_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/kafka_topic_commerce_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/kafka_topic_dead_letter_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/kafka_topic_fulfillment_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/kafka_topic_ops_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/order_items.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/orders.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/payments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/product_category_map.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/products.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/promotions.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/sellers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/sample_rows/shipments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/schema_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/schema_version_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/config_snapshot.yaml
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_config_and_training_join.png
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/section03.lock
+?? evidence/L02/20261127T042828Z/smoke/generator-v2/section03/section03_candidate_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/cardinality_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/event_topic_row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/issue_manifest.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/quality_metrics.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/quality_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/rubric_evidence_summary.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/bad_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/customers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/inventory_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/kafka_topic_catalog_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/kafka_topic_commerce_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/kafka_topic_dead_letter_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/kafka_topic_fulfillment_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/kafka_topic_ops_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/order_items.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/orders.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/payments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/product_category_map.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/products.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/promotions.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/sellers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/sample_rows/shipments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/schema_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/schema_version_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/config_snapshot.yaml
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_config_and_training_join.png
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/section03.lock
+?? evidence/L02/20261127T042828Z/smoke/generator-v3/section03/section03_candidate_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generator/cardinality_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/event_topic_row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/issue_manifest.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/quality_metrics.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/quality_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator/row_counts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/rubric_evidence_summary.md
+?? evidence/L02/20261127T042828Z/smoke/generator/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/bad_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/customers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/inventory_snapshots.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/kafka_topic_catalog_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/kafka_topic_commerce_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/kafka_topic_dead_letter_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/kafka_topic_fulfillment_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/kafka_topic_ops_events.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/order_items.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/orders.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/payments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/product_category_map.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/products.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/promotions.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/sellers.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/sample_rows/shipments.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/schema_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/schema_version_summary.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/config_snapshot.yaml
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/agg_feature_health_daily.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/feature_drift_alerts.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_label.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_purchase_training.csv
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_config_and_training_join.png
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_report.md
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/section03.lock
+?? evidence/L02/20261127T042828Z/smoke/generator/section03/section03_candidate_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/gx-v2/index.html
+?? evidence/L02/20261127T042828Z/smoke/gx-v2/reports/coursework_bronze_contract.html
+?? evidence/L02/20261127T042828Z/smoke/gx-v2/reports/coursework_core_gold_contract.html
+?? evidence/L02/20261127T042828Z/smoke/gx-v2/reports/coursework_feature_contract.html
+?? evidence/L02/20261127T042828Z/smoke/gx/index.html
+?? evidence/L02/20261127T042828Z/smoke/gx/reports/coursework_bronze_contract.html
+?? evidence/L02/20261127T042828Z/smoke/parity-readback.log
+?? evidence/L02/20261127T042828Z/smoke/parity/dbt_parity_report.json
+?? evidence/L02/20261127T042828Z/smoke/parity/dbt_parity_report.md
+?? evidence/L02/20261127T042828Z/smoke/pull.log
+?? evidence/L02/20261127T042828Z/smoke/spark-high-cardinality-baseline.log
+?? evidence/L02/20261127T042828Z/smoke/spark-high-cardinality-optimized.log
+?? evidence/L02/20261127T042828Z/smoke/spark-history-applications.json
+?? evidence/L02/20261127T042828Z/smoke/spark-skew-baseline.log
+?? evidence/L02/20261127T042828Z/smoke/spark-skew-optimized.log
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp1_validate.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp2_transform.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp2_validate.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp3_compute.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/dp3_validate.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/quality/coursework_bronze_contract.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/quality/coursework_core_gold_contract.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/quality/coursework_feature_contract.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/spark_core/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-gx-retry/spark_features/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-missing-payments/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-missing-payments/dp1_validate.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-missing-payments/quality/coursework_bronze_contract.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z-missing-payments/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z/dp1_ingest.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z/quality/coursework_bronze_contract.json
+?? evidence/L02/20261127T042828Z/smoke/stages/l02-smoke-20261127T042828Z/run_manifest.json
+?? evidence/L02/20261127T042828Z/smoke/start-airflow-gx-retry.log
+?? evidence/L02/20261127T042828Z/smoke/start-airflow.log
+?? evidence/L02/20261127T042828Z/smoke/start-batch.log
+?? evidence/L02/20261127T042828Z/smoke/stop.log
+?? evidence/L02/20261127T042828Z/spark-optimization/high_cardinality_baseline_metrics.json
+?? evidence/L02/20261127T042828Z/spark-optimization/high_cardinality_equivalence.json
+?? evidence/L02/20261127T042828Z/spark-optimization/high_cardinality_optimized_metrics.json
+?? evidence/L02/20261127T042828Z/spark-optimization/optimization_report.md
+?? evidence/L02/20261127T042828Z/spark-optimization/run_manifest.json
+?? evidence/L02/20261127T042828Z/spark-optimization/skew_baseline_metrics.json
+?? evidence/L02/20261127T042828Z/spark-optimization/skew_equivalence.json
+?? evidence/L02/20261127T042828Z/spark-optimization/skew_optimized_metrics.json
+?? evidence/L02/20261127T042828Z/spark-post-export-capture-start.log
+?? evidence/L02/20261127T042828Z/spark-post-export-capture.log
+?? evidence/L02/20261127T042828Z/spark/dbt_parity_report.json
+?? evidence/L02/20261127T042828Z/spark/dbt_parity_report.md
+?? evidence/L02/20261127T042828Z/spark/executive_mart_export_manifest.json
+?? evidence/L02/20261127T042828Z/spark/executive_mart_export_report.md
+?? evidence/L02/20261127T042828Z/spark/gx/validation_results.json
+?? evidence/L02/20261127T042828Z/spark/pyspark_validation_report.json
+?? evidence/L02/20261127T042828Z/spark/run_batch_summary.json
+?? evidence/L02/20261127T042828Z/spark/run_manifest.json
+?? evidence/L02/20261127T042828Z/spark/spark_history_applications.json
+?? evidence/L02/20261127T042828Z/spark/spark_job_manifest.json
+?? evidence/L02/20261127T042828Z/spark/spark_master_status.json
+?? evidence/L02/20261127T042828Z/spark/spark_table_row_counts.json
+?? evidence/L02/20261127T042828Z/spark/trino_gold_smoke_results.json
+?? evidence/L02/20261127T042828Z/spark/version_matrix.json
+?? evidence/L02/20261127T042828Z/start-git-status.txt
+?? evidence/L02/20261127T042828Z/start-input-hashes.json
+?? evidence/L02/20261127T042828Z/start-medium.log
+?? evidence/L02/20261127T042828Z/start-revision.txt
+?? evidence/L02/20261127T042828Z/strict-spark-medium.log
+?? evidence/L02/20261127T042828Z/test-airflow-resume.log
+?? evidence/L02/20261127T042828Z/test-batched-executive-and-flink.log
+?? evidence/L02/20261127T042828Z/test-datahub-publication.log
+?? evidence/L02/20261127T042828Z/test-datahub-strict-run.log
+?? evidence/L02/20261127T042828Z/test-duckdb-benchmark.log
+?? evidence/L02/20261127T042828Z/test-final-dbt-orchestration.log
+?? evidence/L02/20261127T042828Z/test-flink-and-duckdb-rerun.log
+?? evidence/L02/20261127T042828Z/test-flink-and-duckdb.log
+?? evidence/L02/20261127T042828Z/test-loader-nested-green.log
+?? evidence/L02/20261127T042828Z/test-loader-nested-red.log
+?? evidence/L02/20261127T042828Z/test-section03-repeated-events.log
+?? evidence/L02/20261127T042828Z/test-shipment-finalizer-scd2.log
+?? evidence/L02/20261127T042828Z/test-window-and-spark-identity.log
+?? evidence/L02/20261127T042828Z/verify-rederived-v2-candidate.log
+?? evidence/L03/20261202T102552Z/airflow-current-states.json
+?? evidence/L03/20261202T102552Z/airflow-final-states.json
+?? evidence/L03/20261202T102552Z/airflow-image.txt
+?? evidence/L03/20261202T102552Z/airflow-import-errors.json
+?? evidence/L03/20261202T102552Z/airflow-run-config.json
+?? evidence/L03/20261202T102552Z/airflow-trigger-repeat.json
+?? evidence/L03/20261202T102552Z/airflow-trigger.json
+?? evidence/L03/20261202T102552Z/airflow-unpause.log
+?? evidence/L03/20261202T102552Z/airflow/chunk.json
+?? evidence/L03/20261202T102552Z/airflow/embed.json
+?? evidence/L03/20261202T102552Z/airflow/emit_active_lineage_and_read_back.json
+?? evidence/L03/20261202T102552Z/airflow/parse_sources.json
+?? evidence/L03/20261202T102552Z/airflow/postgres_upsert_candidate_and_pgvector_index.json
+?? evidence/L03/20261202T102552Z/airflow/promote_compare_and_swap.json
+?? evidence/L03/20261202T102552Z/airflow/publish_candidate_governance.json
+?? evidence/L03/20261202T102552Z/airflow/publish_feast.json
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=chunk/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=embed/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=emit_active_lineage_and_read_back/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=parse_sources/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=postgres_upsert_candidate_and_pgvector_index/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=promote_compare_and_swap/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=publish_candidate_governance/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=publish_feast/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/task-logs/task_id=validate/attempt=1.log
+?? evidence/L03/20261202T102552Z/airflow/validate.json
+?? evidence/L03/20261202T102552Z/build-airflow.log
+?? evidence/L03/20261202T102552Z/build-report.json
+?? evidence/L03/20261202T102552Z/compose-after.txt
+?? evidence/L03/20261202T102552Z/compose-before.txt
+?? evidence/L03/20261202T102552Z/compose-final.jsonl
+?? evidence/L03/20261202T102552Z/datahub/after-new-revision/readback.json
+?? evidence/L03/20261202T102552Z/datahub/after-restart/readback.json
+?? evidence/L03/20261202T102552Z/datahub/before-restart/readback.json
+?? evidence/L03/20261202T102552Z/datahub/candidate.json
+?? evidence/L03/20261202T102552Z/datahub/final-gms-health.json
+?? evidence/L03/20261202T102552Z/datahub/readback-after-new-revision.log
+?? evidence/L03/20261202T102552Z/datahub/readback-after.log
+?? evidence/L03/20261202T102552Z/datahub/readback-before.log
+?? evidence/L03/20261202T102552Z/datahub/store-after-unreachable-probe.json
+?? evidence/L03/20261202T102552Z/datahub/unreachable-endpoint.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/chunk.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/embed.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/emit_active_lineage_and_read_back.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/parse_sources.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/postgres_upsert_candidate_and_pgvector_index.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/promote_compare_and_swap.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/publish_candidate_governance.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/publish_feast.json
+?? evidence/L03/20261202T102552Z/expiring-source/airflow/validate.json
+?? evidence/L03/20261202T102552Z/expiring-source/at-expiry.json
+?? evidence/L03/20261202T102552Z/expiring-source/build-report.json
+?? evidence/L03/20261202T102552Z/expiring-source/comparison.json
+?? evidence/L03/20261202T102552Z/expiring-source/datahub/candidate.json
+?? evidence/L03/20261202T102552Z/expiring-source/readback.log
+?? evidence/L03/20261202T102552Z/expiring-source/sources/customer-order-frequency-contract.md
+?? evidence/L03/20261202T102552Z/expiring-source/sources/customer-order-frequency-runbook.md
+?? evidence/L03/20261202T102552Z/expiring-source/sources/customer-order-frequency.md
+?? evidence/L03/20261202T102552Z/expiring-source/validation.json
+?? evidence/L03/20261202T102552Z/final-store-state.json
+?? evidence/L03/20261202T102552Z/git-head.txt
+?? evidence/L03/20261202T102552Z/git-status-final.txt
+?? evidence/L03/20261202T102552Z/git-status.txt
+?? evidence/L03/20261202T102552Z/lookup-after-command.log
+?? evidence/L03/20261202T102552Z/lookup-after.json
+?? evidence/L03/20261202T102552Z/lookup-before-command.log
+?? evidence/L03/20261202T102552Z/lookup-before.json
+?? evidence/L03/20261202T102552Z/lookup-empty-console.log
+?? evidence/L03/20261202T102552Z/lookup-empty.json
+?? evidence/L03/20261202T102552Z/missing-source/airflow/parse_sources-failure-1.json
+?? evidence/L03/20261202T102552Z/missing-source/airflow/parse_sources-failure-2.json
+?? evidence/L03/20261202T102552Z/missing-source/current-states.json
+?? evidence/L03/20261202T102552Z/missing-source/final-states.json
+?? evidence/L03/20261202T102552Z/missing-source/task-logs/task_id=parse_sources/attempt=1.log
+?? evidence/L03/20261202T102552Z/missing-source/task-logs/task_id=parse_sources/attempt=2.log
+?? evidence/L03/20261202T102552Z/model-sha256.json
+?? evidence/L03/20261202T102552Z/postgres-init-first-attempt.log
+?? evidence/L03/20261202T102552Z/postgres-preflight.txt
+?? evidence/L03/20261202T102552Z/postgres-restart.sql-init.log
+?? evidence/L03/20261202T102552Z/repeat/airflow/chunk.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/embed.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/emit_active_lineage_and_read_back.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/parse_sources.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/postgres_upsert_candidate_and_pgvector_index.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/promote_compare_and_swap.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/publish_candidate_governance.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/publish_feast.json
+?? evidence/L03/20261202T102552Z/repeat/airflow/validate.json
+?? evidence/L03/20261202T102552Z/repeat/build-report.json
+?? evidence/L03/20261202T102552Z/repeat/datahub/candidate.json
+?? evidence/L03/20261202T102552Z/repeat/sources/customer-order-frequency-contract.md
+?? evidence/L03/20261202T102552Z/repeat/sources/customer-order-frequency-runbook.md
+?? evidence/L03/20261202T102552Z/repeat/sources/customer-order-frequency.md
+?? evidence/L03/20261202T102552Z/repeat/task-states.json
+?? evidence/L03/20261202T102552Z/repeat/validation.json
+?? evidence/L03/20261202T102552Z/restart-comparison.json
+?? evidence/L03/20261202T102552Z/restart.log
+?? evidence/L03/20261202T102552Z/row-counts-after-repeat.json
+?? evidence/L03/20261202T102552Z/row-counts-before-repeat.json
+?? evidence/L03/20261202T102552Z/run-manifest.json
+?? evidence/L03/20261202T102552Z/runtime-images.txt
+?? evidence/L03/20261202T102552Z/section03-final-hashes.json
+?? evidence/L03/20261202T102552Z/section03-starting-hashes.json
+?? evidence/L03/20261202T102552Z/section03-strict.txt
+?? evidence/L03/20261202T102552Z/section03-verify-only.json
+?? evidence/L03/20261202T102552Z/shots/01-airflow-graph.png
+?? evidence/L03/20261202T102552Z/shots/02-airflow-task-logs.png
+?? evidence/L03/20261202T102552Z/shots/05-datahub-lineage.png
+?? evidence/L03/20261202T102552Z/shots/05b-datahub-source-lineage.png
+?? evidence/L03/20261202T102552Z/shots/06-datahub-schema.png
+?? evidence/L03/20261202T102552Z/shots/07-datahub-contract.png
+?? evidence/L03/20261202T102552Z/shots/07b-datahub-contract-checks.png
+?? evidence/L03/20261202T102552Z/shots/08-airflow-negative.png
+?? evidence/L03/20261202T102552Z/sources/customer-order-frequency-contract.md
+?? evidence/L03/20261202T102552Z/sources/customer-order-frequency-runbook.md
+?? evidence/L03/20261202T102552Z/sources/customer-order-frequency.md
+?? evidence/L03/20261202T102552Z/start-airflow-scheduler.log
+?? evidence/L03/20261202T102552Z/start-airflow-ui.log
+?? evidence/L03/20261202T102552Z/start-stores-and-datahub.log
+?? evidence/L03/20261202T102552Z/trigger-expiring-source.log
+?? evidence/L03/20261202T102552Z/trigger-missing-source.log
+?? evidence/L03/20261202T102552Z/validation.json
+?? evidence/L03/20261202T102552Z/valkey-appendonly.txt
+?? infra/analytics/dbt/models/gold/dim_product_price_history.sql
+?? infra/feast/operations.py
+?? infra/lakehouse/minio/Dockerfile
+?? infra/orchestration/gx_docs/default.conf
+?? infra/postgres/edai2/005_operations_rag.sql
+?? src/vina_bim_shop/datahub_lineage/rag.py
+?? src/vina_bim_shop/llm/adapters/feast_online.py
+?? src/vina_bim_shop/llm/operations_rag.py
+?? src/vina_bim_shop/orchestration/operations_rag_runtime.py
+?? tests/unit/llm/test_operations_rag.py

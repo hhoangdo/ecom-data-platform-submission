@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import configparser
+import difflib
 import fnmatch
+import hashlib
+import json
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -21,6 +26,119 @@ MUTATION_TEST_SELECTION = [
 ]
 
 GENERATED_MARKERS = ("generated", "vendor", "_pb2.py", "/__")
+OFFLINE_FILTER = "not live_mcp and not live_l05_citation_partial and not working_tree_scope"
+
+
+def working_tree_scope(repo: Path, base: str, config: Path) -> dict:
+    """Inventory the exact working bytes and preselect changed Mutmut symbols."""
+    base = _git(repo, "rev-parse", "--verify", f"{base}^{{commit}}").strip()
+    rules = yaml.safe_load(config.read_text(encoding="utf-8"))["v2"]
+    paths = set(_git(repo, "diff", "--name-only", "-z", base).split("\0"))
+    paths.update(_git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0"))
+    result = {
+        "base": base, "head": _git(repo, "rev-parse", "HEAD").strip(),
+        "files": [], "hashes": {}, "excluded": {}, "changed_ranges": {},
+        "mutation_patterns": [], "unsupported": {}, "api_hashes": {},
+    }
+    for path in sorted(item for item in paths if item.endswith(".py")):
+        source = repo / path
+        if not source.is_file():
+            result["excluded"][path] = "removed code"
+        elif any(marker in path for marker in GENERATED_MARKERS if marker != "/__"):
+            result["excluded"][path] = "generated or vendored code"
+        elif not any(_contains(root, path) for root in rules["mutation_roots"]):
+            result["excluded"][path] = "outside assistant production roots (coursework, test, or tooling code)"
+        else:
+            data = source.read_bytes()
+            original = subprocess.run(
+                ["git", "-C", str(repo), "show", f"{base}:{path}"], capture_output=True, check=False,
+            ).stdout.decode("utf-8-sig")
+            current = data.decode("utf-8-sig")
+            ranges = []
+            for tag, _, _, start, end in difflib.SequenceMatcher(
+                None, original.splitlines(), current.splitlines(), autojunk=False,
+            ).get_opcodes():
+                if tag != "equal":
+                    ranges.append([start + 1, max(start + 1, end)])
+            if not ranges:
+                result["excluded"][path] = "line endings only"
+                continue
+            result["files"].append(path)
+            result["hashes"][path] = hashlib.sha256(data).hexdigest()
+            result["changed_ranges"][path] = ranges
+            patterns, unsupported = _changed_symbols(path, current, ranges)
+            result["mutation_patterns"].extend(patterns)
+            if unsupported:
+                result["unsupported"][path] = unsupported
+    for source in sorted((repo / rules["api_root"]).rglob("*.py")):
+        result["api_hashes"][source.relative_to(repo).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
+    return result
+
+
+def _changed_symbols(path: str, source: str, ranges: list[list[int]]) -> tuple[list[str], list[str]]:
+    module = path.removeprefix("src/").removesuffix(".py").removesuffix("/__init__").replace("/", ".")
+    patterns, unsupported = [], []
+    covered = set()
+    nodes = ast.parse(source).body
+    functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+    for node in nodes:
+        members = node.body if isinstance(node, ast.ClassDef) else [node]
+        for member in members:
+            if not isinstance(member, functions):
+                continue
+            start = min([member.lineno, *(decorator.lineno for decorator in member.decorator_list)])
+            end = member.end_lineno
+            if not any(first <= end and last >= start for first, last in ranges):
+                continue
+            covered.update(range(start, end + 1))
+            name = f"{node.name}.{member.name}" if isinstance(node, ast.ClassDef) else member.name
+            if (isinstance(node, ast.ClassDef) and node.decorator_list) or any(
+                not isinstance(decorator, ast.Name) or decorator.id not in {"staticmethod", "classmethod"}
+                for decorator in member.decorator_list
+            ):
+                unsupported.append(f"{name}: decorated symbol")
+            else:
+                symbol = f"xǁ{node.name}ǁ{member.name}" if isinstance(node, ast.ClassDef) else f"x_{member.name}"
+                patterns.append(f"{module}.{symbol}__mutmut_*")
+    if any(line not in covered for first, last in ranges for line in range(first, last + 1)):
+        unsupported.append("changed lines outside selected function bodies (including declarations and imports)")
+    return patterns, unsupported
+
+
+def _prepare_mutation_scratch(repo: Path, scratch: Path, scope: dict, config: Path) -> None:
+    scratch.mkdir(parents=True, exist_ok=False)
+    rules = yaml.safe_load(config.read_text(encoding="utf-8"))["v2"]
+    roots = ["src", "scripts", "infra", "configs", "data/knowledge", "tests", "notebooks/edai2",
+             "pyproject.toml", ".gitignore", "README.md", "docker-compose.yml", "compose"]
+    paths = _git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", *roots).split("\0")
+    for fixture in rules["fixture_paths"]:
+        source = repo / fixture
+        if not source.exists():
+            raise ValueError(f"mutation fixture missing: {fixture}")
+        if source.is_dir():
+            paths.extend(p.relative_to(repo).as_posix() for p in source.rglob("*") if p.is_file())
+        else:
+            paths.append(fixture)
+    for path in sorted(set(paths) - {""}):
+        source = repo / path
+        if source.is_file():
+            target = scratch / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+    for path, digest in scope["hashes"].items():
+        if hashlib.sha256((scratch / path).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"mutation snapshot bytes changed: {path}")
+    project = scratch / "pyproject.toml"
+    base_config = project.read_text(encoding="utf-8").split("[tool.mutmut]", 1)[0]
+    project.write_text(base_config + "[tool.mutmut]\n" + "\n".join(
+        f"{key} = {json.dumps(value, ensure_ascii=False)}" for key, value in {
+            "source_paths": ["src", "scripts", "infra"], "only_mutate": scope["files"],
+            "pytest_add_cli_args_test_selection": MUTATION_TEST_SELECTION + ["-k", OFFLINE_FILTER],
+            "also_copy": ["configs", "data/knowledge", "evidence", "notebooks/edai2", "scripts", "infra",
+                          ".gitignore", "README.md", "docker-compose.yml", "compose"],
+        }.items()
+    ) + "\n", encoding="utf-8")
+    (scratch / "mutation-targets.txt").write_text("\n".join(scope["mutation_patterns"]) + "\n", encoding="utf-8")
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -187,6 +305,8 @@ def _scoped_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> i
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--v2-working-tree", action="store_true")
+    parser.add_argument("--mutation-scratch", type=Path)
     parser.add_argument("--base-ref", required=False, default=None)
     parser.add_argument("--scope", type=Path, required=False, default=None)
     parser.add_argument("--coverage-config", type=Path, required=False, default=None)
@@ -206,6 +326,22 @@ def main() -> int:
     parser.add_argument("--min-exclusive", type=float, required=False, default=None)
     parser.add_argument("--fail-on-unknown-status", action="store_true")
     args = parser.parse_args()
+    if args.v2_working_tree:
+        if not args.base or not args.config or not (args.check_only or args.strict and args.output):
+            parser.error("v2 working tree scope needs --base, --config and --check-only or --strict --output")
+        try:
+            scope = working_tree_scope(Path.cwd(), args.base, args.config)
+            if not scope["mutation_patterns"] or not scope["api_hashes"]:
+                raise ValueError("empty v2 mutation or API scope")
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(scope, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            if args.mutation_scratch:
+                _prepare_mutation_scratch(Path.cwd(), args.mutation_scratch, scope, args.config)
+        except (OSError, ValueError, KeyError, SyntaxError) as error:
+            parser.error(str(error))
+        print(f"verified v2 scope: {len(scope['files'])} changed files and {len(scope['mutation_patterns'])} targeted functions")
+        return 0
     if args.base is not None or args.head is not None or args.config is not None or args.check_only or args.run_coverage or args.run_mutation:
         return _scoped_main(parser, args)
     for name in ("base_ref", "scope", "coverage_config", "pyproject"):

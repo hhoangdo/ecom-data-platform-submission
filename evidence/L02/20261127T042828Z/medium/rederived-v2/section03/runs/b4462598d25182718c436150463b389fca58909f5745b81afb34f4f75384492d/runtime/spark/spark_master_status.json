@@ -1,0 +1,38 @@
+{
+  "activeapps": [],
+  "activedrivers": [],
+  "aliveworkers": 1,
+  "completedapps": [],
+  "completeddrivers": [],
+  "cores": 2,
+  "coresused": 0,
+  "memory": 2048,
+  "memoryused": 0,
+  "resources": [
+    {}
+  ],
+  "resourcesused": [
+    {}
+  ],
+  "status": "ALIVE",
+  "url": "spark://spark-master:7077",
+  "workers": [
+    {
+      "cores": 2,
+      "coresfree": 2,
+      "coresused": 0,
+      "host": "172.20.0.8",
+      "id": "worker-20261127112435-172.20.0.8-41869",
+      "lastheartbeat": 1795778675950,
+      "memory": 2048,
+      "memoryfree": 2048,
+      "memoryused": 0,
+      "port": 41869,
+      "resources": {},
+      "resourcesfree": {},
+      "resourcesused": {},
+      "state": "ALIVE",
+      "webuiaddress": "http://172.20.0.8:8081"
+    }
+  ]
+}

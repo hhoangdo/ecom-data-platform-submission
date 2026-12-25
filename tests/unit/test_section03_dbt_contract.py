@@ -79,6 +79,8 @@ def test_wrapper_derives_exact_medium_vars() -> None:
     )
 
     assert actual == {
+        "batch_start_ts": "2026-03-03T23:59:00Z",
+        "batch_end_ts": "2026-05-01T23:59:00Z",
         "drift_start_ts": "2026-04-11T08:23:00Z",
         "feature_cutoff_ts": "2026-04-24T23:59:00Z",
         "label_end_ts": "2026-05-01T23:59:00Z",
@@ -155,6 +157,8 @@ def test_wrapper_builds_parent_inclusive_command_and_propagates_status(
 
     expected_vars = {
         "baseline_date": "2026-04-10",
+        "batch_start_ts": "2026-03-03T23:59:00Z",
+        "batch_end_ts": "2026-05-01T23:59:00Z",
         "drift_start_ts": "2026-04-11T08:23:00Z",
         "feature_cutoff_ts": "2026-04-24T23:59:00Z",
         "label_end_ts": "2026-05-01T23:59:00Z",
@@ -305,3 +309,23 @@ def test_singular_tests_recompute_source_truth() -> None:
     assert "raw_kafka_commerce_events" in contents[
         "assert_commerce_event_dedup_unambiguous.sql"
     ]
+
+
+
+def test_section03_dbt_isolates_raw_and_database_paths(monkeypatch, tmp_path) -> None:
+    wrapper = _load_wrapper()
+    calls = []
+    database = tmp_path / "run.duckdb"
+    source = tmp_path / "raw"
+    source.mkdir()
+    monkeypatch.setattr(wrapper.shutil, "which", lambda _: "dbt")
+    monkeypatch.setattr(wrapper.subprocess, "run", lambda command, **kwargs:
+                        calls.append((command, kwargs)) or SimpleNamespace(returncode=0))
+
+    assert wrapper.main([
+        "--scale", "smoke", "--raw-root", str(source), "--duckdb-path", str(database)
+    ]) == 0
+
+    command, kwargs = calls[0]
+    assert json.loads(command[command.index("--vars") + 1])["raw_root"] == source.as_posix()
+    assert kwargs["env"]["VBS_DBT_DUCKDB_PATH"] == str(database)

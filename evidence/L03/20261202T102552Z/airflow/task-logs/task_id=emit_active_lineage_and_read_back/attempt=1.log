@@ -1,0 +1,22 @@
+[2026-12-02T10:36:11.303+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-02T10:36:11.331+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: rag_index_pipeline.emit_active_lineage_and_read_back l03-20261202T102552Z [queued]>
+[2026-12-02T10:36:11.343+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: rag_index_pipeline.emit_active_lineage_and_read_back l03-20261202T102552Z [queued]>
+[2026-12-02T10:36:11.343+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-12-02T10:36:11.358+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): emit_active_lineage_and_read_back> on 2026-12-02 10:34:50+00:00
+[2026-12-02T10:36:11.367+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'rag_index_pipeline', 'emit_active_lineage_and_read_back', 'l03-20261202T102552Z', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/rag_index_pipeline.py', '--cfg-path', '/tmp/tmplt6kt4nf']
+[2026-12-02T10:36:11.371+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=637) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-02T10:36:11.372+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask emit_active_lineage_and_read_back
+[2026-12-02T10:36:11.373+0000] {standard_task_runner.py:72} INFO - Started process 644 to run task
+[2026-12-02T10:36:11.442+0000] {task_command.py:467} INFO - Running <TaskInstance: rag_index_pipeline.emit_active_lineage_and_read_back l03-20261202T102552Z [running]> on host a6f7465a9c99
+[2026-12-02T10:36:11.552+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='rag_index_pipeline' AIRFLOW_CTX_TASK_ID='emit_active_lineage_and_read_back' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T10:34:50+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='l03-20261202T102552Z'
+[2026-12-02T10:36:11.565+0000] {hook.py:208} WARNING - Data lineage tracking is disabled. Register a hook lineage reader to start tracking hook lineage.
+[2026-12-02T10:36:11.772+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-02T10:36:11.838+0000] {logging_mixin.py:190} INFO - {"run_id": "l03-20261202T102552Z", "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3", "promotion": "not-requested"}
+[2026-12-02T10:36:11.838+0000] {python.py:240} INFO - Done. Returned value was: {'handoff': '/workspace/tmp/l03/20261202T102552Z/handoffs/ab05d4b608ab14cec477b4ffc852ed16f1c664f80ea449cd35cf9161006ce732/emit_active_lineage_and_read_back.json'}
+[2026-12-02T10:36:11.868+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-02T10:36:11.869+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=rag_index_pipeline, task_id=emit_active_lineage_and_read_back, run_id=l03-20261202T102552Z, execution_date=20261202T103450, start_date=20261202T103611, end_date=20261202T103611
+[2026-12-02T10:36:11.904+0000] {hook.py:208} WARNING - Data lineage tracking is disabled. Register a hook lineage reader to start tracking hook lineage.
+[2026-12-02T10:36:11.904+0000] {hook.py:208} WARNING - Data lineage tracking is disabled. Register a hook lineage reader to start tracking hook lineage.
+[2026-12-02T10:36:12.112+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-02T10:36:12.131+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-02T10:36:12.134+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

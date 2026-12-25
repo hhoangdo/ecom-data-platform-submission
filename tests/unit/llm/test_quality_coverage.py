@@ -53,7 +53,6 @@ def test_mutation_uses_only_the_authored_llm_quality_suites() -> None:
         "tests/property/llm",
         "tests/integration/llm",
     ]
-    assert "tmp/edai2-plan/03_data_generator_improvement.md" in configuration["tool"]["mutmut"]["also_copy"]
 
 
 def test_common_contract_app_exposes_probes_metrics_and_sanitized_handlers() -> None:

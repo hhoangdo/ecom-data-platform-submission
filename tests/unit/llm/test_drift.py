@@ -130,6 +130,31 @@ async def test_detect_uses_the_fixed_baseline_row_and_is_deterministic_for_a_fix
 
 
 @pytest.mark.asyncio
+async def test_comparison_may_start_after_a_gap() -> None:
+    request = _request(4)
+    request.candidate_window.start += timedelta(days=2)
+    result = await DriftDetectionService(
+        feast=FakeFeast(_published_points(4)), baseline_date=BASELINE_DATE,
+    ).detect(request)
+    assert result.candidate_day_count == 2
+    assert result.peak_monitoring_date == date(2026, 4, 14)
+
+
+@pytest.mark.asyncio
+async def test_snapshot_timeout_keeps_verified_population_result() -> None:
+    class SnapshotUnavailable(FakeFeast):
+        async def read_customer_snapshot(self, *, id: str, as_of: datetime):
+            raise TimeoutError
+
+    result = await DriftDetectionService(
+        feast=SnapshotUnavailable(_published_points(1)), baseline_date=BASELINE_DATE,
+    ).detect(_request(1, id="customer"))
+    assert result.population_size == 12
+    assert result.customer_context is None
+    assert result.customer_context_status == "dependency_timeout"
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("days", [1, 7, 30])
 async def test_detect_accepts_exact_complete_candidate_day_boundaries(days: int) -> None:
     service = DriftDetectionService(
@@ -211,21 +236,28 @@ async def test_optional_id_is_cutoff_safe_and_absence_never_changes_population()
     present = await service.detect(_request(1, id="fixture-customer-001"))
     absent = await DriftDetectionService(feast=FakeFeast(_published_points(1)), baseline_date=BASELINE_DATE).detect(_request(1, id="missing"))
     assert feast.snapshot_as_of == present.candidate_window.end
-    assert present.customer_context == _context()
+    assert present.customer_context.f_customer_total_orders_90d == 2
+    assert "label" not in present.customer_context.model_dump()
     assert absent.customer_context is None
     assert absent.population_size == present.population_size
     assert absent.psi == present.psi
 
 
-def test_real_drift_factory_uses_postgres_and_the_pinned_baseline() -> None:
+def test_real_drift_factory_uses_selected_publication() -> None:
+    from pathlib import Path
+
     unavailable = drift_api.create_drift_service_from_environment({})
     assert unavailable._feast is None
 
+    manifest = Path("evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json")
     service = drift_api.create_drift_service_from_environment(
-        {"EDAI2_POSTGRES_DSN": "postgresql://edai2", "EDAI2_SECTION03_BASELINE_DATE": "2026-04-10"}
+        {"EDAI2_POSTGRES_DSN": "postgresql://edai2", "EDAI2_FEAST_REPO": "infra/feast",
+         "EDAI2_SECTION03_MANIFEST": str(manifest)}
     )
-    assert type(service._feast).__name__ == "FeastPostgresAdapter"
-    assert service._baseline_date == date(2026, 4, 10)
+    assert service.publication.metadata() == {
+        "manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+        "baseline_date": "2026-04-10", "monitoring_start": "2026-04-10", "monitoring_end": "2026-05-01",
+    }
 
 
 def test_api_exposes_liveness_feature_unavailable_and_malformed_id() -> None:

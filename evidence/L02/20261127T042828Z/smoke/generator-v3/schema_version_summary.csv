@@ -1,0 +1,6 @@
+event_topic,schema_version,row_count
+catalog_events,1,2564
+commerce_events,1,17713
+dead_letter_events,1,4
+fulfillment_events,1,5131
+ops_events,1,5

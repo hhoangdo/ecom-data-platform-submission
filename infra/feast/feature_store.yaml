@@ -2,10 +2,10 @@ project: edai2_rag
 provider: local
 registry:
   registry_type: sql
-  path: postgresql+psycopg://edai2_rag:${EDAI2_RAG_POSTGRES_PASSWORD}@localhost:5432/edai2_rag
+  path: postgresql+psycopg2://edai2_rag:${EDAI2_RAG_POSTGRES_PASSWORD}@${EDAI2_RAG_POSTGRES_HOST}:5432/edai2_rag
 offline_store:
   type: postgres
-  host: localhost
+  host: ${EDAI2_RAG_POSTGRES_HOST}
   port: 5432
   database: edai2_rag
   db_schema: public

@@ -1,0 +1,3 @@
+564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\configs\generator\base.yaml
+b0bb76a932bb1686259b332e50130fb70fb513cd6e1b6b731207c032ccb7b438 C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\data\gold\vina_bim_shop.duckdb
+af7189d00a187e539bb777d89111d2860a97822f34c2c911adc3eadf6166f8ad C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\evidence\03_data_generator_improvement\section03_manifest.json

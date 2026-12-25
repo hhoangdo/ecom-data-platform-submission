@@ -12,6 +12,7 @@ No subprocess, HTTP, or domain logic lives here.
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,7 +22,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ADR06_EVIDENCE_ROOT = REPO_ROOT / "evidence" / "08_airflow_gx"
 RUNS_ROOT = ADR06_EVIDENCE_ROOT / "runs"
-DOCS_ROOT = ADR06_EVIDENCE_ROOT / "gx_data_docs"
+DOCS_ROOT = Path(os.getenv("VBS_GX_DOCS_ROOT", str(ADR06_EVIDENCE_ROOT / "gx_data_docs")))
 
 
 def _slugify_run_id(run_id: str) -> str:

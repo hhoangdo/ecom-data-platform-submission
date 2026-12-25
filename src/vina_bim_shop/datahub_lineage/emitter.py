@@ -135,6 +135,14 @@ class DataHubLineageEmitter:
             )
         )
 
+    def emit_dataset_properties(self, entity_urn: str, name: str, properties: dict[str, str]) -> None:
+        from datahub.metadata.schema_classes import DatasetPropertiesClass
+
+        self._emitter.emit(MetadataChangeProposalWrapper(
+            entityUrn=entity_urn,
+            aspect=DatasetPropertiesClass(name=name, customProperties=properties),
+        ))
+
     def emit_tag(self, entity_urn: str, tag_name: str) -> None:
         self.emit_tags(entity_urn, [tag_name])
 
@@ -151,15 +159,29 @@ class DataHubLineageEmitter:
             )
         )
 
-    def emit_string_schema(
+    def emit_schema(
         self,
         *,
         entity_urn: str,
         platform_urn: str,
         schema_name: str,
-        field_names: list[str],
+        native_types: dict[str, str],
     ) -> None:
-        raw_schema = json.dumps({"type": "record", "name": schema_name, "fields": field_names}, sort_keys=True)
+        from datahub.metadata.schema_classes import BooleanTypeClass, DateTypeClass, NumberTypeClass, TimeTypeClass
+
+        field_types = {
+            "bigint": NumberTypeClass,
+            "boolean": BooleanTypeClass,
+            "date": DateTypeClass,
+            "decimal": NumberTypeClass,
+            "double": NumberTypeClass,
+            "integer": NumberTypeClass,
+            "real": NumberTypeClass,
+            "smallint": NumberTypeClass,
+            "timestamp": TimeTypeClass,
+            "tinyint": NumberTypeClass,
+        }
+        raw_schema = json.dumps({"name": schema_name, "fields": native_types}, sort_keys=True)
         self._emitter.emit(
             MetadataChangeProposalWrapper(
                 entityUrn=entity_urn,
@@ -172,16 +194,37 @@ class DataHubLineageEmitter:
                     fields=[
                         SchemaFieldClass(
                             fieldPath=field_name,
-                            type=SchemaFieldDataTypeClass(type=StringTypeClass()),
-                            nativeDataType="string",
-                            nullable=False,
-                            description="Contract field emitted for the coursework pipeline output.",
+                            type=SchemaFieldDataTypeClass(
+                                type=field_types.get(native_type.split("(", 1)[0], StringTypeClass)(),
+                            ),
+                            nativeDataType=native_type,
+                            nullable=True,
                         )
-                        for field_name in field_names
+                        for field_name, native_type in native_types.items()
                     ],
                 ),
             )
         )
+
+    def emit_data_contract(self, *, urn: str, dataset_urn: str, quality_assertions: list[str]) -> None:
+        from datahub.metadata.schema_classes import (
+            DataContractPropertiesClass,
+            DataContractStateClass,
+            DataContractStatusClass,
+            DataQualityContractClass,
+            StatusClass,
+        )
+
+        aspects = [
+            DataContractPropertiesClass(
+                entity=dataset_urn,
+                dataQuality=[DataQualityContractClass(assertion=assertion) for assertion in quality_assertions],
+            ),
+            StatusClass(removed=False),
+            DataContractStatusClass(state=DataContractStateClass.ACTIVE),
+        ]
+        for aspect in aspects:
+            self._emitter.emit(MetadataChangeProposalWrapper(entityUrn=urn, aspect=aspect))
 
     def emit_ownership(self, entity_urn: str, owner_urn: str, owner_type: str = "TECHNICAL_OWNER") -> None:
         self._emitter.emit(

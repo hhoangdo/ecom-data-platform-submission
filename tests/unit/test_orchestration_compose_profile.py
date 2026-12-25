@@ -34,6 +34,7 @@ def test_orchestration_services_reuse_shared_postgres_and_repo_workspace() -> No
         assert service["build"] == {
             "context": ".",
             "dockerfile": "./infra/orchestration/airflow/Dockerfile",
+            "additional_contexts": {"minio_client": "service:minio-init"},
         }
         assert "./infra/orchestration/airflow/dags:/opt/airflow/dags:ro" in service["volumes"]
         assert "./src:/workspace/src:ro" in service["volumes"]

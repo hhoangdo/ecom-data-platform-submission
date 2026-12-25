@@ -1,0 +1,257 @@
+{
+  "artifact": "dp1_validate.json",
+  "dag_id": "mini_coursework_pipeline",
+  "gate": {
+    "artifacts": [
+      "quality/coursework_bronze_contract.json"
+    ],
+    "blocks_dag": false,
+    "details": {
+      "results": [
+        {
+          "exception_info": {
+            "exception_message": null,
+            "exception_traceback": null,
+            "raised_exception": false
+          },
+          "expectation_config": {
+            "kwargs": {
+              "batch_id": "coursework_bronze-coursework_bronze_asset",
+              "column": "path"
+            },
+            "meta": {},
+            "severity": "critical",
+            "type": "expect_column_values_to_not_be_null"
+          },
+          "meta": {},
+          "result": {
+            "element_count": 15,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": [],
+            "partial_unexpected_list": [],
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0
+          },
+          "success": true
+        },
+        {
+          "exception_info": {
+            "exception_message": null,
+            "exception_traceback": null,
+            "raised_exception": false
+          },
+          "expectation_config": {
+            "kwargs": {
+              "batch_id": "coursework_bronze-coursework_bronze_asset",
+              "min_value": 1
+            },
+            "meta": {},
+            "severity": "critical",
+            "type": "expect_table_row_count_to_be_between"
+          },
+          "meta": {},
+          "result": {
+            "observed_value": 15
+          },
+          "success": true
+        },
+        {
+          "exception_info": {
+            "exception_message": null,
+            "exception_traceback": null,
+            "raised_exception": false
+          },
+          "expectation_config": {
+            "kwargs": {
+              "batch_id": "coursework_bronze-coursework_bronze_asset",
+              "column": "copy_verified",
+              "value_set": [
+                true
+              ]
+            },
+            "meta": {},
+            "severity": "critical",
+            "type": "expect_column_values_to_be_in_set"
+          },
+          "meta": {},
+          "result": {
+            "element_count": 15,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": [],
+            "partial_unexpected_list": [],
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "unexpected_percent_total": 0.0
+          },
+          "success": true
+        }
+      ]
+    },
+    "layer": "bronze_raw",
+    "requires_quarantine": false,
+    "severity": "warning",
+    "status": "success",
+    "success": true,
+    "suite_name": "coursework_bronze_contract",
+    "summary": "3/3 expectations passed.",
+    "window": {
+      "end_ts": "2026-05-01T23:59:00Z",
+      "mode": "backfill",
+      "start_ts": "2026-04-18T23:59:00Z"
+    }
+  },
+  "gx_report": "quality/coursework_bronze_contract.json",
+  "missing_required_sources": [
+    "payments"
+  ],
+  "object_verification": [
+    {
+      "bronze_sha256": "0529c507e5ef0d03dc829f2487e19e40e14c3cceff4165c197078fcadbb92516",
+      "copy_verified": true,
+      "dataset": "customers",
+      "path": "bronze/batch/customers/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 800,
+      "source": "customers/part-000.parquet",
+      "source_sha256": "0529c507e5ef0d03dc829f2487e19e40e14c3cceff4165c197078fcadbb92516"
+    },
+    {
+      "bronze_sha256": "413e83ce4b410082676bb6b436c35b8762c0f3b8e00b6125e221e262e41a5d59",
+      "copy_verified": true,
+      "dataset": "sellers",
+      "path": "bronze/batch/sellers/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 80,
+      "source": "sellers/part-000.parquet",
+      "source_sha256": "413e83ce4b410082676bb6b436c35b8762c0f3b8e00b6125e221e262e41a5d59"
+    },
+    {
+      "bronze_sha256": "cd49218345d70d474c5a86abee189f2f561180ec33cb6c9e7d4762585425ec47",
+      "copy_verified": true,
+      "dataset": "products",
+      "path": "bronze/batch/products/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 600,
+      "source": "products/part-000.parquet",
+      "source_sha256": "cd49218345d70d474c5a86abee189f2f561180ec33cb6c9e7d4762585425ec47"
+    },
+    {
+      "bronze_sha256": "b3cf5690e26e849ce1b13f85df8f020625190cc24f868db272f2035b3958d92e",
+      "copy_verified": true,
+      "dataset": "product_category_map",
+      "path": "bronze/batch/product_category_map/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 729,
+      "source": "product_category_map/part-000.parquet",
+      "source_sha256": "b3cf5690e26e849ce1b13f85df8f020625190cc24f868db272f2035b3958d92e"
+    },
+    {
+      "bronze_sha256": "182404984637a253a4f803d2c149d94fdc8af7c4acb0b89a8fb856330da9ba3a",
+      "copy_verified": true,
+      "dataset": "inventory_snapshots",
+      "path": "bronze/batch/inventory_snapshots/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 1800,
+      "source": "inventory_snapshots/part-000.parquet",
+      "source_sha256": "182404984637a253a4f803d2c149d94fdc8af7c4acb0b89a8fb856330da9ba3a"
+    },
+    {
+      "bronze_sha256": "b744ba258c0dfefc087d6cc74cd3b50ba9ec1acdfcc271e62a55eecc409d3e19",
+      "copy_verified": true,
+      "dataset": "promotions",
+      "path": "bronze/batch/promotions/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 16,
+      "source": "promotions/part-000.parquet",
+      "source_sha256": "b744ba258c0dfefc087d6cc74cd3b50ba9ec1acdfcc271e62a55eecc409d3e19"
+    },
+    {
+      "bronze_sha256": "ed7672731d0209fa04d61ba1853cfcae1e09ba7e133a4f4c34932864bab0de2d",
+      "copy_verified": true,
+      "dataset": "orders",
+      "path": "bronze/batch/orders/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 1800,
+      "source": "orders/part-000.parquet",
+      "source_sha256": "ed7672731d0209fa04d61ba1853cfcae1e09ba7e133a4f4c34932864bab0de2d"
+    },
+    {
+      "bronze_sha256": "6ae2f9303785cf952f934cbe505e842464adce7c6fbba352e033388c3195b500",
+      "copy_verified": true,
+      "dataset": "order_items",
+      "path": "bronze/batch/order_items/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 6824,
+      "source": "order_items/part-000.parquet",
+      "source_sha256": "6ae2f9303785cf952f934cbe505e842464adce7c6fbba352e033388c3195b500"
+    },
+    {
+      "bronze_sha256": "9fae78ae55a149cc496b0fceded946786c15165f6d18c0e6d3c2ed75d9697c55",
+      "copy_verified": true,
+      "dataset": "shipments",
+      "path": "bronze/batch/shipments/snapshot_date=2026-04-18/part-000.parquet",
+      "row_count": 1800,
+      "source": "shipments/part-000.parquet",
+      "source_sha256": "9fae78ae55a149cc496b0fceded946786c15165f6d18c0e6d3c2ed75d9697c55"
+    },
+    {
+      "bronze_sha256": "84a90fa1df303ed0174c207ed209e5185574bcf30136231ce6b1a134e1a357ec",
+      "copy_verified": true,
+      "dataset": "bad_snapshots",
+      "path": "bronze/batch/bad_snapshots/snapshot_date=2026-04-18/bad_snapshots.jsonl",
+      "row_count": 4,
+      "source": "bad_snapshots/bad_snapshots.jsonl",
+      "source_sha256": "84a90fa1df303ed0174c207ed209e5185574bcf30136231ce6b1a134e1a357ec"
+    },
+    {
+      "bronze_sha256": "f04af51c88e2bbadf80d914cf74c03476308d4d9e6873df623812b62c849c361",
+      "copy_verified": true,
+      "dataset": "commerce_events",
+      "path": "bronze/events/commerce_events/ingest_date=2026-04-18/events.jsonl",
+      "row_count": 17713,
+      "source": "kafka_topics/commerce_events/events.jsonl",
+      "source_sha256": "f04af51c88e2bbadf80d914cf74c03476308d4d9e6873df623812b62c849c361"
+    },
+    {
+      "bronze_sha256": "85b29471269243e3ab35ad0eee4d39aa67a3a958f7c7bc5759968a69b4ff3aee",
+      "copy_verified": true,
+      "dataset": "catalog_events",
+      "path": "bronze/events/catalog_events/ingest_date=2026-04-18/events.jsonl",
+      "row_count": 2564,
+      "source": "kafka_topics/catalog_events/events.jsonl",
+      "source_sha256": "85b29471269243e3ab35ad0eee4d39aa67a3a958f7c7bc5759968a69b4ff3aee"
+    },
+    {
+      "bronze_sha256": "b4cd0c7257787204b53e5f6cf017e291bd8e58f7ada092ad84e2c63fa202cf12",
+      "copy_verified": true,
+      "dataset": "fulfillment_events",
+      "path": "bronze/events/fulfillment_events/ingest_date=2026-04-18/events.jsonl",
+      "row_count": 5131,
+      "source": "kafka_topics/fulfillment_events/events.jsonl",
+      "source_sha256": "b4cd0c7257787204b53e5f6cf017e291bd8e58f7ada092ad84e2c63fa202cf12"
+    },
+    {
+      "bronze_sha256": "5b90fb1ee21146c345166a98d3378b140f5140fcdaf3c966391e0bfa6ab479a7",
+      "copy_verified": true,
+      "dataset": "ops_events",
+      "path": "bronze/events/ops_events/ingest_date=2026-04-18/events.jsonl",
+      "row_count": 5,
+      "source": "kafka_topics/ops_events/events.jsonl",
+      "source_sha256": "5b90fb1ee21146c345166a98d3378b140f5140fcdaf3c966391e0bfa6ab479a7"
+    },
+    {
+      "bronze_sha256": "b378a4fb808c28d35c97eccf14457287bda427d348b541d51ae8617c3abe0c25",
+      "copy_verified": true,
+      "dataset": "dead_letter_events",
+      "path": "bronze/events/dead_letter_events/ingest_date=2026-04-18/events.jsonl",
+      "row_count": 4,
+      "source": "kafka_topics/dead_letter_events/events.jsonl",
+      "source_sha256": "b378a4fb808c28d35c97eccf14457287bda427d348b541d51ae8617c3abe0c25"
+    }
+  ],
+  "run_id": "l02-smoke-20261127T042828Z-missing-payments",
+  "schema_version": 1,
+  "stage": "dp1_validate",
+  "state": "failed",
+  "task_id": "dp1_raw_to_bronze.validate_bronze",
+  "window": {
+    "end_ts": "2026-05-01T23:59:00Z",
+    "mode": "backfill",
+    "start_ts": "2026-04-18T23:59:00Z"
+  }
+}

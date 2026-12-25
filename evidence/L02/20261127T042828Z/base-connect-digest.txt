@@ -1,0 +1,1 @@
+["confluentinc/cp-kafka-connect@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a"] sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a

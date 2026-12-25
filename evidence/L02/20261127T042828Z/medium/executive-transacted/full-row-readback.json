@@ -1,0 +1,114 @@
+{
+  "original": "tmp\\l02\\20261127T042828Z\\medium\\strict-spark\\executive.duckdb",
+  "transacted": "tmp\\l02\\20261127T042828Z\\medium\\executive-transacted\\coursework.duckdb",
+  "tables": {
+    "agg_feature_health_daily": {
+      "row_count": 22,
+      "symmetric_row_difference": 0
+    },
+    "agg_hourly_reconciled_kpi": {
+      "row_count": 1416,
+      "symmetric_row_difference": 0
+    },
+    "bridge_product_category": {
+      "row_count": 7340,
+      "symmetric_row_difference": 0
+    },
+    "dim_category": {
+      "row_count": 20,
+      "symmetric_row_difference": 0
+    },
+    "dim_customer": {
+      "row_count": 12000,
+      "symmetric_row_difference": 0
+    },
+    "dim_date": {
+      "row_count": 61,
+      "symmetric_row_difference": 0
+    },
+    "dim_order_status": {
+      "row_count": 2,
+      "symmetric_row_difference": 0
+    },
+    "dim_payment_method": {
+      "row_count": 5,
+      "symmetric_row_difference": 0
+    },
+    "dim_product": {
+      "row_count": 6000,
+      "symmetric_row_difference": 0
+    },
+    "dim_product_price_history": {
+      "row_count": 548,
+      "symmetric_row_difference": 0
+    },
+    "dim_promotion": {
+      "row_count": 81,
+      "symmetric_row_difference": 0
+    },
+    "dim_seller": {
+      "row_count": 600,
+      "symmetric_row_difference": 0
+    },
+    "dim_shipment_status": {
+      "row_count": 4,
+      "symmetric_row_difference": 0
+    },
+    "dim_shipping_method": {
+      "row_count": 5,
+      "symmetric_row_difference": 0
+    },
+    "fact_inventory_snapshot": {
+      "row_count": 60000,
+      "symmetric_row_difference": 0
+    },
+    "fact_order": {
+      "row_count": 45000,
+      "symmetric_row_difference": 0
+    },
+    "fact_order_item": {
+      "row_count": 165193,
+      "symmetric_row_difference": 0
+    },
+    "fact_payment_attempt": {
+      "row_count": 45000,
+      "symmetric_row_difference": 0
+    },
+    "fact_promotion_application": {
+      "row_count": 58401,
+      "symmetric_row_difference": 0
+    },
+    "fact_shipment": {
+      "row_count": 45000,
+      "symmetric_row_difference": 0
+    },
+    "feat_customer_90d": {
+      "row_count": 11996,
+      "symmetric_row_difference": 0
+    },
+    "feat_customer_unified": {
+      "row_count": 11996,
+      "symmetric_row_difference": 0
+    },
+    "feat_stream_60m": {
+      "row_count": 53,
+      "symmetric_row_difference": 0
+    },
+    "feature_drift_alerts": {
+      "row_count": 0,
+      "symmetric_row_difference": 0
+    },
+    "ml_customer_label": {
+      "row_count": 11996,
+      "symmetric_row_difference": 0
+    },
+    "ml_customer_purchase_training": {
+      "row_count": 11996,
+      "symmetric_row_difference": 0
+    },
+    "obt_order_performance": {
+      "row_count": 45000,
+      "symmetric_row_difference": 0
+    }
+  }
+}

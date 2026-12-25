@@ -202,11 +202,35 @@ def test_baseline_comparison_script_parses_submit_and_execute_modes(monkeypatch,
             str(tmp_path),
             "--replay-path",
             str(tmp_path / "replay.ndjson"),
+            "--fresh-state",
+            "--hold-for-capture",
         ],
     )
     submit_args = module.parse_args()
     assert submit_args.variant == "baseline"
     assert submit_args.execute_job is False
+    assert submit_args.fresh_state is True
+    assert submit_args.hold_for_capture is True
+
+    profile = module.load_experiment_profile("baseline")
+    commands: list[list[str]] = []
+
+    def kafka(command: list[str]) -> str:
+        commands.append(command)
+        if "kafka-topics" in command and "--list" in command:
+            return f"{profile.source_topics['commerce']}\n"
+        return ""
+
+    monkeypatch.setattr(module, "_run", kafka)
+    monkeypatch.setattr(module, "_list_minio_prefix", lambda *_args, **_kwargs: "")
+    monkeypatch.setattr(module, "_topic_count", lambda _topic: 5)
+    with pytest.raises(RuntimeError, match="contains records"):
+        module._prepare_fresh_variant_state(profile)
+
+    monkeypatch.setattr(module, "_topic_count", lambda _topic: 0)
+    module._prepare_fresh_variant_state(profile)
+    assert any("--create" in command for command in commands)
+    assert all("--delete" not in command for command in commands)
 
     monkeypatch.setattr(sys, "argv", ["run_baseline_comparison.py", "--variant", "optimized", "--execute-job"])
     execute_args = module.parse_args()

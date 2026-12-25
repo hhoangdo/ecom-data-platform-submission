@@ -359,7 +359,9 @@ def test_paused_manual_dag_and_declared_lineage_contracts_exist() -> None:
     assert "schedule=None" in dag
     assert "is_paused_upon_creation=True" in dag
     assert "catchup=False" in dag
-    for stage in RAG_INDEX_STAGES:
+    from vina_bim_shop.orchestration.operations_rag_runtime import OPERATIONS_STAGES
+
+    for stage in OPERATIONS_STAGES:
         assert f'task_id="{stage}"' in dag
     assert dag_specs_by_id()["rag_index_pipeline"].schedule == "manual"
     assert dag_specs_by_id()["rag_index_pipeline"].supports_hourly_logical_window is False

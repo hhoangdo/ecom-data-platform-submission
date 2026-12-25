@@ -34,4 +34,5 @@
       - host: "retrieval.temporary.invalid"
         http:
           paths:
-            - {path: /, pathType: Prefix, backend: {service: {name: retrieval-agent, port: {number: 8080}}}}
+            - {path: /, pathType: Exact, backend: {service: {name: retrieval-agent, port: {number: 8080}}}}
+            - {path: /v1/retrieval/search, pathType: Exact, backend: {service: {name: retrieval-agent, port: {number: 8080}}}}

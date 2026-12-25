@@ -1,0 +1,35 @@
+{
+  "candidate_label": "operations",
+  "chunk_content_sha256": {
+    "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+    "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+    "93937feb17bd1269178f1fa12de9bdceb3fcf9e919fd57648b99b8decdb1b430": "84099e81d5840267ab6d5af9245b36fdadb6b75073d1874f4fb547cc07b45f83",
+    "c4f5141c89273a92300d7df36da8dc0592d312699b66df3db2d9854fbefa498d": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392"
+  },
+  "chunk_count": 4,
+  "document_count": 3,
+  "document_version_count": 3,
+  "embedding_config_sha256": "579eaa6f2f91308f8e5bc240678c9a5762941fbab8932d1474fd43f2e207acd9",
+  "embedding_dimension": 384,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "embedding_sha256": {
+    "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06": "3bf52db89b1a50546db4fb8b4981fee4658a957b67bc02e12514b79544fac872",
+    "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5": "e68594c4b258969566b1564e922973420bc4b2da92d5821d2d77a009fcefa18d",
+    "93937feb17bd1269178f1fa12de9bdceb3fcf9e919fd57648b99b8decdb1b430": "e0f2be8b44e6fae406e9cbcbfbc42dc97069459968615446ab9606c34027fb56",
+    "c4f5141c89273a92300d7df36da8dc0592d312699b66df3db2d9854fbefa498d": "35fd8cab1b3e48d6f926a2b873f5b0deee807389d8c87e855bcab683da3d1c06"
+  },
+  "index_version": "rag-42563a041abe1556534e5916dbe72867172524377b02854768156106e4ff6d65",
+  "source_sha256": {
+    "customer-order-frequency-contract.md": "de57e2472f8431046dc80ba24d2a07b21015893bd726764066971d92531b2c27",
+    "customer-order-frequency-runbook.md": "d2bee2a11c7bdcf6ffbd2f10187fbaedfe27a0de034ac6608969a07dcf66f373",
+    "customer-order-frequency.md": "9ae618d4e3b180930d79fd224b17ab687d9f37ace8bed18e3deb69e22f97c27a"
+  },
+  "tokenizer_model": "BAAI/bge-small-en-v1.5",
+  "tokenizer_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "version_content_sha256": {
+    "customer-order-frequency-contract@1.0.0": "092bb8630a67cc58958024febba158fd1e665ec9d6d30d984b2da9faed38ee54",
+    "customer-order-frequency-runbook@1.0.1": "cb19545e9d53ec3dbd710130e7f720f276e06c68ba382fec7c6bee8f9612d169",
+    "customer-order-frequency@1.0.0": "3155466ee1785b58f806cf84aff6a0242ebf2686ce22d08b07c612fcab9cff9e"
+  }
+}

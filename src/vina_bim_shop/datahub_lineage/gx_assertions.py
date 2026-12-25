@@ -8,6 +8,7 @@ from typing import Any
 
 from vina_bim_shop.datahub_lineage.emitter import DataHubLineageEmitter, ice_urn
 from vina_bim_shop.datahub_lineage.coursework_pipelines import (
+    ASSERTION_TARGETS,
     COURSEWORK_SCHEMA_TARGETS,
     coursework_assertion_specs,
 )
@@ -67,22 +68,40 @@ def _run_timestamp_ms(run_id: str, *, run_root: Path | None = None) -> int:
     raise ValueError(f"Could not derive a deterministic timestamp from coursework run ID {run_id!r}")
 
 
-def emit_coursework_assertions_to_datahub(gms_url: str = "http://datahub-gms:8080") -> dict[str, Any]:
-    run_root = _latest_successful_coursework_run()
+def emit_coursework_assertions_to_datahub(
+    gms_url: str = "http://datahub-gms:8080",
+    *,
+    stage_root: Path | None = None,
+    expected_run_id: str | None = None,
+) -> dict[str, Any]:
+    if expected_run_id is None:
+        run_root = _latest_successful_coursework_run()
+    else:
+        if expected_run_id in {"", ".", ".."} or "/" in expected_run_id or "\\" in expected_run_id:
+            raise ValueError("Coursework run ID must be one path component")
+        run_root = (stage_root or COURSEWORK_PIPELINE_ROOT) / expected_run_id
     if run_root is None:
         return {"status": "failed", "reason": "No successful six-stage coursework pipeline run found"}
 
+    contracts: dict[str, dict[str, Any]] = {}
     try:
-        specs = coursework_assertion_specs(run_root)
+        specs = coursework_assertion_specs(run_root, expected_run_id=expected_run_id)
         emitter = DataHubLineageEmitter(gms_url)
         for dataset_urn, field_names in COURSEWORK_SCHEMA_TARGETS.items():
             platform_urn = "urn:li:dataPlatform:s3" if ":s3," in dataset_urn else "urn:li:dataPlatform:iceberg"
             schema_name = dataset_urn.split(",")[1].removeprefix("vina_bim_shop.")
-            emitter.emit_string_schema(
+            native_types = dict.fromkeys(field_names, "string")
+            if expected_run_id is not None and platform_urn == "urn:li:dataPlatform:iceberg":
+                from vina_bim_shop.lakehouse.spark.trino import execute_trino_query
+
+                description = execute_trino_query(f"describe iceberg.gold.{schema_name}")
+                actual_types = {row[0]: row[1] for row in description["rows"]}
+                native_types = {field: actual_types[field] for field in field_names}
+            emitter.emit_schema(
                 entity_urn=dataset_urn,
                 platform_urn=platform_urn,
                 schema_name=schema_name,
-                field_names=field_names,
+                native_types=native_types,
             )
         for spec in specs:
             emitter.emit_assertion(
@@ -94,6 +113,32 @@ def emit_coursework_assertions_to_datahub(gms_url: str = "http://datahub-gms:808
                 run_id=str(spec["run_id"]),
                 timestamp_ms=_run_timestamp_ms(str(spec["run_id"]), run_root=run_root),
             )
+        if expected_run_id is not None:
+            from datahub.ingestion.graph.client import DatahubClientConfig, DataHubGraph
+            from datahub.metadata.schema_classes import DataContractPropertiesClass, DataContractStatusClass
+
+            graph = DataHubGraph(config=DatahubClientConfig(server=gms_url))
+            for job_id, target in ASSERTION_TARGETS.items():
+                dataset_urn = target["representative_output"]
+                assertion_urns = [
+                    f"urn:li:assertion:{spec['assertion_id']}"
+                    for spec in specs if spec["dataset_urn"] == dataset_urn
+                ]
+                contract_urn = f"urn:li:dataContract:coursework_{job_id}"
+                emitter.emit_data_contract(
+                    urn=contract_urn, dataset_urn=dataset_urn, quality_assertions=assertion_urns,
+                )
+                properties = graph.get_aspect(entity_urn=contract_urn, aspect_type=DataContractPropertiesClass)
+                status = graph.get_aspect(entity_urn=contract_urn, aspect_type=DataContractStatusClass)
+                if (
+                    properties is None
+                    or properties.entity != dataset_urn
+                    or {item.assertion for item in properties.dataQuality or []} != set(assertion_urns)
+                    or status is None
+                    or status.state != "ACTIVE"
+                ):
+                    raise RuntimeError(f"Published DataHub contract could not be verified: {contract_urn}")
+                contracts[job_id] = {"urn": contract_urn, "dataset": dataset_urn, "assertions": assertion_urns}
     except Exception as exc:
         return {"status": "failed", "reason": str(exc), "source_run_root": str(run_root)}
 
@@ -102,6 +147,7 @@ def emit_coursework_assertions_to_datahub(gms_url: str = "http://datahub-gms:808
         "source_run_id": str(specs[0]["run_id"]),
         "source_run_root": str(run_root),
         "assertions_emitted": len(specs),
+        "contracts": contracts,
         "assertion_urns": [f"urn:li:assertion:{spec['assertion_id']}" for spec in specs],
     }
 

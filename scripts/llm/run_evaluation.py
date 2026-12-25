@@ -389,6 +389,9 @@ def _live_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--recipe", choices=("legacy", "v2"), default="legacy")
+    parser.add_argument("--release-inputs", type=Path)
+    parser.add_argument("--run-id")
     parser.add_argument("--mode", choices=("local", "live"), default="local")
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -426,6 +429,36 @@ def main() -> int:
     parser.add_argument("--novel-idea", default=None)
     parser.add_argument("--boundary-cases", default=None)
     args = parser.parse_args()
+    if args.recipe == "v2":
+        if __package__:
+            from . import operational_evaluation as operational
+            from .operational_experiments import run_experiment
+        else:
+            import operational_evaluation as operational
+            from operational_experiments import run_experiment
+
+        try:
+            cases = operational.load_cases(args.cases)
+            release = json.loads(args.release_inputs.read_text(encoding="utf-8")) if args.release_inputs else None
+            if args.mode == "live" and not release:
+                raise ValueError("v2 HTTP mode requires an L06 --release-inputs file")
+            if args.experiment:
+                if (args.mode != "live" or args.experiment not in {"agent_v2", "model_v2"}
+                        or args.sessions_per_arm != 60 or not args.select_stable_uuids or not args.run_id):
+                    raise ValueError("v2 A/B needs live mode, an explicit run ID, and 60 preassigned sessions per arm")
+                report = run_experiment(args.experiment.removesuffix("_v2"), args.run_id, cases, release)
+            else:
+                request = operational.fixture_request
+                if args.mode == "live":
+                    request = lambda case: operational.http_request(case, release)
+                report = operational.run_cases(cases, request)
+            report["evidence_kind"] = release.get("evidence_kind", "http") if release else "local_asgi_fixture"
+        except (OSError, ValueError, KeyError) as error:
+            parser.error(str(error))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({"passed": report["passed"], "observations": len(report["observations"]), "output": str(args.output)}))
+        return 0 if report["passed"] else 1
     if args.mode == "live" or args.experiment is not None:
         return _live_main(parser, args)
     cases = load_cases(args.cases)

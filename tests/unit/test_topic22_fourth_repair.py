@@ -1451,23 +1451,6 @@ def test_private_bootstrap_allows_extra_enabled_services_and_requires_private_au
         budget.validate_private_bootstrap_authorization({}, {"billing_account_open": True, "billing_currency_vnd": True})
 
 
-def test_authoritative_plan_exposes_only_fixed_private_plan_apply_interfaces() -> None:
-    """Catches private binary paths, Python-function operator instructions, direct apply, or pre-record authorization wording."""
-    plan = (ROOT / "tmp" / "edai2-plan" / "execution-v1" / "gcp" / "22-gcp-account-budget-terraform-apply.md").read_text(encoding="utf-8")
-    completion = plan[plan.index("## Completion Record"):]
-    public = plan[:plan.index("## Completion Record")]
-    assert "<private-binary-plan>" not in public
-    assert "--sanitize-terraform-show" not in public
-    assert "tmp/edai2-gcp/terraform-show.json" not in public
-    assert "execute_private_terraform_action()" not in public
-    assert "exact `apply` command" not in public
-    assert "--private-plan-sanitize" in public
-    assert "--private-terraform-action apply" in public
-    assert "Completion Record" not in public[public.index("### Task 5"):public.index("### Task 6")]
-    assert completion.startswith("## Completion Record")
-    assert not any(marker in plan for marker in ("â", "Ã", "�"))
-
-
 def test_private_monetary_forecast_is_read_only_and_redacted_without_backend_or_project(
     tmp_path: Path,
 ) -> None:
@@ -1848,17 +1831,6 @@ def test_live_preflight_rejects_unusable_fresh_backend_proof_before_any_project_
     )
 
     assert result == 2
-
-
-def test_plan_inventory_consumes_the_exact_public_sanitized_authorization_artifact() -> None:
-    """Catches a state-machine handoff that writes one authorization record but asks inventory to read another path."""
-    plan = (ROOT / "tmp" / "edai2-plan" / "execution-v1" / "gcp" / "22-gcp-account-budget-terraform-apply.md").read_text(encoding="utf-8")
-    public = plan[:plan.index("## Completion Record")]
-    sanitizer = next(line for line in public.splitlines() if "--private-plan-sanitize" in line)
-    inventory = next(line for line in public.splitlines() if "--terraform-inventory" in line)
-    expected = "evidence/04_2_llm_design/gke/terraform-show.json"
-    assert f"--output {expected}" in sanitizer
-    assert f"--authorization-evidence {expected}" in inventory
 
 
 def test_private_wi_helper_dispatches_fixed_private_terraform_output(tmp_path: Path) -> None:

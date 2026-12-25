@@ -155,6 +155,16 @@ def test_verify_only_returns_hash_bound_bundle_without_activation() -> None:
     assert verified.health_count == 22
 
 
+def test_verify_only_reads_manifest_nested_under_a_run_directory(tmp_path: Path) -> None:
+    manifest = _copied_manifest(tmp_path / "l02" / "medium")
+
+    verified = Section03Loader(manifest).verify_only()
+
+    assert verified.manifest_sha256 == MANIFEST_SHA256
+    assert verified.training_count == 11996
+    assert verified.health_count == 22
+
+
 def test_verify_only_rejects_wrong_ordered_label_columns(tmp_path: Path) -> None:
     manifest = tmp_path / "section03_manifest.json"
     manifest.write_text("{}", encoding="utf-8")

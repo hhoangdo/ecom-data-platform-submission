@@ -10,9 +10,12 @@ import json
 import hashlib
 from dataclasses import dataclass
 from pathlib import Path
+from subprocess import CalledProcessError
+from tempfile import TemporaryDirectory
 from typing import Any, Callable, Mapping
 
 import pandas as pd
+import pyarrow.parquet as parquet
 
 from vina_bim_shop.lakehouse.bronze import render_batch_snapshot_key, render_event_key
 from vina_bim_shop.lakehouse.spark.constants import (
@@ -31,7 +34,7 @@ from vina_bim_shop.quality.reports import ValidationReport
 
 from .paths import DOCS_ROOT, REPO_ROOT, _slugify_run_id, _utc_now, _write_json
 from .quality_helpers import _render_docs, _validate_pandas_dataframe, _window_payload
-from .subprocess_helpers import _get_json, _run_command, _working_directory
+from .subprocess_helpers import _run_command, _working_directory
 
 
 FEATURE_TABLES = (
@@ -226,6 +229,11 @@ def settings_from_airflow(
         feature_tables=tuple(features),
         generator_config_path=generator_config_path,
         generator_scale=generator_scale,
+        section03_candidate_manifest_path=(
+            get_variable("vbs_section03_candidate_manifest", default_var=SECTION03_CANDIDATE_MANIFEST_PATH)
+            if strict_section03
+            else SECTION03_CANDIDATE_MANIFEST_PATH
+        ),
         section03_candidate_manifest_sha256=manifest_sha256,
         strict_section03=strict_section03,
     )
@@ -283,7 +291,7 @@ def _section03_context(settings: CourseworkPipelineSettings) -> dict[str, Any] |
         return None
 
     manifest_path = (REPO_ROOT / settings.section03_candidate_manifest_path).resolve()
-    if not manifest_path.is_file():
+    if not manifest_path.is_relative_to(REPO_ROOT.resolve()) or not manifest_path.is_file():
         raise RuntimeError("Section 03 candidate manifest is missing.")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_sha256 = _sha256(manifest_path)
@@ -329,6 +337,11 @@ def _section03_context(settings: CourseworkPipelineSettings) -> dict[str, Any] |
             mode="backfill",
         ),
     }
+
+
+def _stage_window(start_ts: str, end_ts: str, settings: CourseworkPipelineSettings) -> BatchWindow:
+    strict_context = _section03_context(settings)
+    return strict_context["window"] if strict_context else _window(start_ts, end_ts)
 
 
 def _load_section03_compute_metadata(
@@ -553,6 +566,9 @@ def _raw_files(settings: CourseworkPipelineSettings) -> list[tuple[Path, str]]:
     files: list[tuple[Path, str]] = []
     for dataset in BRONZE_BATCH_DATASETS:
         files.extend((path, dataset) for path in sorted((raw_root / dataset).glob("*.parquet")))
+    quarantine = raw_root / "bad_snapshots" / "bad_snapshots.jsonl"
+    if quarantine.is_file():
+        files.append((quarantine, "bad_snapshots"))
     return files
 
 
@@ -565,40 +581,55 @@ def _event_files(settings: CourseworkPipelineSettings) -> list[tuple[Path, str]]
     ]
 
 
-def _copy_to_bronze(
-    *, source: Path, object_key: str, settings: CourseworkPipelineSettings
-) -> None:
-    """Upload a deterministic bronze object from the Airflow worker."""
-    alias = "coursework"
+def _configure_bronze_alias(settings: CourseworkPipelineSettings) -> None:
     _run_command(
         [
             "mc",
             "alias",
             "set",
-            alias,
+            "coursework",
             settings.minio_endpoint,
             settings.minio_access_key,
             settings.minio_secret_key,
         ]
     )
-    _run_command(["mc", "cp", str(source), f"{alias}/{object_key}"])
+
+
+
+def _copy_to_bronze(
+    *, source: Path, object_key: str, settings: CourseworkPipelineSettings
+) -> None:
+    """Upload a source object to the run's Bronze bucket."""
+    _configure_bronze_alias(settings)
+    _run_command(["mc", "cp", str(source), f"coursework/{object_key}"])
 
 
 def ingest_raw_to_bronze(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
-    window = _window(start_ts, end_ts)
+    window = _stage_window(start_ts, end_ts, settings)
     date = window.start_ts.date().isoformat()
+    batch_files = _raw_files(settings)
+    event_files = _event_files(settings)
     batch_objects: list[str] = []
-    for source, dataset in _raw_files(settings):
-        key = render_batch_snapshot_key(dataset, date, source.name)
-        _copy_to_bronze(source=source, object_key=key, settings=settings)
-        batch_objects.append(key)
     event_objects: list[str] = []
-    for source, topic in _event_files(settings):
-        key = render_event_key(topic, date, source.name)
-        _copy_to_bronze(source=source, object_key=key, settings=settings)
-        event_objects.append(key)
+    inventory: list[dict[str, str]] = []
+    raw_root = Path(settings.raw_root)
+    for files, render_key, objects in (
+        (batch_files, render_batch_snapshot_key, batch_objects),
+        (event_files, render_event_key, event_objects),
+    ):
+        for source, dataset in files:
+            key = render_key(dataset, date, source.name)
+            key = f"{settings.bronze_bucket}/{key.split('/', 1)[1]}"
+            inventory.append({
+                "path": key,
+                "source": source.relative_to(raw_root).as_posix(),
+                "dataset": dataset,
+                "source_sha256": _sha256(source),
+            })
+            _copy_to_bronze(source=source, object_key=key, settings=settings)
+            objects.append(key)
     return _write_stage(
         function_name="ingest_raw_to_bronze",
         run_id=run_id,
@@ -610,6 +641,11 @@ def ingest_raw_to_bronze(
             "raw_event_file_count": len(event_objects),
             "bronze_batch_objects": batch_objects,
             "bronze_event_objects": event_objects,
+            "source_inventory": inventory,
+            "missing_required_sources": sorted(
+                (set(BRONZE_BATCH_DATASETS) | set(BRONZE_EVENT_TOPICS))
+                - {record["dataset"] for record in inventory}
+            ),
         },
     )
 
@@ -629,17 +665,87 @@ def _render_run_docs(quality_root: Path) -> None:
         _render_docs(reports)
 
 
+_REQUIRED_PARQUET_FIELDS = {
+    "customers": {"customer_id", "created_ts"},
+    "sellers": {"seller_id", "created_ts"},
+    "products": {"product_id", "seller_id", "created_ts"},
+    "product_category_map": {"product_id", "category", "subcategory"},
+    "inventory_snapshots": {"snapshot_id", "product_id", "snapshot_ts"},
+    "promotions": {"promotion_id", "created_ts"},
+    "orders": {"order_id", "customer_id", "order_timestamp", "created_ts"},
+    "order_items": {"order_item_id", "order_id", "product_id", "created_ts"},
+    "payments": {"payment_id", "order_id", "payment_timestamp", "created_ts"},
+    "shipments": {"shipment_id", "order_id", "created_ts"},
+}
+_EVENT_FIELDS = {
+    "event_id", "event_topic", "event_type", "schema_version",
+    "event_timestamp", "created_ts", "payload", "correlation_ids",
+}
+
+
+def _bronze_row_count(local_path: Path, dataset: str) -> int:
+    if local_path.suffix == ".parquet":
+        file = parquet.ParquetFile(local_path)
+        if not _REQUIRED_PARQUET_FIELDS[dataset].issubset(file.schema_arrow.names):
+            raise ValueError("required Parquet fields missing")
+        return file.metadata.num_rows
+
+    fields = {
+        "dead_letter_events": {"dlq_id", "raw_payload", "error_reason"},
+        "bad_snapshots": {"bad_record_id", "raw_record", "error_reason"},
+    }.get(dataset, _EVENT_FIELDS)
+    rows = 0
+    with local_path.open(encoding="utf-8") as source:
+        for line in source:
+            if line.strip():
+                row = json.loads(line)
+                if not isinstance(row, dict) or not fields.issubset(row):
+                    raise ValueError("required JSONL envelope fields missing")
+                rows += 1
+    return rows
+
+
+def _check_bronze_objects(
+    inventory: list[dict[str, str]], settings: CourseworkPipelineSettings,
+) -> list[dict[str, Any]]:
+    if not inventory:
+        return []
+    try:
+        _configure_bronze_alias(settings)
+    except CalledProcessError:
+        return [{**item, "copy_verified": False, "error": "MinIO alias could not be configured"} for item in inventory]
+
+    results = []
+    with TemporaryDirectory(prefix="vbs-bronze-") as directory:
+        for index, item in enumerate(inventory):
+            path = Path(directory) / f"{index}{Path(item['path']).suffix}"
+            result: dict[str, Any] = {**item, "copy_verified": False}
+            try:
+                _run_command(["mc", "cp", f"coursework/{item['path']}", str(path)])
+                result["bronze_sha256"] = _sha256(path)
+                if result["bronze_sha256"] != item["source_sha256"]:
+                    raise ValueError("source and Bronze SHA-256 differ")
+                result["row_count"] = _bronze_row_count(path, item["dataset"])
+                result["copy_verified"] = True
+            except CalledProcessError:
+                result["error"] = "MinIO read failed"
+            except (OSError, ValueError) as exc:
+                result["error"] = str(exc)
+            results.append(result)
+    return results
+
+
 def validate_bronze(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
-    window = _window(start_ts, end_ts)
+    window = _stage_window(start_ts, end_ts, settings)
     ingest = json.loads((run_root / "dp1_ingest.json").read_text(encoding="utf-8"))
-    records = [
-        {"path": path}
-        for path in [*ingest["bronze_batch_objects"], *ingest["bronze_event_objects"]]
-    ]
+    records = _check_bronze_objects(ingest["source_inventory"], settings)
+    missing = ingest["missing_required_sources"]
+    valid = bool(records) and not missing and all(record["copy_verified"] for record in records)
     report = _validate_pandas_dataframe(
-        dataframe=pd.DataFrame(records or [{"path": None}]),
+        dataframe=pd.DataFrame([{"path": record["path"], "copy_verified": record["copy_verified"]} for record in records]
+                               or [{"path": None, "copy_verified": False}]),
         datasource_name="coursework_bronze",
         asset_name="coursework_bronze_asset",
         suite_name="coursework_bronze_contract",
@@ -647,22 +753,30 @@ def validate_bronze(
         expectations=[
             __import__("great_expectations").expectations.ExpectColumnValuesToNotBeNull(column="path"),
             __import__("great_expectations").expectations.ExpectTableRowCountToBeBetween(min_value=1),
+            __import__("great_expectations").expectations.ExpectColumnValuesToBeInSet(
+                column="copy_verified", value_set=[True]
+            ),
         ],
         output_root=_quality_dir(run_root),
         window=_window_payload(window),
     )
     _render_run_docs(_quality_dir(run_root))
-    return _write_stage(
+    result = _write_stage(
         function_name="validate_bronze",
         run_id=run_id,
         window=window,
         run_root=run_root,
         payload={
-            "state": "success",
+            "state": "success" if valid and report.success else "failed",
             "gate": report.to_dict(),
             "gx_report": "quality/coursework_bronze_contract.json",
+            "missing_required_sources": missing,
+            "object_verification": records,
         },
     )
+    if result["state"] != "success":
+        raise RuntimeError("Bronze source verification failed. See dp1_validate.json.")
+    return result
 
 
 def _prepare_spark_evidence_root(run_root: Path) -> None:
@@ -670,25 +784,21 @@ def _prepare_spark_evidence_root(run_root: Path) -> None:
     run_root.chmod(0o777)
 
 
-def _latest_spark_application_id() -> str | None:
-    applications = _get_json("http://spark-history-server:18080/api/v1/applications")
-    if not isinstance(applications, list) or not applications:
-        return None
-    return str(applications[0].get("id")) if applications[0].get("id") else None
-
-
 def transform_bronze_to_silver_gold(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
-    window = _window(start_ts, end_ts)
+    window = _stage_window(start_ts, end_ts, settings)
     spark_root = run_root / "spark_core"
     _prepare_spark_evidence_root(spark_root)
     with _working_directory(REPO_ROOT):
         summary = run_core_transform(
-            start_ts=start_ts,
-            end_ts=end_ts,
-            mode="hourly",
+            start_ts=window.start_ts.isoformat(),
+            end_ts=window.end_ts.isoformat(),
+            mode=window.mode,
             evidence_root=spark_root,
+            generator_config=settings.generator_config_path,
+            generator_scale=settings.generator_scale,
+            section03_manifest=settings.section03_candidate_manifest_path if settings.strict_section03 else None,
         )
     return _write_stage(
         function_name="transform_bronze_to_silver_gold",
@@ -697,7 +807,7 @@ def transform_bronze_to_silver_gold(
         run_root=run_root,
         payload={
             "state": "success",
-            "spark_application_id": _latest_spark_application_id(),
+            "spark_application_id": summary.get("spark_application_id"),
             "core_gold_tables": list(CORE_GOLD_TABLES),
             "spark_summary": summary,
         },
@@ -717,7 +827,7 @@ def _trino_count(table_name: str, settings: CourseworkPipelineSettings) -> int:
 def validate_silver_gold(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
-    window = _window(start_ts, end_ts)
+    window = _stage_window(start_ts, end_ts, settings)
     gold_inventory = execute_trino_query(
         "show tables from iceberg.gold", trino_url=settings.trino_url, user=settings.trino_user
     )["rows"]
@@ -810,7 +920,7 @@ def compute_offline_features(
         run_root=run_root,
         payload={
             "state": "success",
-            "spark_application_id": _latest_spark_application_id(),
+            "spark_application_id": summary.get("spark_application_id"),
             "feature_tables": list(settings.feature_tables),
             "feature_columns": columns,
             "spark_summary": summary,

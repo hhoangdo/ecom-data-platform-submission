@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    "baseline_explain.txt",
+    "indexed_explain.txt",
+    "baseline_explain_analyze.txt",
+    "indexed_explain_analyze.txt",
+    "index_benchmark.json",
+    "report.md",
+    "run_manifest.json"
+  ],
+  "benchmark_db": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\l02\\20261127T042828Z\\smoke\\dbt-v3-full\\index-proof.duckdb",
+  "index_column": "order_id",
+  "index_name": "idx_benchmark_fact_order_order_id",
+  "source_db": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\l02\\20261127T042828Z\\smoke\\dbt-v3-full\\coursework.duckdb",
+  "source_sha256": "83809e34fd15c96737de4fd9e23dd27b2ab5614a73cc9551b7514abcf529c295"
+}

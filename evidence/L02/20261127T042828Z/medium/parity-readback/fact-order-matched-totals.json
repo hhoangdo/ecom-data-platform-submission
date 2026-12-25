@@ -1,0 +1,115 @@
+{
+  "duckdb_path": "tmp\\l02\\20261127T042828Z\\medium\\dbt-v2\\coursework.duckdb",
+  "duckdb_sql": "select count(*) as orders, sum(official_paid_revenue) as paid_revenue, sum(gross_merchandise_value) as gmv from gold.fact_order",
+  "duckdb_result": [
+    45000,
+    146892037803,
+    156003358000
+  ],
+  "trino": {
+    "query": "select count(*) as orders, sum(official_paid_revenue) as paid_revenue, sum(gross_merchandise_value) as gmv from iceberg.gold.fact_order",
+    "columns": [
+      "orders",
+      "paid_revenue",
+      "gmv"
+    ],
+    "column_metadata": [
+      {
+        "name": "orders",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "paid_revenue",
+        "type": "double",
+        "typeSignature": {
+          "rawType": "double",
+          "arguments": []
+        }
+      },
+      {
+        "name": "gmv",
+        "type": "double",
+        "typeSignature": {
+          "rawType": "double",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        45000,
+        146892037803.0,
+        156003358000.0
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 69,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 69,
+      "planningTimeMillis": 75,
+      "analysisTimeMillis": 180,
+      "cpuTimeMillis": 585,
+      "wallTimeMillis": 2466,
+      "queuedTimeMillis": 15,
+      "elapsedTimeMillis": 659,
+      "finishingTimeMillis": 3,
+      "physicalInputTimeMillis": 1244,
+      "processedRows": 45000,
+      "processedBytes": 2666844,
+      "physicalInputBytes": 2666844,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 5880,
+      "peakMemoryBytes": 415389,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 9,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 9,
+        "cpuTimeMillis": 20,
+        "wallTimeMillis": 40,
+        "processedRows": 60,
+        "processedBytes": 5880,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 60,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 60,
+            "cpuTimeMillis": 565,
+            "wallTimeMillis": 2426,
+            "processedRows": 45000,
+            "processedBytes": 2666844,
+            "physicalInputBytes": 2666844,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": []
+          }
+        ]
+      }
+    }
+  },
+  "match": true
+}

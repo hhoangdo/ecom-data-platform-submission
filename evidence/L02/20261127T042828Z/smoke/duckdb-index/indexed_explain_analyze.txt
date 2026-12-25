@@ -1,0 +1,105 @@
+analyzed_plan	┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT * FROM benchmark_fact_order WHERE order_id = 'ORD-BDG-20260419-00000027'
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0013s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         order_key         │
+│          order_id         │
+│        customer_key       │
+│       order_date_key      │
+│      order_status_key     │
+│        customer_id        │
+│         session_id        │
+│        anonymous_id       │
+│      order_timestamp      │
+│         created_ts        │
+│      primary_category     │
+│        order_status       │
+│       shipping_city       │
+│      shipping_region      │
+│      shipping_method      │
+│    fulfillment_channel    │
+│        promotion_id       │
+│        coupon_code        │
+│         item_count        │
+│     order_gross_amount    │
+│   order_discount_amount   │
+│      order_net_amount     │
+│   has_successful_payment  │
+│       is_paid_order       │
+│   official_paid_revenue   │
+│  gross_merchandise_value  │
+│   payment_attempt_count   │
+│                           │
+│                           │
+│                           │
+│           1 row           │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│           Table:          │
+│     "index-proof".main    │
+│   .benchmark_fact_order   │
+│                           │
+│      Type: Index Scan     │
+│                           │
+│        Projections:       │
+│          order_id         │
+│         order_key         │
+│        customer_key       │
+│       order_date_key      │
+│      order_status_key     │
+│        customer_id        │
+│         session_id        │
+│        anonymous_id       │
+│      order_timestamp      │
+│         created_ts        │
+│      primary_category     │
+│        order_status       │
+│       shipping_city       │
+│      shipping_region      │
+│      shipping_method      │
+│    fulfillment_channel    │
+│        promotion_id       │
+│        coupon_code        │
+│         item_count        │
+│     order_gross_amount    │
+│   order_discount_amount   │
+│      order_net_amount     │
+│   has_successful_payment  │
+│       is_paid_order       │
+│   official_paid_revenue   │
+│  gross_merchandise_value  │
+│   payment_attempt_count   │
+│                           │
+│          Filters:         │
+│ order_id='ORD-BDG-20260419│
+│         -00000027'        │
+│                           │
+│                           │
+│                           │
+│           1 row           │
+│           0.00s           │
+└───────────────────────────┘
+

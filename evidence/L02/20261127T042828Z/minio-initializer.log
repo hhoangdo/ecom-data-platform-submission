@@ -1,0 +1,18 @@
+minio-init-1  | Added `ALIAS` successfully.
+minio-init-1  | Bucket created successfully `ALIAS/bronze`.
+minio-init-1  | Bucket created successfully `ALIAS/silver`.
+minio-init-1  | Bucket created successfully `ALIAS/gold`.
+minio-init-1  | Bucket created successfully `ALIAS/checkpoints`.
+minio-init-1  | Bucket created successfully `ALIAS/evidence`.
+minio-init-1  | 
+ 0 B / ? 
+ 0 B / ? 
+ 0 B / ? 
+ 0 B / ? 
+ 0 B / ? 
+ 0 B / ? 0 bytes -> `ALIAS/checkpoints/spark-events/.keep`
+minio-init-1  | [2026-11-27 04:31:31 UTC]     0B bronze/
+minio-init-1  | [2026-11-27 04:31:31 UTC]     0B checkpoints/
+minio-init-1  | [2026-11-27 04:31:31 UTC]     0B evidence/
+minio-init-1  | [2026-11-27 04:31:31 UTC]     0B gold/
+minio-init-1  | [2026-11-27 04:31:31 UTC]     0B silver/

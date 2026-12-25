@@ -11,6 +11,7 @@ GOLD_UPSTREAM_MAP: dict[str, list[str]] = {
     "dim_customer": ["stg_customers"],
     "dim_seller": ["stg_sellers"],
     "dim_product": ["stg_products", "stg_product_category_map"],
+    "dim_product_price_history": ["stg_products", "stg_catalog_events"],
     "dim_category": ["stg_product_category_map"],
     "dim_order_status": ["stg_orders"],
     "dim_shipment_status": ["stg_shipments"],

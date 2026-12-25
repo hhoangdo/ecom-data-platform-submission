@@ -1,0 +1,4 @@
+dag_id             | is_paused
+===================+==========
+rag_index_pipeline | False    
+                              

@@ -1,0 +1,36 @@
+{
+  "phase": "agent-startup",
+  "pairs": [
+    {
+      "id": "K01",
+      "message": "What counts as customer order frequency, and which runbook should I use?"
+    },
+    {
+      "id": "K08",
+      "message": "Which runbook should I consult when order frequency changes?"
+    },
+    {
+      "id": "D01",
+      "message": "Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-BDG-00000004?"
+    },
+    {
+      "id": "D02",
+      "message": "Did order frequency change between April 20 and April 30, 2026?"
+    },
+    {
+      "id": "D04",
+      "message": "Explain what counts, then check April 11–30, 2026."
+    },
+    {
+      "id": "D04b",
+      "message": "Define customer order frequency, then compare April 11 to April 30, 2026."
+    }
+  ],
+  "replicas": [
+    0,
+    1
+  ],
+  "prearrival_seconds": 60,
+  "concurrency": 1,
+  "live_execution": false
+}

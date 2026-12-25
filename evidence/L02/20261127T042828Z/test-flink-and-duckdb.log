@@ -1,0 +1,44 @@
+.......F.......                                                          [100%]
+================================== FAILURES ===================================
+_______ test_baseline_comparison_script_parses_submit_and_execute_modes _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001777181C4A0>
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-453/test_baseline_comparison_scrip0')
+
+    def test_baseline_comparison_script_parses_submit_and_execute_modes(monkeypatch, tmp_path: Path) -> None:
+        script_path = Path(__file__).resolve().parents[2] / "scripts" / "flink" / "run_baseline_comparison.py"
+        assert script_path.is_file()
+        spec = importlib.util.spec_from_file_location("run_baseline_comparison_script", script_path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "run_baseline_comparison.py",
+                "--variant",
+                "baseline",
+                "--evidence-root",
+                str(tmp_path),
+                "--replay-path",
+                str(tmp_path / "replay.ndjson"),
+                "--fresh-state",
+                "--hold-for-capture",
+            ],
+        )
+        submit_args = module.parse_args()
+        assert submit_args.variant == "baseline"
+        assert submit_args.execute_job is False
+        assert submit_args.fresh_state is True
+        assert submit_args.hold_for_capture is True
+    
+>       profile = load_experiment_profile("baseline")
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+E       NameError: name 'load_experiment_profile' is not defined
+
+tests\unit\test_flink_baseline_experiment.py:215: NameError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_flink_baseline_experiment.py::test_baseline_comparison_script_parses_submit_and_execute_modes
+1 failed, 14 passed in 2.94s

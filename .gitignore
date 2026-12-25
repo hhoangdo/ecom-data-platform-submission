@@ -34,6 +34,9 @@ tests/fixtures/*
 !tests/fixtures/kubernetes/
 tests/fixtures/kubernetes/*
 !tests/fixtures/kubernetes/render-only-kubeconfig.yaml
+!tests/fixtures/llm/
+tests/fixtures/llm/*
+!tests/fixtures/llm/operational_cases.jsonl
 
 # Final Section 01/02 dataset evidence is intentionally committed.
 evidence/runtime/
@@ -60,6 +63,9 @@ architecture/decisions/
 /docs/*
 !/docs/agents/
 !/docs/adr/
+!/docs/l02-mini-coursework-evidence.md
+!/docs/l03-rag-knowledge-evidence.md
+!/docs/l05-tests-experiments-evidence.md
 .superpowers/
 
 # Local development logs

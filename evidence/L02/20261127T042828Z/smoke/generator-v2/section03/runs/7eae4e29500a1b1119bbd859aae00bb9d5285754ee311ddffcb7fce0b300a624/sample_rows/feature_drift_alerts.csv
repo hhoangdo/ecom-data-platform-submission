@@ -1,0 +1,4 @@
+alert_date,feature_name,psi_value,threshold,action
+2026-04-29,f_customer_order_frequency_7d,0.196844325217,0.15,Investigate customer_order_frequency drift
+2026-04-30,f_customer_order_frequency_7d,0.452262515742,0.15,Investigate customer_order_frequency drift
+2026-05-01,f_customer_order_frequency_7d,0.71602701989,0.15,Investigate customer_order_frequency drift

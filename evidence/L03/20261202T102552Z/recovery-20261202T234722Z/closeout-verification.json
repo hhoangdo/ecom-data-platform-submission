@@ -1,0 +1,48 @@
+{
+  "activation_events": 0,
+  "active_index_version": null,
+  "candidate": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "checked_build_artifacts": 8,
+  "compose_project": "vbs-l03-20261202t102552z",
+  "gms_assertions_passed": [
+    "cited_search",
+    "feast_readback",
+    "stored_identity"
+  ],
+  "gms_contract_status": {
+    "customProperties": {},
+    "state": "ACTIVE"
+  },
+  "governance_attempts": [
+    {
+      "state": "up_for_retry",
+      "try": 1
+    },
+    {
+      "state": "success",
+      "try": 2
+    }
+  ],
+  "governance_rows_after_retry": 1,
+  "governance_rows_before_retry": 0,
+  "l02_manifest_hashes_preserved": true,
+  "reused_first_attempt_tasks": [
+    "chunk",
+    "embed",
+    "parse_sources",
+    "postgres_upsert_candidate_and_pgvector_index",
+    "publish_feast",
+    "validate"
+  ],
+  "run_id": "l03-20261202T234722Z-datahub-recovery",
+  "same_build_report_as_original": true,
+  "scenario": "Airflow resumed while the original GMS container stayed stopped. The normal Airflow retry ran after GMS startup.",
+  "terminal_capture_method": "Windows PrintWindow of the PowerShell readback windows",
+  "terminal_capture_sha256": {
+    "03-feast-lookup.png": "e150c96e9793a886dca633fd0319c211e52df5bacb5bd34953f92f2859a05ca4",
+    "04-feast-after-restart.png": "1b41ae6e20eb816c64456388827e052672416ad0610d8b5373e3537983c7bc2d",
+    "09-failure-readback.png": "6cfe40b511da4bd0b54e8281d546ec92cd9f0dbd74dfb9d1834f93f7f94b70fd"
+  },
+  "validation_sha256": "1068ffba3f975689d58088137cc4513cdb306c2bd8ac8eaab5b65a4edf23675e",
+  "verified_at_utc": "2026-12-02T23:57:10.901936+00:00"
+}

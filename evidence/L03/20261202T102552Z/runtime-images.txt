@@ -1,0 +1,10 @@
+airflow-scheduler vina-bim-shop/airflow:2.10.5-rag sha256:b0adf978df247eadd60d6269e40b0bc293396e433b116194374c370e3c57a166
+airflow-webserver vina-bim-shop/airflow:2.10.5-gx sha256:4205d59df085882494d9d640a5c33b91fab857cf0eb07eddd7ffa8b19ab072ab
+datahub-elasticsearch elasticsearch:7.10.1 sha256:7cd88158f6ac75d43b447fdd98c4eb69483fa7bf1be5616a85fe556262dc864a
+datahub-frontend acryldata/datahub-frontend-react:v1.6.0 sha256:dc8264712e80a06fda79b593801c2a0eee7ff594e6d907006d016783a46d21db
+datahub-gms acryldata/datahub-gms:v1.6.0 sha256:672bceed7f36f751ab3302c30826c6ba124d1c0fd8d24c3724e725078b864018
+kafka confluentinc/cp-kafka:7.8.3 sha256:f238efcfad48428298b79177e2b3bf9a4d8a1683643f53c70dadf181fc73ec44
+lakehouse-postgres postgres:16.4 sha256:e62fbf9d3e2b49816a32c400ed2dba83e3b361e6833e624024309c35d334b412
+rag-postgres pgvector/pgvector:0.8.1-pg16 sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+rag-valkey valkey/valkey:8.1.10-alpine sha256:081c2f5cb575efc901aa80ff9cdbd1ec6a301682fd35e1ebb4b0990a4a4a8507
+schema-registry confluentinc/cp-schema-registry:7.8.3 sha256:4d614ef968d57d0ebdb2eaabbd42a07b43c14e9477e3470fb546a9aae0eadfea

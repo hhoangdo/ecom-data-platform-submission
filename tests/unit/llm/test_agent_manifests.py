@@ -120,13 +120,13 @@ def test_mcp_routes_and_credentials_have_intended_disjoint_bindings() -> None:
     assert retrieval["remoteMcpServers"] == [{
         "name": "retrieval-mcp",
         "transport": "STREAMABLE_HTTP",
-        "url": "http://retrieval-mcp.edai2.svc.cluster.local:8080/mcp",
+        "url": "http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/retrieval",
         "credential": "retrievalMcp",
     }]
     assert drift["remoteMcpServers"] == [{
         "name": "drift-mcp",
         "transport": "STREAMABLE_HTTP",
-        "url": "http://drift-mcp.edai2.svc.cluster.local:8080/mcp",
+        "url": "http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/drift",
         "credential": "driftMcp",
     }]
     assert coordinator["remoteMcpServers"] == []

@@ -1,0 +1,415 @@
+{
+  "status": "success",
+  "run_id": "l03-20261202T102552Z",
+  "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "assets": {
+    "source": "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+    "chunks": "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+    "vectors": "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+    "feast": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+    "edges": {
+      "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": [
+        "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+      ],
+      "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": [
+        "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+      ],
+      "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": [
+        "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+      ]
+    },
+    "jobs": {
+      "parse_sources": [
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        []
+      ],
+      "chunk": [
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      ],
+      "postgres_upsert_candidate_and_pgvector_index": [
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      ],
+      "publish_feast": [
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        [
+          "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      ]
+    },
+    "assertions": {
+      "stored_identity": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-stored_identity",
+      "feast_readback": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-feast_readback",
+      "cited_search": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-cited_search"
+    },
+    "contract": "urn:li:dataContract:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+  },
+  "flow": {
+    "customProperties": {},
+    "name": "rag_index_pipeline",
+    "description": "Operational knowledge, embeddings, and Feast",
+    "env": "PROD"
+  },
+  "sources": {
+    "customer-order-frequency.md": "9ae618d4e3b180930d79fd224b17ab687d9f37ace8bed18e3deb69e22f97c27a",
+    "customer-order-frequency-contract.md": "de57e2472f8431046dc80ba24d2a07b21015893bd726764066971d92531b2c27",
+    "customer-order-frequency-runbook.md": "aac9e093b787eb130105cd3dbb517fa6becc3beac32a3450afdf99e7c2414ae6"
+  },
+  "jobs": {
+    "parse_sources": {
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local),parse_sources__rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3)",
+      "aspect": {
+        "inputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        "outputDatasets": []
+      }
+    },
+    "chunk": {
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local),chunk__rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3)",
+      "aspect": {
+        "inputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        "outputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      }
+    },
+    "postgres_upsert_candidate_and_pgvector_index": {
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local),postgres_upsert_candidate_and_pgvector_index__rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3)",
+      "aspect": {
+        "inputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        "outputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      }
+    },
+    "publish_feast": {
+      "urn": "urn:li:dataJob:(urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local),publish_feast__rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3)",
+      "aspect": {
+        "inputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ],
+        "outputDatasets": [
+          "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+        ]
+      }
+    }
+  },
+  "lineage": {
+    "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": {
+      "upstreams": [
+        {
+          "auditStamp": {
+            "time": 1796208015313,
+            "actor": "urn:li:corpuser:data_engineer"
+          },
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:file,vina_bim_shop.operational_knowledge.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "type": "TRANSFORMED"
+        }
+      ]
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": {
+      "upstreams": [
+        {
+          "auditStamp": {
+            "time": 1796208015346,
+            "actor": "urn:li:corpuser:data_engineer"
+          },
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "type": "TRANSFORMED"
+        }
+      ]
+    },
+    "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)": {
+      "upstreams": [
+        {
+          "auditStamp": {
+            "time": 1796208015378,
+            "actor": "urn:li:corpuser:data_engineer"
+          },
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_chunks.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "type": "TRANSFORMED"
+        },
+        {
+          "auditStamp": {
+            "time": 1796208015378,
+            "actor": "urn:li:corpuser:data_engineer"
+          },
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:postgres,vina_bim_shop.rag_embeddings.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+          "type": "TRANSFORMED"
+        }
+      ]
+    }
+  },
+  "schema": {
+    "schemaName": "rag_chunk_lookup",
+    "platform": "urn:li:dataPlatform:feast",
+    "version": 0,
+    "created": {
+      "time": 0,
+      "actor": "urn:li:corpuser:unknown"
+    },
+    "lastModified": {
+      "time": 0,
+      "actor": "urn:li:corpuser:unknown"
+    },
+    "hash": "5c6a3372ff30455c5c8106d573ae40068853a091e9f9a0cddaca462ced21cf45",
+    "platformSchema": {
+      "com.linkedin.pegasus2avro.schema.OtherSchema": {
+        "rawSchema": "{\"fields\": {\"category\": \"string\", \"chunk_id\": \"string\", \"content\": \"string\", \"content_sha256\": \"string\", \"document_id\": \"string\", \"effective_from\": \"string (UTC ISO 8601)\", \"effective_to\": \"string (UTC ISO 8601)\", \"embedding\": \"array<float32>\", \"index_version\": \"string\", \"source_path\": \"string\", \"version\": \"string\"}, \"name\": \"rag_chunk_lookup\"}"
+      }
+    },
+    "fields": [
+      {
+        "fieldPath": "index_version",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "chunk_id",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "document_id",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "version",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "category",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "source_path",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "content",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "content_sha256",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "effective_from",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string (UTC ISO 8601)",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "effective_to",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "string (UTC ISO 8601)",
+        "recursive": false,
+        "isPartOfKey": false
+      },
+      {
+        "fieldPath": "embedding",
+        "nullable": true,
+        "type": {
+          "type": {
+            "com.linkedin.pegasus2avro.schema.StringType": {}
+          }
+        },
+        "nativeDataType": "array<float32>",
+        "recursive": false,
+        "isPartOfKey": false
+      }
+    ]
+  },
+  "contract": {
+    "entity": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+    "dataQuality": [
+      {
+        "assertion": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-stored_identity"
+      },
+      {
+        "assertion": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-feast_readback"
+      },
+      {
+        "assertion": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-cited_search"
+      }
+    ]
+  },
+  "contract_status": {
+    "customProperties": {},
+    "state": "ACTIVE"
+  },
+  "assertions": {
+    "stored_identity": {
+      "data": {
+        "assertion": {
+          "urn": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-stored_identity",
+          "runEvents": {
+            "runEvents": [
+              {
+                "runId": "l03-20261202T102552Z-repeat",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              },
+              {
+                "runId": "l03-20261202T102552Z",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "extensions": {}
+    },
+    "feast_readback": {
+      "data": {
+        "assertion": {
+          "urn": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-feast_readback",
+          "runEvents": {
+            "runEvents": [
+              {
+                "runId": "l03-20261202T102552Z-repeat",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              },
+              {
+                "runId": "l03-20261202T102552Z",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "extensions": {}
+    },
+    "cited_search": {
+      "data": {
+        "assertion": {
+          "urn": "urn:li:assertion:l03-rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3-cited_search",
+          "runEvents": {
+            "runEvents": [
+              {
+                "runId": "l03-20261202T102552Z-repeat",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              },
+              {
+                "runId": "l03-20261202T102552Z",
+                "asserteeUrn": "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)",
+                "result": {
+                  "type": "SUCCESS"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "extensions": {}
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "trino": {
+    "query": "WITH cohort AS (\n    SELECT customer_id FROM iceberg.gold.dim_customer\n    WHERE customer_id IS NOT NULL AND created_ts < TIMESTAMP '2026-04-11 00:00:00'\n), samples(sample_day) AS (VALUES DATE '2026-04-10', DATE '2026-04-30'), counts AS (\n    SELECT sample_day, c.customer_id, count(o.order_id) AS order_frequency\n    FROM samples CROSS JOIN cohort c\n    LEFT JOIN iceberg.gold.fact_order o ON o.customer_id = c.customer_id\n      AND o.order_timestamp >= CAST(sample_day - INTERVAL '6' DAY AS timestamp)\n      AND o.order_timestamp < CAST(sample_day + INTERVAL '1' DAY AS timestamp)\n      AND o.created_ts < CAST(sample_day + INTERVAL '1' DAY AS timestamp)\n    GROUP BY sample_day, c.customer_id\n)\nSELECT sample_day, order_frequency, count(*) AS customers\nFROM counts GROUP BY sample_day, order_frequency ORDER BY sample_day, order_frequency",
+    "columns": [
+      "sample_day",
+      "order_frequency",
+      "customers"
+    ],
+    "column_metadata": [
+      {
+        "name": "sample_day",
+        "type": "date",
+        "typeSignature": {
+          "rawType": "date",
+          "arguments": []
+        }
+      },
+      {
+        "name": "order_frequency",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "customers",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        "2026-04-10",
+        0,
+        8064
+      ],
+      [
+        "2026-04-10",
+        1,
+        3299
+      ],
+      [
+        "2026-04-10",
+        2,
+        540
+      ],
+      [
+        "2026-04-10",
+        3,
+        61
+      ],
+      [
+        "2026-04-10",
+        4,
+        2
+      ],
+      [
+        "2026-04-30",
+        0,
+        7490
+      ],
+      [
+        "2026-04-30",
+        1,
+        2898
+      ],
+      [
+        "2026-04-30",
+        2,
+        1039
+      ],
+      [
+        "2026-04-30",
+        3,
+        369
+      ],
+      [
+        "2026-04-30",
+        4,
+        111
+      ],
+      [
+        "2026-04-30",
+        5,
+        43
+      ],
+      [
+        "2026-04-30",
+        6,
+        11
+      ],
+      [
+        "2026-04-30",
+        7,
+        3
+      ],
+      [
+        "2026-04-30",
+        8,
+        2
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 155,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 155,
+      "planningTimeMillis": 307,
+      "analysisTimeMillis": 280,
+      "cpuTimeMillis": 2398,
+      "wallTimeMillis": 7350,
+      "queuedTimeMillis": 2,
+      "elapsedTimeMillis": 2259,
+      "finishingTimeMillis": 5,
+      "physicalInputTimeMillis": 582,
+      "processedRows": 35950,
+      "processedBytes": 1731202,
+      "physicalInputBytes": 1731159,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 2139757,
+      "peakMemoryBytes": 5465942,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 3,
+        "wallTimeMillis": 6,
+        "processedRows": 14,
+        "processedBytes": 426,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 26,
+            "wallTimeMillis": 122,
+            "processedRows": 14,
+            "processedBytes": 937,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 2,
+                "totalSplits": 32,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 32,
+                "cpuTimeMillis": 39,
+                "wallTimeMillis": 78,
+                "processedRows": 170,
+                "processedBytes": 5736,
+                "physicalInputBytes": 0,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": [
+                  {
+                    "stageId": "3",
+                    "state": "FINISHED",
+                    "done": true,
+                    "nodes": 2,
+                    "totalSplits": 66,
+                    "queuedSplits": 0,
+                    "runningSplits": 0,
+                    "completedSplits": 66,
+                    "cpuTimeMillis": 1601,
+                    "wallTimeMillis": 5250,
+                    "processedRows": 47813,
+                    "processedBytes": 2132615,
+                    "physicalInputBytes": 0,
+                    "failedTasks": 0,
+                    "coordinatorOnly": false,
+                    "subStages": [
+                      {
+                        "stageId": "4",
+                        "state": "FINISHED",
+                        "done": true,
+                        "nodes": 2,
+                        "totalSplits": 27,
+                        "queuedSplits": 0,
+                        "runningSplits": 0,
+                        "completedSplits": 27,
+                        "cpuTimeMillis": 689,
+                        "wallTimeMillis": 1826,
+                        "processedRows": 23948,
+                        "processedBytes": 1384743,
+                        "physicalInputBytes": 1384743,
+                        "failedTasks": 0,
+                        "coordinatorOnly": false,
+                        "subStages": []
+                      },
+                      {
+                        "stageId": "5",
+                        "state": "FINISHED",
+                        "done": true,
+                        "nodes": 1,
+                        "totalSplits": 10,
+                        "queuedSplits": 0,
+                        "runningSplits": 0,
+                        "completedSplits": 10,
+                        "cpuTimeMillis": 38,
+                        "wallTimeMillis": 66,
+                        "processedRows": 12002,
+                        "processedBytes": 346459,
+                        "physicalInputBytes": 346416,
+                        "failedTasks": 0,
+                        "coordinatorOnly": false,
+                        "subStages": [
+                          {
+                            "stageId": "6",
+                            "state": "FINISHED",
+                            "done": true,
+                            "nodes": 1,
+                            "totalSplits": 1,
+                            "queuedSplits": 0,
+                            "runningSplits": 0,
+                            "completedSplits": 1,
+                            "cpuTimeMillis": 2,
+                            "wallTimeMillis": 2,
+                            "processedRows": 2,
+                            "processedBytes": 0,
+                            "physicalInputBytes": 0,
+                            "failedTasks": 0,
+                            "coordinatorOnly": false,
+                            "subStages": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "population": {
+    "2026-04-10": {
+      "zero_order_customers": 8064,
+      "customers": 11966,
+      "mean": 0.38191542704328935,
+      "frequency_distribution": {
+        "0": 8064,
+        "1": 3299,
+        "2": 540,
+        "3": 61,
+        "4": 2
+      }
+    },
+    "2026-04-30": {
+      "zero_order_customers": 7490,
+      "customers": 11966,
+      "mean": 0.5720374394116664,
+      "frequency_distribution": {
+        "0": 7490,
+        "1": 2898,
+        "2": 1039,
+        "3": 369,
+        "4": 111,
+        "5": 43,
+        "6": 11,
+        "7": 3,
+        "8": 2
+      }
+    }
+  }
+}

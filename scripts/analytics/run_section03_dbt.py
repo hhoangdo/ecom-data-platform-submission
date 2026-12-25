@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,6 +43,8 @@ def build_section03_vars(config_path: str | Path, scale: str) -> dict[str, objec
     config = load_generator_config(_resolve_path(config_path), scale=scale)
     window = resolve_drift_window(config)
     return {
+        "batch_start_ts": _utc_iso(window.start_ts),
+        "batch_end_ts": _utc_iso(window.end_ts),
         "drift_start_ts": _utc_iso(window.drift_start_ts),
         "feature_cutoff_ts": _utc_iso(window.feature_cutoff_ts),
         "label_end_ts": _utc_iso(window.label_end_ts),
@@ -99,6 +102,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--profiles-dir",
         default="infra/analytics/dbt",
     )
+    parser.add_argument("--raw-root")
+    parser.add_argument("--duckdb-path")
     parser.add_argument(
         "--select",
         nargs="+",
@@ -132,6 +137,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not (profiles_path / "profiles.yml").is_file():
             raise ValueError(f"invalid dbt profiles directory: {args.profiles_dir}")
         variables = build_section03_vars(args.config, args.scale)
+        if args.raw_root:
+            variables["raw_root"] = _resolve_path(args.raw_root).as_posix()
     except (OSError, ValueError) as exc:
         print(f"section03 dbt: {exc}", file=sys.stderr)
         return 2
@@ -154,6 +161,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         variables=variables,
         selectors=args.select,
     )
+    if args.duckdb_path:
+        database = _resolve_path(args.duckdb_path)
+        environment = {
+            **os.environ,
+            "VBS_DBT_DUCKDB_PATH": str(database),
+            "DBT_TARGET_PATH": str(database.parent / "dbt-target"),
+            "DBT_LOG_PATH": str(database.parent / "dbt-logs"),
+        }
+        return subprocess.run(command, check=False, cwd=PROJECT_ROOT, env=environment).returncode
     completed = subprocess.run(command, check=False, cwd=PROJECT_ROOT)
     return completed.returncode
 

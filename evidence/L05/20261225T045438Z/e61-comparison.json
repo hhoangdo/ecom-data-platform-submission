@@ -1,0 +1,48 @@
+{
+  "index_version": "rag-42563a041abe1556534e5916dbe72867172524377b02854768156106e4ff6d65",
+  "points": {
+    "before": {
+      "effective_at": "2026-12-30T23:59:59Z",
+      "active_index_version": null,
+      "runbook_only": {
+        "abstained": false,
+        "reason": null,
+        "chunks": [
+          "c4f5141c89273a92300d7df36da8dc0592d312699b66df3db2d9854fbefa498d"
+        ]
+      },
+      "combined_documents": [
+        "customer-order-frequency-contract@1.0.0",
+        "customer-order-frequency-runbook@1.0.1",
+        "customer-order-frequency@1.0.0"
+      ]
+    },
+    "at": {
+      "effective_at": "2026-12-31T00:00:00Z",
+      "active_index_version": null,
+      "runbook_only": {
+        "abstained": true,
+        "reason": "no_matching_knowledge",
+        "chunks": []
+      },
+      "combined_documents": [
+        "customer-order-frequency-contract@1.0.0",
+        "customer-order-frequency@1.0.0"
+      ]
+    },
+    "after": {
+      "effective_at": "2026-12-31T00:00:01Z",
+      "active_index_version": null,
+      "runbook_only": {
+        "abstained": true,
+        "reason": "no_matching_knowledge",
+        "chunks": []
+      },
+      "combined_documents": [
+        "customer-order-frequency-contract@1.0.0",
+        "customer-order-frequency@1.0.0"
+      ]
+    }
+  },
+  "passed": true
+}

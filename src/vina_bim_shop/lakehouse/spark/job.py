@@ -838,6 +838,7 @@ def run_job(
         raise ValueError("Compaction-evidence layout profile requires the full Spark job stage.")
     spark = build_spark_session()
     try:
+        print(f"Spark application ID: {spark.sparkContext.applicationId}", flush=True)
         layout_results: list[dict[str, object]] = []
         if stage in {"full", "core"}:
             _create_raw_views(spark, window)

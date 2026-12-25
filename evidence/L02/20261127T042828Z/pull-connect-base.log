@@ -1,0 +1,58 @@
+7.8.3: Pulling from confluentinc/cp-kafka-connect
+126004281f4d: Pulling fs layer
+77d984d47e41: Pulling fs layer
+2da4f8f6f834: Pulling fs layer
+9264d8eabfd1: Pulling fs layer
+77e2539f7d5b: Pulling fs layer
+664ef50bce0e: Pulling fs layer
+121049836726: Pulling fs layer
+cf7cd4638616: Pulling fs layer
+984394233b5a: Pulling fs layer
+1374c58fe925: Pulling fs layer
+a5ec56354c62: Pulling fs layer
+6c41c6698be6: Pulling fs layer
+7a4abf8e7694: Pulling fs layer
+a30eacad846b: Pulling fs layer
+8a0863234c10: Pulling fs layer
+1efc36152dc7: Pulling fs layer
+219ecc01b58b: Pulling fs layer
+3341703d8ad2: Pulling fs layer
+7a4abf8e7694: Download complete
+77d984d47e41: Download complete
+126004281f4d: Download complete
+121049836726: Download complete
+984394233b5a: Download complete
+2da4f8f6f834: Download complete
+1374c58fe925: Download complete
+2da4f8f6f834: Pull complete
+9264d8eabfd1: Download complete
+cf7cd4638616: Download complete
+a5ec56354c62: Download complete
+a30eacad846b: Download complete
+6c41c6698be6: Download complete
+1efc36152dc7: Download complete
+664ef50bce0e: Download complete
+219ecc01b58b: Download complete
+219ecc01b58b: Pull complete
+77e2539f7d5b: Download complete
+8a0863234c10: Download complete
+8a0863234c10: Pull complete
+1374c58fe925: Pull complete
+9264d8eabfd1: Pull complete
+121049836726: Pull complete
+664ef50bce0e: Pull complete
+1efc36152dc7: Pull complete
+a30eacad846b: Pull complete
+cf7cd4638616: Pull complete
+6c41c6698be6: Pull complete
+7a4abf8e7694: Pull complete
+77d984d47e41: Pull complete
+a5ec56354c62: Pull complete
+77e2539f7d5b: Pull complete
+3341703d8ad2: Download complete
+3341703d8ad2: Pull complete
+984394233b5a: Pull complete
+126004281f4d: Pull complete
+Digest: sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+Status: Downloaded newer image for confluentinc/cp-kafka-connect:7.8.3
+docker.io/confluentinc/cp-kafka-connect:7.8.3

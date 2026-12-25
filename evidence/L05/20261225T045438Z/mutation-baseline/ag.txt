@@ -1,0 +1,11 @@
+.................................................................        [100%]
+=============================== warnings summary ===============================
+../../proj/.venv/lib/python3.12/site-packages/mutmut/configuration.py:102
+  /home/hhoangdo/edai2-l05/proj/.venv/lib/python3.12/site-packages/mutmut/configuration.py:102: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+    warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+65 passed, 1 warning in 7.82s
+.................................................................        [100%]
+65 passed in 4.92s
+RUNS [0, 0]

@@ -1,0 +1,135 @@
+{
+  "artifact": "dp1_ingest.json",
+  "bronze_batch_objects": [
+    "bronze/batch/customers/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/sellers/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/products/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/product_category_map/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/inventory_snapshots/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/promotions/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/orders/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/order_items/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/payments/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/shipments/snapshot_date=2026-04-18/part-000.parquet",
+    "bronze/batch/bad_snapshots/snapshot_date=2026-04-18/bad_snapshots.jsonl"
+  ],
+  "bronze_event_objects": [
+    "bronze/events/commerce_events/ingest_date=2026-04-18/events.jsonl",
+    "bronze/events/catalog_events/ingest_date=2026-04-18/events.jsonl",
+    "bronze/events/fulfillment_events/ingest_date=2026-04-18/events.jsonl",
+    "bronze/events/ops_events/ingest_date=2026-04-18/events.jsonl",
+    "bronze/events/dead_letter_events/ingest_date=2026-04-18/events.jsonl"
+  ],
+  "dag_id": "mini_coursework_pipeline",
+  "missing_required_sources": [],
+  "raw_batch_file_count": 11,
+  "raw_event_file_count": 5,
+  "run_id": "l02-smoke-20261127T042828Z",
+  "schema_version": 1,
+  "source_inventory": [
+    {
+      "dataset": "customers",
+      "path": "bronze/batch/customers/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "customers/part-000.parquet",
+      "source_sha256": "0529c507e5ef0d03dc829f2487e19e40e14c3cceff4165c197078fcadbb92516"
+    },
+    {
+      "dataset": "sellers",
+      "path": "bronze/batch/sellers/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "sellers/part-000.parquet",
+      "source_sha256": "413e83ce4b410082676bb6b436c35b8762c0f3b8e00b6125e221e262e41a5d59"
+    },
+    {
+      "dataset": "products",
+      "path": "bronze/batch/products/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "products/part-000.parquet",
+      "source_sha256": "cd49218345d70d474c5a86abee189f2f561180ec33cb6c9e7d4762585425ec47"
+    },
+    {
+      "dataset": "product_category_map",
+      "path": "bronze/batch/product_category_map/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "product_category_map/part-000.parquet",
+      "source_sha256": "b3cf5690e26e849ce1b13f85df8f020625190cc24f868db272f2035b3958d92e"
+    },
+    {
+      "dataset": "inventory_snapshots",
+      "path": "bronze/batch/inventory_snapshots/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "inventory_snapshots/part-000.parquet",
+      "source_sha256": "182404984637a253a4f803d2c149d94fdc8af7c4acb0b89a8fb856330da9ba3a"
+    },
+    {
+      "dataset": "promotions",
+      "path": "bronze/batch/promotions/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "promotions/part-000.parquet",
+      "source_sha256": "b744ba258c0dfefc087d6cc74cd3b50ba9ec1acdfcc271e62a55eecc409d3e19"
+    },
+    {
+      "dataset": "orders",
+      "path": "bronze/batch/orders/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "orders/part-000.parquet",
+      "source_sha256": "ed7672731d0209fa04d61ba1853cfcae1e09ba7e133a4f4c34932864bab0de2d"
+    },
+    {
+      "dataset": "order_items",
+      "path": "bronze/batch/order_items/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "order_items/part-000.parquet",
+      "source_sha256": "6ae2f9303785cf952f934cbe505e842464adce7c6fbba352e033388c3195b500"
+    },
+    {
+      "dataset": "payments",
+      "path": "bronze/batch/payments/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "payments/part-000.parquet",
+      "source_sha256": "85d301ece3a51cbcd042907ffa2fe8e98e52cc49c413673dba5b30fdb8dfe065"
+    },
+    {
+      "dataset": "shipments",
+      "path": "bronze/batch/shipments/snapshot_date=2026-04-18/part-000.parquet",
+      "source": "shipments/part-000.parquet",
+      "source_sha256": "9fae78ae55a149cc496b0fceded946786c15165f6d18c0e6d3c2ed75d9697c55"
+    },
+    {
+      "dataset": "bad_snapshots",
+      "path": "bronze/batch/bad_snapshots/snapshot_date=2026-04-18/bad_snapshots.jsonl",
+      "source": "bad_snapshots/bad_snapshots.jsonl",
+      "source_sha256": "84a90fa1df303ed0174c207ed209e5185574bcf30136231ce6b1a134e1a357ec"
+    },
+    {
+      "dataset": "commerce_events",
+      "path": "bronze/events/commerce_events/ingest_date=2026-04-18/events.jsonl",
+      "source": "kafka_topics/commerce_events/events.jsonl",
+      "source_sha256": "f04af51c88e2bbadf80d914cf74c03476308d4d9e6873df623812b62c849c361"
+    },
+    {
+      "dataset": "catalog_events",
+      "path": "bronze/events/catalog_events/ingest_date=2026-04-18/events.jsonl",
+      "source": "kafka_topics/catalog_events/events.jsonl",
+      "source_sha256": "85b29471269243e3ab35ad0eee4d39aa67a3a958f7c7bc5759968a69b4ff3aee"
+    },
+    {
+      "dataset": "fulfillment_events",
+      "path": "bronze/events/fulfillment_events/ingest_date=2026-04-18/events.jsonl",
+      "source": "kafka_topics/fulfillment_events/events.jsonl",
+      "source_sha256": "b4cd0c7257787204b53e5f6cf017e291bd8e58f7ada092ad84e2c63fa202cf12"
+    },
+    {
+      "dataset": "ops_events",
+      "path": "bronze/events/ops_events/ingest_date=2026-04-18/events.jsonl",
+      "source": "kafka_topics/ops_events/events.jsonl",
+      "source_sha256": "5b90fb1ee21146c345166a98d3378b140f5140fcdaf3c966391e0bfa6ab479a7"
+    },
+    {
+      "dataset": "dead_letter_events",
+      "path": "bronze/events/dead_letter_events/ingest_date=2026-04-18/events.jsonl",
+      "source": "kafka_topics/dead_letter_events/events.jsonl",
+      "source_sha256": "b378a4fb808c28d35c97eccf14457287bda427d348b541d51ae8617c3abe0c25"
+    }
+  ],
+  "stage": "dp1_ingest",
+  "state": "success",
+  "task_id": "dp1_raw_to_bronze.ingest_raw_to_bronze",
+  "window": {
+    "end_ts": "2026-05-01T23:59:00Z",
+    "mode": "backfill",
+    "start_ts": "2026-04-18T23:59:00Z"
+  }
+}

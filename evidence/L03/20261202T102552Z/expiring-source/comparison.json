@@ -1,0 +1,12 @@
+{
+  "original": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "revised": "rag-42563a041abe1556534e5916dbe72867172524377b02854768156106e4ff6d65",
+  "retained_chunk_ids": [
+    "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+    "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+    "93937feb17bd1269178f1fa12de9bdceb3fcf9e919fd57648b99b8decdb1b430"
+  ],
+  "runbook_expiry": "2026-12-31T00:00:00Z",
+  "runbook_outcome": "no_matching_knowledge",
+  "definition_passed": true
+}

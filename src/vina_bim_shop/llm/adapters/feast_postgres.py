@@ -9,7 +9,7 @@ import math
 import csv
 from collections.abc import AsyncIterator, Callable, Sequence
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from opentelemetry import trace
@@ -25,6 +25,8 @@ from ..contracts import (
     TimeWindow,
     UtcDateTime,
 )
+
+from ..indexing import vector_sha256
 
 
 _TRACER = trace.get_tracer(__name__)
@@ -118,9 +120,12 @@ class FeastPostgresAdapter:
             raise CandidateIndexError("embedding count does not match candidate chunks")
         normalized_vectors = [_validated_vector(vector) for vector in vectors]
         candidate_sha256 = _candidate_digest(report)
+        embedding_config = report.embedding_config_sha256 or "legacy"
 
         async with self._connection() as connection:
             async with connection.transaction():
+                if report.candidate_label == "operations":
+                    await connection.execute("SELECT pg_advisory_xact_lock(hashtextextended('edai2-rag-build', 0))")
                 existing = await _fetch_all(
                     connection,
                     """
@@ -141,8 +146,8 @@ class FeastPostgresAdapter:
                     """
                     INSERT INTO edai2_rag_candidate_version
                         (index_version, candidate_sha256, document_count,
-                         document_version_count, chunk_count, embedding_dimension)
-                    VALUES (%s, %s, %s, %s, %s, %s)
+                         document_version_count, chunk_count, embedding_dimension, embedding_config)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT (index_version) DO NOTHING
                     """,
                     (
@@ -152,6 +157,7 @@ class FeastPostgresAdapter:
                         report.document_version_count,
                         report.chunk_count,
                         report.embedding_dimension,
+                        embedding_config,
                     ),
                 )
                 for version in versions:
@@ -231,9 +237,9 @@ class FeastPostgresAdapter:
                         """
                         INSERT INTO edai2_rag_embedding
                             (chunk_id, embedding, embedding_sha256, embedding_model,
-                             embedding_revision)
-                        VALUES (%s, %s::vector, %s, %s, %s)
-                        ON CONFLICT (chunk_id) DO NOTHING
+                             embedding_revision, embedding_config)
+                        VALUES (%s, %s::vector, %s, %s, %s, %s)
+                        ON CONFLICT (chunk_id, embedding_config) DO NOTHING
                         """,
                         (
                             chunk.chunk_id,
@@ -241,6 +247,7 @@ class FeastPostgresAdapter:
                             report.embedding_sha256[chunk.chunk_id],
                             report.embedding_model,
                             report.embedding_revision,
+                            embedding_config,
                         ),
                     )
                     await connection.execute(
@@ -251,6 +258,8 @@ class FeastPostgresAdapter:
                         """,
                         (index_version, chunk.chunk_id),
                     )
+                if report.candidate_label == "operations":
+                    await _verify_persisted_candidate(connection, report)
 
     async def register_feast_feature_view(self, index_version: str) -> str:
         """Return the declared Feast service identity without constructing an index."""
@@ -278,6 +287,7 @@ class FeastPostgresAdapter:
                   ON member.index_version = candidate.index_version
                 LEFT JOIN edai2_rag_embedding embedding
                   ON embedding.chunk_id = member.chunk_id
+                 AND embedding.embedding_config = candidate.embedding_config
                 WHERE candidate.index_version = %s
                 GROUP BY candidate.index_version, candidate.chunk_count
                 """,
@@ -344,7 +354,7 @@ class FeastPostgresAdapter:
                     connection,
                     """
                     UPDATE edai2_rag_active_alias
-                    SET index_version = %s, updated_at = CURRENT_TIMESTAMP
+                    SET index_version = %s, activation_run_id = NULL, updated_at = CURRENT_TIMESTAMP
                     WHERE alias_name = 'active'
                       AND index_version IS NOT DISTINCT FROM %s
                     RETURNING index_version
@@ -495,7 +505,9 @@ class FeastPostgresAdapter:
                     JOIN edai2_rag_candidate_chunk candidate
                       ON candidate.index_version = alias.index_version
                     JOIN edai2_rag_chunk chunk ON chunk.chunk_id = candidate.chunk_id
+                    JOIN edai2_rag_candidate_version release ON release.index_version = candidate.index_version
                     JOIN edai2_rag_embedding embedding ON embedding.chunk_id = chunk.chunk_id
+                       AND embedding.embedding_config = release.embedding_config
                     WHERE alias.alias_name = 'active'
                       AND (%s::text IS NULL OR chunk.category = %s)
                       AND chunk.effective_from <= %s
@@ -552,6 +564,22 @@ class FeastPostgresAdapter:
                   AND monitoring_date >= %s AND monitoring_date < %s
                 ORDER BY monitoring_date
                 """, (feature_name, window.start.date(), window.end.date()))
+        return [FeatureHealthPoint.model_validate(row) for row in rows]
+
+    async def read_published_feature_health(
+        self, *, feature_name: str, manifest_sha256: str, baseline_date: date, comparison: TimeWindow,
+    ) -> list[FeatureHealthPoint]:
+        """Bind the baseline and requested dates to the selected active manifest in one query."""
+
+        async with self._connection() as connection:
+            rows = await _fetch_all(connection, """
+                SELECT monitoring_date, feature_name, window_days, baseline_date,
+                       customer_count, mean_value, psi_vs_baseline, drift_status
+                FROM edai2_section03_health_active
+                WHERE manifest_sha256 = %s AND feature_name = %s
+                  AND (monitoring_date = %s OR (monitoring_date >= %s AND monitoring_date < %s))
+                ORDER BY monitoring_date
+                """, (manifest_sha256, feature_name, baseline_date, comparison.start.date(), comparison.end.date()))
         return [FeatureHealthPoint.model_validate(row) for row in rows]
 
     async def read_customer_snapshot(
@@ -740,6 +768,22 @@ async def _call_hook(hook: Callable[[], Any], dependency: str) -> str:
     return result
 
 
+async def _verify_persisted_candidate(connection: Any, report: IndexBuildReport) -> None:
+    rows = await _fetch_all(connection, """
+        SELECT chunk_id, content, content_sha256, embedding
+        FROM edai2_rag_candidate_feature WHERE index_version = %s
+    """, (report.index_version,))
+    content_hashes = {row["chunk_id"]: hashlib.sha256(row["content"].encode("utf-8")).hexdigest() for row in rows}
+    vector_hashes = {row["chunk_id"]: vector_sha256(row["embedding"]) for row in rows}
+    if (
+        len(rows) != report.chunk_count
+        or content_hashes != report.chunk_content_sha256
+        or any(content_hashes[row["chunk_id"]] != row["content_sha256"] for row in rows)
+        or vector_hashes != report.embedding_sha256
+    ):
+        raise CandidateIndexError("The persisted operations candidate differs from the build report")
+
+
 def _stored_value(value: Any) -> str:
     if isinstance(value, datetime):
         return value.isoformat().replace("+00:00", "Z")
@@ -764,7 +808,7 @@ def _vector_literal(vector: Sequence[float]) -> str:
 def _candidate_digest(report: IndexBuildReport) -> str:
     return hashlib.sha256(
         json.dumps(
-            report.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
+            report.model_dump(mode="json", exclude_none=True), sort_keys=True, separators=(",", ":")
         ).encode("utf-8")
     ).hexdigest()
 

@@ -1,0 +1,34 @@
+[
+  {
+    "source": "build-report.json",
+    "sha256": "67f29f698ea9a6c6f5d1fd9bd4b3b28b3c929c5c9d9b1327f05ab3cf34d304ef"
+  },
+  {
+    "source": "validation.json",
+    "sha256": "1068ffba3f975689d58088137cc4513cdb306c2bd8ac8eaab5b65a4edf23675e"
+  },
+  {
+    "source": "airflow/parse_sources.json",
+    "sha256": "0a7bf26f0deb77a5fb9c6f128d439d227ef7a09f136c7e16109b5f92bfe25b07"
+  },
+  {
+    "source": "airflow/chunk.json",
+    "sha256": "051d47f740317f97955f2a63f449e43ff134ca536e941fdce90072f7f145b2d3"
+  },
+  {
+    "source": "airflow/embed.json",
+    "sha256": "231110f2ce3dc796ef1eaa064cadfe7da65d36866225abcd0f0003d5c6fce4b9"
+  },
+  {
+    "source": "airflow/postgres_upsert_candidate_and_pgvector_index.json",
+    "sha256": "051d47f740317f97955f2a63f449e43ff134ca536e941fdce90072f7f145b2d3"
+  },
+  {
+    "source": "airflow/publish_feast.json",
+    "sha256": "3bc8182c687ed55057770b5a344cfc4b91a14fcd03596d57e3a743605b077458"
+  },
+  {
+    "source": "airflow/validate.json",
+    "sha256": "2f2944577cc42856d258679f0785e6a7532a42d3eeebcf2925d54a12ebd9ceff"
+  }
+]

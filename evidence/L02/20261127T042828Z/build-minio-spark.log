@@ -1,0 +1,523 @@
+ Image vina-bim-shop/minio:RELEASE.2025-04-22T22-12-26Z Building 
+ Image vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z Building 
+ Image vina-bim-shop/spark:4.0.0-iceberg-1.10.1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.79kB done
+#1 DONE 0.0s
+
+#2 [spark-master internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.76kB 0.0s done
+#2 DONE 0.1s
+
+#3 [minio-init internal] load build definition from Dockerfile
+#3 transferring dockerfile: 769B 0.0s done
+#3 DONE 0.1s
+
+#4 [minio] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 ...
+
+#5 [auth] apache/spark:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [spark-master internal] load metadata for docker.io/apache/spark:4.0.0
+#7 DONE 3.0s
+
+#4 [minio] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 3.0s
+
+#8 [spark-master internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [spark-master internal] load build context
+#9 DONE 0.0s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 resolve docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00 0.0s done
+#10 DONE 0.0s
+
+#11 [minio] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#11 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#11 ...
+
+#9 [spark-master internal] load build context
+#9 transferring context: 5.35kB 0.0s done
+#9 DONE 0.2s
+
+#11 [minio-init] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0B / 15.19MB 0.2s
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 2.10MB / 15.19MB 0.5s
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 6.29MB / 15.19MB 0.6s
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 9.44MB / 15.19MB 0.8s
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 11.53MB / 15.19MB 0.9s
+#11 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 1.1s done
+#11 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+#11 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.4s done
+#11 DONE 1.6s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 14.68MB / 113.75MB 1.2s
+#10 sha256:d4dd7f3bc8874673bb653b3261f3c321700111821799ea4a7dba83ed9e00a7ec 2.14kB / 2.14kB 0.6s done
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 3.15MB / 441.60MB 1.2s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 0B / 21.97MB 0.5s
+#10 sha256:70d1a424f4e1e06bddbbffe020ae297a428261af3288e461429320965085fa0f 0B / 1.42kB 0.3s
+#10 ...
+
+#11 [minio-init] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#11 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.4s done
+#11 DONE 1.6s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 2.56MB / 21.97MB 0.8s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 4.19MB / 21.97MB 0.9s
+#10 sha256:70d1a424f4e1e06bddbbffe020ae297a428261af3288e461429320965085fa0f 1.42kB / 1.42kB 0.6s done
+#10 sha256:62937f7c5c08ea52a3a6925c5396dcc6d50f93096e25db31930654a48ba3de36 0B / 2.28kB 0.2s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 22.02MB / 113.75MB 1.8s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 6.29MB / 21.97MB 1.1s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 8.39MB / 21.97MB 1.2s
+#10 sha256:62937f7c5c08ea52a3a6925c5396dcc6d50f93096e25db31930654a48ba3de36 2.28kB / 2.28kB 0.4s done
+#10 sha256:a4749f9bc6d7a96c663cac97551da8e1fe1cd9eec208f1ae28c9b3f2d79e6e51 0B / 158B 0.2s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 11.53MB / 21.97MB 1.5s
+#10 sha256:a4749f9bc6d7a96c663cac97551da8e1fe1cd9eec208f1ae28c9b3f2d79e6e51 158B / 158B 0.3s done
+#10 ...
+
+#12 [auth] library/alpine:pull token for registry-1.docker.io
+#12 DONE 0.0s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 28.31MB / 113.75MB 2.4s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 0B / 144.65MB 0.2s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 14.68MB / 21.97MB 1.8s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 16.78MB / 21.97MB 2.0s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 35.65MB / 113.75MB 3.0s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 19.92MB / 21.97MB 2.3s
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 21.97MB / 21.97MB 2.4s
+#10 ...
+
+#13 [minio internal] load metadata for docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#13 DONE 1.6s
+
+#14 [minio-init internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.1s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 21.97MB / 21.97MB 2.5s done
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 41.94MB / 113.75MB 3.5s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 0B / 29.53MB 0.2s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 26.21MB / 441.60MB 3.5s
+#10 ...
+
+#15 [minio base 1/1] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#15 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 0.0s done
+#15 CACHED
+
+#16 [minio server 1/2] RUN apk add --no-cache curl
+#16 CACHED
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 7.34MB / 144.65MB 1.4s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 2.10MB / 29.53MB 0.6s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 49.28MB / 113.75MB 4.1s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 4.19MB / 29.53MB 0.8s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 6.29MB / 29.53MB 0.9s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 8.39MB / 29.53MB 1.1s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 56.62MB / 113.75MB 4.7s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 11.53MB / 29.53MB 1.4s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 13.63MB / 29.53MB 1.5s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 14.68MB / 144.65MB 2.7s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 16.78MB / 29.53MB 1.8s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 62.91MB / 113.75MB 5.3s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 18.87MB / 29.53MB 2.0s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 20.97MB / 29.53MB 2.1s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 24.12MB / 29.53MB 2.4s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 70.25MB / 113.75MB 5.9s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 26.21MB / 29.53MB 2.6s
+#10 sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 29.53MB / 29.53MB 2.9s done
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 76.55MB / 113.75MB 6.3s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 23.07MB / 144.65MB 3.9s
+#10 extracting sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 0B / 20.70MB 0.2s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 1.05MB / 20.70MB 0.5s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 82.84MB / 113.75MB 6.9s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 2.10MB / 20.70MB 0.6s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 4.19MB / 20.70MB 0.8s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 5.24MB / 20.70MB 0.9s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 6.29MB / 20.70MB 1.1s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 89.13MB / 113.75MB 7.5s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 49.28MB / 441.60MB 7.4s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 30.41MB / 144.65MB 5.1s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 8.39MB / 20.70MB 1.2s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 9.44MB / 20.70MB 1.4s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 11.53MB / 20.70MB 1.5s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 12.58MB / 20.70MB 1.7s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 95.42MB / 113.75MB 8.1s
+#10 extracting sha256:89dc6ea4eae2b38a3550534ece4983005a7d2e90e4fa503ed04dcfc58ee71159 1.8s done
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 14.68MB / 20.70MB 1.8s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 16.16MB / 20.70MB 2.0s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 17.83MB / 20.70MB 2.1s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 19.92MB / 20.70MB 2.3s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 102.76MB / 113.75MB 8.7s
+#10 sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 20.70MB / 20.70MB 2.4s done
+#10 extracting sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 37.75MB / 144.65MB 6.5s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 109.05MB / 113.75MB 9.2s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 45.09MB / 144.65MB 7.2s
+#10 sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 113.75MB / 113.75MB 9.7s done
+#10 extracting sha256:d9b0fe557244d0ccdf12070ab3445dea5551cfccd224b57677d31bdc3f4b6f23 1.4s done
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 74.45MB / 441.60MB 10.2s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 53.48MB / 144.65MB 7.8s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 61.87MB / 144.65MB 8.4s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 69.21MB / 144.65MB 8.9s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 78.64MB / 144.65MB 9.5s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 98.57MB / 441.60MB 12.2s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 85.98MB / 144.65MB 10.1s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 93.32MB / 144.65MB 10.5s
+#10 ...
+
+#17 [minio-init client 1/1] ADD --checksum=sha256:ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f --chmod=0755     https://github.com/minio/mc/releases/download/RELEASE.2025-04-16T18-13-26Z/mc.linux-amd64.RELEASE.2025-04-16T18-13-26Z /usr/local/bin/mc
+#17 ...
+
+#18 [minio server 2/2] ADD --checksum=sha256:53e2a2cb16c5366ea6fbbc479c19ddb4c6a0948273e752f740fb1fbf27bb817c --chmod=0755     https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-amd64.RELEASE.2025-04-22T22-12-26Z /usr/local/bin/minio
+#18 ...
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 101.71MB / 144.65MB 11.6s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 121.63MB / 441.60MB 14.1s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 109.05MB / 144.65MB 12.3s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 116.39MB / 144.65MB 12.9s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 124.78MB / 144.65MB 13.7s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 146.80MB / 441.60MB 16.2s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 132.12MB / 144.65MB 14.1s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 140.51MB / 144.65MB 14.9s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 170.92MB / 441.60MB 17.6s
+#10 sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 144.65MB / 144.65MB 15.5s done
+#10 extracting sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 193.99MB / 441.60MB 18.6s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 218.10MB / 441.60MB 19.7s
+#10 extracting sha256:2d1a2fd77bc51863277a75436242197b369979cb36a4451f5b5b0986c1dff0d4 2.9s done
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 240.44MB / 441.60MB 20.7s
+#10 extracting sha256:a4749f9bc6d7a96c663cac97551da8e1fe1cd9eec208f1ae28c9b3f2d79e6e51 0.1s done
+#10 extracting sha256:62937f7c5c08ea52a3a6925c5396dcc6d50f93096e25db31930654a48ba3de36 0.1s done
+#10 extracting sha256:70d1a424f4e1e06bddbbffe020ae297a428261af3288e461429320965085fa0f 0.1s done
+#10 extracting sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 263.19MB / 441.60MB 21.6s
+#10 extracting sha256:69881371ec823dda384e18c0d7882d2de59df6407d353f273f1ae97df67bc176 0.7s done
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 289.41MB / 441.60MB 22.7s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 314.57MB / 441.60MB 23.7s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 337.64MB / 441.60MB 24.6s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 360.77MB / 441.60MB 25.5s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 386.92MB / 441.60MB 26.6s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 411.04MB / 441.60MB 27.5s
+#10 ...
+
+#17 [minio-init client 1/1] ADD --checksum=sha256:ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f --chmod=0755     https://github.com/minio/mc/releases/download/RELEASE.2025-04-16T18-13-26Z/mc.linux-amd64.RELEASE.2025-04-16T18-13-26Z /usr/local/bin/mc
+#17 DONE 24.3s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 435.16MB / 441.60MB 28.5s
+#10 sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 441.60MB / 441.60MB 30.1s done
+#10 DONE 30.5s
+
+#19 [minio-init client 1/1] ADD --checksum=sha256:ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f --chmod=0755     https://github.com/minio/mc/releases/download/RELEASE.2025-04-16T18-13-26Z/mc.linux-amd64.RELEASE.2025-04-16T18-13-26Z /usr/local/bin/mc
+#19 DONE 2.6s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 extracting sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e
+#10 ...
+
+#20 [minio-init] exporting to image
+#20 exporting layers 2.9s done
+#20 exporting manifest sha256:fc19a8c19ec1f91707ea4e503471edee12a388268c73ae3611557dace837fb9e 0.1s done
+#20 exporting config sha256:7ccf8f8a70215b0295f1b268a1eae983948601c6d4a475865f3f6d51cf7669cc 0.1s done
+#20 exporting attestation manifest sha256:1876918ee5d7b03548ba978f53cd01ee6e12b6ff7db1945a3f6419d90bc3111e 0.1s done
+#20 exporting manifest list sha256:b76c81541ff38f281d6e173ad3ab6f8493c0219a08155d316368a1fbc9bacd29 0.1s done
+#20 naming to docker.io/vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z 0.0s done
+#20 unpacking to docker.io/vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z 0.4s done
+#20 DONE 3.9s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 extracting sha256:274688969ae068d4bab3cbc014e60d33fbbbb5be6230c78f9f1e8174ce59892e 4.9s done
+#10 DONE 35.4s
+
+#18 [minio server 2/2] ADD --checksum=sha256:53e2a2cb16c5366ea6fbbc479c19ddb4c6a0948273e752f740fb1fbf27bb817c --chmod=0755     https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-amd64.RELEASE.2025-04-22T22-12-26Z /usr/local/bin/minio
+#18 ...
+
+#21 [minio-init] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 extracting sha256:d4dd7f3bc8874673bb653b3261f3c321700111821799ea4a7dba83ed9e00a7ec 0.1s done
+#10 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.1s done
+#10 DONE 35.6s
+
+#10 [spark-master  1/10] FROM docker.io/apache/spark:4.0.0@sha256:a89782d90529a623fc4471cdddb0f9c32d6eed10a81b256a80207b23c3b1df00
+#10 extracting sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6
+#10 extracting sha256:4e5e631955b3e0415424adcd0f1300b3e308821a9eb20494c678e5db4319eaa6 4.1s done
+#10 DONE 39.7s
+
+#18 [minio server 2/2] ADD --checksum=sha256:53e2a2cb16c5366ea6fbbc479c19ddb4c6a0948273e752f740fb1fbf27bb817c --chmod=0755     https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-amd64.RELEASE.2025-04-22T22-12-26Z /usr/local/bin/minio
+#18 ...
+
+#22 [spark-master  2/10] RUN apt-get update   && apt-get install -y --no-install-recommends ca-certificates   && rm -rf /var/lib/apt/lists/*
+#22 ...
+
+#18 [minio server 2/2] ADD --checksum=sha256:53e2a2cb16c5366ea6fbbc479c19ddb4c6a0948273e752f740fb1fbf27bb817c --chmod=0755     https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-amd64.RELEASE.2025-04-22T22-12-26Z /usr/local/bin/minio
+#18 DONE 36.6s
+
+#23 [minio server 2/2] ADD --checksum=sha256:53e2a2cb16c5366ea6fbbc479c19ddb4c6a0948273e752f740fb1fbf27bb817c --chmod=0755     https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-amd64.RELEASE.2025-04-22T22-12-26Z /usr/local/bin/minio
+#23 DONE 1.3s
+
+#22 [spark-master  2/10] RUN apt-get update   && apt-get install -y --no-install-recommends ca-certificates   && rm -rf /var/lib/apt/lists/*
+#22 1.118 Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#22 1.280 Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#22 2.372 Get:3 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,564 kB]
+#22 2.375 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#22 2.670 Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#22 2.970 Get:6 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#22 3.208 Get:7 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#22 3.306 Get:8 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#22 3.949 Get:9 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [96.7 kB]
+#22 3.958 Get:10 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,331 kB]
+#22 4.021 Get:11 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,139 kB]
+#22 4.769 Get:12 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+#22 4.845 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,632 kB]
+#22 4.901 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,900 kB]
+#22 5.081 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+#22 5.084 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,446 kB]
+#22 5.461 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#22 5.464 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#22 6.964 Fetched 49.7 MB in 6s (7,875 kB/s)
+#22 6.964 Reading package lists...
+#22 8.692 Reading package lists...
+#22 10.45 Building dependency tree...
+#22 ...
+
+#24 [minio] exporting to image
+#24 exporting layers 6.8s done
+#24 exporting manifest sha256:2fd147562d29c66969d9b17113fb7e37f7288de7ee2eab5726539ac6c24f6cba 0.1s done
+#24 exporting config sha256:46b715c0f26677e8de1be2bc42e1d193138ced943b4da083b87ac6f7078b9778 0.1s done
+#24 exporting attestation manifest sha256:348672fa19eca707a94d54ba25379be72bf20166b84ce8091a8d3572c7385f31 0.1s done
+#24 exporting manifest list sha256:58deef239891f2adccbbfba2f00066cab5e9544818e51add4d5e17d312503a28 0.1s done
+#24 naming to docker.io/vina-bim-shop/minio:RELEASE.2025-04-22T22-12-26Z 0.0s done
+#24 unpacking to docker.io/vina-bim-shop/minio:RELEASE.2025-04-22T22-12-26Z 0.9s done
+#24 DONE 8.4s
+
+#22 [spark-master  2/10] RUN apt-get update   && apt-get install -y --no-install-recommends ca-certificates   && rm -rf /var/lib/apt/lists/*
+#22 10.45 Building dependency tree...
+#22 10.80 Reading state information...
+#22 11.22 The following packages will be upgraded:
+#22 ...
+
+#25 [minio] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#22 [spark-master  2/10] RUN apt-get update   && apt-get install -y --no-install-recommends ca-certificates   && rm -rf /var/lib/apt/lists/*
+#22 11.23   ca-certificates
+#22 11.70 1 upgraded, 0 newly installed, 0 to remove and 130 not upgraded.
+#22 11.70 Need to get 140 kB of archives.
+#22 11.70 After this operation, 56.3 kB disk space will be freed.
+#22 11.70 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates all 20260816ubuntu0.22.04.2 [140 kB]
+#22 12.72 debconf: delaying package configuration, since apt-utils is not installed
+#22 12.79 Fetched 140 kB in 1s (113 kB/s)
+#22 12.92 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 18962 files and directories currently installed.)
+#22 12.94 Preparing to unpack .../ca-certificates_20260816ubuntu0.22.04.2_all.deb ...
+#22 13.03 Unpacking ca-certificates (20260816ubuntu0.22.04.2) over (20240203~22.04.1) ...
+#22 14.84 Setting up ca-certificates (20260816ubuntu0.22.04.2) ...
+#22 15.05 debconf: unable to initialize frontend: Dialog
+#22 15.05 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#22 15.05 debconf: falling back to frontend: Readline
+#22 17.21 Processing triggers for ca-certificates (20260816ubuntu0.22.04.2) ...
+#22 17.23 Updating certificates in /etc/ssl/certs...
+#22 18.30 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#22 18.33 17 added, 43 removed; done.
+#22 18.33 Running hooks in /etc/ca-certificates/update.d...
+#22 18.33 done.
+#22 DONE 18.6s
+
+#26 [spark-master  3/10] COPY infra/spark/certs/RB_RootCA_RSA_G01-pem.cer /usr/local/share/ca-certificates/rb-rootca-rsa-g01.crt
+#26 DONE 0.3s
+
+#27 [spark-master  4/10] RUN update-ca-certificates
+#27 0.575 Updating certificates in /etc/ssl/certs...
+#27 1.600 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#27 1.625 1 added, 0 removed; done.
+#27 1.625 Running hooks in /etc/ca-certificates/update.d...
+#27 1.627 done.
+#27 DONE 1.7s
+
+#28 [spark-master  5/10] RUN curl -fsSL     "https://repo.maven.apache.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.10.1/iceberg-spark-runtime-4.0_2.13-1.10.1.jar"     -o "/opt/spark/jars/iceberg-spark-runtime-4.0_2.13-1.10.1.jar"   && curl -fsSL     "https://repo.maven.apache.org/maven2/org/apache/hadoop/hadoop-aws/3.4.1/hadoop-aws-3.4.1.jar"     -o "/opt/spark/jars/hadoop-aws-3.4.1.jar"   && curl -fsSL     "https://repo.maven.apache.org/maven2/software/amazon/awssdk/bundle/2.24.6/bundle-2.24.6.jar"     -o "/opt/spark/jars/bundle-2.24.6.jar"
+#28 DONE 25.2s
+
+#29 [spark-master  6/10] RUN python3 -m pip install --no-cache-dir   "great-expectations==1.17.2"   "pandas==2.2.3"   "pyarrow==19.0.1"   "PyYAML==6.0.2"
+#29 1.518 Collecting great-expectations==1.17.2
+#29 1.702   Downloading great_expectations-1.17.2-py3-none-any.whl (5.0 MB)
+#29 1.994      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 17.2 MB/s eta 0:00:00
+#29 2.465 Collecting pandas==2.2.3
+#29 2.524   Downloading pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+#29 2.989      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 27.8 MB/s eta 0:00:00
+#29 3.328 Collecting pyarrow==19.0.1
+#29 3.368   Downloading pyarrow-19.0.1-cp310-cp310-manylinux_2_28_x86_64.whl (42.1 MB)
+#29 4.863      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.1/42.1 MB 30.1 MB/s eta 0:00:00
+#29 5.060 Collecting PyYAML==6.0.2
+#29 5.100   Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (751 kB)
+#29 5.132      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 751.2/751.2 KB 25.6 MB/s eta 0:00:00
+#29 5.385 Collecting requests>=2.20
+#29 5.422   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#29 5.426      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 KB 39.5 MB/s eta 0:00:00
+#29 5.482 Collecting jinja2>=3
+#29 5.521   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#29 5.531      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 KB 20.2 MB/s eta 0:00:00
+#29 5.598 Collecting typing-extensions>=4.1.0
+#29 5.637   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#29 5.641      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 KB 152.9 MB/s eta 0:00:00
+#29 6.365 Collecting numpy>=1.22.4
+#29 6.407   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#29 7.006      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 29.7 MB/s eta 0:00:00
+#29 7.120 Collecting jsonschema>=2.5.1
+#29 7.160   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#29 7.165      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 KB 28.4 MB/s eta 0:00:00
+#29 7.232 Collecting packaging
+#29 7.271   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#29 7.278      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 KB 38.5 MB/s eta 0:00:00
+#29 7.366 Collecting pyparsing!=3.2.4,>=2.4
+#29 7.409   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#29 7.415      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 KB 35.8 MB/s eta 0:00:00
+#29 7.473 Collecting tzlocal>=1.2
+#29 7.525   Downloading tzlocal-5.4.5-py3-none-any.whl (18 kB)
+#29 7.597 Collecting altair<7.0.0,>=5.0.0
+#29 7.635   Downloading altair-6.2.2-py3-none-any.whl (797 kB)
+#29 7.663      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 KB 30.8 MB/s eta 0:00:00
+#29 8.087 Collecting ruamel.yaml>=0.16
+#29 8.129   Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+#29 8.139      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 KB 16.6 MB/s eta 0:00:00
+#29 8.577 Collecting scipy>=1.6.0
+#29 8.622   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+#29 10.00      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 30.9 MB/s eta 0:00:00
+#29 10.13 Collecting mistune>=0.8.4
+#29 10.17   Downloading mistune-3.4.0-py3-none-any.whl (70 kB)
+#29 10.18      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.4/70.4 KB 42.2 MB/s eta 0:00:00
+#29 10.83 Collecting pydantic>=1.10.7
+#29 10.88   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#29 10.90      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 KB 30.3 MB/s eta 0:00:00
+#29 11.61 Collecting cryptography>=3.2
+#29 11.65   Downloading cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#29 11.84      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 25.6 MB/s eta 0:00:00
+#29 11.91 Collecting python-dateutil>=2.8.1
+#29 11.95   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#29 11.95      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 KB 28.9 MB/s eta 0:00:00
+#29 12.07 Collecting tqdm>=4.59.0
+#29 12.11   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#29 12.11      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 KB 39.4 MB/s eta 0:00:00
+#29 12.26 Collecting marshmallow<4.0.0,>=3.7.1
+#29 12.30   Downloading marshmallow-3.26.2-py3-none-any.whl (50 kB)
+#29 12.30      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.0/51.0 KB 53.4 MB/s eta 0:00:00
+#29 12.45 Collecting tzdata>=2022.7
+#29 12.49   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#29 12.50      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 KB 29.4 MB/s eta 0:00:00
+#29 12.62 Collecting pytz>=2020.1
+#29 12.66   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#29 12.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 KB 23.1 MB/s eta 0:00:00
+#29 12.89 Collecting narwhals>=2.4.0
+#29 12.94   Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+#29 12.96      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 KB 28.1 MB/s eta 0:00:00
+#29 13.40 Collecting cffi>=2.0.0
+#29 13.45   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+#29 13.46      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 KB 34.4 MB/s eta 0:00:00
+#29 13.71 Collecting MarkupSafe>=2.0
+#29 13.75   Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#29 13.83 Collecting jsonschema-specifications>=2023.03.6
+#29 13.87   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#29 13.96 Collecting referencing>=0.28.4
+#29 14.01   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#29 15.19 Collecting rpds-py>=0.25.0
+#29 15.23   Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+#29 15.25      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 390.5/390.5 KB 24.8 MB/s eta 0:00:00
+#29 15.32 Collecting attrs>=22.2.0
+#29 15.35   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#29 15.36      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 KB 26.3 MB/s eta 0:00:00
+#29 15.46 Collecting typing-inspection>=0.4.4
+#29 15.50   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#29 18.21 Collecting pydantic-core==2.50.5
+#29 18.25   Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#29 18.35      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 25.1 MB/s eta 0:00:00
+#29 18.40 Collecting annotated-types>=0.6.0
+#29 18.43   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#29 18.50 Collecting six>=1.6
+#29 18.54   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#29 18.62 Collecting certifi>=2023.5.7
+#29 18.66   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#29 18.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 KB 36.6 MB/s eta 0:00:00
+#29 18.72 Collecting idna<4,>=2.5
+#29 18.76   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#29 18.76      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 KB 42.0 MB/s eta 0:00:00
+#29 18.89 Collecting urllib3<3,>=1.26
+#29 18.95   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#29 18.97      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 KB 8.4 MB/s eta 0:00:00
+#29 19.53 Collecting charset_normalizer<4,>=2
+#29 19.58   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#29 19.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 KB 25.1 MB/s eta 0:00:00
+#29 19.77 Collecting pycparser
+#29 19.81   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+#29 19.81      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 KB 37.1 MB/s eta 0:00:00
+#29 20.47 Installing collected packages: pytz, urllib3, tzlocal, tzdata, typing-extensions, tqdm, six, ruamel.yaml, rpds-py, PyYAML, pyparsing, pycparser, pyarrow, packaging, numpy, narwhals, MarkupSafe, idna, charset_normalizer, certifi, attrs, annotated-types, typing-inspection, scipy, requests, referencing, python-dateutil, pydantic-core, mistune, marshmallow, jinja2, cffi, pydantic, pandas, jsonschema-specifications, cryptography, jsonschema, altair, great-expectations
+#29 38.53 Successfully installed MarkupSafe-3.0.4 PyYAML-6.0.2 altair-6.2.2 annotated-types-0.8.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-50.0.2 great-expectations-1.17.2 idna-3.20 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 marshmallow-3.26.2 mistune-3.4.0 narwhals-2.29.0 numpy-2.2.6 packaging-26.4 pandas-2.2.3 pyarrow-19.0.1 pycparser-3.11 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 referencing-0.37.0 requests-2.34.2 rpds-py-0.30.0 ruamel.yaml-0.19.1 scipy-1.15.3 six-1.17.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 tzlocal-5.4.5 urllib3-2.8.0
+#29 38.53 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#29 DONE 39.6s
+
+#30 [spark-master  7/10] RUN mkdir -p /opt/vina /workspace   && ln -sf /usr/bin/python3 /usr/local/bin/python   && chown -R spark:spark /opt/vina /workspace
+#30 DONE 0.6s
+
+#31 [spark-master  8/10] COPY infra/spark/bin/entrypoint.sh /opt/vina/entrypoint.sh
+#31 DONE 0.1s
+
+#32 [spark-master  9/10] RUN chmod +x /opt/vina/entrypoint.sh
+#32 DONE 0.3s
+
+#33 [spark-master 10/10] WORKDIR /workspace
+#33 DONE 0.1s
+
+#34 [spark-master] exporting to image
+#34 exporting layers
+#34 exporting layers 24.3s done
+#34 exporting manifest sha256:5207fce8b83e6a3e1cdb697341a8bcaa9e926c961639d80b5ce2fe94a632262e 0.1s done
+#34 exporting config sha256:0837c0c7909cc421e629d7d71ac92a6b31cb505eeb67cc7494f3e7db4f4c4c42
+#34 exporting config sha256:0837c0c7909cc421e629d7d71ac92a6b31cb505eeb67cc7494f3e7db4f4c4c42 0.1s done
+#34 exporting attestation manifest sha256:21ad1b7718afbd26f9b4ca71a664bb22a92f6e6fa71c118f362f1724e2dac5ad 0.1s done
+#34 exporting manifest list sha256:d605e5ffad865759e37f03cfc6b28f6789c93124b24d6740f67fbd0cc1a6179b
+#34 exporting manifest list sha256:d605e5ffad865759e37f03cfc6b28f6789c93124b24d6740f67fbd0cc1a6179b 0.1s done
+#34 naming to docker.io/vina-bim-shop/spark:4.0.0-iceberg-1.10.1
+#34 naming to docker.io/vina-bim-shop/spark:4.0.0-iceberg-1.10.1 0.0s done
+#34 unpacking to docker.io/vina-bim-shop/spark:4.0.0-iceberg-1.10.1
+#34 unpacking to docker.io/vina-bim-shop/spark:4.0.0-iceberg-1.10.1 32.7s done
+#34 DONE 57.7s
+
+#35 [spark-master] resolving provenance for metadata file
+#35 DONE 0.0s
+ Image vina-bim-shop/spark:4.0.0-iceberg-1.10.1 Built 
+ Image vina-bim-shop/minio:RELEASE.2025-04-22T22-12-26Z Built 
+ Image vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z Built 

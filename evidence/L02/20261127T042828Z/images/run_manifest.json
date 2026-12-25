@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    "kafka_connect_image_baseline.json",
+    "kafka_connect_image_optimized.json",
+    "kafka_connect_image_history_baseline.txt",
+    "kafka_connect_image_history_optimized.txt",
+    "kafka_connect_image_comparison.json",
+    "kafka_connect_image_comparison.md"
+  ],
+  "captured_at": "2026-11-27T10:37:49.964571+00:00"
+}

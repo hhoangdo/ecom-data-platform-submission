@@ -1,0 +1,315 @@
+ Image pgvector/pgvector:0.8.1-pg16 Pulling 
+ Image valkey/valkey:8.1.10-alpine Pulling 
+ 43458ba277e4 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ e68015bfdd3a Pulling fs layer 0B
+ 9656719ba5a4 Pulling fs layer 0B
+ 88970b7696bc Pulling fs layer 0B
+ 1bfcb5354ef2 Pulling fs layer 0B
+ e2de96513ba9 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ fd25ab128841 Pulling fs layer 0B
+ 0c21a024160b Pulling fs layer 0B
+ 4831516dd0cb Pulling fs layer 0B
+ 0da5417b8be7 Pulling fs layer 0B
+ c8c10bd419c0 Pulling fs layer 0B
+ 96a641b21f3a Pulling fs layer 0B
+ 48f80ea6f7c7 Pulling fs layer 0B
+ a0a2f27bd80d Pulling fs layer 0B
+ 6be22009e15c Pulling fs layer 0B
+ 7d8312caab38 Pulling fs layer 0B
+ 1c2f5d743f59 Pulling fs layer 0B
+ b1e33c2b9c48 Pulling fs layer 0B
+ 8255f3feb63d Pulling fs layer 0B
+ 62f1484e5e97 Pulling fs layer 0B
+ b5e44d95e4f7 Pulling fs layer 0B
+ c9ca00cd7019 Pulling fs layer 0B
+ 88970b7696bc Downloading 666.5kB
+ 88970b7696bc Downloading 666.5kB
+ 88970b7696bc Downloading 666.5kB
+ e68015bfdd3a Downloading 140B
+ 88970b7696bc Downloading 666.5kB
+ e68015bfdd3a Downloading 140B
+ 88970b7696bc Downloading 666.5kB
+ e68015bfdd3a Downloading 140B
+ 88970b7696bc Downloading 666.5kB
+ 43458ba277e4 Downloading 952B
+ 9656719ba5a4 Downloading 664B
+ 43458ba277e4 Downloading 952B
+ e68015bfdd3a Downloading 140B
+ 88970b7696bc Downloading 666.5kB
+ e68015bfdd3a Downloading 140B
+ 88970b7696bc Downloading 666.5kB
+ 9656719ba5a4 Downloading 664B
+ 43458ba277e4 Downloading 952B
+ e2de96513ba9 Downloading 1.049MB
+ 9656719ba5a4 Downloading 664B
+ 43458ba277e4 Downloading 952B
+ 88970b7696bc Download complete 0B
+ 9656719ba5a4 Download complete 0B
+ 43458ba277e4 Download complete 0B
+ 1bfcb5354ef2 Downloading 1.049MB
+ e68015bfdd3a Download complete 0B
+ e2de96513ba9 Downloading 2.138MB
+ e2de96513ba9 Downloading 3.85MB
+ 1bfcb5354ef2 Downloading 3.146MB
+ e2de96513ba9 Download complete 0B
+ 1bfcb5354ef2 Downloading 5.243MB
+ e2de96513ba9 Extracting 1B
+ 1bfcb5354ef2 Downloading 7.528MB
+ e2de96513ba9 Extracting 1B
+ 1bfcb5354ef2 Downloading 9.437MB
+ e2de96513ba9 Extracting 1B
+ 4831516dd0cb Downloading 1.049MB
+ 1bfcb5354ef2 Downloading 10.49MB
+ 43458ba277e4 Pull complete 0B
+ e2de96513ba9 Pull complete 0B
+ fd25ab128841 Downloading 1.049MB
+ 4831516dd0cb Downloading 1.049MB
+ 1bfcb5354ef2 Downloading 12.58MB
+ fd25ab128841 Downloading 2.097MB
+ 4831516dd0cb Downloading 1.049MB
+ 88970b7696bc Extracting 1B
+ 1bfcb5354ef2 Download complete 0B
+ 4831516dd0cb Downloading 3.146MB
+ fd25ab128841 Downloading 3.146MB
+ 88970b7696bc Extracting 1B
+ fd25ab128841 Download complete 0B
+ 4831516dd0cb Downloading 5.243MB
+ 88970b7696bc Pull complete 0B
+ 0c21a024160b Downloading 1.169kB
+ 4831516dd0cb Downloading 6.291MB
+ 1bfcb5354ef2 Extracting 1B
+ 0c21a024160b Download complete 0B
+ 4831516dd0cb Downloading 8.389MB
+ 1bfcb5354ef2 Extracting 1B
+ 4831516dd0cb Downloading 11.53MB
+ c8c10bd419c0 Download complete 0B
+ 1bfcb5354ef2 Extracting 1B
+ 4831516dd0cb Downloading 13.63MB
+ 1bfcb5354ef2 Pull complete 0B
+ 4831516dd0cb Downloading 15.73MB
+ e68015bfdd3a Pull complete 0B
+ 0da5417b8be7 Download complete 0B
+ 7d8312caab38 Download complete 0B
+ 4831516dd0cb Downloading 18.87MB
+ 4f4fb700ef54 Pull complete 0B
+ 4831516dd0cb Downloading 20.97MB
+ 9656719ba5a4 Extracting 1B
+ 9656719ba5a4 Pull complete 0B
+ 4831516dd0cb Downloading 24.12MB
+ Image valkey/valkey:8.1.10-alpine Pulled 
+ 4831516dd0cb Downloading 25.17MB
+ a0a2f27bd80d Downloading 1.25MB
+ 6be22009e15c Downloading 9.972kB
+ 4831516dd0cb Downloading 27.26MB
+ a0a2f27bd80d Download complete 0B
+ 6be22009e15c Download complete 0B
+ 4831516dd0cb Download complete 0B
+ 4831516dd0cb Extracting 1B
+ 4831516dd0cb Extracting 1B
+ 96a641b21f3a Download complete 0B
+ 48f80ea6f7c7 Downloading 2.097MB
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 4.194MB
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 7.34MB
+ 1c2f5d743f59 Download complete 0B
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 9.437MB
+ b1e33c2b9c48 Download complete 0B
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 12.58MB
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 13.63MB
+ 4831516dd0cb Extracting 1B
+ 8255f3feb63d Download complete 0B
+ 48f80ea6f7c7 Downloading 15.73MB
+ c9ca00cd7019 Download complete 0B
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 18.87MB
+ 4831516dd0cb Extracting 1B
+ 48f80ea6f7c7 Downloading 20.97MB
+ 4831516dd0cb Extracting 2B
+ b5e44d95e4f7 Download complete 0B
+ 48f80ea6f7c7 Downloading 22.02MB
+ 4831516dd0cb Extracting 2B
+ 48f80ea6f7c7 Downloading 24.12MB
+ 62f1484e5e97 Downloading 2.097MB
+ 4831516dd0cb Extracting 2B
+ 48f80ea6f7c7 Downloading 25.17MB
+ 62f1484e5e97 Downloading 3.146MB
+ 4831516dd0cb Extracting 2B
+ 48f80ea6f7c7 Downloading 27.26MB
+ 62f1484e5e97 Downloading 5.243MB
+ 4831516dd0cb Extracting 2B
+ 48f80ea6f7c7 Downloading 28.31MB
+ 62f1484e5e97 Downloading 7.34MB
+ 4831516dd0cb Extracting 2B
+ 48f80ea6f7c7 Downloading 31.46MB
+ 62f1484e5e97 Download complete 0B
+ 48f80ea6f7c7 Downloading 33.55MB
+ c349750545d0 Download complete 0B
+ 4831516dd0cb Pull complete 0B
+ 48f80ea6f7c7 Downloading 36.7MB
+ 0c21a024160b Pull complete 0B
+ 48f80ea6f7c7 Downloading 38.8MB
+ fd25ab128841 Extracting 1B
+ 48f80ea6f7c7 Downloading 41.94MB
+ fd25ab128841 Extracting 1B
+ 48f80ea6f7c7 Downloading 44.04MB
+ fd25ab128841 Extracting 1B
+ 48f80ea6f7c7 Downloading 47.19MB
+ fd25ab128841 Extracting 1B
+ 48f80ea6f7c7 Downloading 49.28MB
+ fd25ab128841 Pull complete 0B
+ a0a2f27bd80d Extracting 1B
+ 48f80ea6f7c7 Downloading 52.43MB
+ a0a2f27bd80d Pull complete 0B
+ 62f1484e5e97 Extracting 1B
+ 48f80ea6f7c7 Downloading 54.53MB
+ 62f1484e5e97 Extracting 1B
+ 48f80ea6f7c7 Downloading 57.67MB
+ 62f1484e5e97 Extracting 1B
+ 48f80ea6f7c7 Downloading 59.77MB
+ b5e44d95e4f7 Extracting 1B
+ 62f1484e5e97 Pull complete 0B
+ 48f80ea6f7c7 Downloading 62.91MB
+ b5e44d95e4f7 Pull complete 0B
+ 48f80ea6f7c7 Downloading 65.01MB
+ 48f80ea6f7c7 Downloading 68.16MB
+ c8c10bd419c0 Pull complete 0B
+ 48f80ea6f7c7 Downloading 71.3MB
+ 96a641b21f3a Pull complete 0B
+ 48f80ea6f7c7 Downloading 74.45MB
+ 48f80ea6f7c7 Downloading 77.59MB
+ 48f80ea6f7c7 Downloading 79.69MB
+ 48f80ea6f7c7 Downloading 82.84MB
+ 48f80ea6f7c7 Downloading 84.93MB
+ 48f80ea6f7c7 Downloading 87.03MB
+ 48f80ea6f7c7 Downloading 89.13MB
+ 48f80ea6f7c7 Downloading 92.27MB
+ 48f80ea6f7c7 Downloading 94.37MB
+ 48f80ea6f7c7 Downloading 96.8MB
+ 48f80ea6f7c7 Downloading 99.61MB
+ 48f80ea6f7c7 Downloading 101.7MB
+ 48f80ea6f7c7 Downloading 104.9MB
+ 48f80ea6f7c7 Downloading 107MB
+ 48f80ea6f7c7 Downloading 109.1MB
+ 48f80ea6f7c7 Downloading 111.7MB
+ 48f80ea6f7c7 Downloading 111.7MB
+ 48f80ea6f7c7 Download complete 0B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 1B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 2B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 48f80ea6f7c7 Extracting 3B
+ 6be22009e15c Extracting 1B
+ 48f80ea6f7c7 Pull complete 0B
+ 7d8312caab38 Pull complete 0B
+ 6be22009e15c Pull complete 0B
+ 1c2f5d743f59 Pull complete 0B
+ b1e33c2b9c48 Extracting 1B
+ b1e33c2b9c48 Pull complete 0B
+ 8255f3feb63d Pull complete 0B
+ c9ca00cd7019 Pull complete 0B
+ 0da5417b8be7 Pull complete 0B
+ Image pgvector/pgvector:0.8.1-pg16 Pulled 
+ Volume vbs-l03-20261202t102552z_datahub_search_data Creating 
+ Volume vbs-l03-20261202t102552z_kafka_kraft_data Creating 
+ Volume vbs-l03-20261202t102552z_kafka_kraft_data Creating 
+ Volume vbs-l03-20261202t102552z_rag_postgres_data Creating 
+ Volume vbs-l03-20261202t102552z_rag_postgres_data Creating 
+ Volume vbs-l03-20261202t102552z_lakehouse_postgres_data Creating 
+ Volume vbs-l03-20261202t102552z_lakehouse_postgres_data Creating 
+ Volume vbs-l03-20261202t102552z_datahub_search_data Creating 
+ Network vbs-l03-20261202t102552z_default Creating 
+ Volume vbs-l03-20261202t102552z_rag_valkey_data Creating 
+ Volume vbs-l03-20261202t102552z_rag_valkey_data Creating 
+ Network vbs-l03-20261202t102552z_default Creating 
+ Volume vbs-l03-20261202t102552z_lakehouse_postgres_data Created 
+ Volume vbs-l03-20261202t102552z_lakehouse_postgres_data Created 
+ Volume vbs-l03-20261202t102552z_rag_postgres_data Created 
+ Volume vbs-l03-20261202t102552z_rag_postgres_data Created 
+ Volume vbs-l03-20261202t102552z_kafka_kraft_data Created 
+ Volume vbs-l03-20261202t102552z_kafka_kraft_data Created 
+ Volume vbs-l03-20261202t102552z_datahub_search_data Created 
+ Volume vbs-l03-20261202t102552z_datahub_search_data Created 
+ Volume vbs-l03-20261202t102552z_rag_valkey_data Created 
+ Volume vbs-l03-20261202t102552z_rag_valkey_data Created 
+ Network vbs-l03-20261202t102552z_default Created 
+ Network vbs-l03-20261202t102552z_default Created 
+ Container vbs-l03-20261202t102552z-kafka-1 Creating 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Creating 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Creating 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Creating 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Creating 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Created 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Created 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Created 
+ Container vbs-l03-20261202t102552z-kafka-1 Created 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Creating 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Created 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Created 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Creating 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Created 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Creating 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Created 
+ Container vbs-l03-20261202t102552z-datahub-frontend-1 Creating 
+ Container vbs-l03-20261202t102552z-datahub-frontend-1 Created 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Starting 
+ Container vbs-l03-20261202t102552z-kafka-1 Starting 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Starting 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Started 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Waiting 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Started 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Started 
+ Container vbs-l03-20261202t102552z-kafka-1 Started 
+ Container vbs-l03-20261202t102552z-kafka-1 Waiting 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Started 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Waiting 
+ Container vbs-l03-20261202t102552z-lakehouse-postgres-1 Healthy 
+ Container vbs-l03-20261202t102552z-datahub-elasticsearch-1 Healthy 
+ Container vbs-l03-20261202t102552z-kafka-1 Healthy 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Starting 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Started 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Waiting 
+ Container vbs-l03-20261202t102552z-schema-registry-1 Healthy 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Starting 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Started 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Waiting 
+ Container vbs-l03-20261202t102552z-datahub-system-update-1 Exited 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Starting 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Started 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Waiting 
+ Container vbs-l03-20261202t102552z-datahub-gms-1 Healthy 
+ Container vbs-l03-20261202t102552z-datahub-frontend-1 Starting 
+ Container vbs-l03-20261202t102552z-datahub-frontend-1 Started 

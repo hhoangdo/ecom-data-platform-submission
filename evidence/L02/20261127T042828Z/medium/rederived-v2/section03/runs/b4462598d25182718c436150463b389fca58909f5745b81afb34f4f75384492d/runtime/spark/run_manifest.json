@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "path": "dbt_parity_report.json",
+      "sha256": "4e948e1977df9e43066170e6c11e83c332553c117a10445482780414c196c434",
+      "size_bytes": 15804
+    },
+    {
+      "path": "dbt_parity_report.md",
+      "sha256": "9d17cf2e48e33b66f423ec305309f2123094dce4973bcfae271d2727772d77be",
+      "size_bytes": 3129
+    },
+    {
+      "path": "executive_mart_export_manifest.json",
+      "sha256": "6196fdf911916682996358d4576c46dbe4d91d095fa17b6ab3e11585555ef3bf",
+      "size_bytes": 4837
+    },
+    {
+      "path": "executive_mart_export_report.md",
+      "sha256": "911e80318298ea94c6eb6c420859864bea0d4fb8d5b8037b0f91ad59cd2ece4d",
+      "size_bytes": 2277
+    },
+    {
+      "path": "gx/validation_results.json",
+      "sha256": "63874e8c3e3bcf4e026e8e30f29bb751a26f9cab9cab3e31bf2e975bcc804961",
+      "size_bytes": 6527
+    },
+    {
+      "path": "pyspark_validation_report.json",
+      "sha256": "96865a8b78603532825f6ce719eabc7386c92a024fbc9d061755bc9ccda1c3b4",
+      "size_bytes": 7053
+    },
+    {
+      "path": "run_batch_summary.json",
+      "sha256": "957681ef7175f660f7fa7b64b5fdbc94313edeadf8f570d8e92214c4fe5c04b8",
+      "size_bytes": 49336
+    },
+    {
+      "path": "spark_history_applications.json",
+      "sha256": "6a7d7457dfe01a7a2bc192fbf96bbbd84bed3e4f201815fdd68787dee276beef",
+      "size_bytes": 1607
+    },
+    {
+      "path": "spark_job_manifest.json",
+      "sha256": "83431f18ed07141ea03f8b922f27ef39552a61c36fe18302559c380b92864964",
+      "size_bytes": 3093
+    },
+    {
+      "path": "spark_master_status.json",
+      "sha256": "7f6048f95d22897addc9896620925dcf16aa5db1db78cc4f32a1b08c576d98c3",
+      "size_bytes": 796
+    },
+    {
+      "path": "spark_table_row_counts.json",
+      "sha256": "fba25fc5384888053fc730856d9b8695c06f852ca3122be24c10c075a6d9b8a4",
+      "size_bytes": 1332
+    },
+    {
+      "path": "trino_gold_smoke_results.json",
+      "sha256": "2dded83093d1f15c743976f930b20d411904144c4ef48774dc69c65b0959b63b",
+      "size_bytes": 12538
+    },
+    {
+      "path": "version_matrix.json",
+      "sha256": "0216eb93785e9deb340b3582e6b8a077df91a5831d3aa713a9e0a41ee8f06728",
+      "size_bytes": 206
+    }
+  ],
+  "candidate_bundle_id": "bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b",
+  "candidate_manifest_sha256": "540667bec566dda46d41e607f7d79afad8d68f7651bacd48b00db79452ad8f33",
+  "captured_at": "2026-11-27T11:24:42.002719+00:00",
+  "conf": {
+    "candidate_bundle_id": "bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b",
+    "candidate_manifest_sha256": "540667bec566dda46d41e607f7d79afad8d68f7651bacd48b00db79452ad8f33",
+    "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+    "label_end_ts": "2026-05-01T23:59:00Z",
+    "random_seed": 42,
+    "run_id": "section03-medium-seed42-spark",
+    "scale": "medium",
+    "section": "03_data_generator_improvement",
+    "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a"
+  },
+  "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+  "label_end_ts": "2026-05-01T23:59:00Z",
+  "random_seed": 42,
+  "run_id": "section03-medium-seed42-spark",
+  "scale": "medium",
+  "section": "03_data_generator_improvement",
+  "service_urls": {
+    "spark_history_server": "http://localhost:18080",
+    "spark_master_ui": "http://localhost:8085"
+  },
+  "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+  "status": "success"
+}

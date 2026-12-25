@@ -1,0 +1,12 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3D686F3BFBF4CBF8148DBF5AB5F2FA72B64900B3581E0DDE5922CC92B34B6C53",
+    "Path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\L02\\20261127T042828Z\\medium\\rederived-v2\\section03\\section03_manifest.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "540667BEC566DDA46D41E607F7D79AFAD8D68F7651BACD48B00DB79452AD8F33",
+    "Path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\L02\\20261127T042828Z\\medium\\rederived-v2\\section03\\section03_candidate_manifest.json"
+  }
+]

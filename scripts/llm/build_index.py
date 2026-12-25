@@ -20,7 +20,10 @@ from vina_bim_shop.llm.indexing import (
     BGE_MODEL,
     BGE_REVISION,
     EXPECTED_SOURCE_FILES,
+    OPERATIONS_SOURCES,
     RagIndexPipeline,
+    operations_index_version,
+    parse_operations_sources,
 )
 
 
@@ -30,6 +33,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("candidate",), required=False, default=None)
     parser.add_argument("--index-version", required=False, default=None)
+    parser.add_argument("--readback", action="store_true")
+    parser.add_argument("--section03-manifest", type=Path)
+    parser.add_argument("--effective-at", help="Override the UTC time of candidate probes")
     parser.add_argument(
         "--index-purpose",
         choices=("local-bootstrap-sentinel", "canonical-evidence"),
@@ -68,6 +74,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--chat-base-url", required=False, default=None)
     parser.add_argument("--postgres-dsn", required=False, default=None)
     args = parser.parse_args(argv)
+    if args.readback:
+        if not args.index_version or args.section03_manifest is None or args.output is None:
+            parser.error("--readback requires --index-version, --section03-manifest, and --output")
+        return args
     if args.serve:
         return args
     if args.trigger_airflow:
@@ -101,8 +111,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         if bool(args.kubeconfig is None) != bool(args.context is None):
             parser.error("--kubeconfig and --context are required together")
         return args
-    if not args.mode or not args.index_version or not args.source_root:
-        parser.error("the following arguments are required: --mode, --index-version, --source-root")
+    if not args.mode or not args.source_root:
+        parser.error("candidate dry run requires --mode and --source-root")
+    args.operations = any((args.source_root / name).is_file() for name in OPERATIONS_SOURCES)
+    if not args.operations and not args.index_version:
+        parser.error("historical candidate dry run requires --index-version")
     if not args.dry_run:
         parser.error("--dry-run is required; candidate storage is not available")
     return args
@@ -119,16 +132,21 @@ async def build_report(args: argparse.Namespace) -> dict[str, object]:
         )
     )
     pipeline = RagIndexPipeline()
-    report = await pipeline.build_candidate(
-        [str(args.source_root / filename) for filename in EXPECTED_SOURCE_FILES],
-        args.index_version,
-    )
+    version = args.index_version
+    file_hashes = _file_hashes(snapshot_path)
+    sources = EXPECTED_SOURCE_FILES
+    if getattr(args, "operations", False):
+        sources = OPERATIONS_SOURCES
+        version = operations_index_version(parse_operations_sources(args.source_root), model_files=file_hashes)
+        if args.index_version is not None and args.index_version != version:
+            raise ValueError("Requested index version differs from the operations input identity")
+    report = await pipeline.build_candidate([str(args.source_root / name) for name in sources], version)
     payload = report.model_dump(mode="json")
     payload.update(
         {
             "dry_run": True,
             "evidence_label": args.index_purpose,
-            "model_file_sha256": _file_hashes(snapshot_path),
+            "model_file_sha256": file_hashes,
             "promotion": False,
             "storage_written": False,
         }
@@ -356,6 +374,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Execute the candidate-only command and emit canonical JSON to stdout."""
 
     args = parse_args(argv)
+    if args.readback:
+        from vina_bim_shop.orchestration.operations_rag_runtime import readback
+
+        data = asyncio.run(readback(args.index_version, args.section03_manifest, args.effective_at, args.output))
+        print(json.dumps(data, indent=2, default=str))
+        return 0
     if args.serve:
         print(json.dumps({"mode": "serve", "index_purpose": args.index_purpose, "canonical_owner": "airflow-rag-pipeline"}, sort_keys=True), flush=True)
         import time

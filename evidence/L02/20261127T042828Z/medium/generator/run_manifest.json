@@ -1,0 +1,36 @@
+{
+  "platform_name": "vina-bim-shop",
+  "scale": "medium",
+  "mode": "full",
+  "random_seed": 42,
+  "history_days": 60,
+  "generated_at": "2026-11-27T05:13:48.090503+00:00",
+  "raw_root": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\l02\\20261127T042828Z\\medium\\raw",
+  "evidence_root": "evidence/L02/20261127T042828Z/medium/generator",
+  "row_counts": {
+    "bad_snapshots": 4,
+    "customers": 12000,
+    "inventory_snapshots": 60000,
+    "order_items": 168496,
+    "orders": 45000,
+    "payments": 45000,
+    "product_category_map": 7340,
+    "products": 6000,
+    "promotions": 80,
+    "sellers": 600,
+    "shipments": 45000,
+    "kafka_topics": 639541
+  },
+  "kafka_topics": {
+    "catalog_events": 69160,
+    "commerce_events": 442451,
+    "dead_letter_events": 4,
+    "fulfillment_events": 127921,
+    "ops_events": 5
+  },
+  "config_path": "configs/generator/base.yaml",
+  "evidence_artifacts": {
+    "cardinality_summary": "evidence/L02/20261127T042828Z/medium/generator/cardinality_summary.csv",
+    "rubric_evidence_summary": "evidence/L02/20261127T042828Z/medium/generator/rubric_evidence_summary.md"
+  }
+}

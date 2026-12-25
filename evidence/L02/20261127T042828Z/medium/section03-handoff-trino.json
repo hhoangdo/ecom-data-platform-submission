@@ -1,0 +1,1230 @@
+{
+  "customer_feature": {
+    "query": "SELECT customer_id, event_timestamp, created, f_customer_total_orders_90d,\n               f_customer_paid_revenue_90d, f_stream_order_placed_60m\n        FROM iceberg.gold.feat_customer_unified\n        WHERE customer_id = (SELECT min(customer_id) FROM iceberg.gold.feat_customer_unified)\n        ORDER BY event_timestamp DESC LIMIT 1",
+    "columns": [
+      "customer_id",
+      "event_timestamp",
+      "created",
+      "f_customer_total_orders_90d",
+      "f_customer_paid_revenue_90d",
+      "f_stream_order_placed_60m"
+    ],
+    "column_metadata": [
+      {
+        "name": "customer_id",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "event_timestamp",
+        "type": "timestamp with time zone",
+        "typeSignature": {
+          "rawType": "timestamp with time zone",
+          "arguments": []
+        }
+      },
+      {
+        "name": "created",
+        "type": "timestamp with time zone",
+        "typeSignature": {
+          "rawType": "timestamp with time zone",
+          "arguments": []
+        }
+      },
+      {
+        "name": "f_customer_total_orders_90d",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "f_customer_paid_revenue_90d",
+        "type": "double",
+        "typeSignature": {
+          "rawType": "double",
+          "arguments": []
+        }
+      },
+      {
+        "name": "f_stream_order_placed_60m",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        "CUS-BDG-00000004",
+        "2026-04-24 23:59:00.000 UTC",
+        "2026-04-24 23:59:00.000 UTC",
+        2,
+        3641000.0,
+        0
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 56,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 56,
+      "planningTimeMillis": 471,
+      "analysisTimeMillis": 100,
+      "cpuTimeMillis": 244,
+      "wallTimeMillis": 414,
+      "queuedTimeMillis": 1,
+      "elapsedTimeMillis": 1694,
+      "finishingTimeMillis": 13,
+      "physicalInputTimeMillis": 91,
+      "processedRows": 23994,
+      "processedBytes": 301074,
+      "physicalInputBytes": 300938,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 409,
+      "peakMemoryBytes": 1188,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 9,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 9,
+        "cpuTimeMillis": 6,
+        "wallTimeMillis": 15,
+        "processedRows": 1,
+        "processedBytes": 205,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 37,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 37,
+            "cpuTimeMillis": 188,
+            "wallTimeMillis": 260,
+            "processedRows": 11998,
+            "processedBytes": 150605,
+            "physicalInputBytes": 150469,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 1,
+                "totalSplits": 9,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 9,
+                "cpuTimeMillis": 9,
+                "wallTimeMillis": 13,
+                "processedRows": 1,
+                "processedBytes": 68,
+                "physicalInputBytes": 0,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": [
+                  {
+                    "stageId": "3",
+                    "state": "FINISHED",
+                    "done": true,
+                    "nodes": 1,
+                    "totalSplits": 1,
+                    "queuedSplits": 0,
+                    "runningSplits": 0,
+                    "completedSplits": 1,
+                    "cpuTimeMillis": 41,
+                    "wallTimeMillis": 126,
+                    "processedRows": 11996,
+                    "processedBytes": 150469,
+                    "physicalInputBytes": 150469,
+                    "failedTasks": 0,
+                    "coordinatorOnly": false,
+                    "subStages": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "population_drift": {
+    "query": "SELECT monitoring_date, baseline_date, customer_count, mean_value, psi_vs_baseline, drift_status\n        FROM iceberg.gold.agg_feature_health_daily\n        WHERE feature_name = 'f_customer_order_frequency_7d'\n          AND monitoring_date BETWEEN DATE '2026-04-10' AND DATE '2026-04-30'\n        ORDER BY monitoring_date",
+    "columns": [
+      "monitoring_date",
+      "baseline_date",
+      "customer_count",
+      "mean_value",
+      "psi_vs_baseline",
+      "drift_status"
+    ],
+    "column_metadata": [
+      {
+        "name": "monitoring_date",
+        "type": "date",
+        "typeSignature": {
+          "rawType": "date",
+          "arguments": []
+        }
+      },
+      {
+        "name": "baseline_date",
+        "type": "date",
+        "typeSignature": {
+          "rawType": "date",
+          "arguments": []
+        }
+      },
+      {
+        "name": "customer_count",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "mean_value",
+        "type": "double",
+        "typeSignature": {
+          "rawType": "double",
+          "arguments": []
+        }
+      },
+      {
+        "name": "psi_vs_baseline",
+        "type": "double",
+        "typeSignature": {
+          "rawType": "double",
+          "arguments": []
+        }
+      },
+      {
+        "name": "drift_status",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      }
+    ],
+    "rows": [
+      [
+        "2026-04-10",
+        "2026-04-10",
+        11966,
+        0.381915427043,
+        0.0,
+        "stable"
+      ],
+      [
+        "2026-04-11",
+        "2026-04-10",
+        11966,
+        0.410997827177,
+        0.002194230996,
+        "stable"
+      ],
+      [
+        "2026-04-12",
+        "2026-04-10",
+        11966,
+        0.439996657195,
+        0.010459756487,
+        "stable"
+      ],
+      [
+        "2026-04-13",
+        "2026-04-10",
+        11966,
+        0.467407655023,
+        0.022114556027,
+        "stable"
+      ],
+      [
+        "2026-04-14",
+        "2026-04-10",
+        11966,
+        0.496322914926,
+        0.044349969645,
+        "stable"
+      ],
+      [
+        "2026-04-15",
+        "2026-04-10",
+        11966,
+        0.524068193214,
+        0.064157470236,
+        "stable"
+      ],
+      [
+        "2026-04-16",
+        "2026-04-10",
+        11966,
+        0.547300685275,
+        0.085726436406,
+        "stable"
+      ],
+      [
+        "2026-04-17",
+        "2026-04-10",
+        11966,
+        0.566856092261,
+        0.11195665883,
+        "warning"
+      ],
+      [
+        "2026-04-18",
+        "2026-04-10",
+        11966,
+        0.568945345145,
+        0.116061485829,
+        "warning"
+      ],
+      [
+        "2026-04-19",
+        "2026-04-10",
+        11966,
+        0.564683269263,
+        0.111193056105,
+        "warning"
+      ],
+      [
+        "2026-04-20",
+        "2026-04-10",
+        11966,
+        0.561674745111,
+        0.111459616281,
+        "warning"
+      ],
+      [
+        "2026-04-21",
+        "2026-04-10",
+        11966,
+        0.557830519806,
+        0.10900463205,
+        "warning"
+      ],
+      [
+        "2026-04-22",
+        "2026-04-10",
+        11966,
+        0.553484873809,
+        0.106012656523,
+        "warning"
+      ],
+      [
+        "2026-04-23",
+        "2026-04-10",
+        11966,
+        0.550643489888,
+        0.100976092781,
+        "warning"
+      ],
+      [
+        "2026-04-24",
+        "2026-04-10",
+        11966,
+        0.555657696808,
+        0.10648990086,
+        "warning"
+      ],
+      [
+        "2026-04-25",
+        "2026-04-10",
+        11966,
+        0.553317733578,
+        0.105366581641,
+        "warning"
+      ],
+      [
+        "2026-04-26",
+        "2026-04-10",
+        11966,
+        0.557245528999,
+        0.106752197268,
+        "warning"
+      ],
+      [
+        "2026-04-27",
+        "2026-04-10",
+        11966,
+        0.560170483035,
+        0.111241167844,
+        "warning"
+      ],
+      [
+        "2026-04-28",
+        "2026-04-10",
+        11966,
+        0.560254053151,
+        0.11194247751,
+        "warning"
+      ],
+      [
+        "2026-04-29",
+        "2026-04-10",
+        11966,
+        0.565769680762,
+        0.114638046929,
+        "warning"
+      ],
+      [
+        "2026-04-30",
+        "2026-04-10",
+        11966,
+        0.572037439412,
+        0.120526925411,
+        "warning"
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 20,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 20,
+      "planningTimeMillis": 200,
+      "analysisTimeMillis": 333,
+      "cpuTimeMillis": 67,
+      "wallTimeMillis": 141,
+      "queuedTimeMillis": 0,
+      "elapsedTimeMillis": 821,
+      "finishingTimeMillis": 7,
+      "physicalInputTimeMillis": 14,
+      "processedRows": 22,
+      "processedBytes": 4017,
+      "physicalInputBytes": 4017,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 2074,
+      "peakMemoryBytes": 2487,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 2,
+        "wallTimeMillis": 2,
+        "processedRows": 21,
+        "processedBytes": 1037,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 23,
+            "wallTimeMillis": 75,
+            "processedRows": 21,
+            "processedBytes": 1037,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 1,
+                "totalSplits": 1,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 1,
+                "cpuTimeMillis": 42,
+                "wallTimeMillis": 64,
+                "processedRows": 22,
+                "processedBytes": 4017,
+                "physicalInputBytes": 4017,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "unknown_customer": {
+    "query": "SELECT customer_id FROM iceberg.gold.feat_customer_unified WHERE customer_id = 'CUS-L02-UNKNOWN'",
+    "columns": [
+      "customer_id"
+    ],
+    "column_metadata": [
+      {
+        "name": "customer_id",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      }
+    ],
+    "rows": [],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 1,
+      "totalSplits": 1,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 1,
+      "planningTimeMillis": 28,
+      "analysisTimeMillis": 78,
+      "cpuTimeMillis": 13,
+      "wallTimeMillis": 15,
+      "queuedTimeMillis": 1,
+      "elapsedTimeMillis": 169,
+      "finishingTimeMillis": 0,
+      "physicalInputTimeMillis": 0,
+      "processedRows": 11996,
+      "processedBytes": 150469,
+      "physicalInputBytes": 150469,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 0,
+      "peakMemoryBytes": 80,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 13,
+        "wallTimeMillis": 15,
+        "processedRows": 11996,
+        "processedBytes": 150469,
+        "physicalInputBytes": 150469,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": []
+      }
+    }
+  },
+  "unsupported_day": {
+    "query": "SELECT monitoring_date FROM iceberg.gold.agg_feature_health_daily\n        WHERE feature_name = 'f_customer_order_frequency_7d' AND monitoring_date = DATE '2026-05-02'",
+    "columns": [
+      "monitoring_date"
+    ],
+    "column_metadata": [
+      {
+        "name": "monitoring_date",
+        "type": "date",
+        "typeSignature": {
+          "rawType": "date",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 1,
+      "totalSplits": 1,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 1,
+      "planningTimeMillis": 44,
+      "analysisTimeMillis": 69,
+      "cpuTimeMillis": 1,
+      "wallTimeMillis": 1,
+      "queuedTimeMillis": 0,
+      "elapsedTimeMillis": 174,
+      "finishingTimeMillis": 1,
+      "physicalInputTimeMillis": 0,
+      "processedRows": 0,
+      "processedBytes": 0,
+      "physicalInputBytes": 0,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 0,
+      "peakMemoryBytes": 0,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 1,
+        "wallTimeMillis": 1,
+        "processedRows": 0,
+        "processedBytes": 0,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": []
+      }
+    }
+  },
+  "label_schema": {
+    "query": "DESCRIBE iceberg.gold.ml_customer_label",
+    "columns": [
+      "Column",
+      "Type",
+      "Extra",
+      "Comment"
+    ],
+    "column_metadata": [
+      {
+        "name": "Column",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "Type",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "Extra",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "Comment",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      }
+    ],
+    "rows": [
+      [
+        "id",
+        "varchar",
+        "",
+        ""
+      ],
+      [
+        "label",
+        "integer",
+        "",
+        ""
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 20,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 20,
+      "planningTimeMillis": 50,
+      "analysisTimeMillis": 123,
+      "cpuTimeMillis": 15,
+      "wallTimeMillis": 21,
+      "queuedTimeMillis": 0,
+      "elapsedTimeMillis": 231,
+      "finishingTimeMillis": 6,
+      "physicalInputTimeMillis": 0,
+      "processedRows": 2,
+      "processedBytes": 141,
+      "physicalInputBytes": 141,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 458,
+      "peakMemoryBytes": 1680,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 2,
+        "wallTimeMillis": 2,
+        "processedRows": 2,
+        "processedBytes": 229,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 10,
+            "wallTimeMillis": 15,
+            "processedRows": 2,
+            "processedBytes": 229,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 1,
+                "totalSplits": 1,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 1,
+                "cpuTimeMillis": 3,
+                "wallTimeMillis": 4,
+                "processedRows": 2,
+                "processedBytes": 141,
+                "physicalInputBytes": 141,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "label_counts": {
+    "query": "SELECT label, count(*) FROM iceberg.gold.ml_customer_label GROUP BY label ORDER BY label",
+    "columns": [
+      "label",
+      "_col1"
+    ],
+    "column_metadata": [
+      {
+        "name": "label",
+        "type": "integer",
+        "typeSignature": {
+          "rawType": "integer",
+          "arguments": []
+        }
+      },
+      {
+        "name": "_col1",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        0,
+        7601
+      ],
+      [
+        1,
+        4395
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 52,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 52,
+      "planningTimeMillis": 52,
+      "analysisTimeMillis": 101,
+      "cpuTimeMillis": 187,
+      "wallTimeMillis": 338,
+      "queuedTimeMillis": 1,
+      "elapsedTimeMillis": 496,
+      "finishingTimeMillis": 23,
+      "physicalInputTimeMillis": 17,
+      "processedRows": 11996,
+      "processedBytes": 41231,
+      "physicalInputBytes": 41231,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 342,
+      "peakMemoryBytes": 1360,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 5,
+        "wallTimeMillis": 10,
+        "processedRows": 2,
+        "processedBytes": 78,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 17,
+            "wallTimeMillis": 114,
+            "processedRows": 2,
+            "processedBytes": 132,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 2,
+                "totalSplits": 32,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 32,
+                "cpuTimeMillis": 103,
+                "wallTimeMillis": 125,
+                "processedRows": 2,
+                "processedBytes": 132,
+                "physicalInputBytes": 0,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": [
+                  {
+                    "stageId": "3",
+                    "state": "FINISHED",
+                    "done": true,
+                    "nodes": 1,
+                    "totalSplits": 1,
+                    "queuedSplits": 0,
+                    "runningSplits": 0,
+                    "completedSplits": 1,
+                    "cpuTimeMillis": 62,
+                    "wallTimeMillis": 89,
+                    "processedRows": 11996,
+                    "processedBytes": 41231,
+                    "physicalInputBytes": 41231,
+                    "failedTasks": 0,
+                    "coordinatorOnly": false,
+                    "subStages": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "training_join": {
+    "query": "SELECT l.id, l.label, f.event_timestamp, f.created, f.f_customer_total_orders_90d\n        FROM iceberg.gold.ml_customer_label l JOIN iceberg.gold.feat_customer_unified f ON f.customer_id = l.id\n        WHERE l.id IN ('CUS-BDG-00000004','CUS-BDG-00000030') ORDER BY l.label",
+    "columns": [
+      "id",
+      "label",
+      "event_timestamp",
+      "created",
+      "f_customer_total_orders_90d"
+    ],
+    "column_metadata": [
+      {
+        "name": "id",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "label",
+        "type": "integer",
+        "typeSignature": {
+          "rawType": "integer",
+          "arguments": []
+        }
+      },
+      {
+        "name": "event_timestamp",
+        "type": "timestamp with time zone",
+        "typeSignature": {
+          "rawType": "timestamp with time zone",
+          "arguments": []
+        }
+      },
+      {
+        "name": "created",
+        "type": "timestamp with time zone",
+        "typeSignature": {
+          "rawType": "timestamp with time zone",
+          "arguments": []
+        }
+      },
+      {
+        "name": "f_customer_total_orders_90d",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        "CUS-BDG-00000004",
+        0,
+        "2026-04-24 23:59:00.000 UTC",
+        "2026-04-24 23:59:00.000 UTC",
+        2
+      ],
+      [
+        "CUS-BDG-00000030",
+        1,
+        "2026-04-24 23:59:00.000 UTC",
+        "2026-04-24 23:59:00.000 UTC",
+        9
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 30,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 30,
+      "planningTimeMillis": 141,
+      "analysisTimeMillis": 189,
+      "cpuTimeMillis": 118,
+      "wallTimeMillis": 195,
+      "queuedTimeMillis": 1,
+      "elapsedTimeMillis": 652,
+      "finishingTimeMillis": 20,
+      "physicalInputTimeMillis": 27,
+      "processedRows": 23994,
+      "processedBytes": 191814,
+      "physicalInputBytes": 191700,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 572,
+      "peakMemoryBytes": 132344,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 3,
+        "wallTimeMillis": 4,
+        "processedRows": 2,
+        "processedBytes": 229,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 20,
+            "wallTimeMillis": 64,
+            "processedRows": 2,
+            "processedBytes": 229,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 1,
+                "totalSplits": 10,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 10,
+                "cpuTimeMillis": 52,
+                "wallTimeMillis": 58,
+                "processedRows": 11998,
+                "processedBytes": 150583,
+                "physicalInputBytes": 150469,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": [
+                  {
+                    "stageId": "3",
+                    "state": "FINISHED",
+                    "done": true,
+                    "nodes": 1,
+                    "totalSplits": 1,
+                    "queuedSplits": 0,
+                    "runningSplits": 0,
+                    "completedSplits": 1,
+                    "cpuTimeMillis": 43,
+                    "wallTimeMillis": 69,
+                    "processedRows": 11996,
+                    "processedBytes": 41231,
+                    "physicalInputBytes": 41231,
+                    "failedTasks": 0,
+                    "coordinatorOnly": false,
+                    "subStages": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "failed_payment_order": {
+    "query": "SELECT order_id, customer_id, order_timestamp, status FROM iceberg.silver.stg_orders\n        WHERE status = 'payment_failed' AND order_timestamp >= TIMESTAMP '2026-04-24 00:00:00'\n          AND order_timestamp < TIMESTAMP '2026-04-25 00:00:00' ORDER BY order_id LIMIT 1",
+    "columns": [
+      "order_id",
+      "customer_id",
+      "order_timestamp",
+      "status"
+    ],
+    "column_metadata": [
+      {
+        "name": "order_id",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "customer_id",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      },
+      {
+        "name": "order_timestamp",
+        "type": "timestamp",
+        "typeSignature": {
+          "rawType": "timestamp",
+          "arguments": []
+        }
+      },
+      {
+        "name": "status",
+        "type": "varchar",
+        "typeSignature": {
+          "rawType": "varchar",
+          "arguments": [
+            {
+              "kind": "LONG",
+              "value": 2147483647
+            }
+          ]
+        }
+      }
+    ],
+    "rows": [
+      [
+        "ORD-BDG-20260424-00004881",
+        "CUS-BDG-00004265",
+        "2026-04-24 19:17:31.000",
+        "payment_failed"
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 29,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 29,
+      "planningTimeMillis": 99,
+      "analysisTimeMillis": 129,
+      "cpuTimeMillis": 113,
+      "wallTimeMillis": 200,
+      "queuedTimeMillis": 0,
+      "elapsedTimeMillis": 434,
+      "finishingTimeMillis": 6,
+      "physicalInputTimeMillis": 33,
+      "processedRows": 45000,
+      "processedBytes": 1635753,
+      "physicalInputBytes": 1635753,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 408,
+      "peakMemoryBytes": 880,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 9,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 9,
+        "cpuTimeMillis": 5,
+        "wallTimeMillis": 7,
+        "processedRows": 2,
+        "processedBytes": 408,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 20,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 20,
+            "cpuTimeMillis": 108,
+            "wallTimeMillis": 193,
+            "processedRows": 45000,
+            "processedBytes": 1635753,
+            "physicalInputBytes": 1635753,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": []
+          }
+        ]
+      }
+    }
+  }
+}

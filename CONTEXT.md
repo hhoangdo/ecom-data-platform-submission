@@ -20,6 +20,18 @@ _Avoid_: Lifetime order count, unless that is the explicitly chosen measure
 A measured difference in a data distribution between a baseline and a later comparison period. It does not by itself establish a cause or a predictive model's performance.
 _Avoid_: Root cause, model failure
 
+**Customer snapshot**:
+A customer's feature values at a recorded cutoff. The snapshot provides context about that customer for a drift investigation.
+
 **Operational knowledge**:
 Metric definitions, data contracts and runbooks that explain how an analyst should understand and investigate the marketplace data.
 _Avoid_: Customer policy corpus
+
+**Candidate index**:
+A built collection of **operational knowledge** that is eligible for review before it is selected for live retrieval.
+
+**Active index**:
+The approved collection of **operational knowledge** selected for live retrieval by the **data operations assistant**.
+
+**Knowledge citation**:
+A reference that lets an **analyst** identify the exact passage and the document version that supports it.

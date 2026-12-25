@@ -60,6 +60,9 @@ class KnowledgeCategory(StrEnum):
     WARRANTIES = "warranties"
     PRIVACY = "privacy"
     MARKETPLACE_SUPPORT = "marketplace_support"
+    METRIC_DEFINITION = "metric_definition"
+    DATA_CONTRACT = "data_contract"
+    RUNBOOK = "runbook"
 
 
 class SearchRequest(ContractModel):
@@ -82,6 +85,8 @@ class KnowledgeCitation(ContractModel):
     effective_from: UtcDateTime
     effective_to: UtcDateTime | None
     content_sha256: Sha256
+    source_path: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    index_version: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class KnowledgeDocumentVersion(ContractModel):
@@ -187,12 +192,11 @@ class TimeWindow(ContractModel):
         return self
 
 
-class Section03FeatureRow(ContractModel):
-    """Exact point-in-time feature/label row exposed by Section 03."""
+class CustomerFeatures(ContractModel):
+    """Cutoff-safe features shared by the serving and training outputs."""
 
     id: StrictStr
     event_timestamp: UtcDateTime
-    label: Literal[0, 1]
     f_customer_total_orders_90d: StrictInt
     f_customer_paid_revenue_90d: StrictFloat
     f_customer_avg_order_value_90d: StrictFloat
@@ -203,6 +207,21 @@ class Section03FeatureRow(ContractModel):
     f_stream_order_placed_60m: StrictInt
     f_stream_cart_to_purchase_ratio_60m: StrictFloat
     created: UtcDateTime
+
+
+class Section03FeatureRow(CustomerFeatures):
+    """Point-in-time training row with its future-payment label."""
+
+    label: Literal[0, 1]
+
+
+class CustomerSnapshot(CustomerFeatures):
+    """A feature-only read bound to the selected publication."""
+
+    manifest_sha256: Sha256
+
+
+CustomerId = Annotated[StrictStr, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")]
 
 
 class FeatureHealthPoint(ContractModel):
@@ -221,7 +240,7 @@ class FeatureHealthPoint(ContractModel):
 class DriftDetectRequest(ContractModel):
     """Population drift request using two complete UTC windows."""
 
-    id: Annotated[StrictStr, Field(min_length=1, max_length=128)] | None = None
+    id: CustomerId | None = None
     baseline_window: TimeWindow
     candidate_window: TimeWindow
     feature_name: Literal["f_customer_order_frequency_7d"] = (
@@ -246,8 +265,16 @@ class DriftDetectResponse(ContractModel):
     status: Literal["stable", "warning", "alert"]
     drift_detected: StrictBool
     feature_service_version: StrictStr
-    customer_context: Section03FeatureRow | None
+    customer_context: CustomerSnapshot | None
     observed_at: UtcDateTime
+    peak_monitoring_date: date | None = None
+    evidence: DriftEvidenceCitation | None = None
+    customer_context_status: Literal[
+        "found", "not_found", "after_cutoff", "dependency_timeout", "dependency_failure",
+    ] | None = None
+
+
+ChatRoute = Literal["support", "drift", "combined", "abstain"]
 
 
 class ChatRequest(ContractModel):
@@ -255,7 +282,7 @@ class ChatRequest(ContractModel):
 
     session_id: UUID
     message: Annotated[StrictStr, Field(min_length=1, max_length=4000)]
-    route: Literal["auto", "support", "drift"] = "auto"
+    route: Literal["auto", "support", "drift", "combined"] = "auto"
 
 
 class GroundedClaim(ContractModel):
@@ -272,13 +299,14 @@ class ToolCallRecord(ContractModel):
     status: Literal["succeeded", "failed", "timed_out", "rejected"]
     duration_ms: StrictFloat
     error_code: StrictStr | None
+    call_id: StrictStr | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ChatResponse(ContractModel):
     """Coordinator response with grounded-claim and safety boundaries."""
 
     request_id: UUID
-    route: Literal["support", "drift", "abstain"]
+    route: ChatRoute
     answer: StrictStr
     claims: list[GroundedClaim]
     agent_name: StrictStr
@@ -287,15 +315,19 @@ class ChatResponse(ContractModel):
     index_version: StrictStr | None
     tool_calls: list[ToolCallRecord]
     safety_action: Literal["allow", "redact", "reject", "abstain"]
+    reason: StrictStr | None = Field(default=None, exclude_if=lambda value: value is None)
+    knowledge_evidence: SearchResponse | None = Field(default=None, exclude_if=lambda value: value is None)
+    drift_evidence: DriftDetectResponse | None = Field(default=None, exclude_if=lambda value: value is None)
+    agent_task_id: StrictStr | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class IndexBuildReport(ContractModel):
     """Candidate index inventory report."""
 
     index_version: StrictStr
-    candidate_label: Literal["ci-bootstrap"]
-    document_count: Literal[8]
-    document_version_count: Literal[9]
+    candidate_label: Literal["ci-bootstrap", "operations"]
+    document_count: Literal[3, 8]
+    document_version_count: Literal[3, 9]
     chunk_count: StrictInt
     embedding_dimension: Literal[384]
     source_sha256: dict[StrictStr, Sha256]
@@ -306,6 +338,7 @@ class IndexBuildReport(ContractModel):
     embedding_revision: HubRevision
     tokenizer_model: Literal["BAAI/bge-small-en-v1.5"]
     tokenizer_revision: HubRevision
+    embedding_config_sha256: Sha256 | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class IndexValidationReport(ContractModel):

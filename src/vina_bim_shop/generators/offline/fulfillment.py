@@ -56,8 +56,8 @@ def _generate_shipments(
             "shipping_region": orders["shipping_region"].to_numpy(),
             "shipping_method": orders["shipping_method"].to_numpy(),
             "shipment_status": statuses,
-            "handoff_ts": np.where(paid, handoff_ts, pd.NaT),
-            "estimated_delivery_ts": np.where(paid, delivery_ts, pd.NaT),
+            "handoff_ts": handoff_ts.where(paid),
+            "estimated_delivery_ts": delivery_ts.where(paid),
             "created_ts": order_ts + pd.to_timedelta(rng.integers(35, 600, n), unit="s"),
         }
     )

@@ -1,0 +1,16 @@
+dataset,issue_type,affected_rows,observed_rate
+order_items,exact_duplicate_payload,133,0.01949
+products,missing_brand,17,0.02833
+orders,missing_shipping_method,55,0.03056
+products,schema_evolution_category_attributes,255,0.425
+bad_snapshots,invalid_json,1,0.25
+bad_snapshots,invalid_timestamp,1,0.25
+bad_snapshots,missing_required_key,1,0.25
+bad_snapshots,unknown_schema_version,1,0.25
+commerce_events,exact_duplicate_event_payload,185,0.01471
+commerce_events,missing_device_type,500,0.03976
+commerce_events,late_arrival,1575,0.12524
+dead_letter_events,invalid_json,1,0.25
+dead_letter_events,invalid_timestamp,1,0.25
+dead_letter_events,missing_required_key,1,0.25
+dead_letter_events,unknown_schema_version,1,0.25

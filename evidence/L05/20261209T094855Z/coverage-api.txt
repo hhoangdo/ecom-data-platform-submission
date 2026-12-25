@@ -1,0 +1,9 @@
+Name                                     Stmts   Miss Branch BrPart   Cover   Missing
+-------------------------------------------------------------------------------------
+src\vina_bim_shop\llm\api\__init__.py        0      0      0      0 100.00%
+src\vina_bim_shop\llm\api\chat.py           87      8      4      1  90.11%   110-118, 138
+src\vina_bim_shop\llm\api\common.py         35      0      0      0 100.00%
+src\vina_bim_shop\llm\api\drift.py         102      4      6      1  95.37%   59-60, 66, 147
+src\vina_bim_shop\llm\api\retrieval.py     169     15     20      2  89.95%   101-102, 140-152, 155
+-------------------------------------------------------------------------------------
+TOTAL                                      393     27     30      4  92.20%

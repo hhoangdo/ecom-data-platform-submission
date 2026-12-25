@@ -1,0 +1,102 @@
+{
+  "artifacts": [
+    "quality/coursework_bronze_contract.json"
+  ],
+  "blocks_dag": false,
+  "details": {
+    "results": [
+      {
+        "exception_info": {
+          "exception_message": null,
+          "exception_traceback": null,
+          "raised_exception": false
+        },
+        "expectation_config": {
+          "kwargs": {
+            "batch_id": "coursework_bronze-coursework_bronze_asset",
+            "column": "path"
+          },
+          "meta": {},
+          "severity": "critical",
+          "type": "expect_column_values_to_not_be_null"
+        },
+        "meta": {},
+        "result": {
+          "element_count": 16,
+          "partial_unexpected_counts": [],
+          "partial_unexpected_index_list": [],
+          "partial_unexpected_list": [],
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0
+        },
+        "success": true
+      },
+      {
+        "exception_info": {
+          "exception_message": null,
+          "exception_traceback": null,
+          "raised_exception": false
+        },
+        "expectation_config": {
+          "kwargs": {
+            "batch_id": "coursework_bronze-coursework_bronze_asset",
+            "min_value": 1
+          },
+          "meta": {},
+          "severity": "critical",
+          "type": "expect_table_row_count_to_be_between"
+        },
+        "meta": {},
+        "result": {
+          "observed_value": 16
+        },
+        "success": true
+      },
+      {
+        "exception_info": {
+          "exception_message": null,
+          "exception_traceback": null,
+          "raised_exception": false
+        },
+        "expectation_config": {
+          "kwargs": {
+            "batch_id": "coursework_bronze-coursework_bronze_asset",
+            "column": "copy_verified",
+            "value_set": [
+              true
+            ]
+          },
+          "meta": {},
+          "severity": "critical",
+          "type": "expect_column_values_to_be_in_set"
+        },
+        "meta": {},
+        "result": {
+          "element_count": 16,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "partial_unexpected_counts": [],
+          "partial_unexpected_index_list": [],
+          "partial_unexpected_list": [],
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "unexpected_percent_total": 0.0
+        },
+        "success": true
+      }
+    ]
+  },
+  "layer": "bronze_raw",
+  "requires_quarantine": false,
+  "severity": "warning",
+  "status": "success",
+  "success": true,
+  "suite_name": "coursework_bronze_contract",
+  "summary": "3/3 expectations passed.",
+  "window": {
+    "end_ts": "2026-05-01T23:59:00Z",
+    "mode": "backfill",
+    "start_ts": "2026-04-18T23:59:00Z"
+  }
+}

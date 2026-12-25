@@ -1,0 +1,4 @@
+working_tree_sha256 5bb83bb3b6450d070623af71d41d70db9f0a80cada0e0719681eb06e2af86ea7
+verified_original_sha256 43ff67a48371d20ca6793f62cb94a320632b90386a6a1febf92301bea588bbd7
+record_count 16
+replay_copy tmp/l02/20261127T042828Z/flink-verified-replay.ndjson

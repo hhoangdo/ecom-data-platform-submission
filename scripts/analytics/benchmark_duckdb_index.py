@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import statistics
 import time
 from pathlib import Path
@@ -33,9 +34,10 @@ def _quote_string(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-def _explain(connection: Any, order_id: str) -> str:
+def _explain(connection: Any, order_id: str, *, analyze: bool = False) -> str:
+    explain = "EXPLAIN ANALYZE" if analyze else "EXPLAIN"
     rows = connection.execute(
-        f"EXPLAIN SELECT * FROM benchmark_fact_order WHERE {INDEX_COLUMN} = {_quote_string(order_id)}"
+        f"{explain} SELECT * FROM benchmark_fact_order WHERE {INDEX_COLUMN} = {_quote_string(order_id)}"
     ).fetchall()
     return "\n".join("\t".join(str(value) for value in row) for row in rows) + "\n"
 
@@ -92,7 +94,7 @@ def _write_report(path: Path, result: dict[str, object]) -> None:
                 f"| Baseline | {float(timings['baseline']['median_ms']):.3f} | {result['result_hashes']['baseline']} |",
                 f"| Indexed | {float(timings['indexed']['median_ms']):.3f} | {result['result_hashes']['indexed']} |",
                 "",
-                f"Explain plan changed: {result['explain_plan_changed']}.",
+                f"Observed scan types for baseline and indexed runs: {result['observed_scan_types']}.",
                 "Local timings are observed evidence and do not promise an index speedup.",
             ]
         )
@@ -137,9 +139,11 @@ def benchmark_index(
 
         baseline_explain = _explain(connection, str(order_id))
         baseline = _run_variant(connection, str(order_id))
+        baseline_analyze = _explain(connection, str(order_id), analyze=True)
         connection.execute(f"CREATE INDEX {INDEX_NAME} ON benchmark_fact_order ({INDEX_COLUMN})")
         indexed_explain = _explain(connection, str(order_id))
         indexed = _run_variant(connection, str(order_id))
+        indexed_analyze = _explain(connection, str(order_id), analyze=True)
         index_metadata = _index_metadata(connection)
 
     source_sha256_after = _sha256(source)
@@ -150,6 +154,8 @@ def benchmark_index(
 
     (evidence_path / "baseline_explain.txt").write_text(baseline_explain, encoding="utf-8")
     (evidence_path / "indexed_explain.txt").write_text(indexed_explain, encoding="utf-8")
+    (evidence_path / "baseline_explain_analyze.txt").write_text(baseline_analyze, encoding="utf-8")
+    (evidence_path / "indexed_explain_analyze.txt").write_text(indexed_analyze, encoding="utf-8")
     result = {
         "source_db": str(source),
         "benchmark_db": str(benchmark),
@@ -164,6 +170,10 @@ def benchmark_index(
         "result_hashes": {"baseline": baseline["result_hash"], "indexed": indexed["result_hash"]},
         "index_metadata": index_metadata,
         "explain_plan_changed": baseline_explain != indexed_explain,
+        "observed_scan_types": {
+            "baseline": re.findall(r"Type:\s*([A-Za-z ]+Scan)", baseline_analyze),
+            "indexed": re.findall(r"Type:\s*([A-Za-z ]+Scan)", indexed_analyze),
+        },
     }
     _write_json(evidence_path / "index_benchmark.json", result)
     _write_report(evidence_path / "report.md", result)
@@ -178,6 +188,8 @@ def benchmark_index(
             "artifacts": [
                 "baseline_explain.txt",
                 "indexed_explain.txt",
+                "baseline_explain_analyze.txt",
+                "indexed_explain_analyze.txt",
                 "index_benchmark.json",
                 "report.md",
                 "run_manifest.json",

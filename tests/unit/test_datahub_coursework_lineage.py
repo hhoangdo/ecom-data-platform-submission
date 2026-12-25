@@ -37,11 +37,8 @@ def test_coursework_pipeline_entities_are_exact_and_idempotent() -> None:
 
     dp1 = _job(first, "dp1_raw_to_bronze")
     assert dp1["inputs"] == [
-        "urn:li:dataset:(urn:li:dataPlatform:kafka,commerce_events,PROD)",
-        "urn:li:dataset:(urn:li:dataPlatform:kafka,catalog_events,PROD)",
-        "urn:li:dataset:(urn:li:dataPlatform:kafka,fulfillment_events,PROD)",
-        "urn:li:dataset:(urn:li:dataPlatform:kafka,ops_events,PROD)",
-        "urn:li:dataset:(urn:li:dataPlatform:kafka,dead_letter_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/kafka_topics/*/events.jsonl,PROD)",
     ]
     assert dp1["outputs"] == [
         "urn:li:dataset:(urn:li:dataPlatform:s3,bronze.batch,PROD)",
@@ -56,7 +53,7 @@ def test_coursework_pipeline_entities_are_exact_and_idempotent() -> None:
             "stg_inventory_snapshots", "stg_promotions", "stg_orders", "stg_order_items",
             "stg_payments", "stg_shipments", "stg_catalog_events", "stg_commerce_events",
             "stg_fulfillment_events", "stg_ops_events", "stg_bad_snapshots",
-            "dim_customer", "dim_seller", "dim_product", "dim_category", "dim_date",
+            "dim_customer", "dim_seller", "dim_product", "dim_product_price_history", "dim_category", "dim_date",
             "dim_payment_method", "dim_order_status", "dim_shipment_status", "dim_shipping_method",
             "dim_promotion", "bridge_product_category", "fact_order", "fact_order_item",
             "fact_payment_attempt", "fact_shipment", "fact_inventory_snapshot",
@@ -300,7 +297,7 @@ def test_coursework_assertion_specs_link_passing_contracts_to_dp_outputs(tmp_pat
             encoding="utf-8",
         )
 
-    specs = _module().coursework_assertion_specs(tmp_path)
+    specs = _module().coursework_assertion_specs(tmp_path, expected_run_id="manual__2026-07-12T00:00:00+00:00")
 
     assert len(specs) == 10
     assert {spec["dataset_urn"] for spec in specs if spec["job_id"] == "dp1_raw_to_bronze"} == {

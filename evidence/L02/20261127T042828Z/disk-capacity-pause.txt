@@ -1,0 +1,3 @@
+Paused the full Airflow image export for capacity. Free bytes before pause: 1991503872
+Paused Kafka Connect optimized build while reserving disk for the Airflow smoke run.
+Paused Flink image export while reserving disk for the Airflow smoke run.

@@ -1,0 +1,28 @@
+{
+  "gold": {
+    "agg_feature_health_daily": 6,
+    "feat_customer_90d": 799,
+    "feat_customer_unified": 799,
+    "feat_stream_60m": 10,
+    "feature_drift_alerts": 3,
+    "ml_customer_label": 799,
+    "ml_customer_purchase_training": 799
+  },
+  "silver": {
+    "stg_bad_snapshots": 4,
+    "stg_catalog_events": 1846,
+    "stg_commerce_events": 17513,
+    "stg_customers": 800,
+    "stg_fulfillment_events": 4203,
+    "stg_inventory_snapshots": 1800,
+    "stg_ops_events": 3,
+    "stg_order_items": 6691,
+    "stg_orders": 1800,
+    "stg_payments": 1800,
+    "stg_product_category_map": 729,
+    "stg_products": 600,
+    "stg_promotions": 16,
+    "stg_sellers": 80,
+    "stg_shipments": 1800
+  }
+}

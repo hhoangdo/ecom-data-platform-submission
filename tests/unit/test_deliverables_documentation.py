@@ -60,15 +60,13 @@ def test_root_readme_links_official_deep_dive_docs() -> None:
     assert "DataHub governance ADR" not in readme
 
 
-def test_placeholder_deliverables_are_explicitly_out_of_scope() -> None:
-    repo_root = _repo_root()
-
-    for file_name in [
-        "04.1_ml_design.md",
-        "04.2_llm_design.md",
-    ]:
-        content = (repo_root / "deliverables" / file_name).read_text(encoding="utf-8")
-        assert "Out of scope for the current platform evidence" in content
+def test_llm_deliverable_links_evidence_and_classic_ml_stays_excluded() -> None:
+    deliverables = _repo_root() / "deliverables"
+    classic = (deliverables / "04.1_ml_design.md").read_text(encoding="utf-8")
+    llm = (deliverables / "04.2_llm_design.md").read_text(encoding="utf-8")
+    assert "Out of scope for the current platform evidence" in classic
+    assert "../evidence/04_2_llm_design/README.md" in llm
+    assert "Out of scope for the current platform evidence" not in llm
 
 
 def test_generator_deliverables_link_cardinality_and_rubric_evidence() -> None:

@@ -183,6 +183,7 @@ def export_executive_mart(
     table_manifest: list[dict[str, Any]] = []
     connection = duckdb.connect(str(temp_destination))
     try:
+        connection.begin()
         connection.execute("create schema gold")
         for table_name in table_names:
             source_relation = f"iceberg.gold.{table_name}"
@@ -218,6 +219,7 @@ def export_executive_mart(
             duckdb_path=destination,
             table_manifest=table_manifest,
         )
+        connection.commit()
     finally:
         connection.close()
 

@@ -1,0 +1,6 @@
+{
+  "dag_id": "mini_coursework_pipeline",
+  "error": "HTTPConnectionPool(host='localhost', port=8082): Read timed out. (read timeout=20)",
+  "run_id": "l02-20261127T042828Z",
+  "status": "failed"
+}

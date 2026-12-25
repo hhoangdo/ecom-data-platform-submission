@@ -1,0 +1,56 @@
+[
+  {
+    "attempts": [
+      {
+        "appSparkVersion": "4.0.0",
+        "completed": true,
+        "duration": 450511,
+        "endTime": "2026-11-27T10:45:32.102GMT",
+        "endTimeEpoch": 1795776332102,
+        "lastUpdated": "2026-11-27T10:45:32.303GMT",
+        "lastUpdatedEpoch": 1795776332303,
+        "sparkUser": "spark",
+        "startTime": "2026-11-27T10:38:01.591GMT",
+        "startTimeEpoch": 1795775881591
+      }
+    ],
+    "id": "app-20261127103804-0000",
+    "name": "vina-bim-shop-batch"
+  },
+  {
+    "attempts": [
+      {
+        "appSparkVersion": "4.0.0",
+        "completed": true,
+        "duration": 65183,
+        "endTime": "2026-11-27T06:58:12.672GMT",
+        "endTimeEpoch": 1795762692672,
+        "lastUpdated": "2026-11-27T06:58:12.800GMT",
+        "lastUpdatedEpoch": 1795762692800,
+        "sparkUser": "spark",
+        "startTime": "2026-11-27T06:57:07.489GMT",
+        "startTimeEpoch": 1795762627489
+      }
+    ],
+    "id": "app-20261127065709-0001",
+    "name": "vina-bim-shop-batch"
+  },
+  {
+    "attempts": [
+      {
+        "appSparkVersion": "4.0.0",
+        "completed": true,
+        "duration": 306052,
+        "endTime": "2026-11-27T06:56:30.873GMT",
+        "endTimeEpoch": 1795762590873,
+        "lastUpdated": "2026-11-27T06:56:31.051GMT",
+        "lastUpdatedEpoch": 1795762591051,
+        "sparkUser": "spark",
+        "startTime": "2026-11-27T06:51:24.821GMT",
+        "startTimeEpoch": 1795762284821
+      }
+    ],
+    "id": "app-20261127065127-0000",
+    "name": "vina-bim-shop-batch"
+  }
+]

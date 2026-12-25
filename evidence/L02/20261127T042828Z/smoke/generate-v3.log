@@ -1,0 +1,14 @@
+Generated Section 01 data (mode=full, scale=smoke) at C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\tmp\l02\20261127T042828Z\smoke\raw-v3 with evidence at C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\evidence\L02\20261127T042828Z\smoke\generator-v3.
+- bad_snapshots: 4 rows
+- customers: 800 rows
+- inventory_snapshots: 1,800 rows
+- kafka_topics: 25,417 rows
+- order_items: 6,824 rows
+- orders: 1,800 rows
+- payments: 1,800 rows
+- product_category_map: 729 rows
+- products: 600 rows
+- promotions: 16 rows
+- sellers: 80 rows
+- shipments: 1,800 rows
+Section 03 evidence: C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\evidence\L02\20261127T042828Z\smoke\generator-v3\section03\section03_candidate_manifest.json

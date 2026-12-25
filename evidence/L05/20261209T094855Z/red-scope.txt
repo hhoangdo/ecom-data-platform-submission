@@ -1,0 +1,21 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_working_tree_scope_records_untracked_code_and_excluded_paths ______
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-482/test_working_tree_scope_record0')
+
+    def test_working_tree_scope_records_untracked_code_and_excluded_paths(tmp_path: Path) -> None:
+        scope_mod = _load_script()
+        repo = _git_repo(tmp_path)
+        package = repo / "src/vina_bim_shop/llm"
+        package.mkdir()
+        (package / "new.py").write_text("def added():\n    return 1\n", encoding="utf-8")
+        config = ROOT / "configs/llm/test_scope.yaml"
+>       scope = scope_mod.working_tree_scope(repo, "HEAD~1", config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'verify_edai2_test_scope' has no attribute 'working_tree_scope'
+
+tests\unit\llm\test_scope_extend.py:76: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/unit/llm/test_scope_extend.py::test_working_tree_scope_records_untracked_code_and_excluded_paths
+1 failed in 1.13s

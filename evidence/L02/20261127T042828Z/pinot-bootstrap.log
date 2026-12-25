@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\pinot\bootstrap.py", line 23, in <module>
+    main()
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\scripts\pinot\bootstrap.py", line 18, in main
+    manifest = apply_assets(controller_url=args.controller_url, evidence_root=Path(args.evidence_root))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\pinot\bootstrap.py", line 135, in apply_assets
+    request_fn("POST", "/tables", payload=payload)
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\pinot\bootstrap.py", line 25, in _request
+    response.raise_for_status()
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http://localhost:9003/tables

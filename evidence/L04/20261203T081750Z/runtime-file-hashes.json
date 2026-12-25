@@ -1,0 +1,126 @@
+[
+  {
+    "path": "compose/rag.local.yml",
+    "sha256": "76b303ccf2638e74021a4b8f6fc863b0790556cd3b0830065a811eed20542854"
+  },
+  {
+    "path": "configs/llm/routing.yaml",
+    "sha256": "7156ab47a7ab4635ec6e0d64f07631a722007c41359e78d54e004916344251f4"
+  },
+  {
+    "path": "containers/edai2/Dockerfile",
+    "sha256": "67af9af35b81f1cdc059388b3a7cce803823d8723dd25119b1e90fdddf1dda4a"
+  },
+  {
+    "path": "infra/agentgateway/edai2/a2a-routes.yaml",
+    "sha256": "018df98f474759457c49978f3f7efbe47d61071bb0d742565bcaa616475e6149"
+  },
+  {
+    "path": "infra/agentgateway/edai2/mcp-routes.yaml",
+    "sha256": "8cdbac1dc7083354c9e5705a2f612ae997b5bd5f2298958e590240031f8017ee"
+  },
+  {
+    "path": "infra/helm/edai2/service-agent/templates/remotemcpserver.yaml",
+    "sha256": "47c0cf949ff762055f9deead1db4772da5c673ce41fe3538d4dedae72ab7ae56"
+  },
+  {
+    "path": "infra/helm/edai2/service-agent/templates/sandboxagent.yaml",
+    "sha256": "e4a79448777059c34e01b84db974338649602e32e8612f71870da57450db1d88"
+  },
+  {
+    "path": "infra/helm/edai2/values/coordinator-agent.yaml",
+    "sha256": "6459794feaf184dbb168f6d1af394dd5d47d9c3244e85e0d374eb8f68e772282"
+  },
+  {
+    "path": "infra/helm/edai2/values/drift-agent.yaml",
+    "sha256": "df1ed34f2fc79fc7ee54f582743beaf131140fa4e32348c907f88ef4108a25fd"
+  },
+  {
+    "path": "infra/helm/edai2/values/retrieval-agent.yaml",
+    "sha256": "b6e85c665c1cd3daf8a9c4ec198c0a7b87804207850203942e4b6686da8b33d2"
+  },
+  {
+    "path": "infra/ingress/edai2/ingresses.yaml",
+    "sha256": "ad1b8e3741930c0e3ccb9a1976b7339bf4c47cd0908738237e6d7a3a4e4e7172"
+  },
+  {
+    "path": "notebooks/edai2/drift_agent_mcp.ipynb",
+    "sha256": "cbd277579f366d3eccea8eb5452b377d6ec736acf2020511c02eb8763df9dc9d"
+  },
+  {
+    "path": "notebooks/edai2/retrieval_agent_mcp.ipynb",
+    "sha256": "e98afd69861526ed8b0cd39a323442f02fa8f068e5c72a4c3b2a2eb4a361159a"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/adapters/feast_online.py",
+    "sha256": "c6755479bc517c0628d1af6a4cd9f3279bd6898528b57b8660e3e34e2bcd3b5e"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/adapters/feast_postgres.py",
+    "sha256": "39846c2f85083d8f91c3ddde2c6e9cb908ce333aa2bbd06fda0b6993d49c2a7d"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/adapters/kagent.py",
+    "sha256": "7e1a34649b026cafd3705b54b92297118304a2fbb14982ab3011ada8d720eaa2"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/api/chat.py",
+    "sha256": "6a5b0b34729999f7bc115b3ef56ac5455a82bf60b1cfadff4b54325daf88b26b"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/api/drift.py",
+    "sha256": "d3d1dcd46a59c33e33164bb8681338f9daf976d58536d1bf452b57d3d0cf37ce"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/api/retrieval.py",
+    "sha256": "7af311ddc63d3d78a5046618e9f227d9ef79eb2fce722fd0854617cee5fba522"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/contracts.py",
+    "sha256": "2fe32097d2f041b2105dcb64d7fccaecd7e19025db928d9e6a6c21320936a7d2"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/coordinator.py",
+    "sha256": "42b2d51b719c81123f2b3a61560b101a4fd79501ed3b2e54004a910a793a14da"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/drift.py",
+    "sha256": "4ca8af19f25c0c5c20ecafaae9a6f223956ccad3c0956487c8451047ca9701a9"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/indexing.py",
+    "sha256": "f8718a10b6d055983050ba23fa0ee3ad74296040c5eb0284f07d1657cc0df4ec"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/mcp/__init__.py",
+    "sha256": "d1df5a72894d3b8b7b992098e8cc5778f065e6c6c7f7b6fedc6d5222a8f491ec"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/mcp/drift.py",
+    "sha256": "2aba852899dc3d500fc527f488b07af2cdd8c6600afe50b14d86cde706b70814"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/mcp/retrieval.py",
+    "sha256": "202713c561f53f1e0863a545700d11924f33e55d006085172ef17faf65cd2346"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/operations_rag.py",
+    "sha256": "d7073dd6d727c456124e9e5a32f4431f9b8a45923aa1421b5094542a8217db3a"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/ports.py",
+    "sha256": "bb10648b13d2bde84700699f6540eae977c413feadcf6e78faad065b002d21ed"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/retrieval.py",
+    "sha256": "42082963b1c50f3febc8a042c7282067f76440f5a643708373bf69b27f84b8c2"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/routing.py",
+    "sha256": "943d36e2458acae8b71918cc41b6273174d88ccd2987978ae40dcaa3741e3ac0"
+  },
+  {
+    "path": "src/vina_bim_shop/llm/section03_ingestion.py",
+    "sha256": "ca8db92f4c2c9d64a3a6c05f7dc7a17ae64a15c826d6bca734946a99256f297d"
+  }
+]

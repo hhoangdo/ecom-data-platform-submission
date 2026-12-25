@@ -49,7 +49,12 @@ def write_raw_outputs(
         if name == "bad_snapshots":
             frame.to_json(dataset_path / "bad_snapshots.jsonl", orient="records", lines=True, date_format="iso")
         else:
-            frame.to_parquet(dataset_path / "part-000.parquet", index=False)
+            frame.to_parquet(
+                dataset_path / "part-000.parquet",
+                index=False,
+                engine="pyarrow",
+                coerce_timestamps="us",
+            )
     for topic, frame in sorted(topic_events.items()):
         topic_path = raw_root / "kafka_topics" / topic
         topic_path.mkdir(parents=True, exist_ok=True)

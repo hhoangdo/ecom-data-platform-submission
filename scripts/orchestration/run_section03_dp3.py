@@ -131,13 +131,19 @@ def _poll_run(
     run_url = f"{airflow_url.rstrip('/')}/api/v1/dags/{dag_id}/dagRuns/{run_id}"
     task_url = f"{run_url}/taskInstances"
     while True:
-        run_payload = _request_json(session, "get", run_url, auth=auth)
-        task_payload = _request_json(session, "get", task_url, auth=auth)
+        try:
+            run_payload = _request_json(session, "get", run_url, auth=auth)
+            task_payload = _request_json(session, "get", task_url, auth=auth)
+        except requests.Timeout as exc:
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Airflow task polling timed out.") from exc
+            sleep(poll_interval_seconds)
+            continue
         state = str(run_payload.get("state", "")).lower()
         task_instances = task_payload.get("task_instances") or []
         task_states = {str(item.get("task_id")): str(item.get("state", "")).lower() for item in task_instances}
         if state in {"failed", "upstream_failed", "up_for_retry", "cancelled"}:
-            raise RuntimeError(f"Airflow DAG run failed with state {state!r}.")
+            return run_payload, task_payload
         if state == "success" and all(task_states.get(task_id) == "success" for task_id in TASK_IDS):
             return run_payload, task_payload
         if time.monotonic() >= deadline:
@@ -210,8 +216,10 @@ def run_section03_dp3(
     dag_id: str = DAG_ID, timeout_seconds: float = 900, poll_interval_seconds: float = 5,
     sleep: Any = time.sleep, run_id: str | None = None,
     expected_config_path: str | None = None, expected_scale: str | None = None,
-    strict: bool = False,
+    strict: bool = False, stage_root: Path | None = None, attach_existing: bool = False,
 ) -> dict[str, Any]:
+    if attach_existing and not run_id:
+        raise ValueError("Attaching to an existing Airflow run requires a run ID.")
     output_root.mkdir(parents=True, exist_ok=True)
     run_id = run_id or _new_run_id()
     try:
@@ -229,14 +237,19 @@ def run_section03_dp3(
         client = session or requests.Session()
         auth = (username, password)
         trigger_url = f"{airflow_url.rstrip('/')}/api/v1/dags/{dag_id}/dagRuns"
-        run_payload = _request_json(
-            client,
-            "post",
-            trigger_url,
-            auth=auth,
-            json={"dag_run_id": run_id, "conf": conf},
-        )
-        run_id = str(run_payload.get("dag_run_id") or run_id)
+        if attach_existing:
+            run_payload = _request_json(client, "get", f"{trigger_url}/{run_id}", auth=auth)
+            if run_payload.get("dag_run_id") != run_id or run_payload.get("conf") != conf:
+                raise ValueError("The existing Airflow run does not match this candidate and run ID.")
+        else:
+            run_payload = _request_json(
+                client,
+                "post",
+                trigger_url,
+                auth=auth,
+                json={"dag_run_id": run_id, "conf": conf},
+            )
+            run_id = str(run_payload.get("dag_run_id") or run_id)
         run_state, task_state = _poll_run(
             session=client,
             airflow_url=airflow_url,
@@ -249,7 +262,9 @@ def run_section03_dp3(
         )
         task_state_path = output_root / "airflow_task_instances.json"
         _write_json(task_state_path, _sanitize(task_state))
-        run_root = COURSEWORK_RUNS_ROOT / run_id
+        if str(run_state.get("state", "")).lower() != "success":
+            raise RuntimeError(f"Airflow DAG run failed with state {run_state.get('state')!r}.")
+        run_root = (stage_root or COURSEWORK_RUNS_ROOT) / run_id
         artifacts = _validate_artifacts(
             run_root=run_root,
             candidate_sha256=candidate_sha256,
@@ -305,6 +320,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--dag-id", default=DAG_ID)
     parser.add_argument("--output-root", "--output", dest="output_root", type=Path, default=Path("tmp/section03-runtime/airflow"))
     parser.add_argument("--run-id")
+    parser.add_argument("--attach-existing", action="store_true")
+    parser.add_argument("--stage-root", type=Path)
     parser.add_argument("--config")
     parser.add_argument("--scale")
     parser.add_argument("--strict", action="store_true")
@@ -329,6 +346,8 @@ def main() -> None:
         timeout_seconds=args.timeout_seconds,
         poll_interval_seconds=args.poll_interval_seconds,
         run_id=args.run_id,
+        stage_root=args.stage_root,
+        attach_existing=args.attach_existing,
         expected_config_path=args.config,
         expected_scale=args.scale,
         strict=args.strict,

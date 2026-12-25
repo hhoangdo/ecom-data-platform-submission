@@ -1,0 +1,58 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 815B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 769B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.1s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [client 1/1] ADD --checksum=sha256:ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f --chmod=0755     https://github.com/minio/mc/releases/download/RELEASE.2025-04-16T18-13-26Z/mc.linux-amd64.RELEASE.2025-04-16T18-13-26Z /usr/local/bin/mc
+#7 DONE 0.0s
+
+#8 [base 1/1] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#8 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 0.0s done
+#8 DONE 0.0s
+
+#9 [client 1/1] ADD --checksum=sha256:ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f --chmod=0755     https://github.com/minio/mc/releases/download/RELEASE.2025-04-16T18-13-26Z/mc.linux-amd64.RELEASE.2025-04-16T18-13-26Z /usr/local/bin/mc
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:fc19a8c19ec1f91707ea4e503471edee12a388268c73ae3611557dace837fb9e done
+#10 exporting config sha256:7ccf8f8a70215b0295f1b268a1eae983948601c6d4a475865f3f6d51cf7669cc done
+#10 exporting attestation manifest sha256:263abbb83c70917a42ee7beec1c0211376c256b85234a1740723d6f880293be9 0.0s done
+#10 exporting manifest list sha256:d4b2ece475990b6b8a7550774fb9533886f089e8e08a5d279c3cd81ac48218d3 0.0s done
+#10 naming to docker.io/vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z done
+#10 unpacking to docker.io/vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z 0.0s done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+mc version RELEASE.2025-04-16T18-13-26Z (commit-id=b00526b153a31b36767991a4f5ce2cced435ee8e)
+Runtime: go1.24.2 linux/amd64
+Copyright (c) 2015-2025 MinIO, Inc.
+License GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+ac90da87a35641be5a0ac75d49de5161ddb47d629b5ba01261b0ae9e00aea15f  /usr/local/bin/mc
+Name      : .keep
+Date      : 2026-11-27 04:31:32 UTC 
+Size      : 0 B    
+ETag      : 59adb24ef3cdbe0297f05b395827453f-1 
+Type      : file 
+Checksum  : CRC32C:SGdLxw==-1
+Metadata  :
+  Content-Type: application/octet-stream 
+

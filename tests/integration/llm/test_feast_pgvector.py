@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import pytest
+from hypothesis import given, settings, strategies as st
 
 from vina_bim_shop.llm.adapters.feast_postgres import (
     CandidateIndexError,
@@ -117,6 +120,82 @@ class RecordingConnection:
         return None
 
 
+@pytest.mark.asyncio
+@settings(max_examples=10, deadline=None)
+@given(replays=st.integers(min_value=1, max_value=5))
+async def test_candidate_replay_keeps_keys_digests_and_active_pointer(replays):
+    """Run the writer's immutable INSERTs against an isolated SQL fixture."""
+    from vina_bim_shop.llm.indexing import vector_sha256
+
+    version, chunk = _version(), _chunk()
+    vector = [1.0] + [0.0] * 383
+    report = _report(chunk).model_copy(update={
+        "candidate_label": "operations", "document_count": 3, "document_version_count": 3,
+        "embedding_sha256": {chunk.chunk_id: vector_sha256(vector)},
+    })
+    with closing(sqlite3.connect(":memory:")) as database:
+        database.row_factory = sqlite3.Row
+        database.executescript("""
+            CREATE TABLE edai2_rag_candidate_version (index_version PRIMARY KEY, candidate_sha256, document_count,
+                document_version_count, chunk_count, embedding_dimension, embedding_config);
+            CREATE TABLE edai2_rag_source (source_sha256 PRIMARY KEY, source_path);
+            CREATE TABLE edai2_rag_document_version (document_id, version, source_sha256, category,
+                effective_from, effective_to, content, content_sha256, PRIMARY KEY(document_id, version));
+            CREATE TABLE edai2_rag_chunk (chunk_id PRIMARY KEY, document_id, version, source_sha256, category,
+                effective_from, effective_to, ordinal, token_start, token_end, content, content_sha256,
+                tokenizer_model, tokenizer_revision);
+            CREATE TABLE edai2_rag_embedding (chunk_id, embedding, embedding_sha256, embedding_model,
+                embedding_revision, embedding_config, PRIMARY KEY(chunk_id, embedding_config));
+            CREATE TABLE edai2_rag_candidate_chunk (index_version, chunk_id, PRIMARY KEY(index_version, chunk_id));
+            CREATE TABLE edai2_rag_active_alias (index_version PRIMARY KEY);
+            INSERT INTO edai2_rag_active_alias VALUES ('previous-index');
+            CREATE TABLE edai2_rag_activation_event (event_id PRIMARY KEY);
+            CREATE VIEW edai2_rag_candidate_feature AS
+                SELECT m.index_version, m.chunk_id, c.content, c.content_sha256, e.embedding FROM edai2_rag_candidate_chunk m
+                JOIN edai2_rag_chunk c USING (chunk_id) JOIN edai2_rag_embedding e USING (chunk_id);
+        """)
+
+        class Cursor:
+            def __init__(self, cursor):
+                self.cursor = cursor
+
+            async def fetchall(self):
+                return [dict(row) | ({"embedding": json.loads(row["embedding"])} if "embedding" in row.keys() else {})
+                        for row in self.cursor.fetchall()]
+
+        class Connection:
+            @asynccontextmanager
+            async def transaction(self):
+                with database:
+                    yield
+
+            async def execute(self, sql, parameters=None):
+                if "pg_advisory_xact_lock" in sql:
+                    return None  # This fixture runs a single worker.
+                values = tuple(value.isoformat() if isinstance(value, datetime) else value for value in parameters or ())
+                return Cursor(database.execute(sql.replace("%s", "?").replace("::vector", ""), values))
+
+            async def close(self):
+                pass
+
+        adapter = FeastPostgresAdapter(connection_factory=Connection)
+
+        async def write(candidate):
+            await adapter.upsert_candidate(index_version=candidate.index_version, versions=[version], chunks=[chunk],
+                                           vectors=[vector], report=candidate)
+
+        await write(report)
+        original = tuple(database.iterdump())
+        for _ in range(replays):
+            await write(report)
+            assert tuple(database.iterdump()) == original
+        with pytest.raises(CandidateIndexError, match="duplicate candidate"):
+            await write(report.model_copy(update={"source_sha256": {"returns.md": "f" * 64}}))
+        assert tuple(database.iterdump()) == original
+        assert database.execute("SELECT index_version FROM edai2_rag_active_alias").fetchone()[0] == "previous-index"
+        assert database.execute("SELECT count(*) FROM edai2_rag_activation_event").fetchone()[0] == 0
+
+
 def test_migrations_own_pgvector_immutable_candidates_and_exact_scan() -> None:
     extension_sql = EXTENSIONS_SQL.read_text(encoding="utf-8")
     index_sql = INDEX_SQL.read_text(encoding="utf-8")
@@ -166,7 +245,7 @@ async def test_candidate_write_is_transactional_idempotent_and_rejects_bad_vecto
     parameters = [parameters for _, parameters in connection.statements]
     assert parameters == [
         ("candidate-1",),
-        ("candidate-1", candidate_digest, 8, 9, 1, 384),
+        ("candidate-1", candidate_digest, 8, 9, 1, 384, "legacy"),
         ("returns-policy", "1.0.0"),
         ("a" * 64, "returns.md"),
         (
@@ -180,7 +259,7 @@ async def test_candidate_write_is_transactional_idempotent_and_rejects_bad_vecto
         ),
         (
             chunk.chunk_id, "[1," + ",".join("0" for _ in range(383)) + "]", "d" * 64,
-            "BAAI/bge-small-en-v1.5", "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "BAAI/bge-small-en-v1.5", "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a", "legacy",
         ),
         ("candidate-1", chunk.chunk_id),
     ]

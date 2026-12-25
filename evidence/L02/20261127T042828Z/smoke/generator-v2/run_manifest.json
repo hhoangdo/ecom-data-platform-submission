@@ -1,0 +1,36 @@
+{
+  "platform_name": "vina-bim-shop",
+  "scale": "smoke",
+  "mode": "full",
+  "random_seed": 42,
+  "history_days": 14,
+  "generated_at": "2026-11-27T04:41:45.007983+00:00",
+  "raw_root": "tmp/l02/20261127T042828Z/smoke/raw-v2",
+  "evidence_root": "evidence/L02/20261127T042828Z/smoke/generator-v2",
+  "row_counts": {
+    "bad_snapshots": 4,
+    "customers": 800,
+    "inventory_snapshots": 1800,
+    "order_items": 6824,
+    "orders": 1800,
+    "payments": 1800,
+    "product_category_map": 729,
+    "products": 600,
+    "promotions": 16,
+    "sellers": 80,
+    "shipments": 1800,
+    "kafka_topics": 25417
+  },
+  "kafka_topics": {
+    "catalog_events": 2564,
+    "commerce_events": 17713,
+    "dead_letter_events": 4,
+    "fulfillment_events": 5131,
+    "ops_events": 5
+  },
+  "config_path": "configs/generator/base.yaml",
+  "evidence_artifacts": {
+    "cardinality_summary": "evidence/L02/20261127T042828Z/smoke/generator-v2/cardinality_summary.csv",
+    "rubric_evidence_summary": "evidence/L02/20261127T042828Z/smoke/generator-v2/rubric_evidence_summary.md"
+  }
+}

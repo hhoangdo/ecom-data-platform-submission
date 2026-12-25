@@ -1,0 +1,421 @@
+{
+  "captured_at": "2026-11-27T06:52:17.533192+00:00",
+  "database": "tmp/l02/20261127T042828Z/medium/dbt-v2/coursework.duckdb",
+  "results": {
+    "zones": {
+      "sql": "select table_schema, count(*) from information_schema.tables where table_schema in ('bronze','silver','gold') group by 1 order by 1",
+      "columns": [
+        "table_schema",
+        "count_star()"
+      ],
+      "rows": [
+        [
+          "bronze",
+          12
+        ],
+        [
+          "gold",
+          27
+        ],
+        [
+          "silver",
+          12
+        ]
+      ]
+    },
+    "order_result": {
+      "sql": "select count(*), sum(official_paid_revenue), sum(gross_merchandise_value) from gold.fact_order",
+      "columns": [
+        "count_star()",
+        "sum(official_paid_revenue)",
+        "sum(gross_merchandise_value)"
+      ],
+      "rows": [
+        [
+          45000,
+          146892037803.0,
+          156003358000.0
+        ]
+      ]
+    },
+    "placed_pay_failed": {
+      "sql": "select order_id, customer_id, order_timestamp from silver.stg_orders where status = 'payment_failed' order by order_id limit 1",
+      "columns": [
+        "order_id",
+        "customer_id",
+        "order_timestamp"
+      ],
+      "rows": [
+        [
+          "ORD-BDG-20260304-00012697",
+          "CUS-BDG-00000031",
+          "2026-03-04 18:57:38"
+        ]
+      ]
+    },
+    "order_item_duplicates": {
+      "sql": "select 'bronze' as zone, count(*), count(distinct order_item_id) from bronze.raw_order_items\n        union all select 'silver', count(*), count(distinct order_item_id) from silver.stg_order_items",
+      "columns": [
+        "zone",
+        "count_star()",
+        "count(DISTINCT order_item_id)"
+      ],
+      "rows": [
+        [
+          "bronze",
+          168496,
+          165193
+        ],
+        [
+          "silver",
+          165193,
+          165193
+        ]
+      ]
+    },
+    "duplicate_pair": {
+      "sql": "with repeated as (\n            select order_item_id from bronze.raw_order_items\n            group by order_item_id having count(*) > 1 order by order_item_id limit 1\n        )\n        select r.order_item_id, count(*) as raw_rows, count(distinct s.order_item_id) as cleaned_keys\n        from repeated r join bronze.raw_order_items b using(order_item_id)\n        join silver.stg_order_items s using(order_item_id) group by 1",
+      "columns": [
+        "order_item_id",
+        "raw_rows",
+        "cleaned_keys"
+      ],
+      "rows": [
+        [
+          "ITM-0000000042",
+          2,
+          1
+        ]
+      ]
+    },
+    "label_schema": {
+      "sql": "describe gold.ml_customer_label",
+      "columns": [
+        "column_name",
+        "column_type",
+        "null",
+        "key",
+        "default",
+        "extra"
+      ],
+      "rows": [
+        [
+          "id",
+          "VARCHAR",
+          "NO",
+          "PRI",
+          null,
+          null
+        ],
+        [
+          "label",
+          "INTEGER",
+          "NO",
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "label_counts": {
+      "sql": "select label, count(*), count(distinct id) from gold.ml_customer_label group by 1 order by 1",
+      "columns": [
+        "label",
+        "count_star()",
+        "count(DISTINCT id)"
+      ],
+      "rows": [
+        [
+          0,
+          7601,
+          7601
+        ],
+        [
+          1,
+          4395,
+          4395
+        ]
+      ]
+    },
+    "training_join_counts": {
+      "sql": "select count(*), count(distinct l.id), count(f.customer_id), min(f.event_timestamp), max(f.event_timestamp)\n        from gold.ml_customer_label l\n        left join gold.feat_customer_unified f on l.id=f.customer_id",
+      "columns": [
+        "count_star()",
+        "count(DISTINCT l.id)",
+        "count(f.customer_id)",
+        "min(f.event_timestamp)",
+        "max(f.event_timestamp)"
+      ],
+      "rows": [
+        [
+          11996,
+          11996,
+          11996,
+          "2026-04-24 23:59:00",
+          "2026-04-24 23:59:00"
+        ]
+      ]
+    },
+    "customer_examples": {
+      "sql": "select l.id, l.label, f.event_timestamp, f.created, f.f_customer_total_orders_90d\n        from gold.ml_customer_label l join gold.feat_customer_unified f on l.id=f.customer_id\n        qualify row_number() over(partition by l.label order by l.id)=1 order by l.label",
+      "columns": [
+        "id",
+        "label",
+        "event_timestamp",
+        "created",
+        "f_customer_total_orders_90d"
+      ],
+      "rows": [
+        [
+          "CUS-BDG-00000004",
+          0,
+          "2026-04-24 23:59:00",
+          "2026-04-24 23:59:00",
+          2
+        ],
+        [
+          "CUS-BDG-00000030",
+          1,
+          "2026-04-24 23:59:00",
+          "2026-04-24 23:59:00",
+          9
+        ]
+      ]
+    },
+    "feature_health": {
+      "sql": "select monitoring_date, baseline_date, customer_count, mean_value, psi_vs_baseline, drift_status\n        from gold.agg_feature_health_daily order by monitoring_date",
+      "columns": [
+        "monitoring_date",
+        "baseline_date",
+        "customer_count",
+        "mean_value",
+        "psi_vs_baseline",
+        "drift_status"
+      ],
+      "rows": [
+        [
+          "2026-04-10",
+          "2026-04-10",
+          11966,
+          0.381915427043,
+          0.0,
+          "stable"
+        ],
+        [
+          "2026-04-11",
+          "2026-04-10",
+          11966,
+          0.410997827177,
+          0.002194230996,
+          "stable"
+        ],
+        [
+          "2026-04-12",
+          "2026-04-10",
+          11966,
+          0.439996657195,
+          0.010459756487,
+          "stable"
+        ],
+        [
+          "2026-04-13",
+          "2026-04-10",
+          11966,
+          0.467407655023,
+          0.022114556027,
+          "stable"
+        ],
+        [
+          "2026-04-14",
+          "2026-04-10",
+          11966,
+          0.496322914926,
+          0.044349969645,
+          "stable"
+        ],
+        [
+          "2026-04-15",
+          "2026-04-10",
+          11966,
+          0.524068193214,
+          0.064157470236,
+          "stable"
+        ],
+        [
+          "2026-04-16",
+          "2026-04-10",
+          11966,
+          0.547300685275,
+          0.085726436406,
+          "stable"
+        ],
+        [
+          "2026-04-17",
+          "2026-04-10",
+          11966,
+          0.566856092261,
+          0.11195665883,
+          "warning"
+        ],
+        [
+          "2026-04-18",
+          "2026-04-10",
+          11966,
+          0.568945345145,
+          0.116061485829,
+          "warning"
+        ],
+        [
+          "2026-04-19",
+          "2026-04-10",
+          11966,
+          0.564683269263,
+          0.111193056105,
+          "warning"
+        ],
+        [
+          "2026-04-20",
+          "2026-04-10",
+          11966,
+          0.561674745111,
+          0.111459616281,
+          "warning"
+        ],
+        [
+          "2026-04-21",
+          "2026-04-10",
+          11966,
+          0.557830519806,
+          0.10900463205,
+          "warning"
+        ],
+        [
+          "2026-04-22",
+          "2026-04-10",
+          11966,
+          0.553484873809,
+          0.106012656523,
+          "warning"
+        ],
+        [
+          "2026-04-23",
+          "2026-04-10",
+          11966,
+          0.550643489888,
+          0.100976092781,
+          "warning"
+        ],
+        [
+          "2026-04-24",
+          "2026-04-10",
+          11966,
+          0.555657696808,
+          0.10648990086,
+          "warning"
+        ],
+        [
+          "2026-04-25",
+          "2026-04-10",
+          11966,
+          0.553317733578,
+          0.105366581641,
+          "warning"
+        ],
+        [
+          "2026-04-26",
+          "2026-04-10",
+          11966,
+          0.557245528999,
+          0.106752197268,
+          "warning"
+        ],
+        [
+          "2026-04-27",
+          "2026-04-10",
+          11966,
+          0.560170483035,
+          0.111241167844,
+          "warning"
+        ],
+        [
+          "2026-04-28",
+          "2026-04-10",
+          11966,
+          0.560254053151,
+          0.11194247751,
+          "warning"
+        ],
+        [
+          "2026-04-29",
+          "2026-04-10",
+          11966,
+          0.565769680762,
+          0.114638046929,
+          "warning"
+        ],
+        [
+          "2026-04-30",
+          "2026-04-10",
+          11966,
+          0.572037439412,
+          0.120526925411,
+          "warning"
+        ],
+        [
+          "2026-05-01",
+          "2026-04-10",
+          11966,
+          0.572037439412,
+          0.119604635166,
+          "warning"
+        ]
+      ]
+    },
+    "price_history": {
+      "sql": "select product_id, price, valid_from_ts, valid_to_ts, is_current\n        from gold.dim_product_price_history\n        where product_id = (select min(product_id) from gold.dim_product_price_history)\n        order by valid_from_ts",
+      "columns": [
+        "product_id",
+        "price",
+        "valid_from_ts",
+        "valid_to_ts",
+        "is_current"
+      ],
+      "rows": [
+        [
+          "PRD-ELHA-00000010",
+          "556500.00",
+          "2026-04-20 18:04:06",
+          "2026-04-21 18:09:06",
+          false
+        ],
+        [
+          "PRD-ELHA-00000010",
+          "530000.00",
+          "2026-04-21 18:09:06",
+          null,
+          true
+        ]
+      ]
+    },
+    "price_at_boundary": {
+      "sql": "with boundary as (\n          select product_id, valid_from_ts as boundary_ts from gold.dim_product_price_history\n          where is_current order by product_id limit 1\n        ), samples as (\n          select product_id, boundary_ts - interval '1 microsecond' as sample_ts from boundary\n          union all\n          select product_id, boundary_ts from boundary\n        )\n        select sample_ts, count(h.product_id) as matches, min(h.price) as price\n        from samples s left join gold.dim_product_price_history h\n        on s.product_id=h.product_id and s.sample_ts >= h.valid_from_ts\n        and (s.sample_ts < h.valid_to_ts or h.valid_to_ts is null)\n        group by sample_ts order by sample_ts",
+      "columns": [
+        "sample_ts",
+        "matches",
+        "price"
+      ],
+      "rows": [
+        [
+          "2026-04-21 18:09:05.999999",
+          1,
+          "556500.00"
+        ],
+        [
+          "2026-04-21 18:09:06",
+          1,
+          "530000.00"
+        ]
+      ]
+    }
+  }
+}

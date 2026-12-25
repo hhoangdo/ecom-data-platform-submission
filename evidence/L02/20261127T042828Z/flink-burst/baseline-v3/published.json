@@ -1,0 +1,1521 @@
+{
+  "commerce_window_records": 299,
+  "job_id": "667a5a82a955e60534efed7adbe1cdf9",
+  "kafka_delivery": [
+    {
+      "error": null,
+      "offset": 0,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 1,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 2,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 3,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 4,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 5,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 6,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 7,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 8,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 9,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 10,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 11,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 12,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 13,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 14,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 15,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 16,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 17,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 18,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 19,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 20,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 21,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 22,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 23,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 24,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 25,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 26,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 27,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 28,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 29,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 30,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 31,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 32,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 33,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 34,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 35,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 36,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 37,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 38,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 39,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 40,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 41,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 42,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 43,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 44,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 45,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 46,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 47,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 48,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 49,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 50,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 51,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 52,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 53,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 54,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 55,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 56,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 57,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 58,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 59,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 60,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 61,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 62,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 63,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 64,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 65,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 66,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 67,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 68,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 69,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 70,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 71,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 72,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 73,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 74,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 75,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 76,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 77,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 78,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 79,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 80,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 81,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 82,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 83,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 84,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 85,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 86,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 87,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 88,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 89,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 90,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 91,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 92,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 93,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 94,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 95,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 96,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 97,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 98,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 99,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 100,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 101,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 102,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 103,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 104,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 105,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 106,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 107,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 108,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 109,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 110,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 111,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 112,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 113,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 114,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 115,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 116,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 117,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 118,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 119,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 120,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 121,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 122,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 123,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 124,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 125,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 126,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 127,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 128,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 129,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 130,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 131,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 132,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 133,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 134,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 135,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 136,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 137,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 138,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 139,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 140,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 141,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 142,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 143,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 144,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 145,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 146,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 147,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 148,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 149,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 150,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 151,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 152,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 153,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 154,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 155,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 156,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 157,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 158,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 159,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 160,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 161,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 162,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 163,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 164,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 165,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 166,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 167,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 168,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 169,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 170,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 171,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 172,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 173,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 174,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 175,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 176,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 177,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 178,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 179,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 180,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 181,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 182,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 183,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 184,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 185,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 186,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 187,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 188,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 189,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 190,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 191,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 192,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 193,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 194,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 195,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 196,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 197,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 198,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 199,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 200,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 201,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 202,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 203,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 204,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 205,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 206,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 207,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 208,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 209,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 210,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 211,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 212,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 213,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 214,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 215,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 216,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 217,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 218,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 219,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 220,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 221,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 222,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 223,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 224,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 225,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 226,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 227,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 228,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 229,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 230,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 231,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 232,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 233,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 234,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 235,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 236,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 237,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 238,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 239,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 240,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 241,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 242,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 243,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 244,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 245,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 246,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 247,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 248,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 249,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 250,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 251,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 252,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 253,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 254,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 255,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 256,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 257,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 258,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 259,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 260,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 261,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 262,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 263,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 264,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 265,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 266,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 267,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 268,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 269,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 270,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 271,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 272,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 273,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 274,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 275,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 276,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 277,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 278,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 279,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 280,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 281,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 282,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 283,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 284,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 285,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 286,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 287,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 288,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 289,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 290,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 291,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 292,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 293,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 294,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 295,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 296,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 297,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 298,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 299,
+      "topic": "commerce_events"
+    },
+    {
+      "error": null,
+      "offset": 0,
+      "topic": "ops_events"
+    }
+  ],
+  "ops_envelope_id": "KEVT-OPS-TRAFFIC-BURST-DETECTED-20260304-0000000001",
+  "ops_envelope_reported_bulk_count": 15864,
+  "producer_profile": "acks=all, linger.ms=0, one batch, no explicit pacing",
+  "record_count": 301,
+  "sample_end_utc_exclusive": "2026-05-01T20:21:00Z",
+  "sample_start_utc": "2026-05-01T20:00:00Z",
+  "seconds_to_all_acks": 2.1410000000032596,
+  "sha256": "d472361b0040473cbf5ea1468873cacfe0e682b8ae5f11b742f2deecdc51e53e",
+  "watermark_control_event_timestamp": "2026-05-01T20:26:01",
+  "watermark_control_id": "KEVT-COM-EVT-CHE-20260501-00308387"
+}

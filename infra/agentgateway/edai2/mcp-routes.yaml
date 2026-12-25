@@ -13,7 +13,7 @@ spec:
         - type: URLRewrite
           urlRewrite:
             path: { type: ReplacePrefixMatch, replacePrefixMatch: /mcp }
-      backendRefs: [{ name: retrieval-mcp, port: 8080 }]
+      backendRefs: [{ name: retrieval-agent, port: 8080 }]
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -30,4 +30,4 @@ spec:
         - type: URLRewrite
           urlRewrite:
             path: { type: ReplacePrefixMatch, replacePrefixMatch: /mcp }
-      backendRefs: [{ name: drift-mcp, port: 8080 }]
+      backendRefs: [{ name: drift-agent, port: 8080 }]

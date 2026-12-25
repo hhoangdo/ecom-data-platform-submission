@@ -1,0 +1,7 @@
+monitoring_date,feature_name,window_days,baseline_date,customer_count,mean_value,stddev_value,psi_vs_baseline,drift_status,warning_flag,alert_flag
+2026-04-26,f_customer_order_frequency_7d,7,2026-04-26,799,1.011264080100,0.857053939912,0.000000000000,stable,False,False
+2026-04-27,f_customer_order_frequency_7d,7,2026-04-26,799,1.098873591990,0.884570129036,0.018181380935,stable,False,False
+2026-04-28,f_customer_order_frequency_7d,7,2026-04-26,799,1.150187734668,0.993078343105,0.054463021907,stable,False,False
+2026-04-29,f_customer_order_frequency_7d,7,2026-04-26,799,1.249061326658,1.164470258840,0.196844325217,alert,True,True
+2026-04-30,f_customer_order_frequency_7d,7,2026-04-26,799,1.290362953692,1.372278644911,0.452262515742,alert,True,True
+2026-05-01,f_customer_order_frequency_7d,7,2026-04-26,799,1.382978723404,1.551295841154,0.716027019890,alert,True,True

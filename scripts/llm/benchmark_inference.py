@@ -425,8 +425,10 @@ def _live_agent_startup(args: Any, parser: Any) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--recipe", choices=("legacy", "v2"), default="legacy")
+    parser.add_argument("--release-inputs", type=Path)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--phase", choices=("warmup", "factorial", "agent-startup", "experiment"), default="factorial")
+    parser.add_argument("--phase", choices=("warmup", "factorial", "serving", "agent-startup", "experiment"), default="factorial")
     parser.add_argument("--models", nargs="*", default=["primary", "comparison"])
     parser.add_argument("--prompts", default="configs/llm/warmup_prompts.json")
     parser.add_argument("--requests-file", default="configs/llm/benchmark_requests.json")
@@ -465,6 +467,24 @@ def main() -> int:
     parser.add_argument("--chat-base-url", default=None)
     parser.add_argument("--worker-deployment", default=None)
     args = parser.parse_args()
+    if args.recipe == "v2":
+        if __package__:
+            from .operational_experiments import benchmark_recipe
+        else:
+            from operational_experiments import benchmark_recipe
+        try:
+            payload = benchmark_recipe(args.phase)
+        except ValueError as error:
+            parser.error(str(error))
+        if not args.dry_run:
+            parser.error("L06 must supply the verified cache reset or worker state driver before running a v2 live benchmark")
+        if args.output:
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        else:
+            print(json.dumps(payload))
+        return 0
     if args.phase == "warmup" and args.warm_each_endpoint:
         for name in ("kubeconfig", "context", "endpoint_primary", "endpoint_comparison", "prompts"):
             option = "--" + name.replace("_", "-")

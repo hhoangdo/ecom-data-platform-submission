@@ -155,6 +155,7 @@ query GetAssertion($urn: String!) {
       succeeded
       runEvents {
         asserteeUrn
+        runId
         result {
           type
         }
@@ -628,6 +629,7 @@ def _capture_assertion(assertion_id: str) -> dict:
             "status": "success" if assertion and result_type == "SUCCESS" and assertee_urn else "failed",
             "urn": assertion_urn,
             "assertee_urn": assertee_urn,
+            "run_id": latest_event.get("runId"),
             "result": result_type,
             "error": None if assertion and result_type == "SUCCESS" and assertee_urn else "assertion is missing, unlinked, or not passing",
         }
@@ -742,11 +744,13 @@ def emit_spark_batch_lineage(gms_url: str) -> dict:
     return emit(gms_url)
 
 
-def emit_coursework_assertions_to_datahub(gms_url: str) -> dict:
+def emit_coursework_assertions_to_datahub(
+    gms_url: str, *, stage_root: Path | None = None, expected_run_id: str | None = None,
+) -> dict:
     """Load the SDK-dependent schema/assertion emitter only for live strict capture."""
     from vina_bim_shop.datahub_lineage.gx_assertions import emit_coursework_assertions_to_datahub as emit
 
-    return emit(gms_url)
+    return emit(gms_url, stage_root=stage_root, expected_run_id=expected_run_id)
 
 
 def _section03_indexed_search(data_jobs: list[dict[str, object]], datasets: dict[str, dict], assertions: dict[str, dict]) -> dict:
@@ -802,6 +806,7 @@ def capture_section03_evidence(
     gms_url: str = GMS_URL,
     frontend_url: str | None = None,
     airflow_capture: Path | None = None,
+    stage_root: Path | None = None,
     section03_manifest: Path | None = None,
     index_timeout_seconds: float = 60,
     index_poll_interval_seconds: float = 2,
@@ -829,7 +834,11 @@ def capture_section03_evidence(
         emitted = {
             "coursework_pipeline": emit_coursework_pipeline(gms_url=gms_url),
             "spark_lineage": emit_spark_batch_lineage(gms_url=gms_url),
-            "coursework_assertions": emit_coursework_assertions_to_datahub(gms_url=gms_url),
+            "coursework_assertions": emit_coursework_assertions_to_datahub(
+                gms_url=gms_url,
+                stage_root=stage_root,
+                expected_run_id=str(runtime_context["run_id"]) if runtime_context else None,
+            ),
         }
         entities = coursework_pipeline_entities()
         data_flow = entities["data_flow"]
@@ -850,17 +859,24 @@ def capture_section03_evidence(
             dataflow = {"status": "failed", "expected_urn": COURSEWORK_DATAFLOW_URN, "error": str(exc)}
 
         jobs = {str(job["id"]): _capture_coursework_job(job) for job in data_jobs}
-        datasets = {
-            ice_urn(table_name): _capture_dataset_schema(ice_urn(table_name))
-            for table_name in FEATURE_TABLES
-        }
+        dataset_urns = [ice_urn(table_name) for table_name in FEATURE_TABLES]
+        expected_assertions = dict(SECTION03_ASSERTION_DATASETS)
+        if runtime_context is not None:
+            for prefix in ("bronze.batch", "bronze.events"):
+                dataset_urn = s3_urn(prefix)
+                dataset_urns.append(dataset_urn)
+                for suffix in ("path_not_null", "object_count_min_1"):
+                    expected_assertions[f"coursework_dp1_{prefix.replace('.', '_')}_{suffix}"] = dataset_urn
+            dataset_urns.append(ice_urn("fact_order"))
+            expected_assertions["coursework_dp2_fact_order_rows_min_1"] = ice_urn("fact_order")
+        datasets = {dataset_urn: _capture_dataset_schema(dataset_urn) for dataset_urn in dataset_urns}
         edges = {
             dataset_urn: _capture_dataset_lineage(dataset_urn, expected_parents)
             for dataset_urn, expected_parents in SECTION03_DIRECT_PARENTS.items()
         }
         assertions = {
             assertion_id: _capture_assertion(assertion_id)
-            for assertion_id in SECTION03_ASSERTION_DATASETS
+            for assertion_id in expected_assertions
         }
 
         for dataset_urn, schema in datasets.items():
@@ -869,9 +885,11 @@ def capture_section03_evidence(
                 and [field.get("fieldPath") for field in schema.get("fields", [])] == COURSEWORK_SCHEMA_TARGETS[dataset_urn]
             ) else "failed"
         for assertion_id, assertion in assertions.items():
-            expected_dataset = SECTION03_ASSERTION_DATASETS[assertion_id]
+            expected_dataset = expected_assertions[assertion_id]
             assertion["status"] = "success" if (
-                assertion["status"] == "success" and assertion.get("assertee_urn") == expected_dataset
+                assertion["status"] == "success"
+                and assertion.get("assertee_urn") == expected_dataset
+                and (runtime_context is None or assertion.get("run_id") == runtime_context["run_id"])
             ) else "failed"
 
         indexed_search = _wait_for_section03_index(
@@ -1086,14 +1104,26 @@ def main(argv: list[str] | None = None) -> None:
 
     parser = ArgumentParser(description="Capture DataHub evidence")
     parser.add_argument("--section03", action="store_true")
+    parser.add_argument("--rag", action="store_true")
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--airflow-run-id")
+    parser.add_argument("--index-version")
     parser.add_argument("--gms-url", default=GMS_URL)
     parser.add_argument("--frontend-url")
     parser.add_argument("--airflow-capture", type=Path)
+    parser.add_argument("--stage-root", type=Path, help="Parent of the original Airflow stage run directory.")
     parser.add_argument("--section03-manifest", type=Path)
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "tmp" / "section03-runtime" / "datahub")
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args(argv)
-    if not args.section03:
+    if args.rag:
+        if not args.verify_only or not args.airflow_run_id or not args.index_version:
+            parser.error("--rag requires --verify-only, --airflow-run-id, and --index-version")
+        from vina_bim_shop.datahub_lineage.rag import read_candidate
+
+        manifest = read_candidate(args.gms_url, args.airflow_run_id, args.index_version)
+        _write_json(args.output / "readback.json", manifest)
+    elif not args.section03:
         manifest = capture_evidence()
     else:
         manifest = capture_section03_evidence(
@@ -1101,6 +1131,7 @@ def main(argv: list[str] | None = None) -> None:
             gms_url=args.gms_url,
             frontend_url=args.frontend_url,
             airflow_capture=args.airflow_capture,
+            stage_root=args.stage_root,
             section03_manifest=args.section03_manifest,
             strict=args.strict,
         )

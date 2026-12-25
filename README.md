@@ -436,11 +436,9 @@ These are current runtime, data-truth, and scope boundaries to keep in mind when
 
 ### Scope boundaries
 
-- Observability hardening, production security, and CI/CD remain outside the
-  current project scope. Section 03 drift, labels, PSI monitoring, schema
-  relationships, and finalizer mechanics are documented and tested locally;
-  live runtime capture, strict promotion, Feast serving, and screenshots remain
-  Topic 07 responsibilities.
+- The LLM retrieval, drift, coordinator, indexing, API and adapter code is documented in the [LLM deliverable](deliverables/04.2_llm_design.md). The [v2 roadmap](tmp/edai2-plan/execution-v2/README.md) tracks integration, observability, security and CI/CD verification.
+- Local and cloud runs share one implementation baseline and the same correctness requirements. Addresses, credentials and resource sizes can vary. Treat fakes, direct shortcuts and study-specific paths as limited to their documented purpose.
+- Section 03 drift, labels, PSI monitoring and schema relationships are documented and tested locally. Historical runtime results and their limitations are indexed in [Evidence](evidence/README.md).
 
 ---
 

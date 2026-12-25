@@ -1,0 +1,34 @@
+{
+  "artifacts": [
+    {
+      "path": "lineage.json",
+      "sha256": "f8f72f468614152aeacd27a5365f6304ab4a7489b920d89bc2345e23579cec89",
+      "size_bytes": 58577
+    }
+  ],
+  "candidate_bundle_id": "bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b",
+  "candidate_manifest_sha256": "540667bec566dda46d41e607f7d79afad8d68f7651bacd48b00db79452ad8f33",
+  "conf": {
+    "candidate_bundle_id": "bf81811aca0795fb7d1c04f34eea2511fc8a48ef07be26c7c9cdda247ba5d78b",
+    "candidate_manifest_sha256": "540667bec566dda46d41e607f7d79afad8d68f7651bacd48b00db79452ad8f33",
+    "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+    "label_end_ts": "2026-05-01T23:59:00Z",
+    "random_seed": 42,
+    "run_id": "l02-20261127T042828Z",
+    "scale": "medium",
+    "section": "03_data_generator_improvement",
+    "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a"
+  },
+  "error": null,
+  "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+  "label_end_ts": "2026-05-01T23:59:00Z",
+  "lineage": "lineage.json",
+  "mode": "section03",
+  "random_seed": 42,
+  "run_id": "l02-20261127T042828Z",
+  "sanitized": true,
+  "scale": "medium",
+  "section": "03_data_generator_improvement",
+  "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+  "status": "success"
+}

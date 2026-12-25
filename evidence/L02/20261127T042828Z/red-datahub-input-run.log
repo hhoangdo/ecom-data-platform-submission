@@ -1,0 +1,58 @@
+F.....F                                                                  [100%]
+================================== FAILURES ===================================
+_________ test_coursework_pipeline_entities_are_exact_and_idempotent __________
+
+    def test_coursework_pipeline_entities_are_exact_and_idempotent() -> None:
+        module = _module()
+        first = module.coursework_pipeline_entities()
+        second = module.coursework_pipeline_entities()
+    
+        assert first == second
+        assert first["data_flow"]["id"] == module.DATAFLOW_ID == "mini_coursework_pipeline"
+        assert first["data_flow"]["urn"] == module.COURSEWORK_DATAFLOW_URN
+        assert module.DATAJOB_IDS == (
+            "dp1_raw_to_bronze",
+            "dp2_bronze_to_silver_gold",
+            "dp3_offline_features",
+        )
+    
+        dp1 = _job(first, "dp1_raw_to_bronze")
+>       assert dp1["inputs"] == [
+            "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)",
+            "urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/kafka_topics/*/events.jsonl,PROD)",
+        ]
+E       AssertionError: assert ['urn:li:data...events,PROD)'] == ['urn:li:data....jsonl,PROD)']
+E         
+E         At index 0 diff: 'urn:li:dataset:(urn:li:dataPlatform:kafka,commerce_events,PROD)' != 'urn:li:dataset:(urn:li:dataPlatform:file,generator/raw/batch/*.parquet,PROD)'
+E         Left contains 3 more items, first extra item: 'urn:li:dataset:(urn:li:dataPlatform:kafka,fulfillment_events,PROD)'
+E         Use -v to get more diff
+
+tests\unit\test_datahub_coursework_lineage.py:39: AssertionError
+____ test_coursework_assertion_specs_link_passing_contracts_to_dp_outputs _____
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-449/test_coursework_assertion_spec0')
+
+    def test_coursework_assertion_specs_link_passing_contracts_to_dp_outputs(tmp_path: Path) -> None:
+        quality_dir = tmp_path / "quality"
+        quality_dir.mkdir()
+        for name in (
+            "coursework_bronze_contract",
+            "coursework_core_gold_contract",
+            "coursework_feature_contract",
+        ):
+            (quality_dir / f"{name}.json").write_text(json.dumps({"success": True}), encoding="utf-8")
+        for name in ("dp1_validate", "dp2_validate", "dp3_validate"):
+            (tmp_path / f"{name}.json").write_text(
+                json.dumps({"run_id": "manual__2026-07-12T00:00:00+00:00"}),
+                encoding="utf-8",
+            )
+    
+>       specs = _module().coursework_assertion_specs(tmp_path, expected_run_id="manual__2026-07-12T00:00:00+00:00")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: coursework_assertion_specs() got an unexpected keyword argument 'expected_run_id'
+
+tests\unit\test_datahub_coursework_lineage.py:300: TypeError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_datahub_coursework_lineage.py::test_coursework_pipeline_entities_are_exact_and_idempotent
+FAILED tests/unit/test_datahub_coursework_lineage.py::test_coursework_assertion_specs_link_passing_contracts_to_dp_outputs
+2 failed, 5 passed in 0.80s

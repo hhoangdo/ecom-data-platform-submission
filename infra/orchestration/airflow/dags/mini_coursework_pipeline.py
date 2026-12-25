@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from datetime import datetime
 
 from airflow import DAG
@@ -40,7 +41,7 @@ with DAG(
     dag_id="mini_coursework_pipeline",
     description="Run DP1 Bronze landing, DP2 core lakehouse, and DP3 offline feature stages.",
     start_date=datetime(2026, 4, 21),
-    schedule="@hourly",
+    schedule=None if os.getenv("VBS_COURSEWORK_MANUAL_ONLY") == "1" else "@hourly",
     catchup=False,
     is_paused_upon_creation=True,
     tags=["coursework", "orchestration", "dp1", "dp2", "dp3", "gx"],

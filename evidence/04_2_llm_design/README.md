@@ -1,17 +1,17 @@
 # EDAI2 Evidence Bundle
 
-Canonical, self-consistent evidence for EDAI2 (Topics 22–32) at deployment revision
+Historical EDAI2 trial evidence (Topics 22–32) at deployment revision
 `4f36cb1d770586fb51bdc065ac9dce0d88b24420`.
 
-## Status
+## Historical review and limits
 
-- Overall: **24 pass / 10 missing / 0 pending / 0 fail / 34 total**.
-- T27: **Completed, 16/16 screenshots**.
-- T31: teardown verified — nodes 0, ingress 0, load balancers 0, forwarding rules 0,
-  node pools zero, lease absent.
-- Missing screenshots are documented exceptions: T22 (2), T26 (2), T28 (2), T29 (4).
-- T25 (Jenkins provenance) and T30 (spot/backup/accessors) retain non-screenshot
-  exceptions; they do not change the 34-image count.
+- The original image review recorded **24 pass / 10 missing / 0 pending / 0 fail / 34 total**. T27 recorded 16 of 16 captures. Missing images were documented for T22 (2), T26 (2), T28 (2) and T29 (4). The counts describe the historical image review.
+- Historical retrieval used an explicitly noncanonical [17-chunk smoke index](rag/t27_smoke_index.json) for [one query](completion/28-rag-inference-benchmarks.md). L03 owns canonical indexing proof.
+- The [gateway result](gateway/https_rate_limit.json) counted five HTTP 405 responses as accepted attempts. Successful authenticated chat still requires a successful status and valid response. L04/L06 own that verification.
+- [Grafana panels showing “No data”](completion/27-observability-https-jenkins-evidence.md) leave sampled telemetry unverified. The [generated Vault card](screenshots/vault_status.png) explains the [preserved security results](security/vault_status_source.json). L06/G03 own sampled telemetry and genuine central-secret proof.
+- [Green Jenkins jobs](cicd/jenkins_verification_jobs.json) verified tags. L06/G02 own test, build and automatic deployment provenance.
+- The [teardown record](gke/teardown.json) reports scale-to-zero. Complete resource destruction and residual billing remain unverified. G01/G04 own those checks.
+- T25 and T30 retain their historical provenance and spot/backup/accessor exceptions.
 
 ## Layout
 
@@ -42,8 +42,8 @@ python scripts/qa/seal_evidence_bundle.py
 
 - `bundle.bundle_sha256` is the SHA-256 of the canonical lines
   `path\0sha256\0size\n` sorted by path, for every file except `run_manifest.json`.
-- The manifest's own SHA-256 is recorded outside the bundle (cleanup report and
-  continuation plan) to avoid a self-referential hash.
+- The [historical cleanup report](CLEANUP.md) records the former manifest hash.
+  Superseded plan references in historical records can be recovered from Git history.
 - The previous manifest SHA-256 was
   `B5855972E81264B207373F784D20BEF49FE915F6F4F86D40938182270CC7D312`.
   The pre-cleanup state is preserved by the local tag
@@ -51,6 +51,6 @@ python scripts/qa/seal_evidence_bundle.py
 
 ## Historical scope
 
-The trial project was torn down on 2026-10-22. Project IDs, registry paths, bucket
+The historical trial record reports scale-to-zero on 2026-10-22. Project IDs, registry paths, bucket
 names, and command transcripts in completion records are historical. A new trial must
 use a new project, bucket, registry, and credentials; do not reuse the recorded ones.

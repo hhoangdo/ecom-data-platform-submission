@@ -1,0 +1,143 @@
+{
+  "benchmark_db": "D:\\Codex-L02-20261127T042828Z\\medium\\dbt-v2\\index-proof.duckdb",
+  "benchmark_table": "benchmark_fact_order",
+  "explain_plan_changed": false,
+  "index_column": "order_id",
+  "index_metadata": [
+    {
+      "comment": null,
+      "database_name": "index-proof",
+      "database_oid": 20624,
+      "expressions": "[order_id]",
+      "index_name": "idx_benchmark_fact_order_order_id",
+      "index_oid": 23321,
+      "is_primary": false,
+      "is_unique": false,
+      "schema_name": "main",
+      "schema_oid": 20622,
+      "sql": "CREATE INDEX idx_benchmark_fact_order_order_id ON benchmark_fact_order(order_id);",
+      "table_name": "benchmark_fact_order",
+      "table_oid": 23315,
+      "tags": {}
+    }
+  ],
+  "index_name": "idx_benchmark_fact_order_order_id",
+  "observed_scan_types": {
+    "baseline": [
+      "Sequential Scan"
+    ],
+    "indexed": [
+      "Index Scan"
+    ]
+  },
+  "order_id": "ORD-BDG-20260304-00003037",
+  "result_hashes": {
+    "baseline": "023af07d61318d4239e58cdfc1ed59b955d95a5329585f4421e0f2283f887991",
+    "indexed": "023af07d61318d4239e58cdfc1ed59b955d95a5329585f4421e0f2283f887991"
+  },
+  "source_db": "D:\\Codex-L02-20261127T042828Z\\medium\\dbt-v2\\coursework.duckdb",
+  "source_sha256_after": "1c8ec5b5c301513f5193ba6a899411c63826f783ec5e03b10307ae95db69631f",
+  "source_sha256_before": "1c8ec5b5c301513f5193ba6a899411c63826f783ec5e03b10307ae95db69631f",
+  "timing_policy": {
+    "measured_runs": 7,
+    "warmup_runs": 2
+  },
+  "timings": {
+    "baseline": {
+      "measured_ms": [
+        2.3925,
+        3.0453,
+        2.9559,
+        3.3289,
+        2.616,
+        2.8064,
+        2.7772
+      ],
+      "median_ms": 2.8064,
+      "result_hash": "023af07d61318d4239e58cdfc1ed59b955d95a5329585f4421e0f2283f887991",
+      "rows": [
+        [
+          1,
+          "ORD-BDG-20260304-00003037",
+          749,
+          20260304,
+          1,
+          "CUS-BDG-00010586",
+          "SES-BDG-20260304-00003037",
+          "ANON-00010586",
+          "2026-03-04 13:18:05",
+          "2026-03-04 13:19:35",
+          "FMCG",
+          "paid",
+          "Binh Duong",
+          "Southeast",
+          "standard",
+          null,
+          "PRM-FMCG-00000062",
+          "VBS-00000062",
+          3,
+          1518000.0,
+          279312.0,
+          1238688.0,
+          true,
+          true,
+          1238688.0,
+          1518000.0,
+          1
+        ]
+      ],
+      "warmups_ms": [
+        1084.2084,
+        2.6625
+      ]
+    },
+    "indexed": {
+      "measured_ms": [
+        1.0015,
+        1.0195,
+        0.9727,
+        0.9954,
+        0.9966,
+        0.9824,
+        0.954
+      ],
+      "median_ms": 0.9954,
+      "result_hash": "023af07d61318d4239e58cdfc1ed59b955d95a5329585f4421e0f2283f887991",
+      "rows": [
+        [
+          1,
+          "ORD-BDG-20260304-00003037",
+          749,
+          20260304,
+          1,
+          "CUS-BDG-00010586",
+          "SES-BDG-20260304-00003037",
+          "ANON-00010586",
+          "2026-03-04 13:18:05",
+          "2026-03-04 13:19:35",
+          "FMCG",
+          "paid",
+          "Binh Duong",
+          "Southeast",
+          "standard",
+          null,
+          "PRM-FMCG-00000062",
+          "VBS-00000062",
+          3,
+          1518000.0,
+          279312.0,
+          1238688.0,
+          true,
+          true,
+          1238688.0,
+          1518000.0,
+          1
+        ]
+      ],
+      "warmups_ms": [
+        1.219,
+        1.0552
+      ]
+    }
+  }
+}

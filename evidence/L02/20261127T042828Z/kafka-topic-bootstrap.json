@@ -1,0 +1,1 @@
+{"execution": "local-docker", "schema": "infra\\kafka\\schemas\\customer_feature_updates-value.schema.json"}

@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from collections.abc import Mapping
+from typing import Annotated
 from time import perf_counter
 from uuid import uuid4
 
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI, Path, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from opentelemetry import trace
 from opentelemetry.propagate import extract
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from starlette.routing import Mount
 
 from ..adapters.feast_postgres import FeastPostgresAdapter
-from ..contracts import ApiError, SearchRequest, SearchResponse
+from ..contracts import ApiError, CustomerId, CustomerSnapshot, SearchMatch, SearchRequest, SearchResponse, Sha256
+from ..section03_ingestion import Section03Loader
 from ..indexing import PinnedBgeEmbedder
 from ..observability import configure_tracing
 from ..retrieval import DependencyTimeoutError, FeastRetrievalService, IndexUnavailableError
@@ -37,7 +41,22 @@ _DURATION = Histogram(
     ("service", "route", "status"),
 )
 
-app = FastAPI(title=SERVICE_NAME, version="0.1.0")
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    from ..mcp.retrieval import create_mcp
+
+    await get_retrieval_service().is_ready()
+    server = create_mcp()
+    mount = Mount("/", app=server.streamable_http_app())
+    application.routes.append(mount)
+    try:
+        async with server.session_manager.run():
+            yield
+    finally:
+        application.routes.remove(mount)
+
+
+app = FastAPI(title=SERVICE_NAME, version="0.1.0", lifespan=lifespan)
 
 
 class _KindPreflightFakeRetrieval:
@@ -116,6 +135,21 @@ def create_retrieval_service_from_environment(
     dsn = settings.get("EDAI2_POSTGRES_DSN")
     model_path = settings.get("EDAI2_EMBEDDING_MODEL_PATH")
     if dsn and model_path:
+        feast_repo = settings.get("EDAI2_FEAST_REPO")
+        if feast_repo:
+            from ..operations_rag import OperationsStore, embedding_config_sha256, verified_model
+
+            snapshot, model_files = verified_model(settings)
+            embedder = PinnedBgeEmbedder(model_path=snapshot)
+            if settings.get("EDAI2_EMBEDDING_WARMUP", "1") != "0":
+                embedder.warmup()
+            store = OperationsStore(dsn, feast_repo, embedding_config=embedding_config_sha256(model_files))
+            manifest_path = settings.get("EDAI2_SECTION03_MANIFEST")
+            try:
+                manifest_hash = Section03Loader(manifest_path).verify_only().manifest_sha256 if manifest_path else None
+            except ValueError:
+                return FeastRetrievalService()
+            return FeastRetrievalService(feast=store, embedder=embedder, section03_manifest_sha256=manifest_hash)
         embedder = PinnedBgeEmbedder(model_path=model_path)
         if settings.get("EDAI2_EMBEDDING_WARMUP", "1") != "0":
             embedder.warmup()
@@ -137,13 +171,6 @@ def get_retrieval_service() -> FeastRetrievalService:
     """Return the app-owned retrieval dependency for HTTP and MCP adapters."""
 
     return app.state.retrieval_service
-
-
-@app.on_event("startup")
-async def warm_retrieval() -> None:
-    """Populate the active-index cache before the first 700 ms request."""
-
-    await get_retrieval_service().is_ready()
 
 
 def _error_body(code: str, message: str) -> dict[str, object]:
@@ -172,6 +199,38 @@ async def validation_error_handler(
     )
 
 
+@app.get("/v1/retrieval/customers/{id}", response_model=CustomerSnapshot, tags=["retrieval"])
+async def lookup_customer(id: CustomerId) -> CustomerSnapshot | JSONResponse:
+    try:
+        result = await get_retrieval_service().lookup_customer(id)
+    except TimeoutError:
+        return JSONResponse(status_code=503, content=_error_body("dependency_timeout", "customer lookup timed out"))
+    except (OSError, ValueError):
+        return JSONResponse(status_code=503, content=_error_body("dependency_failure", "customer lookup unavailable"))
+    if result is None:
+        return JSONResponse(status_code=404, content=_error_body("customer_not_found", "customer snapshot was not found"))
+    return result
+
+
+@app.get("/v1/retrieval/chunks/{index_version}/{chunk_id}", response_model=SearchMatch, tags=["retrieval"])
+async def lookup_chunk(
+    index_version: Annotated[str, Path(pattern=r"^rag-[0-9a-f]{64}$")], chunk_id: Sha256,
+) -> SearchMatch | JSONResponse:
+    try:
+        result = await get_retrieval_service().lookup_chunk(index_version, chunk_id)
+    except IndexUnavailableError:
+        return JSONResponse(status_code=409, content=_error_body("index_unavailable", "verified active index is unavailable"))
+    except CitationIntegrityError:
+        return JSONResponse(status_code=409, content=_error_body("citation_integrity", "stored passage could not be verified"))
+    except TimeoutError:
+        return JSONResponse(status_code=503, content=_error_body("dependency_timeout", "chunk lookup timed out"))
+    except OSError:
+        return JSONResponse(status_code=503, content=_error_body("dependency_failure", "chunk lookup unavailable"))
+    if result is None:
+        return JSONResponse(status_code=404, content=_error_body("chunk_not_found", "active chunk was not found"))
+    return result
+
+
 @app.post(
     ROUTE_NAME,
     response_model=SearchResponse,
@@ -191,7 +250,14 @@ async def search(request: SearchRequest, http_request: Request) -> SearchRespons
         started = perf_counter()
         try:
             response = await get_retrieval_service().search(request)
-        except (IndexUnavailableError, CitationIntegrityError):
+        except CitationIntegrityError:
+            _observe(status.HTTP_409_CONFLICT, started)
+            span.set_attribute("http.status_code", status.HTTP_409_CONFLICT)
+            return JSONResponse(
+                status_code=status.HTTP_409_CONFLICT,
+                content=_error_body("citation_integrity", "stored passage could not be verified"),
+            )
+        except IndexUnavailableError:
             _observe(status.HTTP_409_CONFLICT, started)
             span.set_attribute("http.status_code", status.HTTP_409_CONFLICT)
             return JSONResponse(
@@ -205,6 +271,10 @@ async def search(request: SearchRequest, http_request: Request) -> SearchRespons
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 content=_error_body("dependency_timeout", "retrieval dependency timed out"),
             )
+        except OSError:
+            _observe(503, started)
+            span.set_attribute("http.status_code", 503)
+            return JSONResponse(status_code=503, content=_error_body("dependency_failure", "retrieval dependency unavailable"))
         _observe(status.HTTP_200_OK, started)
         span.set_attribute("http.status_code", status.HTTP_200_OK)
         return response

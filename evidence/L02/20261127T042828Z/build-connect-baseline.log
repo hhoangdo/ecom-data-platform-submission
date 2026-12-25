@@ -1,0 +1,138 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from connect-baseline.Dockerfile
+#1 transferring dockerfile: 251B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/confluentinc/cp-kafka-connect:7.8.3
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.4s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 resolve docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a 0.1s done
+#4 DONE 1.0s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:2da4f8f6f834c1e912a573fe021aada2bc2a972b85c168592f3910bd3a7ae9f9
+#4 extracting sha256:2da4f8f6f834c1e912a573fe021aada2bc2a972b85c168592f3910bd3a7ae9f9 1.3s done
+#4 DONE 2.2s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:219ecc01b58b71b08a79fc32c9ea972d2f0bcaa907623aaac8db9880fa6c10f0 0.0s done
+#4 extracting sha256:8a0863234c102dd6cc72ccb8a714286e3192d8c68e2e6941992303bb39c23189
+#4 extracting sha256:8a0863234c102dd6cc72ccb8a714286e3192d8c68e2e6941992303bb39c23189 9.7s done
+#4 DONE 12.0s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:1374c58fe925f1da267bed0f20a3e82364c7ac829c3a74c51c4f12aa40ff589a 0.0s done
+#4 extracting sha256:9264d8eabfd1602264aff87bc14c77a7a11716cff6da98f175be358e77134463 0.1s done
+#4 extracting sha256:121049836726519dbd5ef1f4eb13c266d11d4b54aefff6f009a3606bb34b2003
+#4 extracting sha256:121049836726519dbd5ef1f4eb13c266d11d4b54aefff6f009a3606bb34b2003 0.1s done
+#4 extracting sha256:664ef50bce0e3e614c556ab91617de1bc5399c7db51b01fa5c8bad56145c8379
+#4 extracting sha256:664ef50bce0e3e614c556ab91617de1bc5399c7db51b01fa5c8bad56145c8379 0.7s done
+#4 DONE 13.0s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:1efc36152dc753b85ad387e6e0d86cc3b40f6dbccc7f884f367d2464305cd8ef 0.0s done
+#4 extracting sha256:a30eacad846b182bc5c52a53b6a6a7ce4cbb8fe49ccaedc48ecee97226f92253 0.0s done
+#4 extracting sha256:cf7cd46386161e2c755c9bdcaaf03df5efe6e13df82af28eea190052e0e6d54c 0.0s done
+#4 DONE 13.1s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:6c41c6698be65af28236a80059bc89bd0ef6a53ad84f011e74b4b1dac4f9913b 0.0s done
+#4 extracting sha256:7a4abf8e7694d2fa53c50da188f105c6814629be1da92039e4f24cc81c2d71ed 0.0s done
+#4 extracting sha256:77d984d47e41b5ef4707b9420baf9e14ab13506210c50e41541bdc21777e940f 0.1s done
+#4 DONE 13.2s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:77e2539f7d5b3615938efaccc0ade015b6de7c737c5491b790735d32b86b47f8
+#4 extracting sha256:77e2539f7d5b3615938efaccc0ade015b6de7c737c5491b790735d32b86b47f8 1.2s done
+#4 DONE 14.4s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:a5ec56354c62f54285e1db1fc75bffa5048d26a672123e5d6874907fbb56aa41 0.0s done
+#4 extracting sha256:3341703d8ad26451c01c1fb5303f1d61113d9c6f4065a928805fa48525c00976
+#4 extracting sha256:3341703d8ad26451c01c1fb5303f1d61113d9c6f4065a928805fa48525c00976 24.4s done
+#4 DONE 38.8s
+
+#4 [1/3] FROM docker.io/confluentinc/cp-kafka-connect:7.8.3@sha256:2fef4f51aecd8fa8acd16d1bfad46c192a679d1f76700e25b079832ffbbd2c8a
+#4 extracting sha256:984394233b5adadcc7254d256c8ba0c8929e89b3bb54e86a49f95eef05bda174 0.1s done
+#4 extracting sha256:126004281f4dc6fc48b5939f6e8409756acce7ffac91c3422b47d2f5f5670f5d 0.1s done
+#4 DONE 39.0s
+
+#5 [2/3] RUN yum install -y ca-certificates   && update-ca-trust
+#5 16.21 Red Hat Universal Base Image 8 (RPMs) - BaseOS  511 kB/s | 735 kB     00:01    
+#5 17.19 Red Hat Universal Base Image 8 (RPMs) - AppStre 4.7 MB/s | 3.8 MB     00:00    
+#5 18.59 Red Hat Universal Base Image 8 (RPMs) - CodeRea 1.5 MB/s | 687 kB     00:00    
+#5 19.28 Package ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarch is already installed.
+#5 19.71 Dependencies resolved.
+#5 19.71 ================================================================================
+#5 19.71  Package         Arch   Version                         Repository         Size
+#5 19.71 ================================================================================
+#5 19.71 Upgrading:
+#5 19.71  ca-certificates noarch 2026.2.92_v9.0.319-81.3.el8_10  ubi-8-baseos-rpms 1.0 M
+#5 19.71 
+#5 19.71 Transaction Summary
+#5 19.71 ================================================================================
+#5 19.71 Upgrade  1 Package
+#5 19.71 
+#5 19.71 Total download size: 1.0 M
+#5 19.71 Downloading Packages:
+#5 20.05 ca-certificates-2026.2.92_v9.0.319-81.3.el8_10. 3.0 MB/s | 1.0 MB     00:00    
+#5 20.06 --------------------------------------------------------------------------------
+#5 20.06 Total                                           3.0 MB/s | 1.0 MB     00:00     
+#5 20.18 Running transaction check
+#5 20.19 Transaction check succeeded.
+#5 20.19 Running transaction test
+#5 20.29 Transaction test succeeded.
+#5 20.30 Running transaction
+#5 21.40   Preparing        :                                                        1/1 
+#5 21.41   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 21.54   Upgrading        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 21.79   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 23.20   Cleanup          : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#5 23.22   Running scriptlet: ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   2/2 
+#5 24.46   Verifying        : ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarc   1/2 
+#5 24.46   Verifying        : ca-certificates-2024.2.69_v8.0.303-80.0.el8_10.noarc   2/2 
+#5 24.48 
+#5 24.48 Upgraded:
+#5 24.48   ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarch                         
+#5 24.48 
+#5 24.48 Complete!
+#5 DONE 38.4s
+
+#6 [3/3] RUN confluent-hub install --no-prompt confluentinc/kafka-connect-s3:10.6.4
+#6 0.882 Running in a "--no-prompt" mode 
+#6 4.063 Implicit acceptance of the license below:  
+#6 4.063 Confluent Community License 
+#6 4.063 http://www.confluent.io/confluent-community-license 
+#6 4.063 Downloading component Kafka Connect S3 10.6.4, provided by Confluent, Inc. from Confluent Hub and installing into /usr/share/confluent-hub-components 
+#6 13.03 Adding installation directory to plugin path in the following files: 
+#6 13.03   /etc/kafka/connect-distributed.properties 
+#6 14.10   /etc/kafka/connect-standalone.properties 
+#6 14.10   /etc/schema-registry/connect-avro-distributed.properties 
+#6 14.10   /etc/schema-registry/connect-avro-standalone.properties 
+#6 14.11  
+#6 14.11 Completed 
+#6 DONE 28.7s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 3.9s done
+#7 exporting manifest sha256:06e8e629b1410def1082e9290d018c12ab313a67cbb6afe79544ee98c35039a2 0.0s done
+#7 exporting config sha256:76cdcb59d84ccd730887728783e76d2f2255493b0ba4f85d4cb0a1b70014911b 0.0s done
+#7 exporting attestation manifest sha256:8276b9bb91b662f519340b2bc037fced1a5155f0bf48df8c4c0f2945b5b7069f
+#7 exporting attestation manifest sha256:8276b9bb91b662f519340b2bc037fced1a5155f0bf48df8c4c0f2945b5b7069f 0.0s done
+#7 exporting manifest list sha256:6e04404b10a83eb7d19721afd9a8ef60c4ec2567d189c59f5f3816960877a1fb
+#7 exporting manifest list sha256:6e04404b10a83eb7d19721afd9a8ef60c4ec2567d189c59f5f3816960877a1fb 0.4s done
+#7 naming to docker.io/l02/connect-baseline:20261127t042828z
+#7 naming to docker.io/l02/connect-baseline:20261127t042828z 0.0s done
+#7 unpacking to docker.io/l02/connect-baseline:20261127t042828z
+#7 unpacking to docker.io/l02/connect-baseline:20261127t042828z 1.1s done
+#7 DONE 5.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ygq1xgsgamm3yz9net7nr2f9a

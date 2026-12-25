@@ -8,6 +8,7 @@ COPY src ./src
 RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir .
 COPY configs ./configs
 COPY data/knowledge ./data/knowledge
+COPY infra/feast ./infra/feast
 COPY scripts ./scripts
 USER edai2
 

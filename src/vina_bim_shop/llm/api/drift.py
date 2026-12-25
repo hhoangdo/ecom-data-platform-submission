@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from collections.abc import Mapping
-from datetime import date
 from time import perf_counter
 from uuid import uuid4
 
@@ -12,11 +12,12 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from starlette.routing import Mount
 
-from ..adapters.feast_postgres import FeastPostgresAdapter
 from ..contracts import ApiError, DriftDetectRequest, DriftDetectResponse
-from ..drift import DependencyTimeoutError, DriftDetectionService, FeatureUnavailableError
+from ..drift import DependencyFailureError, DependencyTimeoutError, DriftDetectionService, DriftPublication, FeatureUnavailableError
 from ..observability import configure_tracing
+from ..section03_ingestion import Section03Loader
 
 
 SERVICE_NAME = "edai2-drift-agent"
@@ -25,7 +26,21 @@ configure_tracing(SERVICE_NAME)
 _REQUESTS = Counter("edai2_drift_requests", "Drift HTTP requests by stable outcome.", ("service", "route", "status"))
 _DURATION = Histogram("edai2_drift_request_duration_seconds", "Drift HTTP request duration by stable outcome.", ("service", "route", "status"))
 
-app = FastAPI(title=SERVICE_NAME, version="0.1.0")
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    from ..mcp.drift import create_mcp
+
+    server = create_mcp()
+    mount = Mount("/", app=server.streamable_http_app())
+    application.routes.append(mount)
+    try:
+        async with server.session_manager.run():
+            yield
+    finally:
+        application.routes.remove(mount)
+
+
+app = FastAPI(title=SERVICE_NAME, version="0.1.0", lifespan=lifespan)
 
 
 def create_drift_service_from_environment(
@@ -35,12 +50,24 @@ def create_drift_service_from_environment(
 
     settings = os.environ if environ is None else environ
     dsn = settings.get("EDAI2_POSTGRES_DSN")
-    if not dsn:
+    manifest = settings.get("EDAI2_SECTION03_MANIFEST")
+    feast_repo = settings.get("EDAI2_FEAST_REPO")
+    if not (dsn and manifest and feast_repo):
         return DriftDetectionService()
+    try:
+        publication = DriftPublication.from_verified(Section03Loader(manifest).verify_only())
+    except ValueError:
+        return DriftDetectionService()
+    from ..operations_rag import OperationsStore
+
+    store = OperationsStore(dsn, feast_repo)
+
+    async def snapshot(customer_id: str):
+        return await store.lookup_customer(customer_id, publication.manifest_sha256)
+
     return DriftDetectionService(
-        feast=FeastPostgresAdapter(dsn=dsn),
-        baseline_date=date.fromisoformat(settings.get("EDAI2_SECTION03_BASELINE_DATE", "2026-04-10")),
-        feature_service_version=settings.get("EDAI2_SECTION03_FEATURE_VERSION", "section03-pinned"),
+        feast=store, publication=publication, snapshot_lookup=snapshot,
+        feature_service_version=publication.manifest_sha256,
     )
 
 
@@ -79,15 +106,22 @@ async def detect(request: DriftDetectRequest) -> DriftDetectResponse | JSONRespo
     started = perf_counter()
     try:
         response = await get_drift_service().detect(request)
-    except FeatureUnavailableError:
+    except FeatureUnavailableError as error:
         _observe(409, started)
-        return JSONResponse(status_code=409, content=_error_body("feature_unavailable", "verified Section 03 feature health is unavailable"))
+        publication = get_drift_service().publication
+        detail = error.detail
+        if publication:
+            detail += f". Published monitoring dates: {publication.monitoring_start} through {publication.monitoring_end}"
+        return JSONResponse(status_code=409, content=_error_body("feature_unavailable", detail))
     except DependencyTimeoutError:
         _observe(503, started)
         return JSONResponse(status_code=503, content=_error_body("dependency_timeout", "drift dependency timed out"))
     except ValueError:
         _observe(422, started)
         return JSONResponse(status_code=422, content=_error_body("validation_error", "request validation failed"))
+    except DependencyFailureError:
+        _observe(503, started)
+        return JSONResponse(status_code=503, content=_error_body("dependency_failure", "drift dependency is unavailable"))
     _observe(200, started)
     return response
 
@@ -107,9 +141,11 @@ async def readyz() -> JSONResponse:
         ready = await get_drift_service().is_ready()
     except Exception:
         ready = False
-    if ready:
-        return JSONResponse(status_code=200, content={"status": "ready", "service": SERVICE_NAME})
-    return JSONResponse(status_code=503, content={"status": "not_ready", "service": SERVICE_NAME})
+    publication = get_drift_service().publication
+    payload = {"status": "ready" if ready else "not_ready", "service": SERVICE_NAME}
+    if publication:
+        payload.update(publication.metadata())
+    return JSONResponse(status_code=200 if ready else 503, content=payload)
 
 
 @app.get("/metrics", tags=["probes"])

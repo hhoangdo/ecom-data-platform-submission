@@ -5,20 +5,21 @@ from datetime import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
+from vina_bim_shop.orchestration.operations_rag_runtime import run_stage
 from vina_bim_shop.orchestration.rag_index_pipeline import run_rag_index_stage
 
 
 def _run(stage: str, **context: object) -> dict[str, object]:
-    return run_rag_index_stage(stage, **context)
+    if context.get("rag_index_pipeline") is not None:
+        return run_rag_index_stage(stage, **context)
+    return run_stage(stage, **context)
 
 
 with DAG(
     dag_id="rag_index_pipeline",
     description=(
-        "Paused manual local RAG candidate contract. Each task resumes a run-scoped "
-        "JSON handoff on the configured shared local handoff_root, referenced by "
-        "XCom; promotion defaults to false. Deployment-supplied storage adapters "
-        "remain a local integration gate."
+        "Build and govern the operational knowledge candidate. The active pointer moves "
+        "only when the run explicitly requests activation and DataHub readback passes."
     ),
     start_date=datetime(2026, 6, 1),
     schedule=None,
@@ -50,22 +51,22 @@ with DAG(
         op_kwargs={"stage": "postgres_upsert_candidate_and_pgvector_index"},
         retries=1,
     )
-    register_feast_feature_view = PythonOperator(
-        task_id="register_feast_feature_view",
+    publish_feast = PythonOperator(
+        task_id="publish_feast",
         python_callable=_run,
-        op_kwargs={"stage": "register_feast_feature_view"},
-        retries=1,
-    )
-    emit_candidate_lineage = PythonOperator(
-        task_id="emit_candidate_lineage",
-        python_callable=_run,
-        op_kwargs={"stage": "emit_candidate_lineage"},
+        op_kwargs={"stage": "publish_feast"},
         retries=1,
     )
     validate = PythonOperator(
         task_id="validate",
         python_callable=_run,
         op_kwargs={"stage": "validate"},
+        retries=1,
+    )
+    publish_candidate_governance = PythonOperator(
+        task_id="publish_candidate_governance",
+        python_callable=_run,
+        op_kwargs={"stage": "publish_candidate_governance"},
         retries=1,
     )
     promote_compare_and_swap = PythonOperator(
@@ -86,9 +87,9 @@ with DAG(
         >> chunk
         >> embed
         >> postgres_upsert_candidate_and_pgvector_index
-        >> register_feast_feature_view
-        >> emit_candidate_lineage
+        >> publish_feast
         >> validate
+        >> publish_candidate_governance
         >> promote_compare_and_swap
         >> emit_active_lineage_and_read_back
     )

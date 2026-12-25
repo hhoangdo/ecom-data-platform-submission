@@ -1,0 +1,10 @@
+{
+  "baseline_application_id": "app-20261127044856-0000",
+  "compared_fields": [
+    "city",
+    "order_count",
+    "order_amount"
+  ],
+  "optimized_application_id": "app-20261127044922-0001",
+  "success": true
+}

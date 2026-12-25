@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from opentelemetry import trace
 
-from .contracts import SearchMatch, SearchRequest, SearchResponse
+from .contracts import CustomerSnapshot, SearchMatch, SearchRequest, SearchResponse
 from .ports import EmbeddingPort, FeastPort
 from .safety import CitationIntegrityError, verify_knowledge_match, verify_reloaded_match
 
@@ -57,10 +57,12 @@ class FeastRetrievalService:
         *,
         embedder: EmbeddingPort | None = None,
         index_version: str = "unavailable",
+        section03_manifest_sha256: str | None = None,
         clock: Callable[[], datetime] | None = None,
     ) -> None:
         self._feast = feast
         self._embedder = embedder
+        self._section03_manifest_sha256 = section03_manifest_sha256
         del index_version
         self._clock = clock or (lambda: datetime.now(UTC))
         self._active_cache: tuple[str, float] | None = None
@@ -92,7 +94,7 @@ class FeastRetrievalService:
                     matches=[],
                     retrieval_ms=elapsed_ms,
                     abstained=True,
-                    reason="no_matching_policy_row",
+                    reason=getattr(self._feast, "empty_search_reason", "no_matching_policy_row"),
                 )
             return SearchResponse(
                 request_id=uuid4(),
@@ -131,10 +133,31 @@ class FeastRetrievalService:
         """Report whether an active, validated index dependency is available."""
 
         try:
-            await self._active_index_version()
+            async with asyncio.timeout(DEPENDENCY_TIMEOUT_SECONDS):
+                version = await self._active_index_version()
+                probe = getattr(self._feast, "chunk_lookup_ready", None)
+                if probe is not None and not await probe(version):
+                    return False
         except Exception:
             return False
         return True
+
+    async def lookup_customer(self, customer_id: str) -> CustomerSnapshot | None:
+        lookup = getattr(self._feast, "lookup_customer", None)
+        if lookup is None or self._section03_manifest_sha256 is None:
+            raise ConnectionError("customer lookup is unavailable")
+        async with asyncio.timeout(DEPENDENCY_TIMEOUT_SECONDS):
+            return await lookup(customer_id, self._section03_manifest_sha256)
+
+    async def lookup_chunk(self, index_version: str, chunk_id: str) -> SearchMatch | None:
+        async with asyncio.timeout(DEPENDENCY_TIMEOUT_SECONDS):
+            active_index = await self._active_index_version()
+            if active_index != index_version:
+                return None
+            lookup = getattr(self._feast, "lookup_chunk", None)
+            if lookup is None:
+                raise ConnectionError("chunk lookup is unavailable")
+            return await lookup(index_version, chunk_id)
 
     async def _retrieve_with_one_retry(
         self,
@@ -145,10 +168,7 @@ class FeastRetrievalService:
             return await self._retrieve_once(request, effective_at)
         except ConnectionError:
             await asyncio.sleep(random.uniform(0.0, _RETRY_JITTER_MAX_SECONDS))
-            try:
-                return await self._retrieve_once(request, effective_at)
-            except ConnectionError as error:
-                raise DependencyTimeoutError() from error
+            return await self._retrieve_once(request, effective_at)
 
     async def _retrieve_once(
         self,
@@ -159,6 +179,14 @@ class FeastRetrievalService:
             raise IndexUnavailableError()
         index_version = await self._active_index_version()
         vector = await self._embedder.embed_query(request.query)
+        search_verified = getattr(self._feast, "search_verified_index", None)
+        if callable(search_verified):
+            matches = await search_verified(
+                index_version, vector, top_k=request.top_k,
+                category=None if request.category is None else request.category.value,
+                effective_at=effective_at,
+            )
+            return index_version, matches
         matches = await self._feast.search_documents(
             vector,
             top_k=request.top_k,
@@ -184,7 +212,8 @@ class FeastRetrievalService:
         return index_version, verified
 
     async def _active_index_version(self) -> str:
-        if self._active_cache is not None:
+        cache_allowed = not callable(getattr(self._feast, "search_verified_index", None))
+        if cache_allowed and self._active_cache is not None:
             cached_version, cached_at = self._active_cache
             if perf_counter() - cached_at < ACTIVE_INDEX_CACHE_SECONDS:
                 return cached_version
@@ -201,7 +230,8 @@ class FeastRetrievalService:
             gate_result = gate(index_version)
             if not isawaitable(gate_result) or await gate_result is not True:
                 raise IndexUnavailableError()
-        self._active_cache = (index_version, perf_counter())
+        if cache_allowed:
+            self._active_cache = (index_version, perf_counter())
         return index_version
 
     def _verified_active_index_port(self) -> _ActiveIndexPort:

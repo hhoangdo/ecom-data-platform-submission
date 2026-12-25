@@ -1,0 +1,222 @@
+---
+# Source: service-agent/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: retrieval-agent
+  namespace: edai2
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: retrieval-agent
+  policyTypes: [Ingress, Egress]
+  ingress: [{}]
+  egress: [{}]
+
+---
+# Source: service-agent/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: edai2-retrieval-agent
+  namespace: edai2
+automountServiceAccountToken: true
+
+---
+# Source: service-agent/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: retrieval-agent
+  namespace: edai2
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: retrieval-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+
+---
+# Source: service-agent/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retrieval-agent
+  namespace: edai2
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: retrieval-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: retrieval-agent
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: edai2-retrieval-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      initContainers:
+        - command:
+          - python
+          - /opt/edai2/embedding-init.py
+          env:
+          - name: GCS_BUCKET
+            value: edai2-data-280de6292ec9
+          - name: GCS_OBJECT
+            value: model-cache/embedding.tar.zst
+          - name: EXPECTED_SHA256
+            value: bf09707aaa2acf416dec6542334ac047ed0a51a6846cb4509539fa90d6c0a6c8
+          - name: EXPECTED_BYTES
+            value: "234759753"
+          - name: TARGET_DIR
+            value: /models/embedding
+          image: python:3.14.8-slim-trixie@sha256:cfe2e24a75302a15934d37c2d86412893c0aa934dc3a97cbb439d04c01890ca9
+          name: embedding-cache
+          volumeMounts:
+          - mountPath: /models
+            name: model-cache
+          - mountPath: /opt/edai2
+            name: embedding-init
+            readOnly: true
+      containers:
+        - name: service
+          image: "us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-retrieval-agent/edai2-retrieval-agent:4f36cb1d770586fb51bdc065ac9dce0d88b24420"
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: EDAI2_ENVIRONMENT
+              value: gke
+            - name: EDAI2_POSTGRES_DSN
+              valueFrom:
+                secretKeyRef:
+                  key: dsn
+                  name: edai2-postgres-app
+            - name: EDAI2_EMBEDDING_MODEL_PATH
+              value: /models/embedding
+            - name: EDAI2_SECTION03_MANIFEST
+              value: /data/section03/manifest.json
+            - name: EDAI2_FEAST_REPO
+              value: /app/infra/feast
+            - name: EDAI2_EMBEDDING_SHA256_MANIFEST
+              value: /models/model-sha256.json
+            - name: EDAI2_OTEL_ENDPOINT
+              value: http://tempo.edai2.svc.cluster.local:4318/v1/traces
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          command: ["uvicorn","vina_bim_shop.llm.api.retrieval:app","--host","0.0.0.0","--port","8080"]
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - mountPath: /models
+              name: model-cache
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - emptyDir:
+            sizeLimit: 1Gi
+          name: model-cache
+        - configMap:
+            name: edai2-embedding-init
+          name: embedding-init
+
+---
+# Source: service-agent/templates/remotemcpserver.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: retrieval-mcp
+  namespace: edai2
+spec:
+  description: "Read-only retrieval-mcp tool"
+  protocol: STREAMABLE_HTTP
+  url: "http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/retrieval"
+  headersFrom:
+    - name: Authorization
+      valueFrom:
+        type: Secret
+        name: "kagent-gateway-keys"
+        key: "support-retrieval"
+
+---
+# Source: service-agent/templates/sandboxagent.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: SandboxAgent
+metadata:
+  name: support
+  namespace: edai2
+  labels:
+    edai2.logical-agent: "retrieval"
+    edai2.runtime-variant: "v1-primary"
+spec:
+  platform: substrate
+  type: Declarative
+  declarative:
+    runtime: go
+    modelConfig: "default-model-config"
+    a2aConfig:
+      skills:
+        - id: retrieval
+          name: retrieval
+    systemMessage: |
+      Read operational knowledge. Call search_ecommerce_knowledge with the analyst's question.
+      Return the complete tool JSON and its outcome. Preserve passages, exact citations, result request IDs, and abstentions.
+    tools:
+      - type: McpServer
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: retrieval-mcp, toolNames: [search_ecommerce_knowledge] }
+  substrate:
+    workerPoolRef: 
+      name: edai2-agents
+    snapshotsConfig:
+      location: "gs://l04-static-render/agent-substrate/retrieval/v1-primary/"
+
+---
+# Source: service-agent/templates/scaledobject.yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: retrieval-agent
+  namespace: edai2
+spec:
+  scaleTargetRef:
+    name: retrieval-agent
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - metadata:
+        metricName: edai2_retrieval_rps
+        query: sum(rate(edai2_retrieval_requests_total[1m]))
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+      type: prometheus

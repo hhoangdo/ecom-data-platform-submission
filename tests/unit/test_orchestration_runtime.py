@@ -347,13 +347,13 @@ def test_coursework_spark_stages_run_from_the_compose_project_root(monkeypatch, 
 
     def fake_spark_stage(**_kwargs):
         observed_working_directories.append(Path.cwd())
-        return {"spark_stdout": "ok"}
+        return {"spark_stdout": "ok", "spark_application_id": "app-123"}
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(pipeline, "_prepare_spark_evidence_root", lambda _path: None)
     monkeypatch.setattr(pipeline, "run_core_transform", fake_spark_stage)
     monkeypatch.setattr(pipeline, "run_feature_compute", fake_spark_stage)
-    monkeypatch.setattr(pipeline, "_latest_spark_application_id", lambda: "app-123")
+
     monkeypatch.setattr(
         pipeline,
         "execute_trino_query",
@@ -416,6 +416,7 @@ def test_settings_from_airflow_binds_strict_section03_conf_without_variable_fall
             "vbs_raw_root": "/workspace/data/raw",
             "vbs_bronze_bucket": "bronze",
             "vbs_spark_evidence_root": "/workspace/evidence/08_airflow_gx/coursework_pipeline",
+            "vbs_section03_candidate_manifest": "evidence/run/section03_candidate_manifest.json",
         }[key]
 
     settings = pipeline.settings_from_airflow(
@@ -432,6 +433,7 @@ def test_settings_from_airflow_binds_strict_section03_conf_without_variable_fall
     assert settings.generator_config_path == "configs/generator/base.yaml"
     assert settings.generator_scale == "medium"
     assert settings.section03_candidate_manifest_sha256 == "a" * 64
+    assert settings.section03_candidate_manifest_path == "evidence/run/section03_candidate_manifest.json"
     assert "vbs_feature_tables" not in variable_calls
 
 
@@ -893,3 +895,61 @@ def test_section03_wrapper_rejects_stale_cutoff_and_false_table_contract(tmp_pat
             config_path="configs/generator/base.yaml",
             expected_section03_parameters=expected_parameters,
         )
+
+
+def test_strict_coursework_core_uses_backfill_window(monkeypatch, tmp_path) -> None:
+    pipeline = importlib.import_module("vina_bim_shop.orchestration.mini_coursework_pipeline")
+    window = pipeline.BatchWindow.from_args(
+        start_ts="2026-04-18T23:59:00Z", end_ts="2026-05-01T23:59:00Z", mode="backfill"
+    )
+    monkeypatch.setattr(pipeline, "_section03_context", lambda _settings: {"window": window})
+
+    calls = []
+    monkeypatch.setattr(pipeline, "run_core_transform", lambda **kwargs: calls.append(kwargs) or {})
+
+    result = pipeline.transform_bronze_to_silver_gold(
+        run_id="strict-backfill",
+        start_ts="2026-11-27T00:00:00Z",
+        end_ts="2026-11-27T01:00:00Z",
+        settings=pipeline.CourseworkPipelineSettings.for_tests(),
+        run_root=tmp_path,
+    )
+
+    assert calls[0]["start_ts"] == "2026-04-18T23:59:00+00:00"
+    assert calls[0]["end_ts"] == "2026-05-01T23:59:00+00:00"
+    assert calls[0]["mode"] == "backfill"
+    assert result["window"]["mode"] == "backfill"
+
+
+
+def test_dp1_records_missing_source_and_blocks_downstream(monkeypatch, tmp_path) -> None:
+    from dataclasses import replace
+
+    pipeline = importlib.import_module("vina_bim_shop.orchestration.mini_coursework_pipeline")
+    settings = replace(pipeline.CourseworkPipelineSettings.for_tests(), raw_root=str(tmp_path / "raw"))
+    run_root = tmp_path / "run"
+    stage_args = {
+        "run_id": "missing-input",
+        "start_ts": "2026-04-26T00:00:00Z",
+        "end_ts": "2026-04-26T01:00:00Z",
+        "settings": settings,
+        "run_root": run_root,
+    }
+    monkeypatch.setattr(pipeline, "_render_run_docs", lambda _root: None)
+    monkeypatch.setattr(pipeline, "_validate_pandas_dataframe", lambda **_: SimpleNamespace(to_dict=dict))
+    monkeypatch.setitem(
+        __import__("sys").modules,
+        "great_expectations",
+        SimpleNamespace(expectations=SimpleNamespace(
+            ExpectColumnValuesToNotBeNull=dict, ExpectTableRowCountToBeBetween=dict,
+            ExpectColumnValuesToBeInSet=dict,
+        )),
+    )
+    pipeline.ingest_raw_to_bronze(**stage_args)
+
+    with pytest.raises(RuntimeError, match="Bronze source verification failed"):
+        pipeline.validate_bronze(**stage_args)
+
+    result = json.loads((run_root / "dp1_validate.json").read_text(encoding="utf-8"))
+    assert result["state"] == "failed"
+    assert "orders" in result["missing_required_sources"]

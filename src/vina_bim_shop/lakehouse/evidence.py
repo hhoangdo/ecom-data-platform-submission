@@ -200,8 +200,8 @@ def capture_evidence(
     (evidence_path / "trino_smoke_query.txt").write_text(trino_smoke, encoding="utf-8")
 
     version_matrix = {
-        "minio": "minio/minio:RELEASE.2025-04-22T22-12-26Z",
-        "minio_client": "minio/mc:RELEASE.2025-04-16T18-13-26Z",
+        "minio": "vina-bim-shop/minio:RELEASE.2025-04-22T22-12-26Z",
+        "minio_client": "vina-bim-shop/mc:RELEASE.2025-04-16T18-13-26Z",
         "postgres": "postgres:16.4",
         "hive_metastore": "vina-bim-shop/hive-metastore:3.1.3-postgres",
         "trino": "trinodb/trino:476",

@@ -73,6 +73,9 @@ def test_benchmark_preserves_source_and_records_index_evidence(tmp_path: Path) -
     assert result["index_metadata"]
     assert (evidence_root / "baseline_explain.txt").is_file()
     assert (evidence_root / "indexed_explain.txt").is_file()
+    assert "TABLE_SCAN" in (evidence_root / "baseline_explain_analyze.txt").read_text(encoding="utf-8")
+    assert "TABLE_SCAN" in (evidence_root / "indexed_explain_analyze.txt").read_text(encoding="utf-8")
+    assert result["observed_scan_types"]["baseline"] == ["Sequential Scan"]
     assert json.loads((evidence_root / "index_benchmark.json").read_text(encoding="utf-8")) == result
 
     with duckdb.connect(str(benchmark), read_only=True) as connection:

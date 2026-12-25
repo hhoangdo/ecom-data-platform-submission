@@ -15,6 +15,7 @@ This folder contains committed proof artifacts for the coursework platform. Revi
 | `07_pinot_serving/` | Pinot table, query, reconciliation, and serving-layer evidence. |
 | `08_airflow_gx/` | Airflow/GX run manifests, validation outputs, and generated Data Docs. |
 | `09_datahub_governance/` | DataHub health, dataset, tag, and run evidence. |
+| [`04_2_llm_design/`](04_2_llm_design/README.md) | Historical LLM trial results, completion records and documented proof limits. |
 | `final_dataset/` | Submitted final raw dataset package and manifest. |
 | `final_integration/` | Cross-platform health and historical integration evidence, plus the public-API coverage and fail-closed Mini-Coursework rubric manifest. |
 

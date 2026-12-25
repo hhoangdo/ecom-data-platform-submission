@@ -3,3 +3,6 @@
 
 # Evidence artifacts are SHA-256 sealed; never normalize their bytes.
 evidence/04_2_llm_design/** -text
+evidence/L0*/** -text
+
+data/knowledge/operations/*.md text eol=lf

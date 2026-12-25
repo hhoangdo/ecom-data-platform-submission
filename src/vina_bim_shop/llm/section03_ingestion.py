@@ -92,8 +92,12 @@ class Section03ManifestReader:
     def __init__(self, manifest_path: str | Path) -> None:
         self.manifest_path = Path(manifest_path)
 
-    def _verifier(self, repo_root: Path) -> ModuleType:
-        verifier_path = repo_root / "scripts" / "generate" / "verify_section03_manifest.py"
+    def _verifier(self) -> ModuleType:
+        relative_path = Path("scripts") / "generate" / "verify_section03_manifest.py"
+        verifier_path = Path(__file__).resolve().parents[3] / relative_path
+        if not verifier_path.is_file():
+            # The installed container package uses the application's working directory.
+            verifier_path = Path.cwd() / relative_path
         spec = importlib.util.spec_from_file_location("edai2_section03_verifier", verifier_path)
         if spec is None or spec.loader is None:
             raise RuntimeError("strict Section 03 verifier is unavailable")
@@ -104,8 +108,7 @@ class Section03ManifestReader:
     def read_verified(self) -> dict[str, Any]:
         """Return a strict manifest without rewriting any Section 03 artifact."""
 
-        repo_root = self.manifest_path.resolve().parents[2]
-        verifier = self._verifier(repo_root)
+        verifier = self._verifier()
         return verifier.verify_manifest(self.manifest_path, strict=True)
 
 

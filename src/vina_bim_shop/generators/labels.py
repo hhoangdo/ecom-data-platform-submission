@@ -185,8 +185,8 @@ def normalize_commerce_events_for_features(
         ascending=[True, False, False, False],
         kind="stable",
     ).reset_index(drop=True)
-    winners: list[pd.Series] = []
-    for event_id, group in normalized.groupby("event_id", sort=False, dropna=False):
+    repeated = normalized.loc[normalized["event_id"].duplicated(keep=False)]
+    for event_id, group in repeated.groupby("event_id", sort=False):
         winner = group.iloc[0]
         tied = group.loc[
             group["created_ts"].eq(winner["created_ts"])
@@ -195,8 +195,7 @@ def normalize_commerce_events_for_features(
         ]
         if len(tied.drop_duplicates()) != 1:
             raise ValueError(f"ambiguous normalized winner for event_id {event_id}")
-        winners.append(winner)
-    output = pd.DataFrame(winners, columns=list(NORMALIZED_EVENT_COLUMNS))
+    output = normalized.drop_duplicates(subset=["event_id"])[list(NORMALIZED_EVENT_COLUMNS)].copy()
     for column in ("customer_id", "order_id", "product_id", "primary_category", "order_status"):
         output[column] = output[column].astype("string")
     output["order_net_amount"] = pd.to_numeric(output["order_net_amount"], errors="coerce")

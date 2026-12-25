@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "section": "03_data_generator_improvement",
+  "generated_at": "2026-11-27T04:42:25.059543Z",
+  "source_config_path": "configs/generator/base.yaml",
+  "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+  "bundle_id": "7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624",
+  "previous_bundle_id": null,
+  "config_snapshot": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/config_snapshot.yaml",
+  "scale": "smoke",
+  "random_seed": 42,
+  "history_days": 14,
+  "windows": {
+    "start_ts": "2026-04-18T23:59:00Z",
+    "end_ts": "2026-05-01T23:59:00Z",
+    "drift_start_ts": "2026-04-27T10:47:00Z",
+    "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+    "label_end_ts": "2026-05-01T23:59:00Z",
+    "baseline_date": "2026-04-26"
+  },
+  "drift_config": {
+    "enabled": true,
+    "scenario": "customer_order_frequency",
+    "mode": "abrupt",
+    "cutoff_fraction": 0.65,
+    "post_rate_multiplier": 1.5,
+    "psi_warning": 0.1,
+    "psi_alert": 0.15,
+    "label_horizon_days": 7
+  },
+  "configured_entity_counts": {
+    "customers": 800,
+    "sellers": 80,
+    "products": 600,
+    "orders": 1800,
+    "promotions": 16
+  },
+  "observed_entity_counts": {
+    "customers": 800,
+    "sellers": 80,
+    "products": 600,
+    "orders": 1800,
+    "promotions": 16
+  },
+  "rate_summary": {
+    "order_pre_count": 956,
+    "order_post_count": 844,
+    "order_pre_rate_per_day": 113.136094674556,
+    "order_post_rate_per_day": 185.494505494506,
+    "order_normalized_post_pre_ratio": 1.639569635386,
+    "stream_pre_count": 2020,
+    "stream_post_count": 1792,
+    "stream_normalized_post_pre_ratio": 1.647524752475
+  },
+  "consumer_contract": {
+    "schema_version": 1,
+    "label": {
+      "artifact_key": "labels",
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_label.csv",
+      "sha256": "70363dff35eae1e07c634332f33158473a3639f942bcea2ab0ee671660f5e405",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "entity_key": "id"
+    },
+    "training_join": {
+      "artifact_key": "training_join",
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_purchase_training.csv",
+      "sha256": "a25dc9f8528b3de42be676ed6d8552228378b730043fb11fe99af9a1bf87bcef",
+      "entity_key": "id",
+      "event_timestamp_column": "event_timestamp",
+      "feature_cutoff_ts": "2026-04-24T23:59:00Z",
+      "point_in_time_rule": "event_timestamp <= as_of and created <= event_timestamp"
+    },
+    "feature_health": {
+      "artifact_key": "feature_health_daily",
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/agg_feature_health_daily.csv",
+      "sha256": "d5775ef26561835d238f88945bb5d4c23d55190121a48263405fe07541049405",
+      "feature_name": "f_customer_order_frequency_7d",
+      "window_days": 7,
+      "baseline_date": "2026-04-26",
+      "monitoring_start": "2026-04-26",
+      "monitoring_end": "2026-05-01",
+      "cohort_size": 799,
+      "psi_column": "psi_vs_baseline",
+      "status_column": "drift_status",
+      "warning_threshold": 0.1,
+      "alert_threshold": 0.15
+    }
+  },
+  "rubric_cells": {
+    "E32": {
+      "points": 1,
+      "status": "Candidate",
+      "required_checks": [
+        "configured_counts_preserved",
+        "streaming_distribution_inherited",
+        "training_join_one_to_one",
+        "point_in_time_safe"
+      ],
+      "artifact_keys": [
+        "config_snapshot",
+        "training_join",
+        "evidence_image"
+      ]
+    },
+    "E33": {
+      "points": 1,
+      "status": "Candidate",
+      "required_checks": [
+        "configured_counts_preserved"
+      ],
+      "artifact_keys": [
+        "config_snapshot"
+      ]
+    },
+    "E34": {
+      "points": 2,
+      "status": "Candidate",
+      "required_checks": [
+        "labels_exact_schema",
+        "labels_unique",
+        "labels_binary"
+      ],
+      "artifact_keys": [
+        "labels",
+        "labels_sample"
+      ]
+    }
+  },
+  "checks": {
+    "configured_counts_preserved": true,
+    "streaming_distribution_inherited": true,
+    "labels_exact_schema": true,
+    "labels_unique": true,
+    "labels_binary": true,
+    "training_join_one_to_one": true,
+    "point_in_time_safe": true,
+    "psi_finite": true,
+    "alert_threshold_respected": true
+  },
+  "runtime_evidence": {
+    "status": "pending",
+    "spark": null,
+    "airflow": null,
+    "datahub": null
+  },
+  "artifacts": {
+    "config_snapshot": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/config_snapshot.yaml",
+      "size_bytes": 754,
+      "sha256": "df4de6a7cd6d48f26e69d52db081010bf23b0ddb1402a12b22cb657b13f81a94"
+    },
+    "labels": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_label.csv",
+      "row_count": 799,
+      "columns": [
+        "id",
+        "label"
+      ],
+      "size_bytes": 15190,
+      "sha256": "70363dff35eae1e07c634332f33158473a3639f942bcea2ab0ee671660f5e405"
+    },
+    "feature_health_daily": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/agg_feature_health_daily.csv",
+      "row_count": 6,
+      "columns": [
+        "monitoring_date",
+        "feature_name",
+        "window_days",
+        "baseline_date",
+        "customer_count",
+        "mean_value",
+        "stddev_value",
+        "psi_vs_baseline",
+        "drift_status",
+        "warning_flag",
+        "alert_flag"
+      ],
+      "size_bytes": 870,
+      "sha256": "d5775ef26561835d238f88945bb5d4c23d55190121a48263405fe07541049405"
+    },
+    "drift_alerts": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/feature_drift_alerts.csv",
+      "row_count": 3,
+      "columns": [
+        "alert_date",
+        "feature_name",
+        "psi_value",
+        "threshold",
+        "action"
+      ],
+      "size_bytes": 362,
+      "sha256": "ec77d5cf481b468b5ae0097adeaaa30f5b00850664988a237bfd5d7dfe684cb4"
+    },
+    "training_join": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/ml_customer_purchase_training.csv",
+      "row_count": 799,
+      "columns": [
+        "id",
+        "event_timestamp",
+        "label",
+        "f_customer_total_orders_90d",
+        "f_customer_paid_revenue_90d",
+        "f_customer_avg_order_value_90d",
+        "f_customer_distinct_categories_90d",
+        "f_stream_views_60m",
+        "f_stream_add_to_cart_60m",
+        "f_stream_checkout_started_60m",
+        "f_stream_order_placed_60m",
+        "f_stream_cart_to_purchase_ratio_60m",
+        "created"
+      ],
+      "size_bytes": 100250,
+      "sha256": "a25dc9f8528b3de42be676ed6d8552228378b730043fb11fe99af9a1bf87bcef"
+    },
+    "labels_sample": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_label.csv",
+      "row_count": 20,
+      "columns": [
+        "id",
+        "label"
+      ],
+      "size_bytes": 389,
+      "sha256": "dd85831de121b98312a214cf2f0b908bf1b3c3f8c6d4dc68d7e374b1f00d3676"
+    },
+    "feature_health_sample": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/agg_feature_health_daily.csv",
+      "row_count": 6,
+      "columns": [
+        "monitoring_date",
+        "feature_name",
+        "window_days",
+        "baseline_date",
+        "customer_count",
+        "mean_value",
+        "stddev_value",
+        "psi_vs_baseline",
+        "drift_status",
+        "warning_flag",
+        "alert_flag"
+      ],
+      "size_bytes": 870,
+      "sha256": "d5775ef26561835d238f88945bb5d4c23d55190121a48263405fe07541049405"
+    },
+    "drift_alerts_sample": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/feature_drift_alerts.csv",
+      "row_count": 3,
+      "columns": [
+        "alert_date",
+        "feature_name",
+        "psi_value",
+        "threshold",
+        "action"
+      ],
+      "size_bytes": 362,
+      "sha256": "ec77d5cf481b468b5ae0097adeaaa30f5b00850664988a237bfd5d7dfe684cb4"
+    },
+    "training_sample": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/sample_rows/ml_customer_purchase_training.csv",
+      "row_count": 20,
+      "columns": [
+        "id",
+        "event_timestamp",
+        "label",
+        "f_customer_total_orders_90d",
+        "f_customer_paid_revenue_90d",
+        "f_customer_avg_order_value_90d",
+        "f_customer_distinct_categories_90d",
+        "f_stream_views_60m",
+        "f_stream_add_to_cart_60m",
+        "f_stream_checkout_started_60m",
+        "f_stream_order_placed_60m",
+        "f_stream_cart_to_purchase_ratio_60m",
+        "created"
+      ],
+      "size_bytes": 2796,
+      "sha256": "f1a639b6235cc95e0aa922c2e8317e45dc1802fcac2561ff603f680402a704a0"
+    },
+    "evidence_image": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_config_and_training_join.png",
+      "size_bytes": 115545,
+      "sha256": "91ff0595f5cd838ca642dd8e8b0c8e5b51e3fe3e7b6133386c8a9e2c202094ea"
+    },
+    "quality_report": {
+      "path": "runs/7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624/section03_report.md",
+      "size_bytes": 2047,
+      "sha256": "e08b5fa0539b7ea393d92901ef2d03f681e060a4e6f6e2f2de60a4aff8dc5a8b"
+    }
+  }
+}

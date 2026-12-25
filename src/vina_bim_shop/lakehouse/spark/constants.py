@@ -45,6 +45,7 @@ GOLD_DIMENSION_TABLES = (
     "dim_customer",
     "dim_seller",
     "dim_product",
+    "dim_product_price_history",
     "dim_category",
     "dim_date",
     "dim_payment_method",

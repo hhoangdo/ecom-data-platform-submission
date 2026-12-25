@@ -1,0 +1,160 @@
+## chore/edai2-final-cleanup...origin/chore/edai2-final-cleanup
+ M .gitattributes
+ M .gitignore
+ M CONTEXT.md
+ M README.md
+ M compose/batch.spark.yml
+ M compose/lakehouse.yml
+ M compose/orchestration.airflow.yml
+ M configs/llm/coverage.ini
+ M configs/llm/routing.yaml
+ M configs/llm/test_scope.yaml
+ M containers/edai2/Dockerfile
+ M deliverables/04.2_llm_design.md
+ M evidence/04_2_llm_design/README.md
+ M evidence/04_2_llm_design/run_manifest.json
+ M evidence/README.md
+ M infra/agentgateway/edai2/a2a-routes.yaml
+ M infra/agentgateway/edai2/mcp-routes.yaml
+ M infra/analytics/dbt/models/bronze/raw_kafka_catalog_events.sql
+ M infra/analytics/dbt/profiles.yml
+ M infra/feast/feature_store.yaml
+ M infra/flink/Dockerfile
+ M infra/governance/recipes/edai2_rag.yml
+ M infra/helm/edai2/service-agent/templates/remotemcpserver.yaml
+ M infra/helm/edai2/service-agent/templates/sandboxagent.yaml
+ M infra/helm/edai2/values/coordinator-agent.yaml
+ M infra/helm/edai2/values/drift-agent.yaml
+ M infra/helm/edai2/values/retrieval-agent.yaml
+ M infra/ingress/edai2/ingresses.yaml
+ M infra/lakehouse/hive/Dockerfile
+ M infra/orchestration/airflow/Dockerfile
+ M infra/orchestration/airflow/bootstrap/seed_coursework_metadata.py
+ M infra/orchestration/airflow/dags/mini_coursework_pipeline.py
+ M infra/orchestration/airflow/dags/rag_index_pipeline.py
+ M notebooks/edai2/drift_agent_mcp.ipynb
+ M notebooks/edai2/retrieval_agent_mcp.ipynb
+ M pyproject.toml
+ M scripts/analytics/benchmark_duckdb_index.py
+ M scripts/analytics/run_section03_dbt.py
+ M scripts/datahub/capture_evidence.py
+ M scripts/flink/run_baseline_comparison.py
+ M scripts/generate/finalize_section03_evidence.py
+ M scripts/llm/build_index.py
+ M scripts/orchestration/run_section03_dp3.py
+ M scripts/spark/run_batch.py
+ M src/vina_bim_shop/datahub_lineage/coursework_pipelines.py
+ M src/vina_bim_shop/datahub_lineage/emitter.py
+ M src/vina_bim_shop/datahub_lineage/gx_assertions.py
+ M src/vina_bim_shop/datahub_lineage/spark_lineage.py
+ M src/vina_bim_shop/generators/labels.py
+ M src/vina_bim_shop/generators/offline/fulfillment.py
+ M src/vina_bim_shop/generators/writer.py
+ M src/vina_bim_shop/lakehouse/evidence.py
+ M src/vina_bim_shop/lakehouse/spark/constants.py
+ M src/vina_bim_shop/lakehouse/spark/executive_mart.py
+ M src/vina_bim_shop/lakehouse/spark/job.py
+ M src/vina_bim_shop/lakehouse/spark/runner.py
+ M src/vina_bim_shop/lakehouse/spark/sql.py
+ M src/vina_bim_shop/llm/adapters/feast_postgres.py
+ M src/vina_bim_shop/llm/adapters/kagent.py
+ M src/vina_bim_shop/llm/api/chat.py
+ M src/vina_bim_shop/llm/api/drift.py
+ M src/vina_bim_shop/llm/api/retrieval.py
+ M src/vina_bim_shop/llm/contracts.py
+ M src/vina_bim_shop/llm/coordinator.py
+ M src/vina_bim_shop/llm/drift.py
+ M src/vina_bim_shop/llm/indexing.py
+ M src/vina_bim_shop/llm/mcp/__init__.py
+ M src/vina_bim_shop/llm/mcp/drift.py
+ M src/vina_bim_shop/llm/mcp/retrieval.py
+ M src/vina_bim_shop/llm/ports.py
+ M src/vina_bim_shop/llm/retrieval.py
+ M src/vina_bim_shop/llm/routing.py
+ M src/vina_bim_shop/llm/section03_ingestion.py
+ M src/vina_bim_shop/orchestration/mini_coursework_pipeline.py
+ M src/vina_bim_shop/orchestration/paths.py
+ M src/vina_bim_shop/orchestration/rag_index_pipeline.py
+ M tests/contract/llm/test_api_contracts.py
+ M tests/contract/llm/test_mcp_contracts.py
+ M tests/contract/llm/test_section03_contract.py
+ M tests/integration/llm/test_airflow_datahub.py
+ M tests/integration/llm/test_feast_pgvector.py
+ M tests/integration/llm/test_section03_ingestion.py
+ M tests/integration/test_generator_cli.py
+ M tests/integration/test_section03_finalizer.py
+ M tests/unit/llm/test_agent_manifests.py
+ M tests/unit/llm/test_coordinator.py
+ M tests/unit/llm/test_drift.py
+ M tests/unit/llm/test_notebooks.py
+ M tests/unit/llm/test_quality_coverage.py
+ M tests/unit/test_datahub_coursework_lineage.py
+ M tests/unit/test_deliverables_documentation.py
+ M tests/unit/test_duckdb_index_benchmark.py
+ M tests/unit/test_flink_baseline_experiment.py
+ M tests/unit/test_orchestration_compose_profile.py
+ M tests/unit/test_orchestration_runtime.py
+ M tests/unit/test_section03_dbt_contract.py
+ M tests/unit/test_spark_batch_runtime.py
+ M tests/unit/test_topic22_fourth_repair.py
+ D tmp/edai2-plan/.artifact-inspect/build-master.py
+ D tmp/edai2-plan/.artifact-inspect/validate-package.py
+ D tmp/edai2-plan/03_data_generator_improvement.md
+ D tmp/edai2-plan/04.2_llm_design.md
+ D tmp/edai2-plan/CONTINUATION.md
+ D tmp/edai2-plan/execution-v1/00-master-session-prompts.md
+ D tmp/edai2-plan/execution-v1/final/32-documentation-rubric-finalization.md
+ D tmp/edai2-plan/execution-v1/local/00-workstation-toolchain-context-safety.md
+ D tmp/edai2-plan/execution-v1/local/01-section03-config-drift-sampler.md
+ D tmp/edai2-plan/execution-v1/local/02-section03-labels-psi-candidate-evidence.md
+ D tmp/edai2-plan/execution-v1/local/03-section03-dbt-gold-contracts.md
+ D tmp/edai2-plan/execution-v1/local/04-section03-spark-gold-parity.md
+ D tmp/edai2-plan/execution-v1/local/05-section03-airflow-datahub-governance.md
+ D tmp/edai2-plan/execution-v1/local/06-section03-docs-schema-finalizer.md
+ D tmp/edai2-plan/execution-v1/local/07-section03-canonical-runtime-promotion.md
+ D tmp/edai2-plan/execution-v1/local/08-edai2-prerequisite-contracts.md
+ D tmp/edai2-plan/execution-v1/local/09-rag-source-chunking-embeddings.md
+ D tmp/edai2-plan/execution-v1/local/10-rag-index-feast-airflow-datahub.md
+ D tmp/edai2-plan/execution-v1/local/11-retrieval-api-mcp-safety.md
+ D tmp/edai2-plan/execution-v1/local/12-section03-loader-drift-api-mcp.md
+ D tmp/edai2-plan/execution-v1/local/13-coordinator-inference-routing-telemetry.md
+ D tmp/edai2-plan/execution-v1/local/14-agent-security-registry-notebooks.md
+ D tmp/edai2-plan/execution-v1/local/15-evaluation-test-quality-load.md
+ D tmp/edai2-plan/execution-v1/local/16-images-jenkins-ci.md
+ D tmp/edai2-plan/execution-v1/local/17-terraform-vault-iac-static.md
+ D tmp/edai2-plan/execution-v1/local/18-platform-helm-kustomize.md
+ D tmp/edai2-plan/execution-v1/local/19-workload-charts-streaming-keda-experiments.md
+ D tmp/edai2-plan/execution-v1/local/20-observability-ingress-screenshot-contracts.md
+ D tmp/edai2-plan/execution-v1/local/21-kind-lean-preflight.md
+ M tmp/edai2-plan/execution-v2/README.md
+ M tmp/edai2-plan/execution-v2/gcp/G01-cloud-foundation.md
+ M tmp/edai2-plan/execution-v2/gcp/G02-official-deployment.md
+ M tmp/edai2-plan/execution-v2/gcp/G03-proof-runs.md
+ M tmp/edai2-plan/execution-v2/gcp/G04-submission-teardown.md
+ M tmp/edai2-plan/execution-v2/local/L01-baseline-cleanup-tools.md
+ M tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md
+ M tmp/edai2-plan/execution-v2/local/L03-rag-knowledge-lifecycle.md
+ M tmp/edai2-plan/execution-v2/local/L04-drift-agents-chat.md
+ M tmp/edai2-plan/execution-v2/local/L05-tests-experiments.md
+ M tmp/edai2-plan/execution-v2/local/L06-release-preparation.md
+ M tmp/edai2-plan/execution-v2/local/L07-architecture-readiness.md
+ M tmp/edai2-plan/execution-v2/rubric-map.md
+?? compose/rag.local.yml
+?? data/knowledge/operations/
+?? docs/l02-mini-coursework-evidence.md
+?? docs/l03-rag-knowledge-evidence.md
+?? evidence/L01/
+?? evidence/L02/
+?? evidence/L03/
+?? evidence/L04/
+?? evidence/L05/
+?? infra/analytics/dbt/models/gold/dim_product_price_history.sql
+?? infra/feast/operations.py
+?? infra/lakehouse/minio/Dockerfile
+?? infra/orchestration/gx_docs/default.conf
+?? infra/postgres/edai2/005_operations_rag.sql
+?? src/vina_bim_shop/datahub_lineage/rag.py
+?? src/vina_bim_shop/llm/adapters/feast_online.py
+?? src/vina_bim_shop/llm/operations_rag.py
+?? src/vina_bim_shop/orchestration/operations_rag_runtime.py
+?? tests/unit/llm/test_operations_rag.py

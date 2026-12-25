@@ -101,15 +101,13 @@ image:
 env:
   - name: EDAI2_ENVIRONMENT
     value: gke
-  - name: EDAI2_RETRIEVAL_URL
-    value: http://retrieval-agent.edai2.svc.cluster.local:8080
-  - name: EDAI2_LLM_URL
-    value: http://llmd-router.edai2.svc.cluster.local:8000
-  - name: EDAI2_LLM_API_KEY
+  - name: EDAI2_COORDINATOR_A2A_URL
+    value: http://edai2-private-gateway.edai2.svc.cluster.local:8080/a2a/coordinator/edai2
+  - name: EDAI2_COORDINATOR_A2A_KEY
     valueFrom:
-      secretKeyRef: { name: kagent-model-route-key, key: api-key }
-  - name: EDAI2_LLM_MODEL
-    value: Qwen/Qwen2.5-1.5B-Instruct
+      secretKeyRef: { name: facade-gateway-key, key: authorization }
+  - name: EDAI2_SECTION03_MANIFEST
+    value: /data/section03/manifest.json
   - name: EDAI2_OTEL_ENDPOINT
     value: http://tempo.edai2.svc.cluster.local:4318/v1/traces
   - name: LANGFUSE_HOST

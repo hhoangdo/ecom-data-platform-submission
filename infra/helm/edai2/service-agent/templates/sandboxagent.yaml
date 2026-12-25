@@ -10,7 +10,42 @@ metadata:
 spec:
   platform: {{ .sandboxAgent.platform }}
   type: {{ .sandboxAgent.type }}
-  declarative: {{ toYaml .sandboxAgent.declarative | nindent 4 }}
+  declarative:
+    {{- toYaml .sandboxAgent.declarative | nindent 4 }}
+    modelConfig: {{ .modelConfigRef | quote }}
+    a2aConfig:
+      skills:
+        - id: {{ .logicalAgent }}
+          name: {{ .logicalAgent }}
+    {{- if eq .logicalAgent "coordinator" }}
+    systemMessage: |
+      You coordinate the read-only Vina Bim Shop data operations assistant.
+      The input is JSON with route, question, and optional drift_arguments.
+      Use the support agent for support, the drift agent for drift, and both for combined.
+      Send only the supplied drift_arguments to the drift agent. If the arguments are absent, request dates without calling it.
+      Return only JSON. Put the unmodified retrieval result in knowledge_evidence and the unmodified drift result in drift_evidence.
+      Set the failed part to null and keep any successful part. Include observed tool_calls with tool, status, duration_ms, error_code, and actual call_id. Never invent tool activity.
+      The successful tool result's request_id is its call_id for evidence correlation.
+    tools:
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: support }
+      - type: Agent
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: drift }
+    {{- else if eq .logicalAgent "retrieval" }}
+    systemMessage: |
+      Read operational knowledge. Call search_ecommerce_knowledge with the analyst's question.
+      Return the complete tool JSON and its outcome. Preserve passages, exact citations, result request IDs, and abstentions.
+    tools:
+      - type: McpServer
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: retrieval-mcp, toolNames: [search_ecommerce_knowledge] }
+    {{- else if eq .logicalAgent "drift" }}
+    systemMessage: |
+      Read population drift. Call detect_customer_order_drift with the supplied windows and optional customer ID.
+      Return the complete tool JSON and its outcome. Preserve the measured result, snapshot cutoff, and result request ID.
+    tools:
+      - type: McpServer
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: drift-mcp, toolNames: [detect_customer_order_drift] }
+    {{- end }}
   substrate:
     workerPoolRef: {{ toYaml .sandboxAgent.substrate.workerPoolRef | nindent 6 }}
     snapshotsConfig:

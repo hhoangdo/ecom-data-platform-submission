@@ -1,0 +1,5 @@
+Docker Desktop moved the Linux WSL disk through VM resources > Disk image location.
+Current directory: D:/DockerDesktop-WSL/DockerDesktopWSL
+The C: source docker_data.vhdx is absent following the supported move.
+Container, image and volume inventories match before and after relocation.
+Verified 2026-11-27T17:36:34.9501638+07:00

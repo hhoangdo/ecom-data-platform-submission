@@ -1,0 +1,67 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_baseline_comparison_script_parses_submit_and_execute_modes _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000256631C25A0>
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-452/test_baseline_comparison_scrip0')
+
+    def test_baseline_comparison_script_parses_submit_and_execute_modes(monkeypatch, tmp_path: Path) -> None:
+        script_path = Path(__file__).resolve().parents[2] / "scripts" / "flink" / "run_baseline_comparison.py"
+        assert script_path.is_file()
+        spec = importlib.util.spec_from_file_location("run_baseline_comparison_script", script_path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "run_baseline_comparison.py",
+                "--variant",
+                "baseline",
+                "--evidence-root",
+                str(tmp_path),
+                "--replay-path",
+                str(tmp_path / "replay.ndjson"),
+                "--fresh-state",
+                "--hold-for-capture",
+            ],
+        )
+>       submit_args = module.parse_args()
+                      ^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_flink_baseline_experiment.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\flink\run_baseline_comparison.py:34: in parse_args
+    return parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:1900: in parse_args
+    self.error(msg)
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2671: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='run_baseline_comparison.py', usage=None, description='Run one isolated Flink baseline or optimized comparison variant.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'run_baseline_comparison.py: error: unrecognized arguments: --fresh-state --hold-for-capture\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2658: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: run_baseline_comparison.py [-h] --variant {baseline,optimized}
+                                  [--evidence-root EVIDENCE_ROOT]
+                                  [--replay-path REPLAY_PATH]
+                                  [--bootstrap-servers BOOTSTRAP_SERVERS]
+                                  [--flink-api-url FLINK_API_URL]
+                                  [--poll-timeout-seconds POLL_TIMEOUT_SECONDS]
+                                  [--execute-job]
+run_baseline_comparison.py: error: unrecognized arguments: --fresh-state --hold-for-capture
+=========================== short test summary info ===========================
+FAILED tests/unit/test_flink_baseline_experiment.py::test_baseline_comparison_script_parses_submit_and_execute_modes
+1 failed, 11 deselected in 2.63s

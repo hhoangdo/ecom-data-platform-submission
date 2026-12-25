@@ -1,0 +1,288 @@
+{
+  "product_cutover": {
+    "query": "SELECT created_ts < TIMESTAMP '2026-03-29 23:59:00' AS before_cutover,\n    count(*) AS products,\n    count(*) FILTER (WHERE category_attributes IS NULL) AS missing_category_attributes,\n    count(*) FILTER (WHERE fulfillment_channel IS NULL) AS missing_fulfillment_channel,\n    count(*) FILTER (WHERE brand = 'unknown') AS mapped_unknown_brands\nFROM iceberg.gold.dim_product GROUP BY 1 ORDER BY 1 DESC",
+    "columns": [
+      "before_cutover",
+      "products",
+      "missing_category_attributes",
+      "missing_fulfillment_channel",
+      "mapped_unknown_brands"
+    ],
+    "column_metadata": [
+      {
+        "name": "before_cutover",
+        "type": "boolean",
+        "typeSignature": {
+          "rawType": "boolean",
+          "arguments": []
+        }
+      },
+      {
+        "name": "products",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "missing_category_attributes",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "missing_fulfillment_channel",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "mapped_unknown_brands",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        true,
+        2625,
+        2625,
+        2625,
+        54
+      ],
+      [
+        false,
+        3375,
+        97,
+        97,
+        72
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 52,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 52,
+      "planningTimeMillis": 78,
+      "analysisTimeMillis": 93,
+      "cpuTimeMillis": 90,
+      "wallTimeMillis": 171,
+      "queuedTimeMillis": 1,
+      "elapsedTimeMillis": 398,
+      "finishingTimeMillis": 6,
+      "physicalInputTimeMillis": 0,
+      "processedRows": 6000,
+      "processedBytes": 194181,
+      "physicalInputBytes": 194181,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 758,
+      "peakMemoryBytes": 3736,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 1,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 1,
+        "cpuTimeMillis": 2,
+        "wallTimeMillis": 2,
+        "processedRows": 2,
+        "processedBytes": 178,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 18,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 18,
+            "cpuTimeMillis": 20,
+            "wallTimeMillis": 67,
+            "processedRows": 2,
+            "processedBytes": 290,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 2,
+                "totalSplits": 32,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 32,
+                "cpuTimeMillis": 23,
+                "wallTimeMillis": 30,
+                "processedRows": 2,
+                "processedBytes": 290,
+                "physicalInputBytes": 0,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": [
+                  {
+                    "stageId": "3",
+                    "state": "FINISHED",
+                    "done": true,
+                    "nodes": 1,
+                    "totalSplits": 1,
+                    "queuedSplits": 0,
+                    "runningSplits": 0,
+                    "completedSplits": 1,
+                    "cpuTimeMillis": 45,
+                    "wallTimeMillis": 72,
+                    "processedRows": 6000,
+                    "processedBytes": 194181,
+                    "physicalInputBytes": 194181,
+                    "failedTasks": 0,
+                    "coordinatorOnly": false,
+                    "subStages": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "deduplication": {
+    "query": "SELECT count(*) AS silver_rows, count(DISTINCT order_item_id) AS unique_order_items\nFROM iceberg.silver.stg_order_items",
+    "columns": [
+      "silver_rows",
+      "unique_order_items"
+    ],
+    "column_metadata": [
+      {
+        "name": "silver_rows",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      },
+      {
+        "name": "unique_order_items",
+        "type": "bigint",
+        "typeSignature": {
+          "rawType": "bigint",
+          "arguments": []
+        }
+      }
+    ],
+    "rows": [
+      [
+        165193,
+        165193
+      ]
+    ],
+    "stats": {
+      "state": "FINISHED",
+      "queued": false,
+      "scheduled": true,
+      "progressPercentage": 100.0,
+      "runningPercentage": 0.0,
+      "nodes": 2,
+      "totalSplits": 51,
+      "queuedSplits": 0,
+      "runningSplits": 0,
+      "completedSplits": 51,
+      "planningTimeMillis": 127,
+      "analysisTimeMillis": 132,
+      "cpuTimeMillis": 2059,
+      "wallTimeMillis": 3790,
+      "queuedTimeMillis": 0,
+      "elapsedTimeMillis": 1086,
+      "finishingTimeMillis": 0,
+      "physicalInputTimeMillis": 104,
+      "processedRows": 165193,
+      "processedBytes": 3639214,
+      "physicalInputBytes": 3639214,
+      "physicalWrittenBytes": 0,
+      "internalNetworkInputBytes": 5625305,
+      "peakMemoryBytes": 6074760,
+      "spilledBytes": 0,
+      "rootStage": {
+        "stageId": "0",
+        "state": "FINISHED",
+        "done": true,
+        "nodes": 1,
+        "totalSplits": 17,
+        "queuedSplits": 0,
+        "runningSplits": 0,
+        "completedSplits": 17,
+        "cpuTimeMillis": 15,
+        "wallTimeMillis": 110,
+        "processedRows": 16,
+        "processedBytes": 1091,
+        "physicalInputBytes": 0,
+        "failedTasks": 0,
+        "coordinatorOnly": false,
+        "subStages": [
+          {
+            "stageId": "1",
+            "state": "FINISHED",
+            "done": true,
+            "nodes": 2,
+            "totalSplits": 32,
+            "queuedSplits": 0,
+            "runningSplits": 0,
+            "completedSplits": 32,
+            "cpuTimeMillis": 1332,
+            "wallTimeMillis": 2700,
+            "processedRows": 165195,
+            "processedBytes": 5624214,
+            "physicalInputBytes": 0,
+            "failedTasks": 0,
+            "coordinatorOnly": false,
+            "subStages": [
+              {
+                "stageId": "2",
+                "state": "FINISHED",
+                "done": true,
+                "nodes": 2,
+                "totalSplits": 2,
+                "queuedSplits": 0,
+                "runningSplits": 0,
+                "completedSplits": 2,
+                "cpuTimeMillis": 712,
+                "wallTimeMillis": 980,
+                "processedRows": 165193,
+                "processedBytes": 3639214,
+                "physicalInputBytes": 3639214,
+                "failedTasks": 0,
+                "coordinatorOnly": false,
+                "subStages": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "airflow_dp2_application_id": "app-20261127065127-0000",
+  "readback_after_standalone_application_id": "app-20261127103804-0000"
+}

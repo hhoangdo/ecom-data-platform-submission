@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\tmp\l02\20261127T042828Z\derive-from-persisted.py", line 18, in <module>
+    result = write_section03_evidence(config, datasets, topic_events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\drift_evidence.py", line 834, in write_section03_evidence
+    return _write_section03_evidence_unlocked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\src\vina_bim_shop\generators\drift_evidence.py", line 651, in _write_section03_evidence_unlocked
+    raise ValueError(f"Section 03 evidence checks failed: {failed}")
+ValueError: Section 03 evidence checks failed: configured_counts_preserved

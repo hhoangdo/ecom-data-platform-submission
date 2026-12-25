@@ -1,0 +1,5 @@
+{
+  "observed_utc": "2026-12-02T23:53:13.3748113Z",
+  "endpoint": "http://127.0.0.1:8087/health",
+  "status": 200
+}

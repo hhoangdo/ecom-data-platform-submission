@@ -309,6 +309,49 @@ async def run_rag_index_pipeline(
     }
 
 
+def operations_run_config(conf: Mapping[str, object]) -> OperationsRunConfig:
+    fields = ("source_root", "section03_manifest", "section03_manifest_sha256", "handoff_root", "evidence_root")
+    values = {}
+    for name in fields:
+        value = conf.get(name)
+        if not isinstance(value, str) or not value:
+            raise ValueError(f"L03 requires {name}")
+        values[name] = value
+    digest = values["section03_manifest_sha256"]
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError("section03_manifest_sha256 must be a lowercase SHA-256")
+    promote = conf.get("promote", False)
+    if not isinstance(promote, bool):
+        raise ValueError("promote must be a boolean")
+    expected = conf.get("expected_index_version")
+    prior = conf.get("expected_active_version")
+    if promote and (not isinstance(expected, str) or not expected):
+        raise ValueError("activation requires expected_index_version")
+    if promote and ("expected_active_version" not in conf or (prior is not None and not isinstance(prior, str))):
+        raise ValueError("activation requires expected_active_version, including null for an empty pointer")
+    return OperationsRunConfig(
+        source_root=Path(values["source_root"]), section03_manifest=Path(values["section03_manifest"]),
+        section03_manifest_sha256=digest, handoff_root=Path(values["handoff_root"]),
+        evidence_root=Path(values["evidence_root"]), promote=promote,
+        expected_index_version=expected if isinstance(expected, str) else None,
+        expected_active_version=prior if isinstance(prior, str) else None,
+    )
+
+
+@dataclass(frozen=True)
+class OperationsRunConfig:
+    """Inputs for one analyst corpus run."""
+
+    source_root: Path
+    section03_manifest: Path
+    section03_manifest_sha256: str
+    handoff_root: Path
+    evidence_root: Path
+    promote: bool
+    expected_index_version: str | None
+    expected_active_version: str | None
+
+
 def _pipeline_from_airflow_context(context: Mapping[str, object]) -> RagIndexPipeline:
     pipeline = context.get("rag_index_pipeline")
     if pipeline is None:

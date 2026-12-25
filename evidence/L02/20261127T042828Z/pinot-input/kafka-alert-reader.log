@@ -1,0 +1,3 @@
+[2026-11-27 10:49:23,239] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+org.apache.kafka.common.errors.TimeoutException
+Processed a total of 6 messages

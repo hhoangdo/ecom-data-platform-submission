@@ -1,0 +1,233 @@
+---
+# Source: service-agent/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: drift-agent
+  namespace: edai2
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: drift-agent
+  policyTypes: [Ingress, Egress]
+  ingress: [{}]
+  egress: [{}]
+
+---
+# Source: service-agent/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: edai2-drift-agent
+  namespace: edai2
+automountServiceAccountToken: true
+
+---
+# Source: service-agent/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: drift-agent
+  namespace: edai2
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: drift-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+
+---
+# Source: service-agent/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drift-agent
+  namespace: edai2
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drift-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: drift-agent
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: edai2-drift-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: service
+          image: "us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-drift-agent/edai2-drift-agent:4f36cb1d770586fb51bdc065ac9dce0d88b24420"
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: EDAI2_ENVIRONMENT
+              value: gke
+            - name: EDAI2_POSTGRES_DSN
+              valueFrom:
+                secretKeyRef:
+                  key: dsn
+                  name: edai2-postgres-app
+            - name: EDAI2_SECTION03_MANIFEST
+              value: /data/section03/manifest.json
+            - name: EDAI2_FEAST_REPO
+              value: /app/infra/feast
+            - name: EDAI2_OTEL_ENDPOINT
+              value: http://tempo.edai2.svc.cluster.local:4318/v1/traces
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          command: ["uvicorn","vina_bim_shop.llm.api.drift:app","--host","0.0.0.0","--port","8080"]
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+---
+# Source: service-agent/templates/section03-import-job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: drift-agent-section03-import
+  namespace: edai2
+  annotations:
+    edai2.section03-activation-owner: "drift-jenkins-helm-release"
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: drift-agent-section03-import
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: edai2-drift-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: section03-import
+          image: "us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-drift-agent/edai2-drift-agent:4f36cb1d770586fb51bdc065ac9dce0d88b24420"
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - "scripts/feast/load_section03.py"
+            - --manifest
+            - "/data/section03/manifest.json"
+            - --strict
+            - --activate
+            - --adapter-factory
+            - "vina_bim_shop.llm.adapters.feast_postgres:FeastPostgresAdapter"
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+---
+# Source: service-agent/templates/remotemcpserver.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: drift-mcp
+  namespace: edai2
+spec:
+  description: "Read-only drift-mcp tool"
+  protocol: STREAMABLE_HTTP
+  url: "http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/drift"
+  headersFrom:
+    - name: Authorization
+      valueFrom:
+        type: Secret
+        name: "kagent-gateway-keys"
+        key: "drift-detect"
+
+---
+# Source: service-agent/templates/sandboxagent.yaml
+apiVersion: kagent.dev/v1alpha2
+kind: SandboxAgent
+metadata:
+  name: drift
+  namespace: edai2
+  labels:
+    edai2.logical-agent: "drift"
+    edai2.runtime-variant: "v1-primary"
+spec:
+  platform: substrate
+  type: Declarative
+  declarative:
+    runtime: go
+    modelConfig: "default-model-config"
+    a2aConfig:
+      skills:
+        - id: drift
+          name: drift
+    systemMessage: |
+      Read population drift. Call detect_customer_order_drift with the supplied windows and optional customer ID.
+      Return the complete tool JSON and its outcome. Preserve the measured result, snapshot cutoff, and result request ID.
+    tools:
+      - type: McpServer
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: drift-mcp, toolNames: [detect_customer_order_drift] }
+  substrate:
+    workerPoolRef: 
+      name: edai2-agents
+    snapshotsConfig:
+      location: "gs://l04-static-render/agent-substrate/drift/v1-primary/"
+
+---
+# Source: service-agent/templates/scaledobject.yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: drift-agent
+  namespace: edai2
+spec:
+  scaleTargetRef:
+    name: drift-agent
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - metadata:
+        metricName: edai2_drift_rps
+        query: sum(rate(edai2_drift_requests_total[1m]))
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+      type: prometheus

@@ -1,0 +1,7 @@
+customer_feature [['CUS-BDG-00000004', '2026-04-24 23:59:00.000 UTC', '2026-04-24 23:59:00.000 UTC', 2, 3641000.0, 0]]
+unknown_customer []
+unsupported_day []
+label_schema [['id', 'varchar', '', ''], ['label', 'integer', '', '']]
+label_counts [[0, 7601], [1, 4395]]
+training_join [['CUS-BDG-00000004', 0, '2026-04-24 23:59:00.000 UTC', '2026-04-24 23:59:00.000 UTC', 2], ['CUS-BDG-00000030', 1, '2026-04-24 23:59:00.000 UTC', '2026-04-24 23:59:00.000 UTC', 9]]
+failed_payment_order [['ORD-BDG-20260424-00004881', 'CUS-BDG-00004265', '2026-04-24 19:17:31.000', 'payment_failed']]

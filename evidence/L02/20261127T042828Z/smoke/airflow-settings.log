@@ -1,0 +1,10 @@
+[2026-11-27T05:02:42.497+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+Variable vbs_spark_evidence_root created
+[2026-11-27T05:02:47.315+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+Variable vbs_section03_candidate_manifest created
+[2026-11-27T05:02:51.892+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+Variable vbs_raw_root created
+dag_id                   | is_paused
+=========================+==========
+mini_coursework_pipeline | False    
+                                    

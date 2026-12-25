@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+_______ ERROR collecting tests/unit/llm/test_operational_evaluation.py ________
+ImportError while importing test module 'C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\tests\unit\llm\test_operational_evaluation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\llm\test_operational_evaluation.py:3: in <module>
+    from scripts.llm import operational_evaluation as evaluation
+E   ImportError: cannot import name 'operational_evaluation' from 'scripts.llm' (unknown location)
+=========================== short test summary info ===========================
+ERROR tests/unit/llm/test_operational_evaluation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.82s

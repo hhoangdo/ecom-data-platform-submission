@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal, Protocol, Sequence
 
 from .contracts import (
     ChatRequest,
     ChatResponse,
+    ChatRoute,
     FeatureHealthPoint,
     SearchMatch,
     Section03FeatureRow,
@@ -57,6 +59,12 @@ class FeastPort(Protocol):
         as_of: UtcDateTime,
     ) -> Section03FeatureRow | None: ...
 
+    async def read_published_feature_health(
+        self, *, feature_name: str, manifest_sha256: str, baseline_date: date, comparison: TimeWindow,
+    ) -> Sequence[FeatureHealthPoint]: ...
+
+    async def customer_lookup_ready(self) -> bool: ...
+
 
 class InferencePort(Protocol):
     """Generate through an observed self-hosted model adapter."""
@@ -89,7 +97,7 @@ class CoordinatorAgentPort(Protocol):
         *,
         request: ChatRequest,
         runtime_variant: Literal["v1-primary", "v2-primary", "v1-comparison"],
-        route_hint: Literal["support", "drift", "abstain"],
+        route_hint: ChatRoute,
     ) -> ChatResponse: ...
 
 

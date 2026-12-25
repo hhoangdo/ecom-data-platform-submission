@@ -1,0 +1,5 @@
+Verified at 2026-11-26T22:02:26+07:00
+Browser console object: evidence/L01/20261123T175449+0700/run_manifest.json
+Source: evidence/01_data_generator/run_manifest.json | 1024 bytes | SHA-256 2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2
+Download: downloaded-run_manifest.json | 1024 bytes | SHA-256 2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2
+Result: MATCH

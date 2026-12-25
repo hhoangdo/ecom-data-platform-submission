@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 from collections import Counter
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 
@@ -27,6 +28,7 @@ def _statuses(text: str) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-file", type=Path)
+    parser.add_argument("--scope", type=Path)
     parser.add_argument("--min-exclusive", type=float, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -38,9 +40,29 @@ def main() -> int:
         raw = completed.stdout
     else:
         raw = args.results_file.read_text(encoding="utf-8")
+    selected_ids, omitted_ids = [], []
+    scope = None
     try:
+        if args.scope:
+            scope = json.loads(args.scope.read_text(encoding="utf-8"))
+            patterns = scope["mutation_patterns"]
+            if not patterns or not all(isinstance(pattern, str) and pattern for pattern in patterns):
+                raise ValueError("mutation scope has no predeclared targets")
+            selected = []
+            seen = set()
+            for line in filter(str.strip, raw.splitlines()):
+                mutant, separator, _ = line.strip().rpartition(": ")
+                if not separator or not mutant or mutant in seen:
+                    raise ValueError(f"malformed or duplicate native mutant: {line}")
+                seen.add(mutant)
+                if any(fnmatchcase(mutant, pattern) for pattern in patterns):
+                    selected.append(line)
+                    selected_ids.append(mutant)
+                else:
+                    omitted_ids.append(mutant)
+            raw = "\n".join(selected)
         statuses = _statuses(raw)
-    except ValueError as error:
+    except (OSError, KeyError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 1
     counts = Counter(statuses)
@@ -50,6 +72,10 @@ def main() -> int:
         return 1
     score = counts["killed"] / denominator
     payload = {"counts": {status: counts[status] for status in sorted(STATUSES)}, "denominator": denominator, "score": score, "min_exclusive": args.min_exclusive, "passed": score > args.min_exclusive}
+    if scope is not None:
+        payload.update({"scope_hashes": scope["hashes"], "selected_ids": selected_ids, "unselected_ids": omitted_ids,
+                        "targets_without_native_mutants": [pattern for pattern in patterns
+                        if not any(fnmatchcase(mutant, pattern) for mutant in selected_ids)]})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if not payload["passed"]:

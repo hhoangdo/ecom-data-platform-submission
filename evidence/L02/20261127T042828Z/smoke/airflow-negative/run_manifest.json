@@ -1,0 +1,6 @@
+{
+  "dag_id": "mini_coursework_pipeline",
+  "error": "Airflow DAG run failed with state 'failed'.",
+  "run_id": "l02-smoke-20261127T042828Z-missing-payments",
+  "status": "failed"
+}

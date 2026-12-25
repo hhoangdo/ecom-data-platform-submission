@@ -1,0 +1,524 @@
+{
+  "comparisons": [
+    {
+      "delta": 0,
+      "duckdb": 800,
+      "name": "dim_customer.row_count",
+      "spark_trino": 800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 80,
+      "name": "dim_seller.row_count",
+      "spark_trino": 80,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 600,
+      "name": "dim_product.row_count",
+      "spark_trino": 600,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 48,
+      "name": "dim_product_price_history.row_count",
+      "spark_trino": 48,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 20,
+      "name": "dim_category.row_count",
+      "spark_trino": 20,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 14,
+      "name": "dim_date.row_count",
+      "spark_trino": 14,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 5,
+      "name": "dim_payment_method.row_count",
+      "spark_trino": 5,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 2,
+      "name": "dim_order_status.row_count",
+      "spark_trino": 2,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 4,
+      "name": "dim_shipment_status.row_count",
+      "spark_trino": 4,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 5,
+      "name": "dim_shipping_method.row_count",
+      "spark_trino": 5,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 17,
+      "name": "dim_promotion.row_count",
+      "spark_trino": 17,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 729,
+      "name": "bridge_product_category.row_count",
+      "spark_trino": 729,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 1800,
+      "name": "fact_order.row_count",
+      "spark_trino": 1800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 6691,
+      "name": "fact_order_item.row_count",
+      "spark_trino": 6691,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 1800,
+      "name": "fact_payment_attempt.row_count",
+      "spark_trino": 1800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 1800,
+      "name": "fact_shipment.row_count",
+      "spark_trino": 1800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 1800,
+      "name": "fact_inventory_snapshot.row_count",
+      "spark_trino": 1800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 2089,
+      "name": "fact_promotion_application.row_count",
+      "spark_trino": 2089,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 1800,
+      "name": "obt_order_performance.row_count",
+      "spark_trino": 1800,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 287,
+      "name": "agg_hourly_reconciled_kpi.row_count",
+      "spark_trino": 287,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 799,
+      "name": "feat_customer_90d.row_count",
+      "spark_trino": 799,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 10,
+      "name": "feat_stream_60m.row_count",
+      "spark_trino": 10,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 799,
+      "name": "feat_customer_unified.row_count",
+      "spark_trino": 799,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 799,
+      "name": "ml_customer_label.row_count",
+      "spark_trino": 799,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 6,
+      "name": "agg_feature_health_daily.row_count",
+      "spark_trino": 6,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 3,
+      "name": "feature_drift_alerts.row_count",
+      "spark_trino": 3,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0,
+      "duckdb": 799,
+      "name": "ml_customer_purchase_training.row_count",
+      "spark_trino": 799,
+      "success": true,
+      "tolerance": 0
+    },
+    {
+      "delta": 0.0,
+      "duckdb": 5974288811.0,
+      "name": "fact_order.official_paid_revenue",
+      "spark_trino": 5974288811.0,
+      "success": true,
+      "tolerance": 0.01
+    },
+    {
+      "delta": 0.0,
+      "duckdb": 6352535000.0,
+      "name": "fact_order.gross_merchandise_value",
+      "spark_trino": 6352535000.0,
+      "success": true,
+      "tolerance": 0.01
+    },
+    {
+      "delta": 0.0,
+      "duckdb": 4457879357.63,
+      "name": "fact_order_item.estimated_cost",
+      "spark_trino": 4457879357.63,
+      "success": true,
+      "tolerance": 0.01
+    },
+    {
+      "delta": 0.0,
+      "duckdb": 1516409453.37,
+      "name": "fact_order_item.estimated_margin",
+      "spark_trino": 1516409453.37,
+      "success": true,
+      "tolerance": 0.01
+    },
+    {
+      "delta": 0.0,
+      "duckdb": 5974288811.0,
+      "name": "agg_hourly_reconciled_kpi.official_paid_revenue",
+      "spark_trino": 5974288811.0,
+      "success": true,
+      "tolerance": 0.01
+    },
+    {
+      "comparison": "dbt_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_label.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_label"
+    },
+    {
+      "comparison": "dbt_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_purchase_training"
+    },
+    {
+      "comparison": "dbt_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "agg_feature_health_daily"
+    },
+    {
+      "comparison": "dbt_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "feature_drift_alerts.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "feature_drift_alerts"
+    },
+    {
+      "comparison": "generator_vs_dbt",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_label.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_label"
+    },
+    {
+      "comparison": "generator_vs_dbt",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_purchase_training"
+    },
+    {
+      "comparison": "generator_vs_dbt",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "agg_feature_health_daily"
+    },
+    {
+      "comparison": "generator_vs_dbt",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "feature_drift_alerts.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "feature_drift_alerts"
+    },
+    {
+      "comparison": "generator_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_label.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_label"
+    },
+    {
+      "comparison": "generator_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "ml_customer_purchase_training"
+    },
+    {
+      "comparison": "generator_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "agg_feature_health_daily"
+    },
+    {
+      "comparison": "generator_vs_spark",
+      "extra_key_count": 0,
+      "field_mismatch_count": 0,
+      "mismatch_count": 0,
+      "missing_key_count": 0,
+      "name": "feature_drift_alerts.keyed_row_mismatch_count",
+      "success": true,
+      "table_name": "feature_drift_alerts"
+    }
+  ],
+  "dbt_command": null,
+  "generator_config": "configs/generator/base.yaml",
+  "generator_scale": "smoke",
+  "keyed_comparisons": {
+    "dbt_vs_spark": [
+      {
+        "comparison": "dbt_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_label.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_label"
+      },
+      {
+        "comparison": "dbt_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_purchase_training"
+      },
+      {
+        "comparison": "dbt_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "agg_feature_health_daily"
+      },
+      {
+        "comparison": "dbt_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "feature_drift_alerts.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "feature_drift_alerts"
+      }
+    ],
+    "generator_vs_dbt": [
+      {
+        "comparison": "generator_vs_dbt",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_label.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_label"
+      },
+      {
+        "comparison": "generator_vs_dbt",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_purchase_training"
+      },
+      {
+        "comparison": "generator_vs_dbt",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "agg_feature_health_daily"
+      },
+      {
+        "comparison": "generator_vs_dbt",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "feature_drift_alerts.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "feature_drift_alerts"
+      }
+    ],
+    "generator_vs_spark": [
+      {
+        "comparison": "generator_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_label.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_label"
+      },
+      {
+        "comparison": "generator_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "ml_customer_purchase_training.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "ml_customer_purchase_training"
+      },
+      {
+        "comparison": "generator_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "agg_feature_health_daily.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "agg_feature_health_daily"
+      },
+      {
+        "comparison": "generator_vs_spark",
+        "extra_key_count": 0,
+        "field_mismatch_count": 0,
+        "mismatch_count": 0,
+        "missing_key_count": 0,
+        "name": "feature_drift_alerts.keyed_row_mismatch_count",
+        "success": true,
+        "table_name": "feature_drift_alerts"
+      }
+    ]
+  },
+  "relation_errors": {
+    "duckdb": {},
+    "spark_trino": {}
+  },
+  "section03_manifest": {
+    "bundle_id": "7eae4e29500a1b1119bbd859aae00bb9d5285754ee311ddffcb7fce0b300a624",
+    "manifest_path": "C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\evidence\\L02\\20261127T042828Z\\smoke\\generator-v3\\section03\\section03_candidate_manifest.json",
+    "manifest_sha256": "d590fd5064406d43a6e38407f8211aa3f0c2dc3eaf08d7b3bcee90338ffe4634",
+    "source_config_path": "configs/generator/base.yaml",
+    "source_config_sha256": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a"
+  },
+  "spark_command": null,
+  "success": true
+}

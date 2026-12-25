@@ -10,7 +10,7 @@ Agreed 2026-10-26. This pack is the starting outline for finalizing Vina Bim Sho
 4. Explicitly request execution when ready. A planning prompt alone does not authorize implementation, deletion, installation, or provisioning.
 5. Update the board here after each session. Continue to the next topic whose prerequisites are met.
 
-The [evidence guide](evidence-guide.md) defines what counts as proof. The old execution-v1 plans and completion records are historical inputs, not competing implementation instructions. Until L01 inventories and removes superseded material, do not follow their extra approval, encryption, or study-mode requirements as v2 policy.
+The [evidence guide](evidence-guide.md) defines what counts as proof. Superseded v1 plans are recoverable from Git history at `0bcb2697eb09eff022217133580c4f5ee5b742fe`. Use this roadmap and its briefs as the current workflow.
 
 ## Agreed direction
 
@@ -28,8 +28,8 @@ The [evidence guide](evidence-guide.md) defines what counts as proof. The old ex
 
 - [Rubric workbook](<../../rubic-check/Coursework Tracking (Public).xlsx>): `rubic (mini-coursework)` E2:E46 = 100; `Sheet3` E3:E62 = 100. The separate classic ML final sheet is excluded. LLM A2 is an unscored README/diagram instruction and still needs attention.
 - Reference: [RecSys-MLops](https://github.com/itsmekhoathekid/RecSys-MLops), checked locally at `C:/Users/hhoangdo/Documents/Personal Projects/GitHub Repo/RecSys-MLops`. Learn from its measured workloads, native proof, explicit limitations, and diagrams; its entire stack is not a minimum requirement.
-- Historical inputs: [execution-v1](../execution-v1/) and [LLM completion records](../../../evidence/04_2_llm_design/completion/). The trial was torn down on 2026-10-22. Historical evidence is not a currently live platform.
-- The root README mixes older milestone/target claims. [The current LLM deliverable](../../../deliverables/04.2_llm_design.md) says the LLM application is out of scope, despite code and historical cloud work. L01 inventories these contradictions; L07 reconciles final documentation.
+- Historical inputs: [LLM completion records](../../../evidence/04_2_llm_design/completion/) and [the trial evidence limits](../../../evidence/04_2_llm_design/README.md). The historical record reports scale-to-zero on 2026-10-22.
+- The [LLM deliverable](../../../deliverables/04.2_llm_design.md) describes the existing code and scope. L07 owns the final submission narrative.
 - Existing evidence includes empty Grafana panels, a generated Vault status card, auth results counting HTTP 405 responses as accepted, and green Jenkins verification runs without full build/deploy provenance. These are remediation inputs, not accepted proof of the corresponding behavior.
 - Historical direct retrieval-to-generation used a 17-chunk smoke index. Canonical indexing, live lineage, both chat routes, registry/scaling, and several experiments need implementation or revalidation, not just new screenshots.
 - The workstation has approximately 32 GiB RAM and 16 logical processors. Use staged local profiles; do not make simultaneous full-stack parity a prerequisite for local completion.
@@ -42,11 +42,11 @@ All v2 topic execution status lives in this table. The briefs describe acceptanc
 
 | Topic and planning prompt | Prerequisites | State | Next action / dependency |
 |---|---|---|---|
-| [L01 — Baseline, cleanup, and tool rehearsal](local/L01-baseline-cleanup-tools.md) | None | Not started | Start the interview; classify current claims and artifacts. |
-| [L02 — Mini-coursework pipelines](local/L02-mini-coursework-pipelines.md) | L01 | Not started | Revalidate existing mini work against actual rows. |
-| [L03 — RAG knowledge lifecycle](local/L03-rag-knowledge-lifecycle.md) | L01; L02 feature/data contract | Not started | Agree the analyst corpus and persisted retrieval journey. |
-| [L04 — Drift tools, agents, and chat](local/L04-drift-agents-chat.md) | L02, L03 | Not started | Agree example questions and trace both tools through the coordinator. |
-| [L05 — Tests and experiments](local/L05-tests-experiments.md) | L02–L04 contracts | Not started | Design meaningful tests, comparisons, and original result capture. |
+| [L01 — Baseline, cleanup, and tool rehearsal](local/L01-baseline-cleanup-tools.md) | None | Done | Cleanup and all four local captures verified. Start L02 and resolve the shared MinIO image source during lakehouse revalidation. |
+| [L02 — Mini-coursework pipelines](local/L02-mini-coursework-pipelines.md) | L01 | Done | Medium pipeline evidence and both novelty results verified. Use the [strict medium bundle](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) for the L03, L04 and L06 handoffs. [Evidence index](../../../docs/l02-mini-coursework-evidence.md). |
+| [L03 — RAG knowledge lifecycle](local/L03-rag-knowledge-lifecycle.md) | L01; L02 feature/data contract | Done | Candidate build, restart readback, DataHub outage recovery, and terminal evidence verified locally. L04 and G02 handoffs are ready. Live activation remains opt-in and G03 owns canonical cloud proof. [Evidence index](../../../docs/l03-rag-knowledge-evidence.md). |
+| [L04 — Drift tools, agents, and chat](local/L04-drift-agents-chat.md) | L02, L03 | In progress | Read contracts, coordinator transport, and notebook sources are implemented. Local runtime proof needs compatible kagent wiring, the L06 Section 03 activation factory, and separate authorization for each activation. [Local evidence](../../../docs/l04-drift-agents-evidence.md). |
+| [L05 — Tests and experiments](local/L05-tests-experiments.md) | L02–L04 contracts | In progress | API coverage, partitions, replay property, loopback Locust, and E61 expiry evidence captured. E29 measured 34.17% against the required 80%; decide whether to add tests or leave the 2 points unclaimed. E62 needs the L06 wiring and L04 rehearsal. [Local evidence](../../../docs/l05-tests-experiments-evidence.md). |
 | [L06 — Release preparation](local/L06-release-preparation.md) | L01; L03–L05 contracts | Not started | Choose one feasible deployment/inference baseline and prepare it locally. |
 | [L07 — Architecture and cloud readiness](local/L07-architecture-readiness.md) | L02–L06 for final readiness | Not started | Begin rough diagrams once L03/L04's story is agreed; close the readiness checklist last. |
 | [G01 — Cloud foundation](gcp/G01-cloud-foundation.md) | L07; operator funding decision | Not started | Verify account, quotas, spending and shutdown limits before apply. |
@@ -60,7 +60,7 @@ Default order is L01 → L02 → L03 → L04 → L05 → L06 → L07 → G01 →
 
 ## Contract for every topic session
 
-Read the brief, relevant rubric rows, and actual code before questioning the owner. Use `C:/Users/hhoangdo/.agents/skills/grill-with-docs/SKILL.md`, which invokes `grilling` and `domain-modeling`; if the harness has no Skill tool, read the named skill files and follow them. Ask decisions, not discoverable file-location questions. Ask the ready decision frontier in understandable rounds, recommending an answer and explaining its cost. Do not invent an entire implementation before interviewing.
+Read the brief, relevant rubric rows, and actual code before questioning the owner. Use `C:/Users/hhoangdo/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/grill-with-docs/SKILL.md`, which invokes `grilling` and `domain-modeling`; if the harness has no Skill tool, read the named skill files and follow them. Ask decisions, not discoverable file-location questions. Ask the ready decision frontier in understandable rounds, recommending an answer and explaining its cost. Do not invent an entire implementation before interviewing.
 
 Agree the topic design, then replace the final section of that same brief with its detailed plan. Keep one current plan per topic. State exact inputs/outputs, affected files/interfaces, verification commands and expected results, screenshot recipes, and genuinely deferred cloud checks. Resolve project-specific terms in the root [CONTEXT.md](../../../CONTEXT.md) when writing is permitted; it is a glossary, not a status log. Create an ADR only for a consequential, surprising tradeoff, not every routine choice.
 

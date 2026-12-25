@@ -32,6 +32,13 @@ EXPECTED_SOURCE_FILES = (
     "privacy.md",
     "marketplace_support.md",
 )
+OPERATIONS_SOURCES = {
+    "customer-order-frequency.md": KnowledgeCategory.METRIC_DEFINITION,
+    "customer-order-frequency-contract.md": KnowledgeCategory.DATA_CONTRACT,
+    "customer-order-frequency-runbook.md": KnowledgeCategory.RUNBOOK,
+}
+CHUNK_TOKENS = 400
+CHUNK_STRIDE = 320
 HEADER_KEYS = (
     "document_id",
     "category",
@@ -205,6 +212,10 @@ def _validated_vector(vector: Sequence[float]) -> list[float]:
     return values
 
 
+def vector_sha256(vector: Sequence[float]) -> str:
+    return hashlib.sha256(struct.pack("<384f", *_validated_vector(vector))).hexdigest()
+
+
 def parse_sources(source_root: str | Path) -> list[KnowledgeDocumentVersion]:
     """Parse the exact canonical source inventory in deterministic path order."""
 
@@ -226,6 +237,61 @@ def parse_sources(source_root: str | Path) -> list[KnowledgeDocumentVersion]:
     if len({(record.document_id, record.version) for record in records}) != len(records):
         raise SourceParseError("document/version pairs must be unique")
     return records
+
+
+def parse_operations_sources(source_root: str | Path) -> list[KnowledgeDocumentVersion]:
+    root = Path(source_root)
+    files = {path.name for path in root.iterdir() if path.is_file()} if root.is_dir() else set()
+    if files != OPERATIONS_SOURCES.keys():
+        missing = ", ".join(sorted(OPERATIONS_SOURCES.keys() - files))
+        extra = ", ".join(sorted(files - OPERATIONS_SOURCES.keys()))
+        raise SourceParseError(f"Operations source inventory differs. Missing: {missing}. Extra: {extra}.")
+    versions = []
+    for name, category in sorted(OPERATIONS_SOURCES.items()):
+        path = root / name
+        raw = path.read_bytes()
+        _validate_source_bytes(path, raw)
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise SourceParseError(f"{name} must use UTF-8") from error
+        if VERSION_SEPARATOR.strip() in text:
+            raise SourceParseError(f"{name} must contain one document version")
+        version = _parse_record(
+            text,
+            source_path=path,
+            source_sha256=hashlib.sha256(raw).hexdigest(),
+            expected_category=category,
+        )
+        if version.document_id != path.stem:
+            raise SourceParseError(f"{name} must declare document_id {path.stem}")
+        versions.append(version)
+    return versions
+
+
+def operations_index_version(
+    versions: Sequence[KnowledgeDocumentVersion],
+    *,
+    model_files: dict[str, str] | None = None,
+) -> str:
+    identity = {
+        "schema": 1,
+        "sources": sorted((item.source_path.name, item.source_sha256) for item in versions),
+        "model": BGE_MODEL,
+        "model_revision": BGE_REVISION,
+        "model_files": model_files or {},
+        "tokenizer": BGE_MODEL,
+        "tokenizer_revision": BGE_REVISION,
+        "chunk_tokens": CHUNK_TOKENS,
+        "chunk_stride": CHUNK_STRIDE,
+        "chunk_format": "original_text",
+        "query_prefix": QUERY_PREFIX,
+        "dimension": 384,
+        "normalize_embeddings": True,
+    }
+    return "rag-" + hashlib.sha256(
+        json.dumps(identity, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
 def resolve_effective_version(
@@ -268,17 +334,28 @@ def build_chunks(
 
     chunks: list[KnowledgeChunk] = []
     for version in versions:
-        canonical_content = unicodedata.normalize("NFC", version.content)
-        token_ids = tokenizer.encode(canonical_content, add_special_tokens=False)  # type: ignore[attr-defined]
+        canonical_content = version.content
+        offsets = None
+        if version.category in OPERATIONS_SOURCES.values():
+            encoding = tokenizer(canonical_content, add_special_tokens=False, return_offsets_mapping=True)
+            token_ids, offsets = encoding["input_ids"], encoding["offset_mapping"]
+        else:
+            canonical_content = unicodedata.normalize("NFC", canonical_content)
+            token_ids = tokenizer.encode(canonical_content, add_special_tokens=False)  # type: ignore[attr-defined]
         if not token_ids:
             raise SourceParseError("tokenizer produced no tokens for a document version")
-        for ordinal, token_start in enumerate(range(0, len(token_ids), 320)):
-            token_end = min(token_start + 400, len(token_ids))
-            content = tokenizer.decode(  # type: ignore[attr-defined]
-                token_ids[token_start:token_end],
-                skip_special_tokens=False,
-                clean_up_tokenization_spaces=False,
-            )
+        for ordinal, token_start in enumerate(range(0, len(token_ids), CHUNK_STRIDE)):
+            token_end = min(token_start + CHUNK_TOKENS, len(token_ids))
+            if offsets is not None:
+                first = offsets[token_start][0]
+                last = offsets[token_end - 1][1]
+                content = canonical_content[first:last]
+            else:
+                content = tokenizer.decode(  # type: ignore[attr-defined]
+                    token_ids[token_start:token_end],
+                    skip_special_tokens=False,
+                    clean_up_tokenization_spaces=False,
+                )
             content_sha256 = hashlib.sha256(content.encode("utf-8")).hexdigest()
             chunks.append(
                 KnowledgeChunk(
@@ -393,8 +470,8 @@ def _parse_record(
     source_path: Path,
     source_sha256: str,
     expected_category: KnowledgeCategory,
-    word_minimum: int,
-    word_maximum: int,
+    word_minimum: int | None = None,
+    word_maximum: int | None = None,
 ) -> KnowledgeDocumentVersion:
     if not text.startswith("---\n"):
         raise SourceParseError(f"{source_path.name} contains text outside a record")
@@ -404,7 +481,7 @@ def _parse_record(
 
     header = text[len("---\n") : header_end]
     body = text[header_end + len("\n---\n") :]
-    if not body:
+    if not body.strip():
         raise SourceParseError(f"{source_path.name} record body is required")
 
     fields = _parse_header(header, source_path)
@@ -428,9 +505,9 @@ def _parse_record(
     if effective_to is not None and effective_from >= effective_to:
         raise SourceParseError("effective window must be non-empty")
 
-    content = unicodedata.normalize("NFC", body)
+    content = body if category in OPERATIONS_SOURCES.values() else unicodedata.normalize("NFC", body)
     word_count = len(ENGLISH_WORD_PATTERN.findall(content))
-    if not word_minimum <= word_count <= word_maximum:
+    if word_minimum is not None and word_maximum is not None and not word_minimum <= word_count <= word_maximum:
         raise SourceParseError(
             f"{source_path.name} body word count {word_count} is outside "
             f"{word_minimum}-{word_maximum}"
@@ -524,7 +601,10 @@ class RagIndexPipeline:
     ) -> list[KnowledgeDocumentVersion]:
         """Parse all required source files for the first candidate stage."""
 
-        return parse_sources(_source_root(source_paths))
+        root = _source_root(source_paths)
+        if {Path(path).name for path in source_paths} == OPERATIONS_SOURCES.keys():
+            return parse_operations_sources(root)
+        return parse_sources(root)
 
     def chunk_candidate_sources(
         self, versions: Sequence[KnowledgeDocumentVersion]
@@ -548,6 +628,9 @@ class RagIndexPipeline:
             raise EmbeddingValidationError("embedding count does not match chunk count")
         return [_validated_vector(vector) for vector in vectors]
 
+    async def embed_query(self, query: str) -> list[float]:
+        return await self._embedder.embed_query(query)
+
     def build_candidate_report(
         self,
         index_version: str,
@@ -560,16 +643,14 @@ class RagIndexPipeline:
         if len(chunks) != len(vectors):
             raise EmbeddingValidationError("embedding count does not match candidate chunks")
         vector_hashes = {
-            chunk.chunk_id: hashlib.sha256(
-                struct.pack("<384f", *_validated_vector(vector))
-            ).hexdigest()
+            chunk.chunk_id: vector_sha256(vector)
             for chunk, vector in zip(chunks, vectors, strict=True)
         }
         return IndexBuildReport(
             index_version=index_version,
-            candidate_label="ci-bootstrap",
-            document_count=8,
-            document_version_count=9,
+            candidate_label="operations" if len(versions) == 3 else "ci-bootstrap",
+            document_count=len({version.document_id for version in versions}),
+            document_version_count=len(versions),
             chunk_count=len(chunks),
             embedding_dimension=384,
             source_sha256={
@@ -759,8 +840,9 @@ __all__ = [
 
 def _source_root(source_paths: Sequence[str]) -> Path:
     paths = [Path(path) for path in source_paths]
-    if not paths or {path.name for path in paths} != set(EXPECTED_SOURCE_FILES):
-        raise SourceParseError("candidate build requires all eight expected source paths")
+    names = {path.name for path in paths}
+    if len(paths) != len(names) or names not in (set(EXPECTED_SOURCE_FILES), set(OPERATIONS_SOURCES)):
+        raise SourceParseError("candidate build requires all eight historical source paths or the three operations paths")
     parents = {path.parent for path in paths}
     if len(parents) != 1:
         raise SourceParseError("candidate source paths must share one source root")

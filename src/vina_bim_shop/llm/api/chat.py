@@ -17,12 +17,13 @@ from opentelemetry import trace
 from opentelemetry.propagate import extract
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
-from ..adapters.direct import DirectCoordinatorAdapter
-from ..adapters.kagent import KagentCoordinatorAdapter
+from ..adapters.kagent import KagentCoordinatorAdapter, KagentHttpTransport
 from ..contracts import ApiError, ChatRequest, ChatResponse
 from ..coordinator import CommerceAgentCoordinator
+from ..drift import DriftPublication
 from ..inference import ContextTooLargeError
 from ..observability import configure_tracing
+from ..section03_ingestion import Section03Loader
 
 
 SERVICE_NAME = "edai2-coordinator"
@@ -35,44 +36,23 @@ _DURATION = Histogram("edai2_chat_request_duration_seconds", "Chat duration by s
 app = FastAPI(title=SERVICE_NAME, version="0.1.0")
 
 
-def _langfuse_from_environment(settings: Mapping[str, str]) -> object | None:
-    public_key = settings.get("LANGFUSE_PUBLIC_KEY")
-    secret_key = settings.get("LANGFUSE_SECRET_KEY")
-    if not public_key or not secret_key:
-        return None
-    from langfuse import Langfuse
-
-    return Langfuse(
-        public_key=public_key,
-        secret_key=secret_key,
-        host=settings.get("LANGFUSE_HOST", "http://langfuse-web.edai2.svc.cluster.local:3000"),
-    )
-
-
 def create_coordinator_from_environment(
     environ: Mapping[str, str] | None = None,
 ) -> CommerceAgentCoordinator:
-    """Build the direct T27 runtime or the fail-closed kagent facade."""
+    """Build the private kagent transport from release configuration."""
 
     settings = os.environ if environ is None else environ
-    retrieval_url = settings.get("EDAI2_RETRIEVAL_URL")
-    llm_url = settings.get("EDAI2_LLM_URL")
-    api_key = settings.get("EDAI2_LLM_API_KEY")
-    if retrieval_url or llm_url or api_key:
-        if not all((retrieval_url, llm_url, api_key)):
-            raise RuntimeError(
-                "direct chat runtime requires EDAI2_RETRIEVAL_URL, EDAI2_LLM_URL, and EDAI2_LLM_API_KEY"
-            )
-        return CommerceAgentCoordinator(
-            agent=DirectCoordinatorAdapter(
-                retrieval_url=str(retrieval_url),
-                llm_url=str(llm_url),
-                llm_api_key=str(api_key),
-                model=settings.get("EDAI2_LLM_MODEL", "Qwen/Qwen2.5-1.5B-Instruct"),
-                langfuse=_langfuse_from_environment(settings),
-            )
-        )
-    return CommerceAgentCoordinator(agent=KagentCoordinatorAdapter())
+    url = settings.get("EDAI2_COORDINATOR_A2A_URL")
+    key = settings.get("EDAI2_COORDINATOR_A2A_KEY")
+    if not url or not key:
+        return CommerceAgentCoordinator(agent=KagentCoordinatorAdapter())
+    manifest = settings.get("EDAI2_SECTION03_MANIFEST")
+    publication = DriftPublication.from_verified(Section03Loader(manifest).verify_only()) if manifest else None
+    transport = KagentHttpTransport(url, key, publication=publication)
+    return CommerceAgentCoordinator(
+        agent=KagentCoordinatorAdapter(transport=transport, readiness=transport.is_ready),
+        publication=publication,
+    )
 
 
 app.state.coordinator = create_coordinator_from_environment()

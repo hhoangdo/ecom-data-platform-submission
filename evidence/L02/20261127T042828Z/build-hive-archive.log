@@ -1,0 +1,174 @@
+ Image vina-bim-shop/hive-metastore:3.1.3-postgres Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.17kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 831B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/apache/hive:3.1.3
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/apache/hive:3.1.3@sha256:d102ba29ad07e93c303894896203a80b903c0001d80221f1cb9fea92dcac06e4
+#6 resolve docker.io/apache/hive:3.1.3@sha256:d102ba29ad07e93c303894896203a80b903c0001d80221f1cb9fea92dcac06e4
+#6 resolve docker.io/apache/hive:3.1.3@sha256:d102ba29ad07e93c303894896203a80b903c0001d80221f1cb9fea92dcac06e4 0.1s done
+#6 CACHED
+
+#7 [3/6] ADD https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar /opt/hive/lib/postgresql-42.7.4.jar
+#7 DONE 0.2s
+
+#8 [2/6] RUN sed -i 's|http://deb.debian.org/debian-security|https://archive.debian.org/debian-security|g' /etc/apt/sources.list   && apt-get update   && apt-get install -y --no-install-recommends postgresql-client   && rm -rf /var/lib/apt/lists/*
+#8 ...
+
+#7 [3/6] ADD https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar /opt/hive/lib/postgresql-42.7.4.jar
+#7 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 36B done
+#5 DONE 0.1s
+
+#8 [2/6] RUN sed -i 's|http://deb.debian.org/debian-security|https://archive.debian.org/debian-security|g' /etc/apt/sources.list   && apt-get update   && apt-get install -y --no-install-recommends postgresql-client   && rm -rf /var/lib/apt/lists/*
+#8 0.566 Get:1 http://deb.debian.org/debian bullseye InRelease [75.1 kB]
+#8 0.623 Get:2 https://archive.debian.org/debian-security bullseye-security InRelease [27.1 kB]
+#8 0.636 Get:3 http://deb.debian.org/debian bullseye-updates InRelease [44.0 kB]
+#8 0.784 Get:4 http://deb.debian.org/debian bullseye/main amd64 Packages [8066 kB]
+#8 0.909 Get:5 https://archive.debian.org/debian-security bullseye-security/main amd64 Packages [475 kB]
+#8 1.227 Get:6 http://deb.debian.org/debian bullseye-updates/main amd64 Packages [18.8 kB]
+#8 2.577 Fetched 8706 kB in 2s (4166 kB/s)
+#8 2.577 Reading package lists...
+#8 3.662 Reading package lists...
+#8 4.608 Building dependency tree...
+#8 4.798 Reading state information...
+#8 4.951 The following additional packages will be installed:
+#8 4.951   libldap-2.4-2 libpq5 libreadline8 libsasl2-2 libsasl2-modules-db netbase
+#8 4.951   postgresql-client-13 postgresql-client-common readline-common sensible-utils
+#8 4.952 Suggested packages:
+#8 4.952   postgresql-13 postgresql-doc-13 readline-doc
+#8 4.952 Recommended packages:
+#8 4.952   libldap-common libsasl2-modules
+#8 5.079 The following NEW packages will be installed:
+#8 5.080   libldap-2.4-2 libpq5 libreadline8 libsasl2-2 libsasl2-modules-db netbase
+#8 5.080   postgresql-client postgresql-client-13 postgresql-client-common
+#8 5.080   readline-common sensible-utils
+#8 5.174 0 upgraded, 11 newly installed, 0 to remove and 51 not upgraded.
+#8 5.174 Need to get 2582 kB of archives.
+#8 5.174 After this operation, 9525 kB of additional disk space will be used.
+#8 5.174 Get:1 http://deb.debian.org/debian bullseye/main amd64 readline-common all 8.1-1 [73.7 kB]
+#8 5.240 Get:2 http://deb.debian.org/debian bullseye/main amd64 libreadline8 amd64 8.1-1 [169 kB]
+#8 5.250 Get:3 https://archive.debian.org/debian-security bullseye-security/main amd64 libpq5 amd64 13.23-0+deb11u4 [189 kB]
+#8 5.272 Get:4 http://deb.debian.org/debian bullseye/main amd64 netbase all 6.3 [19.9 kB]
+#8 5.273 Get:5 http://deb.debian.org/debian bullseye/main amd64 sensible-utils all 0.0.14 [14.8 kB]
+#8 5.276 Get:6 http://deb.debian.org/debian bullseye/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg-2.1+deb11u1 [69.1 kB]
+#8 5.281 Get:7 http://deb.debian.org/debian bullseye/main amd64 libsasl2-2 amd64 2.1.27+dfsg-2.1+deb11u1 [106 kB]
+#8 5.329 Get:8 http://deb.debian.org/debian bullseye/main amd64 libldap-2.4-2 amd64 2.4.57+dfsg-3+deb11u1 [232 kB]
+#8 5.343 Get:9 http://deb.debian.org/debian bullseye/main amd64 postgresql-client-common all 225+deb11u1 [89.4 kB]
+#8 5.346 Get:10 http://deb.debian.org/debian bullseye/main amd64 postgresql-client all 13+225+deb11u1 [64.9 kB]
+#8 5.386 Get:11 https://archive.debian.org/debian-security bullseye-security/main amd64 postgresql-client-13 amd64 13.23-0+deb11u4 [1555 kB]
+#8 5.688 debconf: delaying package configuration, since apt-utils is not installed
+#8 5.759 Fetched 2582 kB in 0s (5984 kB/s)
+#8 5.841 Selecting previously unselected package readline-common.
+#8 5.841 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7313 files and directories currently installed.)
+#8 5.854 Preparing to unpack .../00-readline-common_8.1-1_all.deb ...
+#8 5.894 Unpacking readline-common (8.1-1) ...
+#8 6.072 Selecting previously unselected package libreadline8:amd64.
+#8 6.073 Preparing to unpack .../01-libreadline8_8.1-1_amd64.deb ...
+#8 6.135 Unpacking libreadline8:amd64 (8.1-1) ...
+#8 6.365 Selecting previously unselected package netbase.
+#8 6.366 Preparing to unpack .../02-netbase_6.3_all.deb ...
+#8 6.393 Unpacking netbase (6.3) ...
+#8 6.524 Selecting previously unselected package sensible-utils.
+#8 6.526 Preparing to unpack .../03-sensible-utils_0.0.14_all.deb ...
+#8 6.551 Unpacking sensible-utils (0.0.14) ...
+#8 6.718 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 6.720 Preparing to unpack .../04-libsasl2-modules-db_2.1.27+dfsg-2.1+deb11u1_amd64.deb ...
+#8 6.756 Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg-2.1+deb11u1) ...
+#8 6.959 Selecting previously unselected package libsasl2-2:amd64.
+#8 6.960 Preparing to unpack .../05-libsasl2-2_2.1.27+dfsg-2.1+deb11u1_amd64.deb ...
+#8 6.988 Unpacking libsasl2-2:amd64 (2.1.27+dfsg-2.1+deb11u1) ...
+#8 7.180 Selecting previously unselected package libldap-2.4-2:amd64.
+#8 7.181 Preparing to unpack .../06-libldap-2.4-2_2.4.57+dfsg-3+deb11u1_amd64.deb ...
+#8 7.201 Unpacking libldap-2.4-2:amd64 (2.4.57+dfsg-3+deb11u1) ...
+#8 7.369 Selecting previously unselected package libpq5:amd64.
+#8 7.370 Preparing to unpack .../07-libpq5_13.23-0+deb11u4_amd64.deb ...
+#8 7.397 Unpacking libpq5:amd64 (13.23-0+deb11u4) ...
+#8 7.551 Selecting previously unselected package postgresql-client-common.
+#8 7.552 Preparing to unpack .../08-postgresql-client-common_225+deb11u1_all.deb ...
+#8 7.576 Unpacking postgresql-client-common (225+deb11u1) ...
+#8 7.766 Selecting previously unselected package postgresql-client-13.
+#8 7.767 Preparing to unpack .../09-postgresql-client-13_13.23-0+deb11u4_amd64.deb ...
+#8 7.791 Unpacking postgresql-client-13 (13.23-0+deb11u4) ...
+#8 8.165 Selecting previously unselected package postgresql-client.
+#8 8.167 Preparing to unpack .../10-postgresql-client_13+225+deb11u1_all.deb ...
+#8 8.200 Unpacking postgresql-client (13+225+deb11u1) ...
+#8 8.425 Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg-2.1+deb11u1) ...
+#8 8.514 Setting up libsasl2-2:amd64 (2.1.27+dfsg-2.1+deb11u1) ...
+#8 8.604 Setting up sensible-utils (0.0.14) ...
+#8 8.727 Setting up netbase (6.3) ...
+#8 8.919 Setting up readline-common (8.1-1) ...
+#8 9.008 Setting up postgresql-client-common (225+deb11u1) ...
+#8 9.200 Setting up libreadline8:amd64 (8.1-1) ...
+#8 9.277 Setting up libldap-2.4-2:amd64 (2.4.57+dfsg-3+deb11u1) ...
+#8 9.350 Setting up libpq5:amd64 (13.23-0+deb11u4) ...
+#8 9.381 Setting up postgresql-client-13 (13.23-0+deb11u4) ...
+#8 10.17 update-alternatives: using /usr/share/postgresql/13/man/man1/psql.1.gz to provide /usr/share/man/man1/psql.1.gz (psql.1.gz) in auto mode
+#8 10.27 Setting up postgresql-client (13+225+deb11u1) ...
+#8 10.38 Processing triggers for libc-bin (2.31-13+deb11u3) ...
+#8 DONE 10.7s
+
+#9 [3/6] ADD https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar /opt/hive/lib/postgresql-42.7.4.jar
+#9 DONE 0.3s
+
+#10 [4/6] RUN chmod 0644 /opt/hive/lib/postgresql-42.7.4.jar   && ln -s /opt/hadoop/share/hadoop/tools/lib/hadoop-aws-3.1.0.jar /opt/hive/lib/hadoop-aws-3.1.0.jar   && ln -s /opt/hadoop/share/hadoop/tools/lib/aws-java-sdk-bundle-1.11.271.jar /opt/hive/lib/aws-java-sdk-bundle-1.11.271.jar
+#10 DONE 0.6s
+
+#11 [5/6] COPY init-schema.sh /opt/hive/init-schema.sh
+#11 DONE 0.2s
+
+#12 [6/6] RUN chmod 0755 /opt/hive/init-schema.sh
+#12 DONE 0.6s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 1.2s done
+#13 exporting manifest sha256:3c94f212a33138d133bea5c725dde4102f3d58e3758fddb19f17558a10e297fd 0.1s done
+#13 exporting config sha256:66b014b9e926270cd53613848fa4d754e82fd3ac4cc793040ee435a60ec7d3c9 0.1s done
+#13 exporting attestation manifest sha256:8c3998503bab9b01574e32fde2e5e4514e0ced09e8db500ac50ed99bf021ddcd 0.1s done
+#13 exporting manifest list sha256:777a2ef5f2918f8ecb25e06e200c493ba0a3cb50fed56ac46df3bfe737afec29
+#13 exporting manifest list sha256:777a2ef5f2918f8ecb25e06e200c493ba0a3cb50fed56ac46df3bfe737afec29 0.1s done
+#13 naming to docker.io/vina-bim-shop/hive-metastore:3.1.3-postgres 0.0s done
+#13 unpacking to docker.io/vina-bim-shop/hive-metastore:3.1.3-postgres
+#13 unpacking to docker.io/vina-bim-shop/hive-metastore:3.1.3-postgres 9.8s done
+#13 DONE 11.7s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image vina-bim-shop/hive-metastore:3.1.3-postgres Built 

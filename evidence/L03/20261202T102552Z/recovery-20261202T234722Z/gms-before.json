@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-12-02T23:47:58.8778483Z",
+  "endpoint": "http://127.0.0.1:8087/health",
+  "container_state": "exited",
+  "curl_exit": 7,
+  "result": "curl: (7) Failed to connect to 127.0.0.1:8087 after 1 ms: Could not connect to server"
+}

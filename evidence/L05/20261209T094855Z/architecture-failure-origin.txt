@@ -1,0 +1,3 @@
+L04 operations_rag.py SHA256 matches present working tree: d7073dd6d727c456124e9e5a32f4431f9b8a45923aa1421b5094542a8217db3a
+15:from .adapters.feast_online import CUSTOMER_AMOUNTS, CUSTOMER_COUNTS, FeastOnline
+16:from .adapters.feast_postgres import (

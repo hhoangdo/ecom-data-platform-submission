@@ -1,0 +1,13 @@
+claude-memory
+l02-20261127t042828z_airflow_logs
+l02-20261127t042828z_lakehouse_postgres_data
+l02-smoke-20261127t042828z_airflow_logs
+l02-smoke-20261127t042828z_lakehouse_postgres_data
+l02-smoke-20261127t042828z_minio_data
+vina-bim-shop_datahub_search_data
+vina-bim-shop_kafka_kraft_data
+vina-bim-shop_lakehouse_postgres_data
+vina-bim-shop_minio_data
+vina-bim-shop_opensearch_data
+vina-bim-shop_pinot_zookeeper_data
+vina-bim-shop_pinot_zookeeper_datalog

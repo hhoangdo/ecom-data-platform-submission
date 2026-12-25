@@ -1,0 +1,91 @@
+........................................................................ [ 15%]
+.........................................F.............................. [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 61%]
+........................F............................................... [ 76%]
+........................................................................ [ 91%]
+........................................                                 [100%]
+================================== FAILURES ===================================
+____________ test_scope_verifier_accepts_the_locked_base_reference ____________
+
+    def test_working_tree_scope_accepts_the_v2_inventory() -> None:
+        completed = subprocess.run(
+            [sys.executable, "scripts/qa/verify_edai2_test_scope.py", "--v2-working-tree",
+             "--base", "0bcb2697eb09eff022217133580c4f5ee5b742fe", "--config", "configs/llm/test_scope.yaml",
+             "--check-only"],
+            check=False, capture_output=True, text=True,
+        )
+        assert completed.returncode == 0, completed.stderr
+        assert "verified v2 scope" in completed.stdout
+    
+    
+    def test_working_tree_scope_preserves_the_legacy_audit() -> None:
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "scripts/qa/verify_edai2_test_scope.py",
+                "--base-ref",
+                "a5fe6ff7d62e2bb57ec515febc4ab243f73bf2b5",
+>               "--scope",
+                "configs/llm/test_scope.yaml",
+                "--coverage-config",
+                "configs/llm/coverage.ini",
+                "--pyproject",
+                "pyproject.toml",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+E       AssertionError: scope omissions: src/vina_bim_shop/datahub_lineage/coursework_pipelines.py, src/vina_bim_shop/datahub_lineage/gx_assertions.py, src/vina_bim_shop/datahub_lineage/spark_lineage.py, src/vina_bim_shop/generators/labels.py, src/vina_bim_shop/generators/offline/fulfillment.py, src/vina_bim_shop/generators/writer.py, src/vina_bim_shop/lakehouse/evidence.py, src/vina_bim_shop/lakehouse/spark/constants.py, src/vina_bim_shop/lakehouse/spark/executive_mart.py, src/vina_bim_shop/lakehouse/spark/job.py, src/vina_bim_shop/lakehouse/spark/runner.py, src/vina_bim_shop/lakehouse/spark/sql.py, src/vina_bim_shop/orchestration/mini_coursework_pipeline.py, src/vina_bim_shop/orchestration/paths.py
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\hhoangdo\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\.venv\...spark/sql.py, src/vina_bim_shop/orchestration/mini_coursework_pipeline.py, src/vina_bim_shop/orchestration/paths.py\n').returncode
+
+tests\unit\llm\test_evaluation.py:279: AssertionError
+______ test_working_tree_scope_records_untracked_code_and_excluded_paths ______
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-483/test_working_tree_scope_record0')
+
+    def test_working_tree_scope_records_untracked_code_and_excluded_paths(tmp_path: Path) -> None:
+        scope_mod = _load_script()
+        repo = _git_repo(tmp_path)
+        package = repo / "src/vina_bim_shop/llm"
+        package.mkdir()
+        (package / "new.py").write_text("def added():\n    return 1\n", encoding="utf-8")
+        config = ROOT / "configs/llm/test_scope.yaml"
+>       scope = scope_mod.working_tree_scope(repo, "HEAD~1", config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'verify_edai2_test_scope' has no attribute 'working_tree_scope'
+
+tests\unit\llm\test_scope_extend.py:76: AttributeError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/llm/test_evaluation.py::test_scope_verifier_accepts_the_locked_base_reference
+FAILED tests/unit/llm/test_scope_extend.py::test_working_tree_scope_records_untracked_code_and_excluded_paths
+2 failed, 470 passed, 2 deselected, 2 warnings in 113.97s (0:01:53)
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/rag_index_pipeline.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/operations_rag_runtime.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/datahub_lineage/emitter.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/datahub_lineage/rag.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/specs.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/kafka/bootstrap.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/kafka/topics.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/topic22_private.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")

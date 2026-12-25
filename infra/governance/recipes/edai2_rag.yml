@@ -1,8 +1,8 @@
 version: 1
 name: edai2-rag-index-lineage
 description: >-
-  Local candidate-to-active RAG index lineage contract. DataHub capture/read-back is
-  exercised through injected test doubles; canonical UI evidence belongs to Topic 28.
+  Operational knowledge moves through the Airflow DAG to a candidate in PostgreSQL
+  and Feast. DataHub records the run lineage, validation, and candidate contract.
 nodes:
   - source
   - document_version
@@ -17,6 +17,6 @@ edges:
   - document_version -> chunk
   - chunk -> embedding
   - embedding -> candidate
-  - candidate -> active
-  - active -> feast
-  - feast -> api
+  - candidate -> feast
+  - feast -> active
+  - active -> api

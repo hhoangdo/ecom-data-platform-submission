@@ -1,0 +1,97 @@
+x-rag-runtime: &rag-runtime
+  EDAI2_POSTGRES_DSN: postgresql://edai2_rag:${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}@rag-postgres:5432/edai2_rag
+  EDAI2_RAG_POSTGRES_PASSWORD: ${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}
+  EDAI2_RAG_POSTGRES_HOST: rag-postgres
+  EDAI2_VALKEY_URL: rag-valkey:6379
+  EDAI2_FEAST_REPO: /workspace/infra/feast
+  EDAI2_SECTION03_MANIFEST: /workspace/evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json
+  EDAI2_EMBEDDING_MODEL_PATH: /rag-model/snapshot
+  EDAI2_EMBEDDING_SHA256_MANIFEST: /rag-model/model-sha256.json
+  EDAI2_DATAHUB_GMS_URL: http://datahub-gms:8080
+  PYTHONPATH: /workspace/src
+
+services:
+  lakehouse-postgres:
+    ports: !reset []
+  kafka:
+    ports: !reset []
+  schema-registry:
+    ports: !reset []
+  datahub-elasticsearch:
+    ports: !reset []
+  rag-postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: edai2_rag
+      POSTGRES_USER: edai2_rag
+      POSTGRES_PASSWORD: ${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}
+    volumes:
+      - rag_postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/edai2/001_extensions.sql:/docker-entrypoint-initdb.d/001_extensions.sql:ro
+      - ./infra/postgres/edai2/002_knowledge_index.sql:/docker-entrypoint-initdb.d/002_knowledge_index.sql:ro
+      - ./infra/postgres/edai2/005_operations_rag.sql:/docker-entrypoint-initdb.d/005_operations_rag.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edai2_rag -d edai2_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  rag-valkey:
+    image: valkey/valkey:8.1.10-alpine
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes:
+      - rag_valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  airflow-webserver:
+    depends_on: !override
+      lakehouse-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    ports: !override
+      - "127.0.0.1:8082:8080"
+  airflow-scheduler:
+    image: vina-bim-shop/airflow:2.10.5-rag
+    build:
+      target: rag
+    depends_on: !override
+      lakehouse-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+      rag-postgres:
+        condition: service_healthy
+      rag-valkey:
+        condition: service_healthy
+    environment: *rag-runtime
+    volumes:
+      - ${VBS_L03_MODEL_ROOT:-./tmp/l03/model}:/rag-model:ro
+      - ./data/knowledge/operations:/workspace/data/knowledge/operations:ro
+  datahub-frontend:
+    ports: !override
+      - "127.0.0.1:9002:9002"
+  datahub-gms:
+    ports: !override
+      - "127.0.0.1:8087:8080"
+  rag-retrieval:
+    image: vina-bim-shop/airflow:2.10.5-rag
+    entrypoint: []
+    command: ["python", "-m", "uvicorn", "vina_bim_shop.llm.api.retrieval:app", "--host", "0.0.0.0", "--port", "8092"]
+    environment: *rag-runtime
+    ports:
+      - "127.0.0.1:8092:8092"
+    volumes:
+      - ./:/workspace:ro
+      - ${VBS_L03_MODEL_ROOT:-./tmp/l03/model}:/rag-model:ro
+    depends_on:
+      rag-postgres:
+        condition: service_healthy
+      rag-valkey:
+        condition: service_healthy
+
+volumes:
+  rag_postgres_data:
+  rag_valkey_data:

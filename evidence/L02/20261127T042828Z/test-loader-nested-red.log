@@ -1,0 +1,85 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_verify_only_reads_manifest_nested_under_a_run_directory _________
+
+self = <vina_bim_shop.llm.section03_ingestion.Section03Loader object at 0x000001E4F9787C50>
+
+    def verify_only(self) -> VerifiedSection03:
+        """Strictly validate the canonical manifest and CSV contracts without I/O writes."""
+    
+        try:
+>           manifest = Section03ManifestReader(self.manifest_path).read_verified()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\vina_bim_shop\llm\section03_ingestion.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\vina_bim_shop\llm\section03_ingestion.py:108: in read_verified
+    verifier = self._verifier(repo_root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <vina_bim_shop.llm.section03_ingestion.Section03ManifestReader object at 0x000001E4F9787DA0>
+repo_root = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-464/test_verify_only_reads_manifes0/l02')
+
+    def _verifier(self, repo_root: Path) -> ModuleType:
+        verifier_path = repo_root / "scripts" / "generate" / "verify_section03_manifest.py"
+        spec = importlib.util.spec_from_file_location("edai2_section03_verifier", verifier_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError("strict Section 03 verifier is unavailable")
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\hhoangdo\\AppData\\Local\\Temp\\pytest-of-hhoangdo\\pytest-464\\test_verify_only_reads_manifes0\\l02\\scripts\\generate\\verify_section03_manifest.py'
+
+src\vina_bim_shop\llm\section03_ingestion.py:101: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/hhoangdo/AppData/Local/Temp/pytest-of-hhoangdo/pytest-464/test_verify_only_reads_manifes0')
+
+    def test_verify_only_reads_manifest_nested_under_a_run_directory(tmp_path: Path) -> None:
+        manifest = _copied_manifest(tmp_path / "l02" / "medium")
+    
+>       verified = Section03Loader(manifest).verify_only()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\llm\test_section03_ingestion.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <vina_bim_shop.llm.section03_ingestion.Section03Loader object at 0x000001E4F9787C50>
+
+    def verify_only(self) -> VerifiedSection03:
+        """Strictly validate the canonical manifest and CSV contracts without I/O writes."""
+    
+        try:
+            manifest = Section03ManifestReader(self.manifest_path).read_verified()
+            if manifest.get("section") != "03_data_generator_improvement":
+                raise ValueError("manifest section must be 03_data_generator_improvement")
+            if manifest.get("schema_version") != 1:
+                raise ValueError("manifest schema_version must be 1")
+            consumer = manifest["consumer_contract"]
+            artifacts = manifest["artifacts"]
+            label = consumer["label"]
+            training = consumer["training_join"]
+            health = consumer["feature_health"]
+            root = self.manifest_path.parent
+            label_path = root / label["path"]
+            training_path = root / training["path"]
+            health_path = root / health["path"]
+            label_rows = _read_csv(label_path, ["id", "label"])
+            training_rows = _read_csv(training_path, artifacts["training_join"]["columns"])
+            health_rows = _read_csv(health_path, artifacts["feature_health_daily"]["columns"])
+            _validate_rows(label_rows, training_rows, health_rows, consumer)
+            if len(label_rows) != artifacts["labels"]["row_count"]:
+                raise ValueError("label row count does not match manifest")
+            if len(training_rows) != artifacts["training_join"]["row_count"]:
+                raise ValueError("training row count does not match manifest")
+            if len(health_rows) != artifacts["feature_health_daily"]["row_count"]:
+                raise ValueError("health row count does not match manifest")
+        except (KeyError, OSError, RuntimeError, ValueError) as error:
+>           raise ValueError(f"invalid verified Section 03 bundle: {error}") from error
+E           ValueError: invalid verified Section 03 bundle: [Errno 2] No such file or directory: 'C:\\Users\\hhoangdo\\AppData\\Local\\Temp\\pytest-of-hhoangdo\\pytest-464\\test_verify_only_reads_manifes0\\l02\\scripts\\generate\\verify_section03_manifest.py'
+
+src\vina_bim_shop\llm\section03_ingestion.py:147: ValueError
+=========================== short test summary info ===========================
+FAILED tests/integration/llm/test_section03_ingestion.py::test_verify_only_reads_manifest_nested_under_a_run_directory
+1 failed, 32 deselected in 1.28s

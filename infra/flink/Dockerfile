@@ -7,13 +7,14 @@ RUN apt-get update \
   && ln -sf /usr/bin/python3 /usr/local/bin/python \
   && rm -rf /var/lib/apt/lists/*
 
-RUN python3 -m pip install --no-cache-dir \
-  apache-flink==1.19.2 \
-  confluent-kafka>=2.8 \
-  minio>=7.2 \
-  pandas>=2.2 \
-  pyyaml>=6.0 \
-  requests>=2.32
+RUN python3 -m pip install --no-cache-dir --timeout 60 \
+  "apache-flink==1.19.2" \
+  "numpy==1.24.4" \
+  "confluent-kafka>=2.8" \
+  "minio>=7.2" \
+  "pandas==2.2.3" \
+  "pyyaml>=6.0" \
+  "requests>=2.32"
 
 RUN mkdir -p /opt/flink/usrlib /opt/flink/plugins/s3-fs-hadoop
 
