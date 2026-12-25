@@ -82,6 +82,34 @@ def test_working_tree_scope_records_untracked_code_and_excluded_paths(tmp_path: 
     assert scope["excluded"]["src/vina_bim_shop/generated/b.py"]
 
 
+def test_mutation_scratch_keeps_the_authored_mutmut_contract(tmp_path: Path) -> None:
+    import tomllib
+
+    scope_mod = _load_script()
+    (tmp_path / "repo").mkdir()
+    repo = _git_repo(tmp_path / "repo")
+    authored = {
+        "paths_to_mutate": ["src/vina_bim_shop/llm"],
+        "pytest_add_cli_args_test_selection": scope_mod.MUTATION_TEST_SELECTION,
+    }
+    (repo / "pyproject.toml").write_text(
+        "[project]\nname = 'x'\n\n[tool.mutmut]\n" + "".join(f"{key} = {json.dumps(value)}\n" for key, value in authored.items()),
+        encoding="utf-8",
+    )
+    (repo / "ci").mkdir()
+    (repo / "ci/Jenkinsfile").write_text("pipeline {}\n", encoding="utf-8")
+    config = tmp_path / "scope.yaml"
+    config.write_text("v2: {fixture_paths: []}\n", encoding="utf-8")
+    scratch = tmp_path / "scratch"
+    scope = {"files": ["src/vina_bim_shop/a.py"], "hashes": {}, "mutation_patterns": ["vina_bim_shop.a.x_f__mutmut_*"]}
+    scope_mod._prepare_mutation_scratch(repo, scratch, scope, config)
+    mutmut = tomllib.loads((scratch / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["mutmut"]
+    assert {key: mutmut[key] for key in authored} == authored
+    assert mutmut["only_mutate"] == scope["files"]
+    assert scope_mod.OFFLINE_FILTER in (scratch / "mutation-addopts.txt").read_text(encoding="utf-8")
+    assert "ci" in mutmut["also_copy"] and (scratch / "ci/Jenkinsfile").is_file()
+
+
 def test_write_coverage_report_enforces_fail_under() -> None:
     scope_mod = _load_script()
     import tempfile

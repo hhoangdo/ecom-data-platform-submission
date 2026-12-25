@@ -109,7 +109,7 @@ def _prepare_mutation_scratch(repo: Path, scratch: Path, scope: dict, config: Pa
     scratch.mkdir(parents=True, exist_ok=False)
     rules = yaml.safe_load(config.read_text(encoding="utf-8"))["v2"]
     roots = ["src", "scripts", "infra", "configs", "data/knowledge", "tests", "notebooks/edai2",
-             "pyproject.toml", ".gitignore", "README.md", "docker-compose.yml", "compose"]
+             "pyproject.toml", ".gitignore", "README.md", "docker-compose.yml", "compose", "ci"]
     paths = _git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", *roots).split("\0")
     for fixture in rules["fixture_paths"]:
         source = repo / fixture
@@ -129,15 +129,19 @@ def _prepare_mutation_scratch(repo: Path, scratch: Path, scope: dict, config: Pa
         if hashlib.sha256((scratch / path).read_bytes()).hexdigest() != digest:
             raise ValueError(f"mutation snapshot bytes changed: {path}")
     project = scratch / "pyproject.toml"
-    base_config = project.read_text(encoding="utf-8").split("[tool.mutmut]", 1)[0]
+    text = project.read_text(encoding="utf-8")
+    authored = tomllib.loads(text)["tool"]["mutmut"]
+    base_config = text.split("[tool.mutmut]", 1)[0]
     project.write_text(base_config + "[tool.mutmut]\n" + "\n".join(
         f"{key} = {json.dumps(value, ensure_ascii=False)}" for key, value in {
             "source_paths": ["src", "scripts", "infra"], "only_mutate": scope["files"],
-            "pytest_add_cli_args_test_selection": MUTATION_TEST_SELECTION + ["-k", OFFLINE_FILTER],
-            "also_copy": ["configs", "data/knowledge", "evidence", "notebooks/edai2", "scripts", "infra",
+            "paths_to_mutate": authored["paths_to_mutate"],
+            "pytest_add_cli_args_test_selection": authored["pytest_add_cli_args_test_selection"],
+            "also_copy": ["ci", "configs", "data/knowledge", "evidence", "notebooks/edai2", "scripts", "infra",
                           ".gitignore", "README.md", "docker-compose.yml", "compose"],
         }.items()
     ) + "\n", encoding="utf-8")
+    (scratch / "mutation-addopts.txt").write_text(f'-k "{OFFLINE_FILTER}"\n', encoding="utf-8")
     (scratch / "mutation-targets.txt").write_text("\n".join(scope["mutation_patterns"]) + "\n", encoding="utf-8")
 
 
