@@ -6,4 +6,5 @@ evidence/04_2_llm_design/** -text
 evidence/L0*/** -text
 evidence/03_data_generator_improvement/** -text
 
+data/knowledge/ecommerce/*.md text eol=lf
 data/knowledge/operations/*.md text eol=lf
