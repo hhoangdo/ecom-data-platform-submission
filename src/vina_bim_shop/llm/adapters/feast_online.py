@@ -101,6 +101,9 @@ class FeastOnline:
         keys = [{"index_version": index_version, "chunk_id": chunk_id} for chunk_id in chunk_ids]
         return {row["chunk_id"]: row for row in self._lookup(CHUNK_SERVICE, keys, "content_sha256")}
 
+    def customers(self, customer_ids: list[str]) -> list[dict]:
+        return self._lookup(CUSTOMER_SERVICE, [{"id": customer_id} for customer_id in customer_ids], "manifest_sha256")
+
     def customer(self, customer_id: str, manifest_sha256: str) -> dict | None:
         rows = self._lookup(CUSTOMER_SERVICE, [{"id": customer_id}], "manifest_sha256")
         if not rows:

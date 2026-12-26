@@ -16,16 +16,18 @@ dependencies = [
   "requests>=2.32",
   "fastapi>=0.141.1",
   "pydantic>=2.13.4",
-  "mcp>=1.29.0",
-  "feast>=0.65.0",
+  "mcp>=1.29.0,<2",
+  "feast[postgres,redis]>=0.65.0",
   "psycopg[binary]>=3.3.4",
+  "psycopg2-binary>=2.9.10",
   "pgvector>=0.5.0",
   "sentence-transformers>=5.7.0",
+  "torch>=2.13.0,<2.14",
   "httpx>=0.28.1",
   "prometheus-client>=0.24.1",
   "opentelemetry-sdk>=1.44.0",
+  "opentelemetry-exporter-otlp-proto-http>=1.44.0",
   "opentelemetry-instrumentation-fastapi>=0.65b0",
-  "langfuse>=4.14.3",
 ]
 
 [dependency-groups]
@@ -40,6 +42,15 @@ dev = [
   "pytest-asyncio>=1.4.0",
   "pytest-cov>=7.1.0",
 ]
+
+# Linux images run on CPU. The default Linux wheel brings several gigabytes of GPU libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["hatchling"]

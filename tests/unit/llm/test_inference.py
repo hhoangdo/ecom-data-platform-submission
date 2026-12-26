@@ -65,15 +65,15 @@ def test_model_config_pins_qwen_budget_and_single_concurrency() -> None:
     config = yaml.safe_load((ROOT / "configs/llm/models.yaml").read_text(encoding="utf-8"))
     primary = config["models"]["primary"]
 
-    assert primary["tokenizer_model"] == TOKENIZER_ID
-    assert primary["tokenizer_revision"] == TOKENIZER_REVISION
+    assert config["models"]["comparison"]["tokenizer_model"] == TOKENIZER_ID
+    assert config["models"]["comparison"]["tokenizer_revision"] == TOKENIZER_REVISION
     assert primary["context_tokens"] == 4096
-    assert primary["input_budget_tokens"] == 3968
-    assert primary["max_new_tokens"] == 128
+    assert primary["input_budget_tokens"] == 3584
+    assert primary["max_new_tokens"] == 512
     assert primary["concurrency"] == 1
     comparison = config["models"]["comparison"]
-    assert comparison["input_budget_tokens"] == 3968
-    assert comparison["max_new_tokens"] == 128
+    assert comparison["input_budget_tokens"] == 3584
+    assert comparison["max_new_tokens"] == 512
     assert comparison["concurrency"] == 1
 
 

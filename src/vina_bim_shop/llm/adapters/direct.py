@@ -45,7 +45,6 @@ class DirectCoordinatorAdapter:
         llm_api_key: str,
         model: str,
         client: Any | None = None,
-        langfuse: Any | None = None,
     ) -> None:
         if not retrieval_url.startswith(("http://", "https://")):
             raise ValueError("retrieval_url must be an explicit HTTP URL")
@@ -58,7 +57,6 @@ class DirectCoordinatorAdapter:
         self._llm_api_key = llm_api_key
         self._model = model
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(self.deadline_seconds))
-        self._langfuse = langfuse
 
     async def is_ready(self) -> bool:
         """Report ready only when the pinned local model answers its health probe."""
@@ -115,24 +113,7 @@ class DirectCoordinatorAdapter:
             llm_started = perf_counter()
             with _TRACER.start_as_current_span("llm-d") as llm_span:
                 llm_span.set_attribute("llm.model", self._model)
-                if self._langfuse is not None:
-                    with self._langfuse.start_as_current_observation(
-                        as_type="generation",
-                        name="llm-d",
-                        model=self._model,
-                        input=prompt,
-                    ) as generation:
-                        answer, usage = await self._complete(prompt)
-                        generation.update(
-                            output=answer,
-                            usage_details={
-                                "input": int(usage.get("prompt_tokens", 0)),
-                                "output": int(usage.get("completion_tokens", 0)),
-                                "total": int(usage.get("total_tokens", 0)),
-                            },
-                        )
-                else:
-                    answer, usage = await self._complete(prompt)
+                answer, usage = await self._complete(prompt)
                 llm_span.set_attribute("llm.total_tokens", int(usage.get("total_tokens", 0)))
             if not answer.strip():
                 raise RuntimeError("empty_answer")

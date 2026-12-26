@@ -10,10 +10,11 @@ from uuid import UUID, uuid4
 from .contracts import ChatRequest, ChatResponse, GroundedClaim, ToolCallRecord
 from .drift import DriftPublication, drift_result_hash
 from .inference import ContextTooLargeError
+from .observability import current_request_id
 from .ports import CoordinatorAgentPort
-from .routing import KeywordRouteStrategy, RouteStrategy, comparison_dates, stable_bucket
+from .routing import KeywordRouteStrategy, RouteStrategy, comparison_dates, requested_customer, stable_bucket
 from .safety import CitationIntegrityError, inspect_message, redact_sensitive_text, verify_grounded_chat_response, verify_knowledge_match
-from .telemetry import TelemetryRecorder
+from .telemetry import SAFETY_ACTIONS, TelemetryRecorder, active_agents, count_coordinator, count_specialists
 
 
 RuntimeVariant = Literal["v1-primary", "v2-primary", "v1-comparison"]
@@ -78,6 +79,9 @@ class CommerceAgentCoordinator:
         return PROMOTED_RUNTIME
 
     def _record(self, request: ChatRequest, route: str, runtime: str, response: ChatResponse) -> ChatResponse:
+        if request_id := current_request_id():
+            response = response.model_copy(update={"request_id": request_id})
+        SAFETY_ACTIONS.labels(safety_action=response.safety_action).inc()
         if self._telemetry is not None:
             self._telemetry.record_coordinator(
                 session_id=str(request.session_id), route=route, runtime_variant=runtime,
@@ -119,19 +123,24 @@ class CommerceAgentCoordinator:
         safe_request = request.model_copy(update={"message": redact_sensitive_text(request.message)}) if decision.action == "redact" else request
         route_hint = "support" if clarification else route
         try:
-            response = await self._agent.chat(request=safe_request, runtime_variant=runtime, route_hint=route_hint)
+            with active_agents(route_hint):
+                response = await self._agent.chat(request=safe_request, runtime_variant=runtime, route_hint=route_hint)
         except ContextTooLargeError:
             raise
         except TimeoutError:
+            count_coordinator(runtime, failed=True)
             return self._record(request, route, runtime, self._abstain(
                 safety_action="abstain", reason="dependency_timeout", answer="The coordinator timed out.",
             ))
         except Exception:
+            count_coordinator(runtime, failed=True)
             return self._record(request, route, runtime, self._abstain(
                 safety_action="abstain", reason="dependency_failure", answer="The coordinator is unavailable.",
             ))
+        count_coordinator(runtime, failed=False)
         if response.agent_task_id is not None or route_hint == "combined":
             response = self._render_evidence(response, route_hint, request)
+            count_specialists(route_hint, runtime, response)
         else:
             try:
                 verify_grounded_chat_response(response, expected_route=route_hint)
@@ -196,6 +205,8 @@ class CommerceAgentCoordinator:
                     sections.append("No customer snapshot was available at that cutoff.")
                 elif drift.customer_context_status:
                     sections.append("The customer snapshot could not be loaded.")
+                elif customer := requested_customer(request.message):
+                    sections.append(f"The customer snapshot for {customer} was not checked.")
             else:
                 if drift:
                     sections.append("The population drift result could not be verified.")

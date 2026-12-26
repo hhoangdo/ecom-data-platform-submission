@@ -11,6 +11,8 @@ offline_store:
   db_schema: public
   user: edai2_rag
   password: ${EDAI2_RAG_POSTGRES_PASSWORD}
+  # Feast asks for TLS by default. The PostgreSQL inside the cluster has none.
+  sslmode: prefer
 online_store:
   type: redis
   connection_string: ${EDAI2_VALKEY_URL}

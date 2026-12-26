@@ -26,7 +26,7 @@ def _load_capture_module():
 def test_required_views_are_exactly_the_locked_inventory() -> None:
     """Renaming, dropping, or adding a required capture breaks later evidence binding."""
     capture = _load_capture_module()
-    assert len(capture.REQUIRED_VIEWS) == 33
+    assert len(capture.REQUIRED_VIEWS) == 31
     assert set(capture.REQUIRED_VIEWS) == set(capture.LOCKED_FILENAMES)
     assert capture.REQUIRED_VIEWS["grafana_http.png"] == ["Grafana title", "dashboard EDAI2 HTTP", "RPS/count/failure panels", "time range"]
     assert capture.REQUIRED_VIEWS["gcp_billing_spend.png"] == ["Google Cloud Billing", "Budget and spend context", "fresh observation time", "redacted project alias"]
@@ -331,8 +331,6 @@ def test_locked_view_anchor_table_is_literal_and_complete() -> None:
         "grafana_ab.png": ["Grafana title", "dashboard EDAI2 A-B", "both arms", "sample counts", "quality/latency panels"],
         "loki_app_logs.png": ["Loki/Grafana Explore context", "log_scope=application", "service filter", "redacted structured log rows"],
         "tempo_trace.png": ["Tempo trace context", "trace ID", "root chat span", "gateway/coordinator/specialist/MCP dependency chain"],
-        "langfuse_trace.png": ["Langfuse title", "trace/session identity", "model version", "token/latency fields", "redacted input/output state"],
-        "vault_status.png": ["Vault title", "initialized state", "unsealed/healthy state", "authentication context without secret values"],
         "nginx_tls.png": ["HTTPS origin", "valid certificate/security indicator", "ingress host", "application title"],
         "chat_auth_rate_limit.png": ["Chat route context", "explicit authentication rejection 401", "rate-limit response 429 evidence"],
         "coverage_and_api_fixtures.png": ["Coverage report title", "total at least 91%", "API contract/fixture suite identity", "passing state"],
@@ -364,7 +362,7 @@ def test_signed_inventory_rejections_happen_before_private_child_creation(tmp_pa
     bad_cases = [
         (inventory | {"extra": True}, signature),
         (inventory, "0" * 64),
-        ({"private_endpoints": {key: value for key, value in inventory["private_endpoints"].items() if key != "vault_status"}}, signature),
+        ({"private_endpoints": {key: value for key, value in inventory["private_endpoints"].items() if key != "airflow_web"}}, signature),
         ({"private_endpoints": {key: value | ({"service_uid": ""} if key == "grafana_ui" else {}) for key, value in inventory["private_endpoints"].items()}}, signature),
     ]
     for bad_inventory, bad_signature in bad_cases:
@@ -394,7 +392,7 @@ def test_every_signed_inventory_entry_is_validated_before_port_reservation(tmp_p
         {"service_uid": ""}, {"service_port": 0}, {"selector_sha256": "not-a-hash"}, {"ready_endpoint_uids": []},
     ]
     for mutation in mutations:
-        altered = {"private_endpoints": {key: value | (mutation if key == "vault_status" else {}) for key, value in inventory["private_endpoints"].items()}}
+        altered = {"private_endpoints": {key: value | (mutation if key == "airflow_web" else {}) for key, value in inventory["private_endpoints"].items()}}
         reserve_calls: list[bool] = []
         with pytest.raises(ValueError, match="inventory entry"):
             capture.run_private_capture(kubeconfig=kubeconfig, context="gke_expected", inventory=altered,

@@ -1,17 +1,99 @@
-"""Redacted telemetry contracts shared by local OTel/Langfuse integrations."""
+"""Redacted telemetry contracts for OpenTelemetry."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import hashlib
-from typing import Mapping, Sequence
+from typing import TYPE_CHECKING, Mapping, Sequence
+
+from prometheus_client import Counter, Gauge, Histogram
 
 from .contracts import ObservedGeneration
+
+if TYPE_CHECKING:
+    from .contracts import ChatResponse
+
+SEARCH_TOOL = "search_ecommerce_knowledge"
+DRIFT_TOOL = "detect_customer_order_drift"
+_SPECIALIST_TOOLS = {"support": SEARCH_TOOL, "drift": DRIFT_TOOL}
+_ROUTE_SPECIALISTS = {"support": ("support",), "drift": ("drift",), "combined": ("support", "drift")}
+
+ACTIVE_REQUESTS = Gauge("edai2_agent_active_requests", "Questions that need this agent and are not answered yet.", ("agent",))
+AGENT_CALLS = Counter("edai2_agent_calls", "Agent calls.", ("agent", "agent_config"))
+AGENT_FAILURES = Counter("edai2_agent_failures", "Agent calls that ended without a tool result.", ("agent", "agent_config"))
+TOOL_CALLS = Counter("edai2_api_tool_calls", "Tool calls recorded by the agents.", ("tool",))
+TOOL_FAILURES = Counter("edai2_api_tool_failures", "Tool calls without a verified result.", ("tool", "error_code"))
+SAFETY_ACTIONS = Counter("edai2_safety_actions", "Chat answers by safety action.", ("safety_action",))
+REQUEST_TOKENS = Histogram(
+    "edai2_chat_request_tokens", "Model tokens used by all agents for one question.", ("kind",),
+    buckets=(50, 100, 250, 500, 1000, 2000, 4000, 8000, 16000),
+)
+MCP_CALLS = Counter("edai2_mcp_calls", "MCP tool calls handled by the tool server.", ("tool", "status"))
+
+
+def start_chat_metrics(agent_configs: Sequence[str], error_codes: Sequence[str]) -> None:
+    """Create every counter at zero. Prometheus misses the first failure of a new counter."""
+
+    for agent in ("coordinator", *_SPECIALIST_TOOLS):
+        ACTIVE_REQUESTS.labels(agent=agent)
+        for config in agent_configs:
+            AGENT_CALLS.labels(agent=agent, agent_config=config)
+            AGENT_FAILURES.labels(agent=agent, agent_config=config)
+    for tool in _SPECIALIST_TOOLS.values():
+        TOOL_CALLS.labels(tool=tool)
+        for code in (*error_codes, "unverified_result"):
+            TOOL_FAILURES.labels(tool=tool, error_code=code)
+    for action in ("allow", "redact", "reject", "abstain"):
+        SAFETY_ACTIONS.labels(safety_action=action)
+
+
+@contextmanager
+def active_agents(route: str) -> Iterator[None]:
+    """Count a question as active for each agent its route needs."""
+
+    gauges = [ACTIVE_REQUESTS.labels(agent=agent) for agent in ("coordinator", *_ROUTE_SPECIALISTS[route])]
+    for gauge in gauges:
+        gauge.inc()
+    try:
+        yield
+    finally:
+        for gauge in gauges:
+            gauge.dec()
+
+
+def count_coordinator(agent_config: str, *, failed: bool) -> None:
+    AGENT_CALLS.labels(agent="coordinator", agent_config=agent_config).inc()
+    if failed:
+        AGENT_FAILURES.labels(agent="coordinator", agent_config=agent_config).inc()
+
+
+def count_specialists(route: str, agent_config: str, response: ChatResponse) -> None:
+    """Count each specialist and its tool. A missing result adds one failure in one place.
+
+    A tool that fails leaves a record. A specialist that never reached its tool leaves none.
+    """
+
+    evidence = {"support": response.knowledge_evidence, "drift": response.drift_evidence}
+    for agent in _ROUTE_SPECIALISTS[route]:
+        AGENT_CALLS.labels(agent=agent, agent_config=agent_config).inc()
+        tool = _SPECIALIST_TOOLS[agent]
+        calls = [call for call in response.tool_calls if call.tool == tool]
+        failed = [call for call in calls if call.status != "succeeded"]
+        TOOL_CALLS.labels(tool=tool).inc(len(calls))
+        for call in failed:
+            TOOL_FAILURES.labels(tool=tool, error_code=call.error_code or "dependency_failure").inc()
+        if evidence[agent] is None and not failed:
+            if calls:
+                TOOL_FAILURES.labels(tool=tool, error_code="unverified_result").inc()
+            else:
+                AGENT_FAILURES.labels(agent=agent, agent_config=agent_config).inc()
 
 
 @dataclass(frozen=True)
 class TelemetryEvent:
-    """Sanitized event metadata suitable for OTel or Langfuse export."""
+    """Sanitized event metadata suitable for OpenTelemetry export."""
 
     name: str
     attributes: Mapping[str, str] = field(default_factory=dict)
@@ -129,11 +211,14 @@ class TelemetryRecorder:
                         **common,
                         "coordinator.tool": call.tool,
                         "coordinator.tool_status": call.status,
-                        "coordinator.tool_duration_ms": str(call.duration_ms),
+                        "coordinator.tool_duration_ms": "" if call.duration_ms is None else str(call.duration_ms),
                         "coordinator.tool_error_code": call.error_code or "",
                     },
                 )
             )
 
 
-__all__ = ["InMemoryTelemetrySink", "TelemetryEvent", "TelemetryRecorder"]
+__all__ = [
+    "InMemoryTelemetrySink", "MCP_CALLS", "REQUEST_TOKENS", "SAFETY_ACTIONS", "TelemetryEvent", "TelemetryRecorder",
+    "active_agents", "count_coordinator", "count_specialists", "start_chat_metrics",
+]

@@ -22,3 +22,17 @@ CREATE TABLE IF NOT EXISTS edai2_consumer_checkpoints (
     acknowledged_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (consumer_group, source_topic, source_partition)
 );
+
+-- The offline destination. Every event stays, so Feast can read the value known at any past time.
+CREATE TABLE IF NOT EXISTS edai2_customer_feature_update (
+    event_id TEXT PRIMARY KEY,
+    manifest_sha256 TEXT NOT NULL,
+    id TEXT NOT NULL,
+    feature_name TEXT NOT NULL,
+    event_timestamp TIMESTAMPTZ NOT NULL,
+    feature_value DOUBLE PRECISION NOT NULL,
+    source_version TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS edai2_customer_feature_update_history
+    ON edai2_customer_feature_update (id, feature_name, event_timestamp);

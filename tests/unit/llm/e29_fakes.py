@@ -72,7 +72,7 @@ class RecordingConnection:
 
 
 def operations_store(connection: RecordingConnection, **options):
-    from vina_bim_shop.llm.operations_rag import OperationsStore
+    from vina_bim_shop.llm.adapters.operations_rag import OperationsStore
 
     store = OperationsStore("postgresql://offline", "feast-repo", **options)
     store._connection_factory = lambda: connection
@@ -81,7 +81,7 @@ def operations_store(connection: RecordingConnection, **options):
 
 def install_feast(monkeypatch, *, chunks: dict | None = None, customers: dict | None = None) -> SimpleNamespace:
     """Replace FeastOnline in operations_rag. Returned calls are (method, repo, *arguments)."""
-    from vina_bim_shop.llm import operations_rag
+    from vina_bim_shop.llm.adapters import operations_rag
 
     log = SimpleNamespace(calls=[], chunks=chunks or {}, customers=customers or {})
 

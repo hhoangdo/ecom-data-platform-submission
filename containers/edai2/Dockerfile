@@ -5,15 +5,14 @@ RUN groupadd --gid 10001 edai2 && useradd --uid 10001 --gid 10001 --create-home 
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir .
+# The locked versions, with the CPU build of torch.
+RUN pip install --no-cache-dir uv==0.11.7 && uv sync --frozen --no-dev --no-editable --no-cache
+ENV PATH=/app/.venv/bin:$PATH
 COPY configs ./configs
 COPY data/knowledge ./data/knowledge
 COPY infra/feast ./infra/feast
 COPY scripts ./scripts
 USER edai2
-
-FROM runtime AS rag_index
-CMD ["python", "scripts/llm/build_index.py", "--serve"]
 
 FROM runtime AS retrieval_agent
 CMD ["uvicorn", "vina_bim_shop.llm.api.retrieval:app", "--host", "0.0.0.0", "--port", "8080"]

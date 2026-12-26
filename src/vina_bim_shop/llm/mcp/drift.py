@@ -8,7 +8,7 @@ from opentelemetry import trace
 from ..api.drift import app as drift_app
 from ..api.drift import get_drift_service
 from ..contracts import CustomerId, DriftDetectRequest, DriftDetectResponse, TimeWindow
-from . import private_transport
+from . import private_transport, tool_span
 
 
 DRIFT_TOOL_NAME = "detect_customer_order_drift"
@@ -21,10 +21,10 @@ async def detect_customer_order_drift(
     id: CustomerId | None = None,
     feature_name: str = "f_customer_order_frequency_7d",
 ) -> DriftDetectResponse:
-    """Adapt the exact drift contract to the same async API-owned service."""
+    """Measure how customer order frequency changed between a baseline and a candidate window."""
 
-    request = DriftDetectRequest(id=id, baseline_window=baseline_window, candidate_window=candidate_window, feature_name=feature_name)
-    with _TRACER.start_as_current_span(DRIFT_TOOL_NAME) as span:
+    with tool_span(_TRACER, DRIFT_TOOL_NAME) as span:
+        request = DriftDetectRequest(id=id, baseline_window=baseline_window, candidate_window=candidate_window, feature_name=feature_name)
         result = await get_drift_service().detect(request)
         span.set_attribute("mcp.result_request_id", str(result.request_id))
         return result
@@ -38,6 +38,11 @@ def create_mcp() -> FastMCP:
     server.add_tool(detect_customer_order_drift, name=DRIFT_TOOL_NAME)
     tool = server._tool_manager._tools[DRIFT_TOOL_NAME]
     tool.parameters = DriftDetectRequest.model_json_schema()
+    # Small models leave out an optional ID. The tool still accepts calls without one.
+    tool.parameters["required"].append("id")
+    tool.parameters["properties"]["id"]["description"] = (
+        "The customer ID in the request, copied exactly. Use null only when the request has none."
+    )
     tool.fn_metadata.output_schema = DriftDetectResponse.model_json_schema(mode="serialization")
     return server
 

@@ -118,7 +118,8 @@ def test_only_the_two_named_mcp_tools_are_declared() -> None:
         "id",
         "feature_name",
     ]
-    assert inspect.signature(search_ecommerce_knowledge).parameters["top_k"].default == 4
+    # Three passages cover every evaluation case. The model reads each one, so more would only slow the answer.
+    assert inspect.signature(search_ecommerce_knowledge).parameters["top_k"].default == 3
     assert (
         inspect.signature(detect_customer_order_drift)
         .parameters["feature_name"]

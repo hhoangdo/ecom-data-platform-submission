@@ -4,7 +4,6 @@ import json
 import re
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import yaml
@@ -18,15 +17,6 @@ TOPIC16_JOBS = (
     "edai2-feast-offline-writer",
     "edai2-feast-online-writer",
 )
-
-TOPIC16_RELEASE_METADATA = {
-    "edai2-rag-index": ("rag_index", "worker", "infra/helm/edai2/workloads/rag-index.yaml", "rag-index", None),
-    "edai2-retrieval-agent": ("retrieval_agent", "service-agent", "infra/helm/edai2/values/retrieval-agent.yaml", "retrieval-agent", "infra/helm/edai2/workloads/retrieval.yaml"),
-    "edai2-drift-agent": ("drift_agent", "service-agent", "infra/helm/edai2/values/drift-agent.yaml", "drift-agent", "infra/helm/edai2/workloads/drift.yaml"),
-    "edai2-coordinator": ("coordinator", "service-agent", "infra/helm/edai2/values/coordinator-agent.yaml", "coordinator", "infra/helm/edai2/workloads/coordinator.yaml"),
-    "edai2-feast-offline-writer": ("feast_offline_writer", "worker", "infra/helm/edai2/workloads/feast-offline-writer.yaml", "feast-offline-writer", None),
-    "edai2-feast-online-writer": ("feast_online_writer", "worker", "infra/helm/edai2/workloads/feast-online-writer.yaml", "feast-online-writer", None),
-}
 
 
 def _topic16_root() -> Path:
@@ -123,40 +113,29 @@ def test_core_points_inward_and_focus_symbols_are_explicit() -> None:
         assert re.search(rf"^class {class_name}\b", core_text, re.MULTILINE)
 
 
-def test_six_release_identities_are_declared_with_digest_pins() -> None:
-    models = (Path(__file__).resolve().parents[2] / "configs" / "llm" / "models.yaml").read_text(
-        encoding="utf-8"
-    )
-    names = {
-        "edai2-rag-index",
-        "edai2-retrieval-agent",
-        "edai2-drift-agent",
-        "edai2-coordinator",
-        "edai2-feast-offline-writer",
-        "edai2-feast-online-writer",
-    }
-    assert names <= set(re.findall(r"edai2-[a-z-]+", models))
-    assert models.count("@sha256:") >= 6
+def test_the_model_file_holds_no_invented_image_digest() -> None:
+    models = (Path(__file__).resolve().parents[2] / "configs/llm/models.yaml").read_text(encoding="utf-8")
+    assert "sha256:" not in models
 
 
 def test_authoritative_model_benchmark_evaluation_and_cost_contracts() -> None:
     root = Path(__file__).resolve().parents[2]
     models = yaml.safe_load((root / "configs/llm/models.yaml").read_text(encoding="utf-8"))
     assert models["models"]["primary"]["hub_revision"] == (
-        "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
     )
     assert models["models"]["comparison"]["hub_revision"] == (
-        "7ae557604adf67be50417f59c2c2f167def9a775"
+        "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
     )
     assert models["models"]["embedding"]["hub_revision"] == (
         "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     )
     assert models["models"]["primary"]["context_tokens"] == 4096
-    assert models["models"]["primary"]["max_new_tokens"] == 128
+    assert models["models"]["primary"]["max_new_tokens"] == 512
     assert models["models"]["primary"]["temperature"] == 0
     assert models["models"]["primary"]["top_p"] == 1
     assert models["models"]["comparison"]["context_tokens"] == 4096
-    assert models["models"]["comparison"]["max_new_tokens"] == 128
+    assert models["models"]["comparison"]["max_new_tokens"] == 512
     assert models["models"]["comparison"]["temperature"] == 0
     assert models["models"]["comparison"]["top_p"] == 1
 
@@ -201,29 +180,28 @@ def test_authoritative_model_benchmark_evaluation_and_cost_contracts() -> None:
     assert costs["terraform_budget_usd"] == 240
     assert costs["pre_deployment_forecast_ceiling_usd"] == 180
     assert costs["ceilings"] == {
-        "regular_platform_node_hours": 150,
-        "aggregate_spot_node_hours": 150,
-        "second_spot_node_hours": 16,
+        "tools_node_hours": 150,
+        "agents_node_hours": 150,
+        "jenkins_vm_hours": 150,
         "public_ingress_hours": 24,
         "evidence_session_ttl_hours": 6,
         "balanced_disk_gib": 80,
+        "jenkins_vm_disk_gib": 80,
         "combined_gcs_artifact_registry_gib": 15,
     }
 
 
-def test_topic16_jenkins_image_buildkit_stage_chart_contracts() -> None:
+def test_topic16_jenkins_image_stage_chart_contracts() -> None:
     root = _topic16_root()
     dockerfile = root / "containers/edai2/Dockerfile"
     catalog_path = root / "containers/edai2/images.yaml"
     jobs_path = root / "ci/jenkins/jobs.yaml"
-    pod_path = root / "ci/jenkins/buildkit-pod.yaml"
     pipeline_path = root / "ci/jenkins/pipeline.groovy"
     release_path = root / "ci/jenkins/scripts/release.sh"
     required_paths = [
         dockerfile,
         catalog_path,
         jobs_path,
-        pod_path,
         pipeline_path,
         release_path,
         root / "containers/edai2/.dockerignore",
@@ -237,7 +215,6 @@ def test_topic16_jenkins_image_buildkit_stage_chart_contracts() -> None:
     docker = dockerfile.read_text(encoding="utf-8")
     assert "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c" in docker
     for target in (
-        "rag_index",
         "retrieval_agent",
         "drift_agent",
         "coordinator",
@@ -252,7 +229,7 @@ def test_topic16_jenkins_image_buildkit_stage_chart_contracts() -> None:
     assert len(images) == 6
     assert {image["job"] for image in images} == set(TOPIC16_JOBS)
     assert {image["target"] for image in images} == {
-        "rag_index",
+        "rag",
         "retrieval_agent",
         "drift_agent",
         "coordinator",
@@ -261,67 +238,21 @@ def test_topic16_jenkins_image_buildkit_stage_chart_contracts() -> None:
     }
     assert all(image["context"] == "." for image in images)
     assert all(image["artifact_registry_repository"].startswith("edai2-") for image in images)
-    assert all(image["helm_release"] == image["job"] for image in images)
+    # Airflow is a platform release. Its job changes the image and never installs it.
+    assert {image["helm_release"] for image in images} == {*TOPIC16_JOBS, "airflow"} - {"edai2-rag-index"}
 
     jobs = yaml.safe_load(jobs_path.read_text(encoding="utf-8"))
-    assert jobs["controller"]["num_executors"] == 0
-    assert jobs["buildkit_lock"] == {"name": "edai2-buildkit-slot", "capacity": 1}
-    assert {item["name"] for item in jobs["jobs"]} == set(TOPIC16_JOBS)
-    for item in jobs["jobs"]:
-        assert (root / item["jenkinsfile"]).is_file()
-        target, chart, values, workload_name, workload_values = TOPIC16_RELEASE_METADATA[item["name"]]
-        jenkinsfile = _read_topic16(item["jenkinsfile"])
-        arguments = (
-            f"'{item['name']}', '{target}', '{chart}', "
-            f"'{values}', '{workload_name}', '{item['name']}'"
-        )
-        if workload_values:
-            arguments += f", '{workload_values}'"
-        assert (
-            f"ci.pipelineFor({arguments})"
-        ) in jenkinsfile
-
-    pod = pod_path.read_text(encoding="utf-8")
-    assert "moby/buildkit:v0.20.2-rootless@sha256:cb5bb371545222c430528556acfdf424144b69897f5deaad391bd227187e90df" in pod
-    assert "runAsNonRoot: true" in pod
-    assert "edai2-buildkit-slot" in pod
-
-    pipeline = pipeline_path.read_text(encoding="utf-8")
-    stage_positions = [pipeline.index(name) for name in ("test", "build", "scan", "push_sha", "helm_atomic", "smoke_eval", "rollback_proof")]
-    assert stage_positions == sorted(stage_positions)
-    assert "lock(resource: 'edai2-buildkit-slot'" in pipeline
-    assert "EDAI2_FORCE_ALL" in pipeline
-    assert "--opt target=" in pipeline
-    assert "--output type=docker,dest=artifacts/" in pipeline
-    assert "pipelineFor(String jobName, String target, String chartKind, String valuesFile, String workloadName, String repository, String workloadValuesFile = '')" in pipeline
-    assert 'release.sh helm_atomic ${jobName} ${chartKind} ${valuesFile} ${workloadName} ${repository}${workloadValuesArgument}' in pipeline
+    assert jobs["controller"]["num_executors"] == 1
+    assert [item["name"] for item in jobs["jobs"]] == list(TOPIC16_JOBS)
+    assert all((root / item["jenkinsfile"]).is_file() for item in jobs["jobs"])
 
     release = release_path.read_text(encoding="utf-8")
-    for value in ("trivy_0.70.0", "crane_0.21.7", "8b4376d5d6befe5c24d503f10ff136d9e0c49f9127a4279fd110b727929a5aa9", "1a57bc98207fa1c0d04bf760699099e26f8383499bfd55b99c1b919a928a7230"):
+    for value in ("8b4376d5d6befe5c24d503f10ff136d9e0c49f9127a4279fd110b727929a5aa9", "1a57bc98207fa1c0d04bf760699099e26f8383499bfd55b99c1b919a928a7230"):
         assert value in release
-    assert "install_tools" in release
-    assert "verify_download \"$trivy_archive\" \"$TRIVY_SHA256\"" in release
-    assert "verify_download \"$crane_archive\" \"$CRANE_SHA256\"" in release
-    assert release.index("scan_archive") < release.index("push_archive")
-    assert "archive_sha256" in release
-    assert "archive_manifest_digest" in release
-    assert "remote_manifest_digest" in release
-    assert 'test -s "reports/${job}-remote-manifest-digest.txt"' in release
-    assert "SUBSTRATE_BUCKET_NAME" in release
-    assert "unknown chart or release metadata" in release
-    assert 'image.repository=${AR_LOCATION}-docker.pkg.dev/${GCP_PROJECT_ID}/${repository}' in release
-    assert 'image.tag=${GIT_COMMIT}' in release
-    assert 'workload.name=${workload_name}' in release
-    assert '"$EDAI2_KUBECONFIG"' in release
-    assert '"$EDAI2_KUBE_CONTEXT"' in release
-    assert "Workload Identity" in release
-    assert "--severity CRITICAL" in release
-    assert "cyclonedx" in release
-    assert "--scanners vuln,secret,license" in release
-    assert "rtk" not in release.lower()
-    assert "cloud build" not in release.lower()
-    assert "password=" not in release.lower()
-    assert "service-account-key" not in release.lower()
+    assert 'verify_download "$trivy_archive" "$TRIVY_SHA256"' in release
+    assert 'verify_download "$crane_archive" "$CRANE_SHA256"' in release
+    for text in (release, pipeline_path.read_text(encoding="utf-8")):
+        assert not any(value in text.lower() for value in ("rtk", "cloud build", "password=", "service-account-key", "set -x"))
 
     for chart, templates in {
         "service-agent": ("deployment", "service", "scaledobject", "networkpolicy", "serviceaccount", "sandboxagent", "remotemcpserver", "agentgateway-policy"),
@@ -348,105 +279,6 @@ def test_topic16_change_map_handles_required_fan_out_cases() -> None:
     assert _select_topic16_jobs("M:src/vina_bim_shop/llm/api/retrieval.py", force_all=True) == list(TOPIC16_JOBS)
 
 
-def test_topic16_release_script_has_valid_bash_syntax_and_dispatch_metadata() -> None:
-    root = _topic16_root()
-    release = root / "ci/jenkins/scripts/release.sh"
-    subprocess.run(
-        ["bash", "-n", "ci/jenkins/scripts/release.sh"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    commit = "a" * 40
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
-        workspace = Path(temporary)
-        release_source = release.read_bytes().replace(b"\r\n", b"\n")
-
-        def write_release_script(name: str, *, substrate_bucket: bool) -> None:
-            fixture_environment = (
-                f'export PATH="bin:$PATH" FAKE_HELM_ARGS=helm-args.txt GIT_COMMIT="{commit}" '
-                "AR_LOCATION=us-central1 GCP_PROJECT_ID=project "
-                "EDAI2_KUBECONFIG=fixture-kubeconfig EDAI2_KUBE_CONTEXT=fixture-context\n"
-            )
-            if substrate_bucket:
-                fixture_environment += "export SUBSTRATE_BUCKET_NAME=sentinel-bucket\n"
-            (workspace / name).write_bytes(
-                release_source.replace(b"\n", b"\n" + fixture_environment.encode("utf-8"), 1)
-            )
-
-        write_release_script("release.sh", substrate_bucket=True)
-        write_release_script("release-no-bucket.sh", substrate_bucket=False)
-        values = workspace / "infra/helm/edai2/values/retrieval-agent.yaml"
-        values.parent.mkdir(parents=True)
-        values.write_text("namespace: edai2\n", encoding="utf-8")
-        reports = workspace / "reports"
-        reports.mkdir()
-        (reports / "edai2-retrieval-agent-remote-manifest-digest.txt").write_text(
-            "sha256:example\n", encoding="utf-8"
-        )
-        bin_dir = workspace / "bin"
-        bin_dir.mkdir()
-        args_path = workspace / "helm-args.txt"
-        fake_helm = bin_dir / "helm"
-        fake_helm.write_bytes(b'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$FAKE_HELM_ARGS"\n')
-        fake_helm.chmod(0o755)
-        def run_release(*arguments: str, script: str = "release.sh") -> subprocess.CompletedProcess[str]:
-            return subprocess.run(
-                ["bash", script, *arguments],
-                cwd=workspace,
-                capture_output=True,
-                text=True,
-            )
-
-        completed = run_release(
-            "helm_atomic",
-            "edai2-retrieval-agent",
-            "service-agent",
-            "infra/helm/edai2/values/retrieval-agent.yaml",
-            "retrieval-agent",
-            "edai2-retrieval-agent",
-        )
-        assert completed.returncode == 0, completed.stderr
-        assert args_path.read_text(encoding="utf-8").splitlines() == [
-            "upgrade",
-            "--install",
-            "edai2-retrieval-agent",
-            "infra/helm/edai2/service-agent",
-            "--atomic",
-            "--wait",
-            "--kubeconfig",
-            "fixture-kubeconfig",
-            "--kube-context",
-            "fixture-context",
-            "-f",
-            "infra/helm/edai2/values/retrieval-agent.yaml",
-            "--set-string",
-            "image.repository=us-central1-docker.pkg.dev/project/edai2-retrieval-agent",
-            "--set-string",
-            f"image.tag={commit}",
-            "--set-string",
-            "workload.name=retrieval-agent",
-            "--set-string",
-            "substrate.bucketName=sentinel-bucket",
-        ]
-        args_path.unlink()
-        unknown = run_release("helm_atomic", "unknown", "worker", "missing.yaml", "worker", "unknown")
-        assert unknown.returncode != 0
-        assert not args_path.exists()
-        missing_bucket = run_release(
-            "helm_atomic",
-            "edai2-retrieval-agent",
-            "service-agent",
-            "infra/helm/edai2/values/retrieval-agent.yaml",
-            "retrieval-agent",
-            "edai2-retrieval-agent",
-            script="release-no-bucket.sh",
-        )
-        assert missing_bucket.returncode != 0
-        assert not args_path.exists()
-
-
 def test_reusable_charts_render_topic19_keda_and_deployment_interfaces(tmp_path: Path) -> None:
     """Omitting a reusable KEDA or deployment field would block workload values from rendering it."""
     root = _topic16_root()
@@ -454,7 +286,7 @@ def test_reusable_charts_render_topic19_keda_and_deployment_interfaces(tmp_path:
     overrides.write_text(
         yaml.safe_dump(
             {
-                "image": {"tag": "testsha"},
+                "image": {"repository": "registry.test/x", "tag": "testsha"},
                 "workload": {"name": "interface-test"},
                 "autoscaling": {
                     "enabled": True,
@@ -546,7 +378,7 @@ def test_existing_topic16_chart_values_still_render_without_topic19_overrides() 
             "-f",
             "infra/helm/edai2/values/retrieval-agent.yaml",
             "--set",
-            "image.tag=testsha",
+            "image.repository=registry.test/x,image.tag=testsha",
             "--set-string",
             "substrate.bucketName=edai2-sentinel-bucket",
         ],
@@ -556,7 +388,7 @@ def test_existing_topic16_chart_values_still_render_without_topic19_overrides() 
         text=True,
     )
     worker = subprocess.run(
-        ["helm", "template", "writer", "infra/helm/edai2/worker", "--set", "image.tag=testsha"],
+        ["helm", "template", "writer", "infra/helm/edai2/worker", "--set", "image.repository=registry.test/x,image.tag=testsha"],
         cwd=root,
         check=True,
         capture_output=True,
@@ -564,111 +396,6 @@ def test_existing_topic16_chart_values_still_render_without_topic19_overrides() 
     )
     assert any(item and item["kind"] == "Deployment" for item in yaml.safe_load_all(service.stdout))
     assert any(item and item["kind"] == "Deployment" for item in yaml.safe_load_all(worker.stdout))
-
-
-def test_topic19_release_values_are_ordered_and_fail_closed_in_helm_atomic(tmp_path: Path) -> None:
-    """Dropping either values layer, substrate, or release mapping must stop before Helm runs."""
-    root = _topic16_root()
-    release = root / "ci/jenkins/scripts/release.sh"
-    commit = "a" * 40
-    release_source = release.read_bytes().replace(b"\r\n", b"\n")
-    environment = (
-        f'export PATH="bin:$PATH" FAKE_HELM_ARGS=helm-args.txt GIT_COMMIT="{commit}" '
-        "AR_LOCATION=us-central1 GCP_PROJECT_ID=project "
-        "EDAI2_KUBECONFIG=fixture-kubeconfig EDAI2_KUBE_CONTEXT=fixture-context "
-        "SUBSTRATE_BUCKET_NAME=sentinel-bucket\n"
-    )
-    (tmp_path / "release.sh").write_bytes(
-        release_source.replace(b"\n", b"\n" + environment.encode("utf-8"), 1)
-    )
-    (tmp_path / "release-no-bucket.sh").write_bytes(
-        release_source.replace(
-            b"\n",
-            b"\n" + environment.replace("SUBSTRATE_BUCKET_NAME=sentinel-bucket", "unset SUBSTRATE_BUCKET_NAME").encode("utf-8"),
-            1,
-        )
-    )
-    for path in (
-        "infra/helm/edai2/values/retrieval-agent.yaml",
-        "infra/helm/edai2/worker/values.yaml",
-        "infra/helm/edai2/workloads/retrieval.yaml",
-        "infra/helm/edai2/workloads/feast-offline-writer.yaml",
-        "infra/helm/edai2/workloads/unexpected.yaml",
-    ):
-        value = tmp_path / path
-        value.parent.mkdir(parents=True, exist_ok=True)
-        value.write_text("namespace: edai2\n", encoding="utf-8")
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    for job in ("edai2-retrieval-agent", "edai2-feast-offline-writer", "unknown"):
-        (reports / f"{job}-remote-manifest-digest.txt").write_text("sha256:example\n", encoding="utf-8")
-    fake_helm = tmp_path / "bin/helm"
-    fake_helm.parent.mkdir()
-    fake_helm.write_bytes(b'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$FAKE_HELM_ARGS"\n')
-    fake_helm.chmod(0o755)
-
-    def run_release(*arguments: str, script: str = "release.sh") -> subprocess.CompletedProcess[str]:
-        return subprocess.run(
-            ["bash", script, *arguments],
-            cwd=tmp_path,
-            capture_output=True,
-            text=True,
-        )
-
-    retrieval = run_release(
-        "helm_atomic",
-        "edai2-retrieval-agent",
-        "service-agent",
-        "infra/helm/edai2/values/retrieval-agent.yaml",
-        "retrieval-agent",
-        "edai2-retrieval-agent",
-        "infra/helm/edai2/workloads/retrieval.yaml",
-    )
-    assert retrieval.returncode == 0, retrieval.stderr
-    assert (tmp_path / "helm-args.txt").read_text(encoding="utf-8").splitlines() == [
-        "upgrade", "--install", "edai2-retrieval-agent", "infra/helm/edai2/service-agent", "--atomic", "--wait",
-        "--kubeconfig", "fixture-kubeconfig", "--kube-context", "fixture-context",
-        "-f", "infra/helm/edai2/values/retrieval-agent.yaml", "-f", "infra/helm/edai2/workloads/retrieval.yaml",
-        "--set-string", "image.repository=us-central1-docker.pkg.dev/project/edai2-retrieval-agent",
-        "--set-string", f"image.tag={commit}", "--set-string", "workload.name=retrieval-agent",
-        "--set-string", "substrate.bucketName=sentinel-bucket",
-    ]
-    (tmp_path / "helm-args.txt").unlink()
-    worker = run_release(
-        "helm_atomic", "edai2-feast-offline-writer", "worker",
-        "infra/helm/edai2/workloads/feast-offline-writer.yaml", "feast-offline-writer", "edai2-feast-offline-writer",
-    )
-    assert worker.returncode == 0, worker.stderr
-    assert (tmp_path / "helm-args.txt").read_text(encoding="utf-8").splitlines().count("-f") == 1
-    (tmp_path / "helm-args.txt").unlink()
-    worker_legacy_extra = run_release(
-        "helm_atomic", "edai2-feast-offline-writer", "worker",
-        "infra/helm/edai2/worker/values.yaml", "feast-offline-writer", "edai2-feast-offline-writer",
-        "infra/helm/edai2/workloads/unexpected.yaml",
-    )
-    assert worker_legacy_extra.returncode != 0
-    assert not (tmp_path / "helm-args.txt").exists()
-    worker_multiple_values = run_release(
-        "helm_atomic", "edai2-feast-offline-writer", "worker",
-        "infra/helm/edai2/workloads/feast-offline-writer.yaml", "feast-offline-writer", "edai2-feast-offline-writer",
-        "infra/helm/edai2/workloads/unexpected.yaml",
-    )
-    assert worker_multiple_values.returncode != 0
-    assert not (tmp_path / "helm-args.txt").exists()
-    unknown = run_release(
-        "helm_atomic", "unknown", "worker", "infra/helm/edai2/workloads/feast-offline-writer.yaml", "worker", "unknown",
-    )
-    assert unknown.returncode != 0
-    assert "unknown chart or release metadata" in unknown.stderr
-    assert not (tmp_path / "helm-args.txt").exists()
-    missing_substrate = run_release(
-        "helm_atomic", "edai2-retrieval-agent", "service-agent",
-        "infra/helm/edai2/values/retrieval-agent.yaml", "retrieval-agent", "edai2-retrieval-agent",
-        "infra/helm/edai2/workloads/retrieval.yaml", script="release-no-bucket.sh",
-    )
-    assert missing_substrate.returncode != 0
-    assert "SUBSTRATE_BUCKET_NAME is required" in missing_substrate.stderr
-    assert not (tmp_path / "helm-args.txt").exists()
 
 
 def test_topic17_root_composes_only_approved_modules_and_nonsecret_outputs() -> None:

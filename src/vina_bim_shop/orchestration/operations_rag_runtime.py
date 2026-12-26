@@ -11,7 +11,7 @@ from pathlib import Path
 
 from vina_bim_shop.llm.contracts import IndexBuildReport, KnowledgeChunk, KnowledgeDocumentVersion
 from vina_bim_shop.llm.indexing import RagIndexPipeline, operations_index_version, parse_operations_sources
-from vina_bim_shop.llm.operations_rag import (
+from vina_bim_shop.llm.adapters.operations_rag import (
     OperationsStore, embedding_config_sha256, operations_pipeline, verified_bundle, verified_model,
 )
 

@@ -36,6 +36,13 @@ def comparison_dates(message: str) -> tuple[date, date] | None:
     return None
 
 
+def requested_customer(message: str) -> str | None:
+    """Read the customer ID the analyst asked about."""
+
+    match = re.search(r"\bCUS-[A-Za-z0-9-]+\b", message)
+    return match.group(0) if match else None
+
+
 class RouteStrategy(Protocol):
     """Classify a message without reaching a model, MCP server, or database."""
 

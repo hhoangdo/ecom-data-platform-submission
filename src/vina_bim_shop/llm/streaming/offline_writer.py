@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -25,9 +27,10 @@ _REQUIRED_EVENT_FIELDS = (
 
 
 class WriterStore(Protocol):
-    """Side-effect boundary implemented by future PostgreSQL/Feast adapters."""
+    """Side-effect boundary implemented by the PostgreSQL and Feast adapter."""
 
-    async def persist_outbox(self, consumer_group: str, event_id: str, event: dict[str, object]) -> bool: ...
+    async def persist_outbox(self, consumer_group: str, event_id: str, event: dict[str, object]) -> bool:
+        """Return False only when the destination already confirmed this event."""
 
     async def acknowledge_destination(self, destination: str, event: dict[str, object]) -> None: ...
 
@@ -49,11 +52,22 @@ def _canonical_payload(payload: Mapping[str, object]) -> str:
 
 
 def _valid_event(payload: Mapping[str, object]) -> bool:
-    if tuple(payload) != _REQUIRED_EVENT_FIELDS:
+    """Accept only what both stores can save, so one bad message never blocks the topic."""
+
+    if set(payload) != set(_REQUIRED_EVENT_FIELDS):
         return False
-    if not all(isinstance(payload[field], str) and payload[field] for field in _REQUIRED_EVENT_FIELDS if field != "feature_value"):
+    texts = [payload[field] for field in _REQUIRED_EVENT_FIELDS if field != "feature_value"]
+    if not all(isinstance(text, str) and text and "\x00" not in text for text in texts):
         return False
-    return isinstance(payload["feature_value"], (int, float)) and not isinstance(payload["feature_value"], bool)
+    if not all(re.fullmatch("[a-f0-9]{64}", str(payload[field])) for field in ("event_id", "manifest_sha256")):
+        return False
+    value = payload["feature_value"]
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value) and datetime.fromisoformat(str(payload["event_timestamp"])).tzinfo is not None
+    except (OverflowError, ValueError):
+        return False
 
 
 class _FeatureWriter:
@@ -73,15 +87,13 @@ class _FeatureWriter:
     ) -> WriterResult:
         payload = dict(event)
         if not _valid_event(payload):
-            await self._publish_invalid(
-                payload,
+            return await self.reject(
+                _canonical_payload(payload).encode("utf-8"),
                 source_topic=source_topic,
                 source_partition=source_partition,
                 source_offset=source_offset,
                 observed_at=observed_at,
             )
-            await self._store.advance_checkpoint(self.consumer_group, source_topic, source_partition, source_offset)
-            return WriterResult("dlq", None)
 
         event_id = str(payload["event_id"])
         if not await self._store.persist_outbox(self.consumer_group, event_id, payload):
@@ -91,16 +103,18 @@ class _FeatureWriter:
         await self._store.advance_checkpoint(self.consumer_group, source_topic, source_partition, source_offset)
         return WriterResult("applied", event_id)
 
-    async def _publish_invalid(
+    async def reject(
         self,
-        payload: Mapping[str, object],
+        raw: bytes,
         *,
         source_topic: str,
         source_partition: int,
         source_offset: int,
-        observed_at: str | None,
-    ) -> None:
-        payload_sha256 = hashlib.sha256(_canonical_payload(payload).encode("utf-8")).hexdigest()
+        observed_at: str | None = None,
+    ) -> WriterResult:
+        """Publish the hash of a bad message, never its content, then move past it."""
+
+        payload_sha256 = hashlib.sha256(raw).hexdigest()
         error_code = "invalid_customer_feature_update"
         dlq_id = hashlib.sha256(
             f"{self.consumer_group}:{source_topic}:{source_partition}:{source_offset}:{payload_sha256}:{error_code}".encode("utf-8")
@@ -117,6 +131,8 @@ class _FeatureWriter:
                 "observed_at": observed_at or datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             }
         )
+        await self._store.advance_checkpoint(self.consumer_group, source_topic, source_partition, source_offset)
+        return WriterResult("dlq", None)
 
 
 class OfflineWriterContract(_FeatureWriter):

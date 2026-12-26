@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from uuid import UUID, uuid4
 
 import pytest
@@ -114,6 +114,8 @@ async def test_configured_a2a_sends_message_to_selected_agent_and_preserves_task
         payload = json.loads(request.content)
         assert payload["method"] == "message/send"
         assert payload["params"]["message"]["role"] == "user"
+        # Sandboxed agents refuse a message without a session, and each question gets a new one.
+        assert UUID(payload["params"]["message"]["contextId"][:36])
         return httpx.Response(200, json={
             "jsonrpc": "2.0", "id": payload["id"], "result": {
                 "kind": "task", "id": "agent-task-01", "status": {"state": "completed"},
@@ -193,6 +195,74 @@ async def test_combined_knowledge_failure_keeps_the_verified_drift_result():
     assert response.drift_evidence == drift
     assert "0.120527" in response.answer
     assert "Operational knowledge could not be verified." in response.answer
+    assert "customer snapshot" not in response.answer
+    asked = await CommerceAgentCoordinator(agent=FakeCoordinatorPort(raw)).chat(ChatRequest(
+        session_id=uuid4(), message="Did order frequency change from April 11 to April 30, 2026 for CUS-BDG-00000004?",
+    ))
+    assert "The customer snapshot for CUS-BDG-00000004 was not checked." in asked.answer
+
+
+@pytest.mark.asyncio
+async def test_combined_altered_knowledge_passage_is_dropped_while_verified_drift_stays():
+    from vina_bim_shop.llm.contracts import DriftDetectResponse, KnowledgeCategory, TimeWindow
+    from vina_bim_shop.llm.drift import drift_result_hash
+
+    original_passage = "Count each eligible placed order once."
+    altered_passage = "Count each refunded order twice."
+    citation = KnowledgeCitation(
+        chunk_id="a" * 64, document_id="customer-order-frequency",
+        category=KnowledgeCategory.METRIC_DEFINITION,
+        version="1.0.0", effective_from=datetime(2026, 11, 27, tzinfo=timezone.utc), effective_to=None,
+        content_sha256=hashlib.sha256(original_passage.encode()).hexdigest(),
+        source_path="data/knowledge/operations/customer-order-frequency.md", index_version="index-v1",
+    )
+    knowledge = SearchResponse(
+        request_id=uuid4(), index_version="index-v1", embedding_model="BAAI/bge-small-en-v1.5",
+        matches=[SearchMatch(content=altered_passage, score=0.7, citation=citation)],
+        retrieval_ms=12.0, abstained=False, reason=None,
+    )
+    drift = DriftDetectResponse(
+        request_id=uuid4(), scope="population", feature_name="f_customer_order_frequency_7d", window_days=7,
+        baseline_window=TimeWindow(
+            start=datetime(2026, 4, 4, tzinfo=timezone.utc),
+            end=datetime(2026, 4, 11, tzinfo=timezone.utc),
+        ),
+        candidate_window=TimeWindow(
+            start=datetime(2026, 4, 11, tzinfo=timezone.utc),
+            end=datetime(2026, 5, 1, tzinfo=timezone.utc),
+        ),
+        population_size=11_966, candidate_day_count=20, baseline_mean=0.381915, candidate_mean=0.572037,
+        psi=0.120527, status="warning", drift_detected=True, feature_service_version="verified",
+        customer_context=None, observed_at=datetime(2026, 5, 2, tzinfo=timezone.utc),
+        peak_monitoring_date=date(2026, 4, 30),
+    )
+    drift.evidence = DriftEvidenceCitation(
+        section03_manifest_sha256="a" * 64, feature_health_sha256="b" * 64,
+        feature_name=drift.feature_name, window_days=7, baseline_date=date(2026, 4, 10),
+        monitoring_date=date(2026, 4, 30), result_sha256=drift_result_hash(drift),
+    )
+    raw = _response("combined").model_copy(update={
+        "agent_task_id": "remote-task", "knowledge_evidence": knowledge, "drift_evidence": drift,
+    })
+    response = await CommerceAgentCoordinator(agent=FakeCoordinatorPort(raw)).chat(ChatRequest(
+        session_id=uuid4(), message="Explain what counts, then check April 11–30, 2026.",
+    ))
+
+    drift_text = (
+        "For 2026-04-11 through 2026-04-30 UTC, compared with the 2026-04-10 baseline, "
+        "PSI peaked at 0.120527 on 2026-04-30 (warning, 11,966 customers)."
+    )
+    assert response.route == "combined"
+    assert response.knowledge_evidence is None
+    assert response.drift_evidence == drift
+    assert response.index_version is None
+    assert response.claims == [
+        GroundedClaim(text=drift_text, citations=[drift.evidence])
+    ]
+    assert response.answer == (
+        "Operational knowledge could not be verified.\n\n" + drift_text
+    )
+    assert response.safety_action == "allow"
 
 
 def test_experiment_assignment_is_stable_and_independent() -> None:
@@ -561,3 +631,14 @@ def test_chat_factory_builds_a2a_when_configured() -> None:
     )
     assert isinstance(coordinator._agent, KagentCoordinatorAdapter)
     assert coordinator._agent._transport is not None
+
+
+def test_release_setting_turns_on_one_experiment() -> None:
+    settings = {"EDAI2_COORDINATOR_A2A_URL": "http://gateway/a2a/coordinator/edai2", "EDAI2_COORDINATOR_A2A_KEY": "k"}
+    chosen = lambda session, **extra: chat_api.create_coordinator_from_environment({**settings, **extra})._runtime_for(UUID(int=session))
+
+    assert [chosen(13), chosen(28)] == ["v1-primary", "v1-primary"]
+    assert chosen(13, EDAI2_CHAT_EXPERIMENT="agent") == "v2-primary"
+    assert chosen(28, EDAI2_CHAT_EXPERIMENT="model") == "v1-comparison"
+    with pytest.raises(ValueError, match="EDAI2_CHAT_EXPERIMENT"):
+        chosen(13, EDAI2_CHAT_EXPERIMENT="agnet")

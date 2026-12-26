@@ -5,5 +5,12 @@ configMapGenerator:
   - name: edai2-platform-db-bootstrap
     files:
       - script=bootstrap-platform-databases.sh
+  - name: edai2-rag-migrations
+    files:
+      - 001_extensions.sql
+      - 002_knowledge_index.sql
+      - 003_section03_features.sql
+      - 004_streaming_features.sql
+      - 005_operations_rag.sql
 generatorOptions:
   disableNameSuffixHash: true

@@ -177,8 +177,9 @@ def test_live_l05_citation_partial(monkeypatch):
     if not (url and key and directory):
         pytest.skip("Set the authorized L04 loopback coordinator and L05 evidence directory")
     assert urlsplit(url).hostname in {"127.0.0.1", "localhost", "::1"}
-    transport = KagentHttpTransport(url, key, publication=publication())
-    port = KagentCoordinatorAdapter(transport=transport, readiness=transport.is_ready)
+    deadline = float(os.getenv("EDAI2_CHAT_DEADLINE_SECONDS", "22"))
+    transport = KagentHttpTransport(url, key, publication=publication(), timeout_seconds=deadline)
+    port = KagentCoordinatorAdapter(transport=transport, readiness=transport.is_ready, deadline_seconds=deadline)
     case, control, fault = _citation_control_and_fault(monkeypatch, port)
     proof = Path(directory)
     proof.mkdir(parents=True, exist_ok=True)

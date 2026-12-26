@@ -66,6 +66,7 @@ class FeastRetrievalService:
         del index_version
         self._clock = clock or (lambda: datetime.now(UTC))
         self._active_cache: tuple[str, float] | None = None
+        self._searched = False
 
     async def search(self, request: SearchRequest) -> SearchResponse:
         """Return verified matches or a typed, non-fabricated abstention."""
@@ -138,6 +139,10 @@ class FeastRetrievalService:
                 probe = getattr(self._feast, "chunk_lookup_ready", None)
                 if probe is not None and not await probe(version):
                     return False
+                # The first search after a start is slow. Finish one before accepting questions.
+                if not self._searched and callable(getattr(self._feast, "search_verified_index", None)):
+                    await self._retrieve_once(SearchRequest(query="readiness"), self._clock())
+                    self._searched = True
         except Exception:
             return False
         return True

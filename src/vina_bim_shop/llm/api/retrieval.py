@@ -40,6 +40,9 @@ _DURATION = Histogram(
     "Retrieval HTTP request duration by stable outcome.",
     ("service", "route", "status"),
 )
+for _status in ("200", "409", "422", "503"):
+    # Start at zero. Prometheus cannot count a first request that appears as 1.
+    _REQUESTS.labels(service=SERVICE_NAME, route=ROUTE_NAME, status=_status)
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
@@ -137,7 +140,7 @@ def create_retrieval_service_from_environment(
     if dsn and model_path:
         feast_repo = settings.get("EDAI2_FEAST_REPO")
         if feast_repo:
-            from ..operations_rag import OperationsStore, embedding_config_sha256, verified_model
+            from ..adapters.operations_rag import OperationsStore, embedding_config_sha256, verified_model
 
             snapshot, model_files = verified_model(settings)
             embedder = PinnedBgeEmbedder(model_path=snapshot)

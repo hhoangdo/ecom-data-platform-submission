@@ -1,11 +1,11 @@
 schema_version: 1
 images:
   - job: edai2-rag-index
-    target: rag_index
+    dockerfile: infra/orchestration/airflow/Dockerfile
+    target: rag
     context: .
-    command: [python, scripts/llm/build_index.py]
     artifact_registry_repository: edai2-rag-index
-    helm_release: edai2-rag-index
+    helm_release: airflow
   - job: edai2-retrieval-agent
     target: retrieval_agent
     context: .
@@ -27,12 +27,12 @@ images:
   - job: edai2-feast-offline-writer
     target: feast_offline_writer
     context: .
-    command: [python, scripts/feast/run_offline_writer.py]
+    command: [python, scripts/feast/run_offline_writer.py, --serve]
     artifact_registry_repository: edai2-feast-offline-writer
     helm_release: edai2-feast-offline-writer
   - job: edai2-feast-online-writer
     target: feast_online_writer
     context: .
-    command: [python, scripts/feast/run_online_writer.py]
+    command: [python, scripts/feast/run_online_writer.py, --serve]
     artifact_registry_repository: edai2-feast-online-writer
     helm_release: edai2-feast-online-writer

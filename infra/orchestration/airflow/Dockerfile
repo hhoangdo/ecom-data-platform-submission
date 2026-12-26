@@ -22,8 +22,11 @@ COPY src /opt/vina-bim-shop/src
 
 USER airflow
 
-RUN python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.13.0+cpu' \
-  && python -m pip install --no-cache-dir /opt/vina-bim-shop \
+# pip stalls while it looks for versions that fit both Airflow and the RAG packages. uv finds them quickly.
+RUN uv pip install --no-cache --index-strategy unsafe-best-match \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    "torch==2.13.0+cpu" /opt/vina-bim-shop "apache-airflow==2.10.5" \
+    "mcp==1.29.0" "fastapi==0.165.0" "starlette==1.10.0" "uvicorn==0.34.0" "uvicorn-worker==0.3.0" "feast==0.65.0" \
   && python -m pip install --no-cache-dir \
     "numpy==1.26.4" \
     "scipy==1.14.1" \
@@ -48,7 +51,11 @@ RUN python -m venv /home/airflow/datahub-sdk \
 FROM full AS rag
 
 RUN python -m pip install --no-cache-dir \
-    "apache-airflow==2.10.5" "feast[postgres,redis]==0.65.0" "numpy>=2,<2.3"
+    "apache-airflow==2.10.5" "feast[postgres,redis]==0.65.0" "numpy>=2,<2.3" "mcp>=1.29.0,<2"
+# The release has no mounted folders, so the image holds the files of its one DAG.
+COPY infra/orchestration/airflow/dags/rag_index_pipeline.py /opt/airflow/dags/
+COPY data/knowledge/operations /opt/vina-bim-shop/data/knowledge/operations
+COPY infra/feast /opt/vina-bim-shop/infra/feast
 
 # Keep the existing Compose build target as the default.
 FROM full AS default

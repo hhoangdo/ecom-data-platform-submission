@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
 import sys
 from datetime import UTC, date, datetime
 from types import ModuleType, SimpleNamespace
@@ -12,7 +13,6 @@ from uuid import UUID
 
 import httpx
 import pytest
-from pydantic import ValidationError
 
 _REAL_ASYNC_CLIENT = httpx.AsyncClient
 
@@ -40,7 +40,7 @@ coordinator_module = import_real("vina_bim_shop.llm.coordinator")
 chat_api = import_real("vina_bim_shop.llm.api.chat")
 drift_api = import_real("vina_bim_shop.llm.api.drift")
 retrieval_api = import_real("vina_bim_shop.llm.api.retrieval")
-operations_rag = import_real("vina_bim_shop.llm.operations_rag")
+operations_rag = import_real("vina_bim_shop.llm.adapters.operations_rag")
 
 
 def _install_fake_feast(monkeypatch):
@@ -569,7 +569,11 @@ def test_kagent_http_transport_accepts_http_and_https_and_normalizes_headers(mon
     )
 
     assert transport._url == "https://gateway.example/a2a/X"
-    assert transport._headers == {"Authorization": "Bearer api-key"}
+    assert transport._history_url == "https://gateway.example/a2a/history"
+    assert transport._headers == {
+        "Authorization": "Bearer api-key",
+        "X-User-Id": "edai2-chat",
+    }
     assert transport._publication is publication
     assert transport._http_transport is http_transport
 
@@ -580,7 +584,10 @@ def test_kagent_http_transport_accepts_http_and_https_and_normalizes_headers(mon
         ("plain-key", "Bearer plain-key"),
     ]:
         signed = kagent.KagentHttpTransport("http://gateway.example/a2a", key)
-        assert signed._headers == {"Authorization": expected}
+        assert signed._headers == {
+            "Authorization": expected,
+            "X-User-Id": "edai2-chat",
+        }
         assert signed._publication is None
 
     assert kagent.KagentHttpTransport("http://gateway.example/a2a", "key")._url == (
@@ -874,29 +881,129 @@ def _expected_chat_response(
     )
 
 
+def _agent_call_part(agent, *, prefix="adk"):
+    # kagent stamps the same frozen session on every question, so it must never be read.
+    return {
+        "kind": "data",
+        "metadata": {f"{prefix}_type": "function_call", f"{prefix}_subagent_session_id": "shared-session"},
+        "data": {"name": f"edai2__NS__{agent}", "args": {"request": "question"}},
+    }
+
+
+def _function_response_part(
+    tool: str, *, call_id: str | None = "call-1", output: object = None,
+    error: str | None = None, prefix: str = "adk",
+):
+    data: dict[str, object] = {"name": tool}
+    if call_id is not None:
+        data["id"] = call_id
+    response: dict[str, object] = {}
+    if output is not None:
+        response["output"] = output
+    if error is not None:
+        response["error"] = error
+    data["response"] = response
+    return {
+        "kind": "data",
+        "metadata": {f"{prefix}_type": "function_response"},
+        "data": data,
+    }
+
+
+def _history_task(*parts):
+    return {
+        "kind": "task",
+        "id": "history-task",
+        "status": {"state": "completed"},
+        "history": [{"parts": list(parts)}],
+    }
+
+
+def _completed_envelope(
+    message_id, *, task_id: object = "agent-task-42", history: list[dict] | None = None,
+    status_parts: list[dict] | None = None,
+):
+    status: dict[str, object] = {"state": "completed"}
+    if status_parts is not None:
+        status["message"] = {"parts": status_parts}
+    task: dict[str, object] = {"kind": "task", "id": task_id, "status": status}
+    if history is not None:
+        task["history"] = history
+    return {"jsonrpc": "2.0", "id": message_id, "result": task}
+
+
+def _session_handler(
+    seen, *, coordinator_parts=None, histories=None, task_id="agent-task-42",
+    history=None, status_parts=None,
+):
+    histories = histories or {}
+    if history is None:
+        history = [{"parts": coordinator_parts or []}]
+
+    async def handler(request):
+        seen.append(request)
+        if request.method == "POST":
+            body = _parse_request_body(request)
+            return httpx.Response(200, json=_completed_envelope(
+                body["id"], task_id=task_id, history=history, status_parts=status_parts,
+            ))
+        question = _parse_request_body(seen[0])["params"]["message"]["contextId"]
+        session = request.url.path.rsplit("/", 2)[-2]
+        assert session.startswith(f"{question}-")
+        outcome = histories[session.removeprefix(f"{question}-")]
+        if isinstance(outcome, int):
+            return httpx.Response(outcome, json={"error": "session unavailable"})
+        return httpx.Response(200, json={"data": outcome})
+
+    return handler
+
+
+def _request_id(body):
+    """The session is the request ID plus eight characters that never repeat."""
+    session = body["params"]["message"]["contextId"]
+    assert re.fullmatch(r"[0-9a-f-]{36}-[0-9a-f]{8}", session)
+    return UUID(session[:36])
+
+
+def _assert_history_request(request, agent):
+    assert request.method == "GET"
+    assert re.fullmatch(rf"http://gateway/a2a/history/[0-9a-f-]{{36}}-[0-9a-f]{{8}}-{agent}/tasks", str(request.url))
+    assert request.headers["authorization"] == "Bearer api-key"
+    assert request.headers["x-user-id"] == "edai2-chat"
+    assert request.extensions["timeout"] == {
+        "connect": 22.0,
+        "read": 22.0,
+        "write": 22.0,
+        "pool": 22.0,
+    }
+
+
 @pytest.mark.asyncio
 async def test_transport_call_sends_exact_a2a_request_and_returns_full_chat_response(monkeypatch):
     seen = []
     knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
     drift = _standard_drift_result()
-    tool_calls_json = [
-        {
-            "tool": "search_ecommerce_knowledge",
-            "status": "succeeded",
-            "duration_ms": 12.5,
-            "error_code": None,
-            "call_id": "call-1",
-        }
-    ]
-    reply_data = _drift_reply_payload(
-        model_version="model-v9",
-        tool_calls=tool_calls_json,
-        knowledge=knowledge,
-        drift=drift,
-    )
-    handler = _mock_echo_handler(
+    handler = _session_handler(
         seen,
-        lambda message_id: _envelope_for(message_id, data=reply_data),
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-1",
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    ),
+                    _function_response_part(
+                        "detect_customer_order_drift",
+                        call_id="call-2",
+                        output=drift.model_dump(mode="json"),
+                        prefix="adk",
+                    ),
+                )
+            ]
+        },
     )
     transport = _mock_transport(monkeypatch, handler)
     request = _transport_request(message="How do returns work?", route="support")
@@ -915,6 +1022,7 @@ async def test_transport_call_sends_exact_a2a_request_and_returns_full_chat_resp
                 "kind": "message",
                 "role": "user",
                 "messageId": body["id"],
+                "contextId": body["params"]["message"]["contextId"],
                 "parts": [{"kind": "text", "text": json.dumps(instruction)}],
             },
             "configuration": {"blocking": True},
@@ -925,6 +1033,7 @@ async def test_transport_call_sends_exact_a2a_request_and_returns_full_chat_resp
     assert str(sent.url) == "http://gateway/a2a/coordinator-v1-primary/"
     assert sent.method == "POST"
     assert sent.headers["authorization"] == "Bearer api-key"
+    assert sent.headers["x-user-id"] == "edai2-chat"
     assert sent.headers["content-type"] == "application/json"
     assert "traceparent" not in sent.headers
     assert sent.extensions["timeout"] == {
@@ -933,12 +1042,29 @@ async def test_transport_call_sends_exact_a2a_request_and_returns_full_chat_resp
         "write": 22.0,
         "pool": 22.0,
     }
-    expected_tool_calls = [ToolCallRecord(**tool_calls_json[0])]
+    assert len(seen) == 2
+    _assert_history_request(seen[1], "support")
+    expected_tool_calls = [
+        ToolCallRecord(
+            tool="search_ecommerce_knowledge",
+            status="succeeded",
+            duration_ms=None,
+            error_code=None,
+            call_id="call-1",
+        ),
+        ToolCallRecord(
+            tool="detect_customer_order_drift",
+            status="succeeded",
+            duration_ms=None,
+            error_code=None,
+            call_id="call-2",
+        ),
+    ]
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
+        message_id=_request_id(body),
         route="support",
         destination="coordinator-v1-primary",
-        model_version="model-v9",
+        model_version="unreported",
         task_id="agent-task-42",
         tool_calls=expected_tool_calls,
         knowledge_evidence=knowledge,
@@ -950,12 +1076,7 @@ async def test_transport_call_sends_exact_a2a_request_and_returns_full_chat_resp
 async def test_transport_drift_instruction_uses_publication_windows_and_candidate_ids(monkeypatch):
     seen = []
     publication = _standard_publication()
-    handler = _mock_echo_handler(
-        seen,
-        lambda message_id: _envelope_for(
-            message_id, data=_drift_reply_payload(model_version="model-drift")
-        ),
-    )
+    handler = _mock_echo_handler(seen, _completed_envelope)
     transport = _mock_transport(monkeypatch, handler, publication=publication)
     messages = [
         (
@@ -975,7 +1096,7 @@ async def test_transport_drift_instruction_uses_publication_windows_and_candidat
         request = _transport_request(message=message, route="drift")
         response = await transport("coordinator-v1-primary", request, "drift")
         assert response.route == "drift"
-        assert response.model_version == "model-drift"
+        assert response.model_version == "unreported"
         sent = seen[-1]
         body = _parse_request_body(sent)
         instruction = json.loads(body["params"]["message"]["parts"][0]["text"])
@@ -1100,73 +1221,166 @@ async def test_transport_drift_route_without_comparison_dates_is_rejected(monkey
 
 
 @pytest.mark.asyncio
-async def test_transport_reads_plain_json_text_split_across_parts(monkeypatch):
+async def test_transport_reads_both_tools_from_separate_sessions(monkeypatch):
     seen = []
-    reply_payload = _drift_reply_payload(
-        model_version="model-text",
-        tool_calls=[
-            {
-                "tool": "detect_customer_order_drift",
-                "status": "failed",
-                "duration_ms": 4.0,
-                "error_code": "dependency_failure",
-            }
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    drift = _standard_drift_result()
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[
+            _agent_call_part("support", prefix="adk"),
+            _agent_call_part("drift", prefix="kagent"),
         ],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-knowledge",
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    )
+                )
+            ],
+            "drift": [
+                _history_task(
+                    _function_response_part(
+                        "detect_customer_order_drift",
+                        call_id="call-drift",
+                        output=drift.model_dump(mode="json"),
+                        prefix="kagent",
+                    )
+                )
+            ],
+        },
     )
-    encoded = json.dumps(reply_payload)
-
-    def build(message_id):
-        parts = [
-            {"kind": "text", "text": "  " + encoded[:19]},
-            {"kind": "file", "text": "ignored"},
-            {"kind": "text", "text": encoded[19:] + "  "},
-        ]
-        return {
-            "jsonrpc": "2.0",
-            "id": message_id,
-            "result": {
-                "kind": "task",
-                "id": "agent-task-text",
-                "status": {"state": "completed"},
-                "artifacts": [{"parts": parts}],
-            },
-        }
-
-    handler = _mock_echo_handler(seen, build)
     transport = _mock_transport(monkeypatch, handler)
+    message = "Explain what counts and check 2026-04-11 through 2026-04-30."
 
     response = await transport(
         "coordinator-v1-primary",
-        _transport_request(message="How do returns work?", route="support"),
-        "support",
+        _transport_request(message=message, route="combined"),
+        "combined",
     )
 
     body = _parse_request_body(seen[0])
+    assert len(seen) == 3
+    _assert_history_request(seen[1], "support")
+    _assert_history_request(seen[2], "drift")
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
-        route="support",
+        message_id=_request_id(body),
+        route="combined",
         destination="coordinator-v1-primary",
-        model_version="model-text",
-        task_id="agent-task-text",
+        model_version="unreported",
+        task_id="agent-task-42",
         tool_calls=[
             ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-knowledge",
+            ),
+            ToolCallRecord(
                 tool="detect_customer_order_drift",
-                status="failed",
-                duration_ms=4.0,
-                error_code="dependency_failure",
-            )
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-drift",
+            ),
         ],
+        knowledge_evidence=knowledge,
+        drift_evidence=drift,
     )
 
 
 @pytest.mark.asyncio
-async def test_transport_reads_fenced_json_text(monkeypatch):
+async def test_transport_accepts_tool_output_as_object_and_json_string(monkeypatch):
     seen = []
-    reply_payload = _drift_reply_payload(model_version="model-fenced")
-    text = "  ```json\n" + json.dumps(reply_payload) + "\n```  "
-    handler = _mock_echo_handler(
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    drift = _standard_drift_result()
+    handler = _session_handler(
         seen,
-        lambda message_id: _envelope_for(message_id, text=text),
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-object",
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    ),
+                    _function_response_part(
+                        "detect_customer_order_drift",
+                        call_id="call-string",
+                        output=json.dumps(drift.model_dump(mode="json")),
+                        prefix="adk",
+                    ),
+                )
+            ]
+        },
+    )
+    transport = _mock_transport(monkeypatch, handler)
+
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="How do returns work and is drift changing?", route="combined"),
+        "combined",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="combined",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-object",
+            ),
+            ToolCallRecord(
+                tool="detect_customer_order_drift",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-string",
+            ),
+        ],
+        knowledge_evidence=knowledge,
+        drift_evidence=drift,
+    )
+
+
+@pytest.mark.asyncio
+async def test_transport_ignores_model_text_claiming_evidence(monkeypatch):
+    seen = []
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    drift = _standard_drift_result()
+    claimed = _drift_reply_payload(
+        model_version="model-claim",
+        tool_calls=[
+            {
+                "tool": "search_ecommerce_knowledge",
+                "status": "succeeded",
+                "duration_ms": 5.0,
+                "error_code": None,
+                "call_id": "call-claim",
+            }
+        ],
+        knowledge=knowledge,
+        drift=drift,
+    )
+    text = "  ```json\n" + json.dumps(claimed) + "\n```  "
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[{"kind": "text", "text": text}],
+        histories={},
     )
     transport = _mock_transport(monkeypatch, handler)
 
@@ -1177,56 +1391,45 @@ async def test_transport_reads_fenced_json_text(monkeypatch):
     )
 
     body = _parse_request_body(seen[0])
+    assert [request.method for request in seen] == ["POST"]
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
+        message_id=_request_id(body),
         route="support",
         destination="coordinator-v1-primary",
-        model_version="model-fenced",
+        model_version="unreported",
         task_id="agent-task-42",
     )
 
 
 @pytest.mark.asyncio
-async def test_transport_rejects_text_that_only_ends_with_a_json_fence(monkeypatch):
+async def test_transport_reads_each_session_once_when_listed_twice(monkeypatch):
     seen = []
-    reply_payload = _drift_reply_payload(model_version="model-or")
-    text = "xxxxxxx" + json.dumps(reply_payload) + "```"
-    handler = _mock_echo_handler(
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    handler = _session_handler(
         seen,
-        lambda message_id: _envelope_for(message_id, text=text),
-    )
-    transport = _mock_transport(monkeypatch, handler)
-
-    with pytest.raises(ValidationError):
-        await transport(
-            "coordinator-v1-primary",
-            _transport_request(message="How do returns work?", route="support"),
-            "support",
-        )
-
-
-@pytest.mark.asyncio
-async def test_transport_uses_status_message_parts_when_artifacts_are_absent(monkeypatch):
-    seen = []
-    reply_payload = _drift_reply_payload(model_version="model-status-message")
-
-    def build(message_id):
-        return {
-            "jsonrpc": "2.0",
-            "id": message_id,
-            "result": {
-                "kind": "task",
-                "id": "agent-task-status",
-                "status": {
-                    "state": "completed",
-                    "message": {
-                        "parts": [{"kind": "data", "data": reply_payload}]
-                    },
-                },
+        history=[
+            {
+                "parts": [
+                    _agent_call_part("support", prefix="adk"),
+                    {"kind": "text", "text": "ignored"},
+                ]
             },
-        }
-
-    handler = _mock_echo_handler(seen, build)
+            {"parts": [_agent_call_part("support", prefix="kagent")]},
+        ],
+        status_parts=[_agent_call_part("support", prefix="kagent")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-once",
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    )
+                )
+            ]
+        },
+    )
     transport = _mock_transport(monkeypatch, handler)
 
     response = await transport(
@@ -1236,56 +1439,84 @@ async def test_transport_uses_status_message_parts_when_artifacts_are_absent(mon
     )
 
     body = _parse_request_body(seen[0])
+    assert len(seen) == 2
+    _assert_history_request(seen[1], "support")
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
+        message_id=_request_id(body),
         route="support",
         destination="coordinator-v1-primary",
-        model_version="model-status-message",
-        task_id="agent-task-status",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-once",
+            )
+        ],
+        knowledge_evidence=knowledge,
     )
 
 
 @pytest.mark.asyncio
-async def test_transport_uses_status_message_parts_when_artifact_parts_are_missing(monkeypatch):
+async def test_transport_keeps_other_tool_evidence_when_one_session_returns_http_500(monkeypatch):
     seen = []
-    reply_payload = _drift_reply_payload(model_version="model-status-text")
-
-    def build(message_id):
-        return {
-            "jsonrpc": "2.0",
-            "id": message_id,
-            "result": {
-                "kind": "task",
-                "id": "agent-task-empty-artifact",
-                "status": {
-                    "state": "completed",
-                    "message": {
-                        "parts": [
-                            {"kind": "text", "text": json.dumps(reply_payload)}
-                        ]
-                    },
-                },
-                "artifacts": [{"kind": "artifact-without-parts"}],
-            },
-        }
-
-    handler = _mock_echo_handler(seen, build)
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[
+            _agent_call_part("support", prefix="adk"),
+            _agent_call_part("drift", prefix="kagent"),
+        ],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-knowledge",
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    )
+                )
+            ],
+            "drift": 500,
+        },
+    )
     transport = _mock_transport(monkeypatch, handler)
 
     response = await transport(
         "coordinator-v1-primary",
-        _transport_request(message="How do returns work?", route="support"),
-        "support",
+        _transport_request(message="How do returns work and is drift changing?", route="combined"),
+        "combined",
     )
 
     body = _parse_request_body(seen[0])
+    assert len(seen) == 3
+    assert sorted(str(request.url) for request in seen[1:]) == [
+        f"http://gateway/a2a/history/{body['params']['message']['contextId']}-drift/tasks",
+        f"http://gateway/a2a/history/{body['params']['message']['contextId']}-support/tasks",
+    ]
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
-        route="support",
+        message_id=_request_id(body),
+        route="combined",
         destination="coordinator-v1-primary",
-        model_version="model-status-text",
-        task_id="agent-task-empty-artifact",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="call-knowledge",
+            )
+        ],
+        knowledge_evidence=knowledge,
+        drift_evidence=None,
     )
+    assert response.drift_evidence is None
 
 
 @pytest.mark.asyncio
@@ -1293,11 +1524,7 @@ async def test_transport_stringifies_a_non_string_task_id(monkeypatch):
     seen = []
     handler = _mock_echo_handler(
         seen,
-        lambda message_id: _envelope_for(
-            message_id,
-            data=_drift_reply_payload(model_version="model-numeric-task"),
-            task_id=42,
-        ),
+        lambda message_id: _completed_envelope(message_id, task_id=42),
     )
     transport = _mock_transport(monkeypatch, handler)
 
@@ -1309,10 +1536,10 @@ async def test_transport_stringifies_a_non_string_task_id(monkeypatch):
 
     body = _parse_request_body(seen[0])
     assert response == _expected_chat_response(
-        message_id=UUID(body["id"]),
+        message_id=_request_id(body),
         route="support",
         destination="coordinator-v1-primary",
-        model_version="model-numeric-task",
+        model_version="unreported",
         task_id="42",
     )
 
@@ -1390,75 +1617,238 @@ async def test_transport_rejects_incomplete_tasks(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_transport_rejects_multiple_data_parts_as_ambiguous(monkeypatch):
+@pytest.mark.parametrize(
+    ("error_code", "expected_status"),
+    [
+        ("feature_unavailable", "failed"),
+        ("index_unavailable", "failed"),
+        ("citation_integrity", "failed"),
+        ("dependency_timeout", "timed_out"),
+    ],
+)
+async def test_transport_maps_each_known_tool_error_code(monkeypatch, error_code, expected_status):
     seen = []
-    reply_payload = _drift_reply_payload()
-    handler = _mock_echo_handler(
+    handler = _session_handler(
         seen,
-        lambda message_id: _envelope_for(
-            message_id,
-            artifacts=[
-                {
-                    "parts": [
-                        {"kind": "data", "data": reply_payload},
-                        {"kind": "data", "data": reply_payload},
-                    ]
-                }
-            ],
-        ),
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-error",
+                        error=f"specialist failed: {error_code}",
+                        prefix="adk",
+                    )
+                )
+            ]
+        },
     )
     transport = _mock_transport(monkeypatch, handler)
 
-    with pytest.raises(ValueError) as caught:
-        await transport(
-            "coordinator-v1-primary",
-            _transport_request(message="How do returns work?", route="support"),
-            "support",
-        )
-    assert str(caught.value) == "ambiguous_coordinator_reply"
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="How do returns work?", route="support"),
+        "support",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="support",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status=expected_status,
+                duration_ms=None,
+                error_code=error_code,
+                call_id="call-error",
+            )
+        ],
+    )
+    assert response.knowledge_evidence is None
+    assert response.drift_evidence is None
 
 
 @pytest.mark.asyncio
-async def test_transport_rejects_a_completed_task_with_no_parts(monkeypatch):
+async def test_transport_maps_unknown_tool_error_to_dependency_failure(monkeypatch):
     seen = []
-
-    def build(message_id):
-        return {
-            "jsonrpc": "2.0",
-            "id": message_id,
-            "result": {
-                "kind": "task",
-                "id": "agent-task-42",
-                "status": {"state": "completed"},
-            },
-        }
-
-    handler = _mock_echo_handler(seen, build)
-    transport = _mock_transport(monkeypatch, handler)
-
-    with pytest.raises(ValidationError):
-        await transport(
-            "coordinator-v1-primary",
-            _transport_request(message="How do returns work?", route="support"),
-            "support",
-        )
-
-
-@pytest.mark.asyncio
-async def test_transport_rejects_malformed_json_text(monkeypatch):
-    seen = []
-    handler = _mock_echo_handler(
+    handler = _session_handler(
         seen,
-        lambda message_id: _envelope_for(message_id, text="not json"),
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "detect_customer_order_drift",
+                        call_id="call-unknown",
+                        error="unexpected_backend_failure",
+                        prefix="adk",
+                    )
+                )
+            ]
+        },
     )
     transport = _mock_transport(monkeypatch, handler)
 
-    with pytest.raises(ValidationError):
-        await transport(
-            "coordinator-v1-primary",
-            _transport_request(message="How do returns work?", route="support"),
-            "support",
-        )
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="Did order frequency change?", route="drift"),
+        "drift",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="drift",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="detect_customer_order_drift",
+                status="failed",
+                duration_ms=None,
+                error_code="dependency_failure",
+                call_id="call-unknown",
+            )
+        ],
+    )
+    assert response.drift_evidence is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "output",
+    [{"matches": []}, "{not json"],
+    ids=["invalid-object", "invalid-json"],
+)
+async def test_transport_rejects_invalid_tool_output_without_evidence(monkeypatch, output):
+    seen = []
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id="call-invalid",
+                        output=output,
+                        prefix="adk",
+                    )
+                )
+            ]
+        },
+    )
+    transport = _mock_transport(monkeypatch, handler)
+
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="How do returns work?", route="support"),
+        "support",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="support",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="failed",
+                duration_ms=None,
+                error_code="invalid_tool_result",
+                call_id="call-invalid",
+            )
+        ],
+    )
+    assert response.knowledge_evidence is None
+    assert response.drift_evidence is None
+
+
+@pytest.mark.asyncio
+async def test_transport_never_reads_history_for_an_unknown_agent(monkeypatch):
+    seen = []
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[_agent_call_part("../x", prefix="adk")],
+        histories={},
+    )
+    transport = _mock_transport(monkeypatch, handler)
+
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="How do returns work?", route="support"),
+        "support",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert [request.method for request in seen] == ["POST"]
+    assert [str(request.url) for request in seen] == [
+        "http://gateway/a2a/coordinator-v1-primary/"
+    ]
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="support",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+    )
+
+
+@pytest.mark.asyncio
+async def test_transport_falls_back_to_result_request_id_when_call_id_is_missing(monkeypatch):
+    seen = []
+    knowledge = _knowledge_response([_knowledge_match("Returns are accepted within thirty days.")])
+    handler = _session_handler(
+        seen,
+        coordinator_parts=[_agent_call_part("support", prefix="adk")],
+        histories={
+            "support": [
+                _history_task(
+                    _function_response_part(
+                        "search_ecommerce_knowledge",
+                        call_id=None,
+                        output=knowledge.model_dump(mode="json"),
+                        prefix="adk",
+                    )
+                )
+            ]
+        },
+    )
+    transport = _mock_transport(monkeypatch, handler)
+
+    response = await transport(
+        "coordinator-v1-primary",
+        _transport_request(message="How do returns work?", route="support"),
+        "support",
+    )
+
+    body = _parse_request_body(seen[0])
+    assert response == _expected_chat_response(
+        message_id=_request_id(body),
+        route="support",
+        destination="coordinator-v1-primary",
+        model_version="unreported",
+        task_id="agent-task-42",
+        tool_calls=[
+            ToolCallRecord(
+                tool="search_ecommerce_knowledge",
+                status="succeeded",
+                duration_ms=None,
+                error_code=None,
+                call_id="00000000-0000-4000-8000-000000000201",
+            )
+        ],
+        knowledge_evidence=knowledge,
+    )
 
 
 @pytest.mark.asyncio
@@ -1670,18 +2060,18 @@ def _install_chat_factory(monkeypatch):
     publication = object()
 
     class FakeAdapter:
-        def __init__(self, *, transport=unset, readiness=unset):
-            calls["adapter"].append({"transport": transport, "readiness": readiness})
+        def __init__(self, *, transport=unset, readiness=unset, deadline_seconds=unset):
+            calls["adapter"].append({"transport": transport, "readiness": readiness, "deadline": deadline_seconds})
 
     class FakeTransport:
-        def __init__(self, url, key, *, publication=unset):
-            calls["transport"].append({"url": url, "key": key, "publication": publication})
+        def __init__(self, url, key, *, publication=unset, timeout_seconds=unset):
+            calls["transport"].append({"url": url, "key": key, "publication": publication, "timeout": timeout_seconds})
 
         async def is_ready(self):
             return True
 
     class FakeCoordinator:
-        def __init__(self, *, agent, publication=unset):
+        def __init__(self, *, agent, publication=unset, experiment=None):
             self.agent = agent
             self.publication = publication
             calls["coordinator"].append({"agent": agent, "publication": publication})
@@ -1731,7 +2121,7 @@ def test_chat_factory_returns_default_adapter_when_either_credential_is_missing(
         assert fake.calls["transport"] == []
         assert fake.calls["loader"] == []
         assert fake.calls["publication"] == []
-        assert fake.calls["adapter"] == [{"transport": fake.unset, "readiness": fake.unset}]
+        assert fake.calls["adapter"] == [{"transport": fake.unset, "readiness": fake.unset, "deadline": fake.unset}]
         assert isinstance(coordinator.agent, fake.adapter_type)
         assert coordinator.publication is fake.unset
 
@@ -1748,7 +2138,7 @@ def test_chat_factory_wires_transport_adapter_and_coordinator_without_manifest(m
     assert fake.calls["loader"] == []
     assert fake.calls["publication"] == []
     assert fake.calls["transport"] == [
-        {"url": "http://gateway/a2a/coordinator", "key": "api-key", "publication": None}
+        {"url": "http://gateway/a2a/coordinator", "key": "api-key", "publication": None, "timeout": 22.0}
     ]
     assert len(fake.calls["adapter"]) == 1
     adapter_call = fake.calls["adapter"][0]
@@ -1777,6 +2167,7 @@ def test_chat_factory_loads_manifest_publication_and_passes_it_everywhere(monkey
             "url": "https://gateway.example/a2a",
             "key": "api-key",
             "publication": fake.publication,
+            "timeout": 22.0,
         }
     ]
     adapter_call = fake.calls["adapter"][0]
@@ -2932,7 +3323,7 @@ def test_render_evidence_drift_reports_customer_context_status_messages():
         ("dependency_timeout", "The customer snapshot could not be loaded."),
         ("dependency_failure", "The customer snapshot could not be loaded."),
         ("found", "The customer snapshot could not be loaded."),
-        (None, None),
+        (None, "The customer snapshot for CUS-BDG-00000004 was not checked."),
     ]
     for status, suffix in cases:
         drift = _standard_drift_result(snapshot=None, context_status=status)
@@ -2945,7 +3336,7 @@ def test_render_evidence_drift_reports_customer_context_status_messages():
 
         result = coordinator._render_evidence(response, "drift", _render_request())
 
-        answer = _drift_sentence() if suffix is None else _drift_sentence() + "\n\n" + suffix
+        answer = _drift_sentence() + "\n\n" + suffix
         expected = _chat_response_for_render(
             route="drift",
             answer=answer,

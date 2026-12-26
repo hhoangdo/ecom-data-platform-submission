@@ -14,7 +14,7 @@ from types import ModuleType, SimpleNamespace
 import pytest
 
 from e29_fakes import RecordingConnection, flat, install_feast, operations_store
-from vina_bim_shop.llm import operations_rag
+from vina_bim_shop.llm.adapters import operations_rag
 from vina_bim_shop.llm.adapters.feast_postgres import CandidateIndexError, StaleActiveAliasError
 from vina_bim_shop.llm.contracts import (
     CustomerSnapshot,

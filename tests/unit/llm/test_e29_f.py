@@ -87,8 +87,8 @@ class _RecordingTracer:
     def __init__(self, log: list[tuple[str, object, object]]) -> None:
         self.log = log
 
-    def start_as_current_span(self, name: object) -> _RecordingSpanContext:
-        self.log.append(("span", name, None))
+    def start_as_current_span(self, name: object, *, context: object = None) -> _RecordingSpanContext:
+        self.log.append(("span", name, context))
         return _RecordingSpanContext(self.log)
 
 
@@ -2491,7 +2491,7 @@ async def test_retrieval_mcp_tool_forwards_exact_requests_trace_and_result(
         effective_at=effective_at,
     )
 
-    assert result is response
+    assert result == response
     assert fake_service.requests == [
         SearchRequest(
             query="returns policy",
@@ -2506,8 +2506,8 @@ async def test_retrieval_mcp_tool_forwards_exact_requests_trace_and_result(
     ]
 
     default_result = await retrieval_mcp.search_ecommerce_knowledge(query="returns")
-    assert default_result is response
-    assert fake_service.requests[1] == SearchRequest(query="returns", top_k=4)
+    assert default_result == response
+    assert fake_service.requests[1] == SearchRequest(query="returns", top_k=3)
     assert log[2:] == [
         ("span", "search_ecommerce_knowledge", None),
         ("attribute", "mcp.result_request_id", "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"),
@@ -2614,3 +2614,16 @@ def test_manifest_reader_rejects_missing_spec_or_loader_with_exact_error(
     with pytest.raises(RuntimeError) as caught:
         reader._verifier()
     assert str(caught.value) == "strict Section 03 verifier is unavailable"
+
+
+@pytest.mark.asyncio
+async def test_retrieval_is_ready_only_after_one_search_finishes_in_time() -> None:
+    feast = _SearchVerifiedFeast(outcomes=[TimeoutError(), []])
+    service = retrieval_module.FeastRetrievalService(
+        feast=feast, embedder=_RetrievalEmbedder(), clock=lambda: NOW
+    )
+
+    assert await service.is_ready() is False
+    assert await service.is_ready() is True
+    assert await service.is_ready() is True
+    assert len(feast.search_calls) == 2

@@ -2,28 +2,27 @@
 
 from __future__ import annotations
 
-import json
 import os
 from collections.abc import Mapping
-from html import escape
-from pathlib import Path
 from time import perf_counter
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from opentelemetry import trace
 from opentelemetry.propagate import extract
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
-from ..adapters.kagent import KagentCoordinatorAdapter, KagentHttpTransport
+from ..adapters.kagent import TOOL_ERROR_CODES, KagentCoordinatorAdapter, KagentHttpTransport
 from ..contracts import ApiError, ChatRequest, ChatResponse
 from ..coordinator import CommerceAgentCoordinator
 from ..drift import DriftPublication
 from ..inference import ContextTooLargeError
-from ..observability import configure_tracing
+from ..observability import REQUEST_ID_ATTRIBUTE, REQUEST_ID_HEADER, configure_tracing, log_request, request_scope
 from ..section03_ingestion import Section03Loader
+from ..telemetry import start_chat_metrics
+from .chat_page import CHAT_PAGE, CONTENT_SECURITY_POLICY
 
 
 SERVICE_NAME = "edai2-coordinator"
@@ -32,6 +31,10 @@ _TRACER = trace.get_tracer(__name__)
 configure_tracing(SERVICE_NAME)
 _REQUESTS = Counter("edai2_chat_requests", "Chat requests by stable outcome.", ("service", "route", "status"))
 _DURATION = Histogram("edai2_chat_request_duration_seconds", "Chat duration by stable outcome.", ("service", "route", "status"))
+for _status in ("200", "422"):
+    # Start at zero. Prometheus cannot count a first request that appears as 1.
+    _REQUESTS.labels(service=SERVICE_NAME, route=ROUTE_NAME, status=_status)
+start_chat_metrics(tuple(KagentCoordinatorAdapter.destinations), (*TOOL_ERROR_CODES, "dependency_failure", "invalid_tool_result"))
 
 app = FastAPI(title=SERVICE_NAME, version="0.1.0")
 
@@ -46,12 +49,20 @@ def create_coordinator_from_environment(
     key = settings.get("EDAI2_COORDINATOR_A2A_KEY")
     if not url or not key:
         return CommerceAgentCoordinator(agent=KagentCoordinatorAdapter())
+    # Set only during an A/B test. Without it every question goes to the promoted agent.
+    experiment = settings.get("EDAI2_CHAT_EXPERIMENT") or None
+    if experiment not in (None, "agent", "model"):
+        raise ValueError("EDAI2_CHAT_EXPERIMENT must be agent or model")
     manifest = settings.get("EDAI2_SECTION03_MANIFEST")
     publication = DriftPublication.from_verified(Section03Loader(manifest).verify_only()) if manifest else None
-    transport = KagentHttpTransport(url, key, publication=publication)
+    deadline = float(settings.get("EDAI2_CHAT_DEADLINE_SECONDS", "22"))
+    transport = KagentHttpTransport(url, key, publication=publication, timeout_seconds=deadline)
     return CommerceAgentCoordinator(
-        agent=KagentCoordinatorAdapter(transport=transport, readiness=transport.is_ready),
+        agent=KagentCoordinatorAdapter(
+            transport=transport, readiness=transport.is_ready, deadline_seconds=deadline,
+        ),
         publication=publication,
+        experiment=experiment,
     )
 
 
@@ -62,8 +73,21 @@ def get_coordinator() -> CommerceAgentCoordinator:
     return app.state.coordinator
 
 
-def _error_body(code: str, message: str) -> dict[str, object]:
-    return ApiError(code=code, message=message, request_id=uuid4()).model_dump(mode="json")
+def _request_id(request: Request) -> UUID:
+    """Keep the caller's request ID when it is a UUID. Otherwise create one."""
+
+    try:
+        return UUID(request.headers.get(REQUEST_ID_HEADER, ""))
+    except ValueError:
+        return uuid4()
+
+
+def _invalid(request: Request, code: str, message: str) -> JSONResponse:
+    request_id = _request_id(request)
+    _observe(422, perf_counter())
+    log_request("chat", request_id=request_id, status=422, reason=code)
+    body = ApiError(code=code, message=message, request_id=request_id).model_dump(mode="json")
+    return JSONResponse(status_code=422, content=body, headers={REQUEST_ID_HEADER: str(request_id)})
 
 
 def _observe(status_code: int, started: float) -> None:
@@ -74,16 +98,14 @@ def _observe(status_code: int, started: float) -> None:
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
-    del request, exc
-    _observe(422, perf_counter())
-    return JSONResponse(status_code=422, content=_error_body("validation_error", "request validation failed"))
+    del exc
+    return _invalid(request, "validation_error", "request validation failed")
 
 
 @app.exception_handler(ContextTooLargeError)
 async def context_too_large_handler(request: Request, exc: ContextTooLargeError) -> JSONResponse:
-    del request, exc
-    _observe(422, perf_counter())
-    return JSONResponse(status_code=422, content=_error_body("context_too_large", "fixed chat context exceeds token budget"))
+    del exc
+    return _invalid(request, "context_too_large", "fixed chat context exceeds token budget")
 
 
 @app.post(
@@ -93,38 +115,28 @@ async def context_too_large_handler(request: Request, exc: ContextTooLargeError)
     responses={422: {"model": ApiError}},
     tags=["chat"],
 )
-async def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
+async def chat(request: ChatRequest, http_request: Request, http_response: Response) -> ChatResponse:
+    request_id = _request_id(http_request)
+    http_response.headers[REQUEST_ID_HEADER] = str(request_id)
     context = extract(http_request.headers)
-    with _TRACER.start_as_current_span("facade", context=context) as span:
+    with request_scope(request_id), _TRACER.start_as_current_span("facade", context=context) as span:
+        span.set_attribute(REQUEST_ID_ATTRIBUTE, str(request_id))
         started = perf_counter()
         response = await get_coordinator().chat(request)
         span.set_attribute("http.status_code", 200)
         _observe(200, started)
+        log_request(
+            "chat", request_id=request_id, status=200, route=response.route, safety_action=response.safety_action,
+            reason=response.reason, agent_task_id=response.agent_task_id,
+        )
         return response
 
 
-@app.get("/evidence/auth-rate-limit", response_class=HTMLResponse, include_in_schema=False)
-async def auth_rate_limit_evidence() -> str:
-    """Render the real 401/429 probe result for the T27 rate-limit capture."""
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+async def page() -> HTMLResponse:
+    """Serve the analyst chat page. It is one file, so opening it costs one request."""
 
-    path = Path(
-        os.environ.get("EDAI2_RATE_LIMIT_EVIDENCE", "/evidence/https_rate_limit.json")
-    )
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise HTTPException(status_code=404, detail="rate limit evidence is unavailable") from error
-    attempts = ", ".join(str(item) for item in payload.get("attempts", []))
-    return (
-        "<!doctype html><html><head><title>EDAI2 Chat 401/429</title></head>"
-        "<body><main><h1>EDAI2 Chat authentication and rate limit</h1>"
-        f"<p>Unauthenticated status: <strong>{escape(str(payload.get('unauthenticated_status')))}</strong></p>"
-        f"<p>Authenticated burst accepted: <strong>{escape(str(payload.get('accepted')))}</strong></p>"
-        f"<p>Over-limit status: <strong>{escape(str(payload.get('over_limit_status')))}</strong></p>"
-        f"<p>Observed attempts: {escape(attempts)}</p>"
-        f"<p>Observed at: {escape(str(payload.get('at')))}</p>"
-        "</main></body></html>"
-    )
+    return HTMLResponse(CHAT_PAGE, headers={"Content-Security-Policy": CONTENT_SECURITY_POLICY})
 
 
 @app.get("/healthz", tags=["probes"])

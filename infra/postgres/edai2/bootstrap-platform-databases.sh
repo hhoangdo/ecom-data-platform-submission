@@ -3,93 +3,42 @@ set -Eeuo pipefail
 set +x
 umask 077
 fail() { printf 'topic24 postgres bootstrap: %s\n' "$1" >&2; exit 1; }
-for required_tool in curl psql od tr mktemp cat rm; do
-  command -v "$required_tool" >/dev/null 2>&1 || { printf 'topic24 postgres bootstrap: requires curl, psql, od, tr, mktemp, cat, and rm\n' >&2; exit 2; }
+for required_tool in psql od tr mktemp cat rm; do
+  command -v "$required_tool" >/dev/null 2>&1 || { printf 'topic24 postgres bootstrap: requires psql, od, tr, mktemp, cat, and rm\n' >&2; exit 2; }
 done
-readonly vault_addr="http://vault.vault.svc.cluster.local:8200"
-readonly kagent_vault_path="kv/data/edai2/kagent/database"
 readonly pg_admin_user="postgres"
 readonly pg_host="127.0.0.1"
 readonly pg_port="5432"
-readonly kagent_host="postgres-postgresql.edai2.svc.cluster.local"
+readonly migrations_dir="/run/topic24/migrations"
 work_dir="$(mktemp -d /tmp/topic24-pg-bootstrap.XXXXXX)" || fail "could not create private workspace"
 readonly work_dir
-trap 'unset VAULT_TOKEN PGPASSWORD admin_password registry_password decoded_kagent_password kagent_password kagent_url; rm -rf -- "$work_dir"' EXIT
+trap 'unset PGPASSWORD admin_password registry_password kagent_password app_password; rm -rf -- "$work_dir"' EXIT
 
-admin_password_file="${POSTGRES_PASSWORD_FILE:-}"
-[[ -n "$admin_password_file" && -r "$admin_password_file" ]] || fail "PostgreSQL admin password file is unavailable"
-admin_password="$(<"$admin_password_file")"
-[[ -n "$admin_password" ]] || fail "PostgreSQL admin password file is empty"
-registry_password_file="/run/topic24/registry/api-token"
-[[ -r "$registry_password_file" ]] || fail "mounted registry credential is unavailable"
-registry_password="$(<"$registry_password_file")"
-[[ -n "$registry_password" ]] || fail "mounted registry credential is empty"
+# Every password comes from a mounted Secret file. None is an argument or a log line.
+read_password() {
+  local file="$1" label="$2" value
+  [[ -n "$file" && -r "$file" ]] || fail "$label password file is unavailable"
+  value="$(<"$file")"
+  [[ -n "$value" ]] || fail "$label password file is empty"
+  printf '%s' "$value"
+}
+admin_password="$(read_password "${POSTGRES_PASSWORD_FILE:-}" "PostgreSQL admin")" || exit 1
+registry_password="$(read_password /run/topic24/registry/api-token agentregistry)" || exit 1
+kagent_password="$(read_password /run/topic24/kagent/password kagent)" || exit 1
+app_password="$(read_password /run/topic24/edai2-app/password edai2_rag)" || exit 1
 export PGHOST="$pg_host" PGPORT="$pg_port" PGUSER="$pg_admin_user" PGDATABASE=postgres
 unset PGPASSWORD
 
-VAULT_TOKEN=""
-IFS= read -r VAULT_TOKEN || true
-[[ "$VAULT_TOKEN" =~ ^[A-Za-z0-9._/+=-]+$ ]] || fail "Vault admin token was not provided on stdin"
-curl_config="$work_dir/curl.conf"
-printf 'silent\nshow-error\nconnect-timeout = 5\nmax-time = 15\nheader = "X-Vault-Token: %s"\n' "$VAULT_TOKEN" > "$curl_config"
-unset VAULT_TOKEN
-
-vault_response="$work_dir/vault-response.json"
-kagent_url_file="$work_dir/kagent-url"
-parse_sql="$work_dir/parse-vault-json.sql"
 pg_sql="$work_dir/bootstrap.sql"
 pg_output="$work_dir/psql-output"
 psql_admin() { PGPASSWORD="$admin_password" psql "$@"; }
-vault_get_status="$(curl --config "$curl_config" --output "$vault_response" --write-out '%{http_code}' "$vault_addr/v1/$kagent_vault_path" 2>/dev/null)" || fail "Vault lookup failed"
-kagent_password=""
-kagent_url=""
-case "$vault_get_status" in
-  200)
-    vault_json_hex="$(od -An -v -tx1 "$vault_response" | tr -d ' \n')"
-    [[ "$vault_json_hex" =~ ^([0-9a-fA-F]{2})+$ ]] || fail "Vault response was not valid JSON input"
-    printf "SELECT convert_from(decode('%s','hex'),'UTF8')::jsonb #>> '{data,data,url}';\n" "$vault_json_hex" > "$parse_sql"
-    if ! psql_admin -XAtq --no-password -v ON_ERROR_STOP=1 -f "$parse_sql" > "$kagent_url_file" 2>/dev/null; then
-      fail "Vault database URL could not be parsed"
-    fi
-    mapfile -t kagent_urls < "$kagent_url_file"
-    [[ "${#kagent_urls[@]}" -eq 1 ]] || fail "Vault database URL was not a single value"
-    kagent_url="${kagent_urls[0]}"
-    [[ -n "$kagent_url" ]] || fail "Vault database URL is empty"
-    ;;
-  404)
-    resource_state="$(psql_admin -XAtq --no-password -F '|' -v ON_ERROR_STOP=1 -c "SELECT EXISTS (SELECT FROM pg_roles WHERE rolname = 'kagent'), EXISTS (SELECT FROM pg_database WHERE datname = 'kagent');" 2>/dev/null)" || fail "PostgreSQL resource preflight failed"
-    [[ "$resource_state" == "f|f" ]] || fail "Vault URL is absent but kagent role or database already exists"
-    kagent_password="$(od -An -N32 -v -tx1 /dev/urandom | tr -d ' \n')"
-    [[ "$kagent_password" =~ ^[0-9a-f]{64}$ ]] || fail "could not generate kagent database credential"
-    kagent_url="postgresql://kagent:${kagent_password}@${kagent_host}:5432/kagent?sslmode=disable"
-    printf '{"options":{"cas":0},"data":{"url":"%s"}}\n' "$kagent_url" > "$work_dir/kagent-vault-payload.json"
-    vault_status="$(curl --config "$curl_config" --request PUT --header 'Content-Type: application/json' --data-binary "@$work_dir/kagent-vault-payload.json" --output /dev/null --write-out '%{http_code}' "$vault_addr/v1/$kagent_vault_path" 2>/dev/null)" || fail "Vault credential write failed"
-    [[ "$vault_status" == "200" ]] || fail "Vault credential write returned an unexpected status"
-    ;;
-  *) fail "Vault lookup returned an unexpected status" ;;
-esac
-
-url_prefix="postgresql://kagent:"
-url_suffix="@${kagent_host}:5432/kagent?sslmode=disable"
-[[ "$kagent_url" == "$url_prefix"*"${url_suffix}" ]] || fail "Vault database URL target did not match kagent"
-encoded_kagent_password="${kagent_url#"$url_prefix"}"
-encoded_kagent_password="${encoded_kagent_password%"$url_suffix"}"
-[[ -n "$encoded_kagent_password" && "$encoded_kagent_password" =~ ^[A-Za-z0-9._~%-]+$ ]] || fail "Vault kagent password encoding is invalid"
-remaining_encoded="$encoded_kagent_password"
-while [[ "$remaining_encoded" == *%* ]]; do
-  encoded_suffix="${remaining_encoded#*%}"
-  [[ "$encoded_suffix" =~ ^[0-9A-Fa-f]{2} ]] || fail "Vault kagent password escape is invalid"
-  remaining_encoded="${encoded_suffix:2}"
-done
-decode_format="${encoded_kagent_password//%/\\x}"
-decoded_kagent_password="$(printf '%b' "$decode_format")"
-[[ -n "$decoded_kagent_password" ]] || fail "Vault kagent password is empty"
+psql_app() { PGPASSWORD="$app_password" psql -U edai2_rag -d edai2_rag "$@"; }
 
 ensure_role_database() {
   local role="$1" database="$2" password="$3" password_hex
   local role_state database_state owner_state login_database
   case "$role:$database" in
-    langfuse:langfuse|agentregistry:agentregistry|kagent:kagent) ;;
+    agentregistry:agentregistry|kagent:kagent|edai2_rag:edai2_rag) ;;
     *) fail "unsupported database identity" ;;
   esac
   local resource_state
@@ -141,9 +90,31 @@ SQL
   [[ "$(<"$pg_output")" == "ok" ]] || fail "password connection identity check failed for $role"
 }
 
-ensure_role_database langfuse langfuse "$admin_password"
-printf 'topic24 postgres bootstrap: langfuse role/database verified\n'
+# Run each migration once. Files 002, 003 and 005 cannot run twice, so a table
+# records the applied files. The record commits in the same transaction as the file.
+apply_migrations() {
+  local name applied
+  psql_admin -Xq --no-password -d edai2_rag -v ON_ERROR_STOP=1 \
+    -c "SET client_min_messages = warning; CREATE EXTENSION IF NOT EXISTS vector;" > /dev/null || fail "vector extension creation failed"
+  psql_app -Xq --no-password -v ON_ERROR_STOP=1 \
+    -c "SET client_min_messages = warning; CREATE TABLE IF NOT EXISTS edai2_applied_migration (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);" > /dev/null || fail "migration table creation failed"
+  for name in 001_extensions.sql 002_knowledge_index.sql 003_section03_features.sql 004_streaming_features.sql 005_operations_rag.sql; do
+    [[ -r "$migrations_dir/$name" ]] || fail "migration $name is unavailable"
+    applied="$(psql_app -XAtq --no-password -v ON_ERROR_STOP=1 -c "SELECT EXISTS (SELECT FROM edai2_applied_migration WHERE name = '$name');")" || fail "migration lookup failed for $name"
+    if [[ "$applied" == "t" ]]; then
+      printf 'topic24 postgres bootstrap: migration %s already applied\n' "$name"
+      continue
+    fi
+    psql_app -Xq --no-password -v ON_ERROR_STOP=1 --single-transaction -f "$migrations_dir/$name" \
+      -c "INSERT INTO edai2_applied_migration (name) VALUES ('$name');" > /dev/null || fail "migration $name failed"
+    printf 'topic24 postgres bootstrap: migration %s applied\n' "$name"
+  done
+}
+
 ensure_role_database agentregistry agentregistry "$registry_password"
 printf 'topic24 postgres bootstrap: agentregistry role/database verified\n'
-ensure_role_database kagent kagent "$decoded_kagent_password"
+ensure_role_database kagent kagent "$kagent_password"
 printf 'topic24 postgres bootstrap: kagent role/database verified\n'
+ensure_role_database edai2_rag edai2_rag "$app_password"
+printf 'topic24 postgres bootstrap: edai2_rag role/database verified\n'
+apply_migrations

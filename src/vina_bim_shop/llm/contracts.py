@@ -297,7 +297,7 @@ class ToolCallRecord(ContractModel):
 
     tool: Literal["search_ecommerce_knowledge", "detect_customer_order_drift"]
     status: Literal["succeeded", "failed", "timed_out", "rejected"]
-    duration_ms: StrictFloat
+    duration_ms: StrictFloat | None = Field(description="Null when the agent runtime did not report it.")
     error_code: StrictStr | None
     call_id: StrictStr | None = Field(default=None, exclude_if=lambda value: value is None)
 
