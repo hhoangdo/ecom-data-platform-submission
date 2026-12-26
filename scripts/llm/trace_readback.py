@@ -51,6 +51,15 @@ def _period(span: dict) -> tuple[int, int]:
     return start, int(span["endTimeUnixNano"]) if "endTimeUnixNano" in span else start + int(span.get("durationNanos", 0))
 
 
+def _covered(periods: list[tuple[int, int]]) -> float:
+    """Milliseconds in which at least one period was open. Parallel calls wait for each other in the model."""
+    total = reached = 0
+    for start, end in sorted(periods):
+        total += max(0, end - max(start, reached))
+        reached = max(reached, end)
+    return total / 1e6
+
+
 def observe(request_id: str, get: Callable[..., dict], hourly_cost: float | None = None) -> dict | None:
     """Return the measured values, or nothing while the trace is not saved yet. A value that is unclear is left out."""
 
@@ -75,7 +84,7 @@ def observe(request_id: str, get: Callable[..., dict], hourly_cost: float | None
         call_start, call_end = _period(span)
         if start <= call_start < end:
             values = {key.removeprefix("edai2.model."): value for key, value in _attributes(span).items()}
-            calls.append({**values, "milliseconds": (call_end - call_start) / 1e6})
+            calls.append({**values, "period": (call_start, call_end)})
 
     observed: dict[str, Any] = {"request_id": request_id, "trace_id": trace_id, "model_calls": len(calls)}
     paths = {str(_attributes(span).get("http.path", "")) for span in spans}
@@ -89,7 +98,7 @@ def observe(request_id: str, get: Callable[..., dict], hourly_cost: float | None
         if len(values) == 1 and None not in values:
             observed[name] = values.pop()
     if calls:
-        observed["generation_ms"] = sum(call["milliseconds"] for call in calls)
+        observed["generation_ms"] = _covered([call["period"] for call in calls])
         for field in ("input_tokens", "output_tokens"):
             if all(field in call for call in calls):
                 observed[field] = sum(call[field] for call in calls)

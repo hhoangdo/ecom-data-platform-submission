@@ -65,6 +65,15 @@ def test_reports_what_the_coordinator_really_sent_to_the_model() -> None:
     }
 
 
+def test_two_calls_at_the_same_time_are_counted_once() -> None:
+    """The model serves one call at a time, so the second of two parallel calls spends part of its time waiting."""
+    calls = [_call(101, COORDINATOR, 0), _call(110, SPECIALIST, 0), _call(111, SPECIALIST, 0)]
+
+    observed = readback.observe(REQUEST, Tempo(calls), hourly_cost=0.36)
+    assert observed["generation_ms"] == 5000.0  # 2 s, then 3 s in which at least one call was open.
+    assert observed["cost"] == pytest.approx(0.0005)
+
+
 def test_a_rejected_question_has_no_model_or_destination() -> None:
     observed = readback.observe(REQUEST, Tempo([], destination=None))
 
