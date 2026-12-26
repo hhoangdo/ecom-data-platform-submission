@@ -18,7 +18,7 @@ The repository also ships a root [Makefile](../Makefile) that provides a `make +
 | `make generate-section03` | `scripts/generate/run_generator.py --config configs/generator/base.yaml` (with `SCALE` and `SEED`) |
 | `make build-section03-dbt` | `scripts/analytics/run_section03_dbt.py --config configs/generator/base.yaml --scale SCALE` |
 | `make test-section03` | `tests/unit/test_section03_drift.py` and `tests/integration/test_section03_generator.py` |
-| `make build-dbt` | `uv run dbt build --project-dir infra/analytics/dbt --profiles-dir infra/analytics/dbt` |
+| `make build-dbt` | `scripts/analytics/run_section03_dbt.py --scale SCALE --all-gold` |
 | `make test` | `uv run pytest` |
 | `make finalize` | `scripts/qa/finalize_sections_01_02.py` |
 | `make reset` | `scripts/qa/reset_all.py` (forwards `RESET_FLAGS=...`) |

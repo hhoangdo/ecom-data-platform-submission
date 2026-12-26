@@ -132,7 +132,7 @@ test-section03:
 
 # Run dbt build against the local DuckDB profile (fast local parity path).
 build-dbt:
-	uv run dbt build --project-dir infra/analytics/dbt --profiles-dir infra/analytics/dbt
+	uv run python scripts/analytics/run_section03_dbt.py --scale $(SCALE) --all-gold
 
 # Run the local test suite.
 test:

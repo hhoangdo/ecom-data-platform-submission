@@ -13,7 +13,7 @@ The full distributed stack is valuable for end-to-end processing, but it is expe
 dbt rebuilds Bronze, Silver, and Gold models into the local `data/gold/vina_bim_shop.duckdb` parity database. The representative aggregate below runs read-only against `gold.fact_order`; the evidence also records the successful dbt model/test counts, Spark/Trino parity report, and Topic 05 isolated ART-index evidence.
 
 ```powershell
-uv run dbt build --project-dir infra/analytics/dbt --profiles-dir infra/analytics/dbt
+uv run python scripts/analytics/run_section03_dbt.py --scale medium --all-gold
 uv run python scripts/qa/capture_novel_ideas.py
 ```
 
