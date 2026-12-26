@@ -65,7 +65,9 @@ architecture/decisions/
 !/docs/adr/
 !/docs/l02-mini-coursework-evidence.md
 !/docs/l03-rag-knowledge-evidence.md
+!/docs/l04-drift-agents-evidence.md
 !/docs/l05-tests-experiments-evidence.md
+!/docs/l06-release-evidence.md
 .superpowers/
 
 # Local development logs

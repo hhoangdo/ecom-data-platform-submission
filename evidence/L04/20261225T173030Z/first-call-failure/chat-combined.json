@@ -1,0 +1,1 @@
+{"request_id":"1f5b8b9a-5111-4439-a0c8-8b1b1141489e","route":"abstain","answer":"The coordinator is unavailable.","claims":[],"agent_name":"commerce-coordinator","agent_version":"local-facade","model_version":"unavailable","index_version":null,"tool_calls":[],"safety_action":"abstain","reason":"dependency_failure"}

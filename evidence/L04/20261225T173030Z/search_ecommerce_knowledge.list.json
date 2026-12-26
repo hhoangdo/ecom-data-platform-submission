@@ -1,0 +1,217 @@
+{
+  "meta": null,
+  "nextCursor": null,
+  "tools": [
+    {
+      "name": "search_ecommerce_knowledge",
+      "title": null,
+      "description": "Search the approved Vina Bim Shop documents: metric definitions, policies and runbooks.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "description": "Bounded retrieval request with an optional effective-time filter.",
+        "properties": {
+          "query": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "KnowledgeCategory": {
+            "description": "Allowlisted knowledge-document categories.",
+            "enum": [
+              "returns",
+              "shipping",
+              "cancellation",
+              "payments",
+              "promotions",
+              "warranties",
+              "privacy",
+              "marketplace_support",
+              "metric_definition",
+              "data_contract",
+              "runbook"
+            ],
+            "title": "KnowledgeCategory",
+            "type": "string"
+          },
+          "KnowledgeCitation": {
+            "additionalProperties": false,
+            "description": "Immutable knowledge-chunk citation.",
+            "properties": {
+              "kind": {
+                "const": "knowledge",
+                "default": "knowledge",
+                "title": "Kind",
+                "type": "string"
+              },
+              "chunk_id": {
+                "title": "Chunk Id",
+                "type": "string"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/$defs/KnowledgeCategory"
+              },
+              "version": {
+                "title": "Version",
+                "type": "string"
+              },
+              "effective_from": {
+                "format": "date-time",
+                "title": "Effective From",
+                "type": "string"
+              },
+              "effective_to": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Effective To"
+              },
+              "content_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Content Sha256",
+                "type": "string"
+              },
+              "source_path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Path"
+              },
+              "index_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Index Version"
+              }
+            },
+            "required": [
+              "chunk_id",
+              "document_id",
+              "category",
+              "version",
+              "effective_from",
+              "effective_to",
+              "content_sha256"
+            ],
+            "title": "KnowledgeCitation",
+            "type": "object"
+          },
+          "SearchMatch": {
+            "additionalProperties": false,
+            "description": "One ordered retrieval result.",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "string"
+              },
+              "score": {
+                "title": "Score",
+                "type": "number"
+              },
+              "citation": {
+                "$ref": "#/$defs/KnowledgeCitation"
+              }
+            },
+            "required": [
+              "content",
+              "score",
+              "citation"
+            ],
+            "title": "SearchMatch",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Retrieval response with explicit abstention state.",
+        "properties": {
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "index_version": {
+            "title": "Index Version",
+            "type": "string"
+          },
+          "embedding_model": {
+            "const": "BAAI/bge-small-en-v1.5",
+            "title": "Embedding Model",
+            "type": "string"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/$defs/SearchMatch"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "retrieval_ms": {
+            "title": "Retrieval Ms",
+            "type": "number"
+          },
+          "abstained": {
+            "title": "Abstained",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "request_id",
+          "index_version",
+          "embedding_model",
+          "matches",
+          "retrieval_ms",
+          "abstained",
+          "reason"
+        ],
+        "title": "SearchResponse",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}

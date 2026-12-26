@@ -1,0 +1,46 @@
+## chore/edai2-final-cleanup...origin/chore/edai2-final-cleanup [ahead 6]
+ M CONTEXT.md
+ M configs/llm/models.yaml
+ M infra/agentgateway/edai2/a2a-routes.yaml
+ M infra/agentgateway/edai2/policies.yaml
+ M infra/helm/edai2/service-agent/templates/sandboxagent.yaml
+ M infra/helm/edai2/values/kagent.yaml
+ M infra/orchestration/airflow/Dockerfile
+ M infra/orchestration/airflow/dags/rag_index_pipeline.py
+ M notebooks/edai2/drift_agent_mcp.ipynb
+ M notebooks/edai2/retrieval_agent_mcp.ipynb
+ M pyproject.toml
+ M scripts/llm/build_index.py
+ M src/vina_bim_shop/llm/adapters/feast_online.py
+ M src/vina_bim_shop/llm/adapters/kagent.py
+RM src/vina_bim_shop/llm/operations_rag.py -> src/vina_bim_shop/llm/adapters/operations_rag.py
+ M src/vina_bim_shop/llm/api/chat.py
+ M src/vina_bim_shop/llm/api/drift.py
+ M src/vina_bim_shop/llm/api/retrieval.py
+ M src/vina_bim_shop/llm/contracts.py
+ M src/vina_bim_shop/llm/mcp/drift.py
+ M src/vina_bim_shop/llm/mcp/retrieval.py
+ M src/vina_bim_shop/llm/telemetry.py
+ M src/vina_bim_shop/orchestration/operations_rag_runtime.py
+ M tests/contract/llm/test_api_contracts.py
+ M tests/contract/llm/test_mcp_contracts.py
+ M tests/integration/llm/test_airflow_datahub.py
+ M tests/unit/llm/e29_fakes.py
+ M tests/unit/llm/test_coordinator.py
+ M tests/unit/llm/test_e29_a.py
+ M tests/unit/llm/test_e29_e.py
+ M tests/unit/llm/test_e29_f.py
+ M tests/unit/test_edai2_security_static.py
+ M tmp/edai2-plan/execution-v2/README.md
+ M tmp/edai2-plan/execution-v2/local/L06-release-preparation.md
+ M uv.lock
+?? compose/rag.l06.yml
+?? evidence/L04/20261225T173030Z/
+?? evidence/L06/
+?? infra/kind/edai2-l06/
+?? scripts/kind/run_l06_local.ps1
+?? scripts/kind/verify_l06_local.py
+?? scripts/llm/check_model_runtime.py
+?? src/vina_bim_shop/llm/adapters/section03_activation.py
+?? tests/unit/llm/test_l06_local_runtime.py
+?? tests/unit/llm/test_section03_activation.py

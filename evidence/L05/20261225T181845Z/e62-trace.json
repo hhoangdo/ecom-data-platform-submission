@@ -1,0 +1,45 @@
+{
+  "control": {
+    "http_status": 200,
+    "request_id": "56d3b478-b4d0-4abf-8cbc-5a6bdcc00296",
+    "agent_task_id": "01a2ae6d-5b3b-7124-87ec-6f24b04c7b47",
+    "tool_calls": [
+      {
+        "tool": "search_ecommerce_knowledge",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-aa896a72d3e87666"
+      },
+      {
+        "tool": "detect_customer_order_drift",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-99144f424b8c847d"
+      }
+    ]
+  },
+  "tampered": {
+    "http_status": 200,
+    "request_id": "4686e13e-6b55-4baf-9661-49a8710b472c",
+    "agent_task_id": "01a2ae6f-a71e-77b9-8ec4-478df9bfd538",
+    "tool_calls": [
+      {
+        "tool": "search_ecommerce_knowledge",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-9f3b1fa0b8dea9fd"
+      },
+      {
+        "tool": "detect_customer_order_drift",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-9171a54cc10948cd"
+      }
+    ]
+  },
+  "injected_fault": "passage bytes modified after real A2A reply; citation hash unchanged"
+}

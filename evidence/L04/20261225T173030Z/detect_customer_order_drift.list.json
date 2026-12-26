@@ -1,0 +1,385 @@
+{
+  "meta": null,
+  "nextCursor": null,
+  "tools": [
+    {
+      "name": "detect_customer_order_drift",
+      "title": null,
+      "description": "Measure how customer order frequency changed between a baseline and a candidate window.",
+      "inputSchema": {
+        "$defs": {
+          "TimeWindow": {
+            "additionalProperties": false,
+            "description": "Exclusive-end UTC time window.",
+            "properties": {
+              "start": {
+                "format": "date-time",
+                "title": "Start",
+                "type": "string"
+              },
+              "end": {
+                "format": "date-time",
+                "title": "End",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "title": "TimeWindow",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Population drift request using two complete UTC windows.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id",
+            "description": "The customer ID in the request, copied exactly. Use null only when the request has none."
+          },
+          "baseline_window": {
+            "$ref": "#/$defs/TimeWindow"
+          },
+          "candidate_window": {
+            "$ref": "#/$defs/TimeWindow"
+          },
+          "feature_name": {
+            "const": "f_customer_order_frequency_7d",
+            "default": "f_customer_order_frequency_7d",
+            "title": "Feature Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "baseline_window",
+          "candidate_window",
+          "id"
+        ],
+        "title": "DriftDetectRequest",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CustomerSnapshot": {
+            "additionalProperties": false,
+            "description": "A feature-only read bound to the selected publication.",
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "event_timestamp": {
+                "format": "date-time",
+                "title": "Event Timestamp",
+                "type": "string"
+              },
+              "f_customer_total_orders_90d": {
+                "title": "F Customer Total Orders 90D",
+                "type": "integer"
+              },
+              "f_customer_paid_revenue_90d": {
+                "title": "F Customer Paid Revenue 90D",
+                "type": "number"
+              },
+              "f_customer_avg_order_value_90d": {
+                "title": "F Customer Avg Order Value 90D",
+                "type": "number"
+              },
+              "f_customer_distinct_categories_90d": {
+                "title": "F Customer Distinct Categories 90D",
+                "type": "integer"
+              },
+              "f_stream_views_60m": {
+                "title": "F Stream Views 60M",
+                "type": "integer"
+              },
+              "f_stream_add_to_cart_60m": {
+                "title": "F Stream Add To Cart 60M",
+                "type": "integer"
+              },
+              "f_stream_checkout_started_60m": {
+                "title": "F Stream Checkout Started 60M",
+                "type": "integer"
+              },
+              "f_stream_order_placed_60m": {
+                "title": "F Stream Order Placed 60M",
+                "type": "integer"
+              },
+              "f_stream_cart_to_purchase_ratio_60m": {
+                "title": "F Stream Cart To Purchase Ratio 60M",
+                "type": "number"
+              },
+              "created": {
+                "format": "date-time",
+                "title": "Created",
+                "type": "string"
+              },
+              "manifest_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Manifest Sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "event_timestamp",
+              "f_customer_total_orders_90d",
+              "f_customer_paid_revenue_90d",
+              "f_customer_avg_order_value_90d",
+              "f_customer_distinct_categories_90d",
+              "f_stream_views_60m",
+              "f_stream_add_to_cart_60m",
+              "f_stream_checkout_started_60m",
+              "f_stream_order_placed_60m",
+              "f_stream_cart_to_purchase_ratio_60m",
+              "created",
+              "manifest_sha256"
+            ],
+            "title": "CustomerSnapshot",
+            "type": "object"
+          },
+          "DriftEvidenceCitation": {
+            "additionalProperties": false,
+            "description": "Hash-bound citation for a Section 03 drift result.",
+            "properties": {
+              "kind": {
+                "const": "drift",
+                "default": "drift",
+                "title": "Kind",
+                "type": "string"
+              },
+              "section03_manifest_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Section03 Manifest Sha256",
+                "type": "string"
+              },
+              "feature_health_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Feature Health Sha256",
+                "type": "string"
+              },
+              "feature_name": {
+                "const": "f_customer_order_frequency_7d",
+                "title": "Feature Name",
+                "type": "string"
+              },
+              "window_days": {
+                "const": 7,
+                "title": "Window Days",
+                "type": "integer"
+              },
+              "baseline_date": {
+                "format": "date",
+                "title": "Baseline Date",
+                "type": "string"
+              },
+              "monitoring_date": {
+                "format": "date",
+                "title": "Monitoring Date",
+                "type": "string"
+              },
+              "result_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Result Sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "section03_manifest_sha256",
+              "feature_health_sha256",
+              "feature_name",
+              "window_days",
+              "baseline_date",
+              "monitoring_date",
+              "result_sha256"
+            ],
+            "title": "DriftEvidenceCitation",
+            "type": "object"
+          },
+          "TimeWindow": {
+            "additionalProperties": false,
+            "description": "Exclusive-end UTC time window.",
+            "properties": {
+              "start": {
+                "format": "date-time",
+                "title": "Start",
+                "type": "string"
+              },
+              "end": {
+                "format": "date-time",
+                "title": "End",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "title": "TimeWindow",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Drift response with optional cutoff-safe customer context.",
+        "properties": {
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "scope": {
+            "const": "population",
+            "title": "Scope",
+            "type": "string"
+          },
+          "feature_name": {
+            "const": "f_customer_order_frequency_7d",
+            "title": "Feature Name",
+            "type": "string"
+          },
+          "window_days": {
+            "const": 7,
+            "title": "Window Days",
+            "type": "integer"
+          },
+          "baseline_window": {
+            "$ref": "#/$defs/TimeWindow"
+          },
+          "candidate_window": {
+            "$ref": "#/$defs/TimeWindow"
+          },
+          "population_size": {
+            "title": "Population Size",
+            "type": "integer"
+          },
+          "candidate_day_count": {
+            "title": "Candidate Day Count",
+            "type": "integer"
+          },
+          "baseline_mean": {
+            "title": "Baseline Mean",
+            "type": "number"
+          },
+          "candidate_mean": {
+            "title": "Candidate Mean",
+            "type": "number"
+          },
+          "psi": {
+            "title": "Psi",
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "stable",
+              "warning",
+              "alert"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "drift_detected": {
+            "title": "Drift Detected",
+            "type": "boolean"
+          },
+          "feature_service_version": {
+            "title": "Feature Service Version",
+            "type": "string"
+          },
+          "customer_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CustomerSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "peak_monitoring_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Peak Monitoring Date"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DriftEvidenceCitation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "customer_context_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "found",
+                  "not_found",
+                  "after_cutoff",
+                  "dependency_timeout",
+                  "dependency_failure"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Context Status"
+          }
+        },
+        "required": [
+          "request_id",
+          "scope",
+          "feature_name",
+          "window_days",
+          "baseline_window",
+          "candidate_window",
+          "population_size",
+          "candidate_day_count",
+          "baseline_mean",
+          "candidate_mean",
+          "psi",
+          "status",
+          "drift_detected",
+          "feature_service_version",
+          "customer_context",
+          "observed_at"
+        ],
+        "title": "DriftDetectResponse",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}

@@ -1,0 +1,3322 @@
+{
+ "chat-knowledge": {
+  "c21ff4e5-55ef-41ae-807a-96bf26ba70ee": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae4e-9e58-7e79-92b8-02bf25cbd751",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+     "history": [
+      {
+       "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+       "kind": "message",
+       "messageId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"support\", \"question\": \"What counts as customer order frequency, and which runbook should I use?\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+       "kind": "message",
+       "messageId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"support\", \"question\": \"What counts as customer order frequency, and which runbook should I use?\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4c-b9f5-79c2-a151-ee215c31ae41",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-9c45625a-786c-4546-bb6b-7528366a7603",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 39,
+         "promptTokenCount": 590
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "What counts as customer order frequency, and which runbook should I use?"
+          },
+          "id": "chatcmpl-tool-9ff5d8456961fa8b",
+          "name": "edai2__NS__support"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4e-7609-70cc-98a2-76c071b99e55",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-9c45625a-786c-4546-bb6b-7528366a7603",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-9ff5d8456961fa8b",
+          "name": "edai2__NS__support",
+          "response": {
+           "result": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries.",
+           "subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4e-9e58-7d7c-8036-c77a712e097f",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-9c45625a-786c-4546-bb6b-7528366a7603",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 711
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae4c-9509-7dd0-9ca1-59425a00cb9c",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-9c45625a-786c-4546-bb6b-7528366a7603",
+      "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 711
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:45:17.656954014Z"
+     }
+    }
+   ]
+  },
+  "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae4e-75c6-7633-9483-b74be6dca3c5",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries."
+        }
+       ]
+      }
+     ],
+     "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+     "history": [
+      {
+       "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+       "kind": "message",
+       "messageId": "01a2ae4c-b9f8-799c-8ed1-6840f3cc3fe2",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "What counts as customer order frequency, and which runbook should I use?"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+       "kind": "message",
+       "messageId": "01a2ae4c-b9f8-799c-8ed1-6840f3cc3fe2",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "What counts as customer order frequency, and which runbook should I use?"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4c-e277-7118-b4fe-1237b76775ab",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-a5e6ce24-6f57-4169-98dd-0430be66ed7a",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 28,
+         "promptTokenCount": 486
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "query": "customer order frequency runbook"
+          },
+          "id": "chatcmpl-tool-8a332d91fe8afb4d",
+          "name": "search_ecommerce_knowledge"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4c-e354-78ec-92a0-1633858a111c",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-a5e6ce24-6f57-4169-98dd-0430be66ed7a",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-8a332d91fe8afb4d",
+          "name": "search_ecommerce_knowledge",
+          "response": {
+           "output": {
+            "abstained": false,
+            "embedding_model": "BAAI/bge-small-en-v1.5",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+            "matches": [
+             {
+              "citation": {
+               "category": "runbook",
+               "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+               "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+               "document_id": "customer-order-frequency-runbook",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+              "score": 0.7846929921484386
+             },
+             {
+              "citation": {
+               "category": "metric_definition",
+               "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+               "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+               "document_id": "customer-order-frequency",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+              "score": 0.7431057401769524
+             },
+             {
+              "citation": {
+               "category": "data_contract",
+               "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+               "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+               "document_id": "customer-order-frequency-contract",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+              "score": 0.7244626180298428
+             }
+            ],
+            "reason": null,
+            "request_id": "9ba9d772-969b-4d87-9978-babce0268918",
+            "retrieval_ms": 172.19782099982694
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4e-75c6-751c-aac2-633212105d05",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-a5e6ce24-6f57-4169-98dd-0430be66ed7a",
+        "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 71,
+         "promptTokenCount": 2246
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae4c-bfdb-7aff-995a-284c9eefe87c",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__support",
+      "adk_author": "support",
+      "adk_invocation_id": "e-a5e6ce24-6f57-4169-98dd-0430be66ed7a",
+      "adk_session_id": "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-support",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 71,
+       "promptTokenCount": 2246
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:45:07.270407908Z"
+     }
+    }
+   ]
+  },
+  "c21ff4e5-55ef-41ae-807a-96bf26ba70ee-drift": {
+   "status": 404,
+   "tasks": null
+  }
+ },
+ "chat-drift": {
+  "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae69-fabc-7621-b176-f6bb43f8c9fe",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+     "history": [
+      {
+       "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+       "kind": "message",
+       "messageId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-BDG-00000004?\", \"drift_arguments\": {\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+       "kind": "message",
+       "messageId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-BDG-00000004?\", \"drift_arguments\": {\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-4dc2-7a41-b143-bf016e20f956",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-041f2bdc-d9d3-4cbf-b035-71e5c8fbfd4e",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 187,
+         "promptTokenCount": 780
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-ae1f7c3da5004536",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-e78b-7901-83b8-277dc1354d19",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-041f2bdc-d9d3-4cbf-b035-71e5c8fbfd4e",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-ae1f7c3da5004536",
+          "name": "edai2__NS__drift",
+          "response": {
+           "result": "Drift check finished.",
+           "subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-fabc-75c8-9882-4b59a148f2fd",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-041f2bdc-d9d3-4cbf-b035-71e5c8fbfd4e",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 984
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae68-e2fd-799a-9939-d015ca8071ae",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-041f2bdc-d9d3-4cbf-b035-71e5c8fbfd4e",
+      "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 984
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:15:10.78040322Z"
+     }
+    }
+   ]
+  },
+  "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-support": {
+   "status": 404,
+   "tasks": null
+  },
+  "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae69-e75c-7507-83c0-e4f3d8848f59",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+     "history": [
+      {
+       "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+       "kind": "message",
+       "messageId": "01a2ae69-4dc5-7761-8295-f9bc8c93039d",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+       "kind": "message",
+       "messageId": "01a2ae69-4dc5-7761-8295-f9bc8c93039d",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-bc1a-79f5-a0da-c3d6553002ea",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9a85f3be-01af-4912-be35-3cc412c120bd",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 175,
+         "promptTokenCount": 839
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "baseline_window": {
+            "end": "2026-04-11T00:00:00+00:00",
+            "start": "2026-04-04T00:00:00+00:00"
+           },
+           "candidate_window": {
+            "end": "2026-05-01T00:00:00+00:00",
+            "start": "2026-04-11T00:00:00+00:00"
+           },
+           "feature_name": "f_customer_order_frequency_7d",
+           "id": "CUS-BDG-00000004"
+          },
+          "id": "chatcmpl-tool-ae6720e140cdcb2b",
+          "name": "detect_customer_order_drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-bc9e-762f-827e-87ca5ceac8a8",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9a85f3be-01af-4912-be35-3cc412c120bd",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-ae6720e140cdcb2b",
+          "name": "detect_customer_order_drift",
+          "response": {
+           "output": {
+            "baseline_mean": 0.381915427043,
+            "baseline_window": {
+             "end": "2026-04-11T00:00:00Z",
+             "start": "2026-04-04T00:00:00Z"
+            },
+            "candidate_day_count": 20,
+            "candidate_mean": 0.572037439412,
+            "candidate_window": {
+             "end": "2026-05-01T00:00:00Z",
+             "start": "2026-04-11T00:00:00Z"
+            },
+            "customer_context": {
+             "created": "2026-04-24T23:59:00Z",
+             "event_timestamp": "2026-04-24T23:59:00Z",
+             "f_customer_avg_order_value_90d": 3641000,
+             "f_customer_distinct_categories_90d": 1,
+             "f_customer_paid_revenue_90d": 3641000,
+             "f_customer_total_orders_90d": 2,
+             "f_stream_add_to_cart_60m": 0,
+             "f_stream_cart_to_purchase_ratio_60m": 0,
+             "f_stream_checkout_started_60m": 0,
+             "f_stream_order_placed_60m": 0,
+             "f_stream_views_60m": 0,
+             "id": "CUS-BDG-00000004",
+             "manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53"
+            },
+            "customer_context_status": "found",
+            "drift_detected": true,
+            "evidence": {
+             "baseline_date": "2026-04-10",
+             "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+             "feature_name": "f_customer_order_frequency_7d",
+             "kind": "drift",
+             "monitoring_date": "2026-04-30",
+             "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40",
+             "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+             "window_days": 7
+            },
+            "feature_name": "f_customer_order_frequency_7d",
+            "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "observed_at": "2026-12-25T18:14:54.835526Z",
+            "peak_monitoring_date": "2026-04-30",
+            "population_size": 11966,
+            "psi": 0.120526925411,
+            "request_id": "ed7b21ac-e82d-5a25-b7be-48db9d6a99cc",
+            "scope": "population",
+            "status": "warning",
+            "window_days": 7
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae69-e75c-73f8-976d-cc380c0a2512",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9a85f3be-01af-4912-be35-3cc412c120bd",
+        "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 6,
+         "promptTokenCount": 1865
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae69-52fd-74ef-9861-3bcdc4a9dccc",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_author": "drift",
+      "adk_invocation_id": "e-9a85f3be-01af-4912-be35-3cc412c120bd",
+      "adk_session_id": "44e8a65e-7d2b-4bf3-b69f-b043d6b41e0c-drift",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 6,
+       "promptTokenCount": 1865
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:15:05.820337623Z"
+     }
+    }
+   ]
+  }
+ },
+ "chat-combined": {
+  "c83b4731-91dc-4451-8075-257b6b172122": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae4c-2a70-7aed-9eb4-98964769ad1e",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "c83b4731-91dc-4451-8075-257b6b172122",
+     "history": [
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122",
+       "kind": "message",
+       "messageId": "c83b4731-91dc-4451-8075-257b6b172122",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122",
+       "kind": "message",
+       "messageId": "c83b4731-91dc-4451-8075-257b6b172122",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae49-6cd2-7a5e-973e-e30426757b1f",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-ffe3ec2e-6ed2-4014-ac58-180ab5a2bc65",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 220,
+         "promptTokenCount": 750
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "Explain what counts, then check April 11\u201330, 2026."
+          },
+          "id": "chatcmpl-tool-bb1979fd0bf87563",
+          "name": "edai2__NS__support"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-8e6e13135845e191",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4b-d9ad-7c38-8d65-a22d08d5fcc9",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-ffe3ec2e-6ed2-4014-ac58-180ab5a2bc65",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-bb1979fd0bf87563",
+          "name": "edai2__NS__support",
+          "response": {
+           "result": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details.",
+           "subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-8e6e13135845e191",
+          "name": "edai2__NS__drift",
+          "response": {
+           "result": "Drift check finished.",
+           "subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4c-2a70-79ff-9b80-7d59a6c3427c",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-ffe3ec2e-6ed2-4014-ac58-180ab5a2bc65",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 1066
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae48-d13b-770f-9d18-ab89f58fc0e6",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-ffe3ec2e-6ed2-4014-ac58-180ab5a2bc65",
+      "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 1066
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:42:36.912725379Z"
+     }
+    }
+   ]
+  },
+  "c83b4731-91dc-4451-8075-257b6b172122-support": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae4b-d97d-779f-bed8-323d62465629",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details."
+        }
+       ]
+      }
+     ],
+     "contextId": "c83b4731-91dc-4451-8075-257b6b172122-support",
+     "history": [
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122-support",
+       "kind": "message",
+       "messageId": "01a2ae49-6cd6-7a2b-99f4-edb07ad2749f",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122-support",
+       "kind": "message",
+       "messageId": "01a2ae49-6cd6-7a2b-99f4-edb07ad2749f",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae49-f429-760e-b4f2-1fbf1aad60a9",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-b727bb77-d33b-471a-b925-8affe93cc64b",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 42,
+         "promptTokenCount": 492
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "query": "What counts, then check April 11\u201330, 2026."
+          },
+          "id": "chatcmpl-tool-9c59aad51f3c6880",
+          "name": "search_ecommerce_knowledge"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae49-f535-7cce-af35-1eebaee27930",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-b727bb77-d33b-471a-b925-8affe93cc64b",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-support",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-9c59aad51f3c6880",
+          "name": "search_ecommerce_knowledge",
+          "response": {
+           "output": {
+            "abstained": false,
+            "embedding_model": "BAAI/bge-small-en-v1.5",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+            "matches": [
+             {
+              "citation": {
+               "category": "data_contract",
+               "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+               "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+               "document_id": "customer-order-frequency-contract",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+              "score": 0.5866511710494069
+             },
+             {
+              "citation": {
+               "category": "metric_definition",
+               "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+               "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+               "document_id": "customer-order-frequency",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+              "score": 0.5753194689750671
+             },
+             {
+              "citation": {
+               "category": "runbook",
+               "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+               "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+               "document_id": "customer-order-frequency-runbook",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+              "score": 0.5526727006635878
+             }
+            ],
+            "reason": null,
+            "request_id": "90e576c1-60bd-4dbf-8680-f3d5c4a341e4",
+            "retrieval_ms": 195.89900099981605
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4b-d97d-773d-b1ec-91c5db95f1c1",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-b727bb77-d33b-471a-b925-8affe93cc64b",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 76,
+         "promptTokenCount": 2267
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae49-70bc-713e-bf1f-89adc56566f3",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__support",
+      "adk_author": "support",
+      "adk_invocation_id": "e-b727bb77-d33b-471a-b925-8affe93cc64b",
+      "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-support",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 76,
+       "promptTokenCount": 2267
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:42:16.189500883Z"
+     }
+    }
+   ]
+  },
+  "c83b4731-91dc-4451-8075-257b6b172122-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae4a-476f-70ce-8d0f-722e5639c1e4",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+     "history": [
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+       "kind": "message",
+       "messageId": "01a2ae49-6cd5-7284-9fe7-d22c8655ebe5",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+       "kind": "message",
+       "messageId": "01a2ae49-6cd5-7284-9fe7-d22c8655ebe5",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae49-caa4-7519-b66f-4be0e4c79e5d",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-80f51a4b-f5c4-484b-80ac-4c9dd284801d",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 158,
+         "promptTokenCount": 801
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "baseline_window": {
+            "end": "2026-04-11T00:00:00+00:00",
+            "start": "2026-04-04T00:00:00+00:00"
+           },
+           "candidate_window": {
+            "end": "2026-05-01T00:00:00+00:00",
+            "start": "2026-04-11T00:00:00+00:00"
+           },
+           "feature_name": "f_customer_order_frequency_7d"
+          },
+          "id": "chatcmpl-tool-86d58aefaffd1f89",
+          "name": "detect_customer_order_drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae49-caee-75f8-a119-ef01065a3c38",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-80f51a4b-f5c4-484b-80ac-4c9dd284801d",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-86d58aefaffd1f89",
+          "name": "detect_customer_order_drift",
+          "response": {
+           "output": {
+            "baseline_mean": 0.381915427043,
+            "baseline_window": {
+             "end": "2026-04-11T00:00:00Z",
+             "start": "2026-04-04T00:00:00Z"
+            },
+            "candidate_day_count": 20,
+            "candidate_mean": 0.572037439412,
+            "candidate_window": {
+             "end": "2026-05-01T00:00:00Z",
+             "start": "2026-04-11T00:00:00Z"
+            },
+            "customer_context": null,
+            "customer_context_status": null,
+            "drift_detected": true,
+            "evidence": {
+             "baseline_date": "2026-04-10",
+             "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+             "feature_name": "f_customer_order_frequency_7d",
+             "kind": "drift",
+             "monitoring_date": "2026-04-30",
+             "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40",
+             "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+             "window_days": 7
+            },
+            "feature_name": "f_customer_order_frequency_7d",
+            "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "observed_at": "2026-12-25T17:40:01.345285Z",
+            "peak_monitoring_date": "2026-04-30",
+            "population_size": 11966,
+            "psi": 0.120526925411,
+            "request_id": "28471770-5bf6-5011-8923-eeb4e621a9d0",
+            "scope": "population",
+            "status": "warning",
+            "window_days": 7
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae4a-476e-7bc3-8a85-4932bc5e13b2",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-80f51a4b-f5c4-484b-80ac-4c9dd284801d",
+        "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 6,
+         "promptTokenCount": 1575
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae49-70bc-7306-bcaf-a9455268d00c",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_author": "drift",
+      "adk_invocation_id": "e-80f51a4b-f5c4-484b-80ac-4c9dd284801d",
+      "adk_session_id": "c83b4731-91dc-4451-8075-257b6b172122-drift",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 6,
+       "promptTokenCount": 1575
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:40:33.263060765Z"
+     }
+    }
+   ]
+  }
+ },
+ "failure-drift-stopped": {
+  "8d0f7af1-513b-4fd0-82a4-2d27b15d8205": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae6d-07fa-7407-b867-a1f7ec85e847",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+     "history": [
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+       "kind": "message",
+       "messageId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+       "kind": "message",
+       "messageId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6a-aa21-7cbe-ac18-1835d2a2f2d6",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-6446202b-5343-4280-8213-3a245e585927",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 220,
+         "promptTokenCount": 750
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "Explain what counts, then check April 11\u201330, 2026."
+          },
+          "id": "chatcmpl-tool-8bceb811d62813bd",
+          "name": "edai2__NS__support"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-a76f1dcb00449346",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6c-af8f-7bfc-839d-007aff89f7bb",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-6446202b-5343-4280-8213-3a245e585927",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-8bceb811d62813bd",
+          "name": "edai2__NS__support",
+          "response": {
+           "result": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details.",
+           "subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-a76f1dcb00449346",
+          "name": "edai2__NS__drift",
+          "response": {
+           "error": "failed to extract tools from the tool set \"mcp_tool_set\": failed to list MCP tools: failed to init MCP session: calling \"initialize\": rejected by transport: sending \"initialize\": Service Unavailable"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6d-07fa-7209-99ea-86cd8e89b635",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-6446202b-5343-4280-8213-3a245e585927",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 1106
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae6a-0ada-7648-9779-21313900162f",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-6446202b-5343-4280-8213-3a245e585927",
+      "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 1106
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:18:30.778271272Z"
+     }
+    }
+   ]
+  },
+  "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae6c-af5e-7d08-bb7c-434d9e51a433",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details."
+        }
+       ]
+      }
+     ],
+     "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+     "history": [
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+       "kind": "message",
+       "messageId": "01a2ae6a-aa28-7171-a76d-22ea407bbca4",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+       "kind": "message",
+       "messageId": "01a2ae6a-aa28-7171-a76d-22ea407bbca4",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6b-1d0c-78ea-82c4-ffbe7e34e033",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-eea827a4-7e7a-4086-b8f5-98de6af6fbf3",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 42,
+         "promptTokenCount": 492
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "query": "What counts, then check April 11\u201330, 2026."
+          },
+          "id": "chatcmpl-tool-9705e5718820bcac",
+          "name": "search_ecommerce_knowledge"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6b-1f2c-70cf-8e89-6cb37fffee4c",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-eea827a4-7e7a-4086-b8f5-98de6af6fbf3",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-9705e5718820bcac",
+          "name": "search_ecommerce_knowledge",
+          "response": {
+           "output": {
+            "abstained": false,
+            "embedding_model": "BAAI/bge-small-en-v1.5",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+            "matches": [
+             {
+              "citation": {
+               "category": "data_contract",
+               "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+               "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+               "document_id": "customer-order-frequency-contract",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+              "score": 0.5866511710494069
+             },
+             {
+              "citation": {
+               "category": "metric_definition",
+               "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+               "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+               "document_id": "customer-order-frequency",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+              "score": 0.5753194689750671
+             },
+             {
+              "citation": {
+               "category": "runbook",
+               "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+               "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+               "document_id": "customer-order-frequency-runbook",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+              "score": 0.5526727006635878
+             }
+            ],
+            "reason": null,
+            "request_id": "eb491345-4f13-4d12-943b-397f6a15cf02",
+            "retrieval_ms": 492.2404260005351
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6c-af5e-7b8b-b89f-c2d52a436cee",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-eea827a4-7e7a-4086-b8f5-98de6af6fbf3",
+        "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 76,
+         "promptTokenCount": 2267
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that the metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days, with specific rules for including and excluding orders based on their placement and creation timestamps. The query for April 11\u201330, 2026, would need to be checked against the approved documents for exact details."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae6a-adf7-7e41-8bb8-cd5f8dde62eb",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__support",
+      "adk_author": "support",
+      "adk_invocation_id": "e-eea827a4-7e7a-4086-b8f5-98de6af6fbf3",
+      "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-support",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 76,
+       "promptTokenCount": 2267
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:18:08.094856747Z"
+     }
+    }
+   ]
+  },
+  "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-drift",
+     "history": [
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-drift",
+       "kind": "message",
+       "messageId": "01a2ae6a-aa25-78b3-b78e-95f0358f54a4",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-drift",
+       "kind": "message",
+       "messageId": "01a2ae6a-aa25-78b3-b78e-95f0358f54a4",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae6a-afee-7d6c-9952-c38c829ee318",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_session_id": "8d0f7af1-513b-4fd0-82a4-2d27b15d8205-drift",
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "failed",
+      "message": {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae6a-b03e-759a-8c58-486e4c7b680f",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "failed to extract tools from the tool set \"mcp_tool_set\": failed to list MCP tools: failed to init MCP session: calling \"initialize\": rejected by transport: sending \"initialize\": Service Unavailable"
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      "timestamp": "2026-12-25T18:15:57.246390646Z"
+     }
+    }
+   ]
+  }
+ },
+ "failure-retrieval-frozen": {
+  "3dae960f-a434-43d8-a191-98ef854a00c0": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae53-641c-71cf-aca4-6e7ea417e013",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0",
+     "history": [
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0",
+       "kind": "message",
+       "messageId": "3dae960f-a434-43d8-a191-98ef854a00c0",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0",
+       "kind": "message",
+       "messageId": "3dae960f-a434-43d8-a191-98ef854a00c0",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"combined\", \"question\": \"Explain what counts, then check April 11\\u201330, 2026.\", \"drift_arguments\": {\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae52-3083-7a03-965b-b0da9fb3cd32",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-8658f4c4-9631-44e4-ab0c-b047cda734b0",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 220,
+         "promptTokenCount": 750
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "Explain what counts, then check April 11\u201330, 2026."
+          },
+          "id": "chatcmpl-tool-85e4346900c5f966",
+          "name": "edai2__NS__support"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-bd33e5aaa6085d30",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae53-4024-75b0-ba2e-7e7f860a8a87",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-8658f4c4-9631-44e4-ab0c-b047cda734b0",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-85e4346900c5f966",
+          "name": "edai2__NS__support",
+          "response": {
+           "error": "failed to extract tools from the tool set \"mcp_tool_set\": failed to list MCP tools: failed to init MCP session: calling \"initialize\": sending \"initialize\": rejected by transport: Post \"http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/retrieval\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        },
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-bd33e5aaa6085d30",
+          "name": "edai2__NS__drift",
+          "response": {
+           "result": "Drift check finished.",
+           "subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae53-641c-716c-9d60-6a40632287a6",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-8658f4c4-9631-44e4-ab0c-b047cda734b0",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 1074
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae51-a5ed-7350-84e1-af6a5342a4ca",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-8658f4c4-9631-44e4-ab0c-b047cda734b0",
+      "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 1074
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:50:30.428120278Z"
+     }
+    }
+   ]
+  },
+  "3dae960f-a434-43d8-a191-98ef854a00c0-support": {
+   "status": 200,
+   "tasks": [
+    {
+     "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-support",
+     "history": [
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-support",
+       "kind": "message",
+       "messageId": "01a2ae52-3087-79d8-9a49-27f52a363bbc",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-support",
+       "kind": "message",
+       "messageId": "01a2ae52-3087-79d8-9a49-27f52a363bbc",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Explain what counts, then check April 11\u201330, 2026."
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae52-341c-78b1-910f-478b95388db8",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__support",
+      "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0-support",
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "failed",
+      "message": {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae53-1ea1-7496-b135-165e7a5845da",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "failed to extract tools from the tool set \"mcp_tool_set\": failed to list MCP tools: failed to init MCP session: calling \"initialize\": sending \"initialize\": rejected by transport: Post \"http://edai2-private-gateway.edai2.svc.cluster.local:8080/mcp/retrieval\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      "timestamp": "2026-12-25T17:50:12.641307961Z"
+     }
+    }
+   ]
+  },
+  "3dae960f-a434-43d8-a191-98ef854a00c0-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae53-3ff5-709d-bf33-45b1d9963ad8",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+     "history": [
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+       "kind": "message",
+       "messageId": "01a2ae52-3086-71f2-95d6-fa0caf8dd444",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+       "kind": "message",
+       "messageId": "01a2ae52-3086-71f2-95d6-fa0caf8dd444",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae52-a5cb-7a3d-ab2a-7b2679729c16",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-e9338eb6-ea2f-4c5c-aafe-39b26281e31d",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 158,
+         "promptTokenCount": 801
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "baseline_window": {
+            "end": "2026-04-11T00:00:00+00:00",
+            "start": "2026-04-04T00:00:00+00:00"
+           },
+           "candidate_window": {
+            "end": "2026-05-01T00:00:00+00:00",
+            "start": "2026-04-11T00:00:00+00:00"
+           },
+           "feature_name": "f_customer_order_frequency_7d"
+          },
+          "id": "chatcmpl-tool-829da73c4efcab84",
+          "name": "detect_customer_order_drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae52-a60b-7db4-a991-869fb13f9870",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-e9338eb6-ea2f-4c5c-aafe-39b26281e31d",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-829da73c4efcab84",
+          "name": "detect_customer_order_drift",
+          "response": {
+           "output": {
+            "baseline_mean": 0.381915427043,
+            "baseline_window": {
+             "end": "2026-04-11T00:00:00Z",
+             "start": "2026-04-04T00:00:00Z"
+            },
+            "candidate_day_count": 20,
+            "candidate_mean": 0.572037439412,
+            "candidate_window": {
+             "end": "2026-05-01T00:00:00Z",
+             "start": "2026-04-11T00:00:00Z"
+            },
+            "customer_context": null,
+            "customer_context_status": null,
+            "drift_detected": true,
+            "evidence": {
+             "baseline_date": "2026-04-10",
+             "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+             "feature_name": "f_customer_order_frequency_7d",
+             "kind": "drift",
+             "monitoring_date": "2026-04-30",
+             "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40",
+             "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+             "window_days": 7
+            },
+            "feature_name": "f_customer_order_frequency_7d",
+            "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "observed_at": "2026-12-25T17:49:41.732202Z",
+            "peak_monitoring_date": "2026-04-30",
+            "population_size": 11966,
+            "psi": 0.120526925411,
+            "request_id": "28471770-5bf6-5011-8923-eeb4e621a9d0",
+            "scope": "population",
+            "status": "warning",
+            "window_days": 7
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae53-3ff4-7e48-939b-82bba4878534",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-e9338eb6-ea2f-4c5c-aafe-39b26281e31d",
+        "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 6,
+         "promptTokenCount": 1575
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae52-3419-7b4e-8499-059c8e7a51ad",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_author": "drift",
+      "adk_invocation_id": "e-e9338eb6-ea2f-4c5c-aafe-39b26281e31d",
+      "adk_session_id": "3dae960f-a434-43d8-a191-98ef854a00c0-drift",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 6,
+       "promptTokenCount": 1575
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:50:21.173042276Z"
+     }
+    }
+   ]
+  }
+ },
+ "notebook-retrieval.response": {
+  "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae54-4cc2-7905-a1ea-0fa1afc33238",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+     "history": [
+      {
+       "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+       "kind": "message",
+       "messageId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"support\", \"question\": \"What counts as customer order frequency, and which runbook should I use?\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+       "kind": "message",
+       "messageId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"support\", \"question\": \"What counts as customer order frequency, and which runbook should I use?\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae53-dc82-7879-971e-9c7b33acf7cb",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-606cbb9b-de63-484c-9fc4-9efc79753eac",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 39,
+         "promptTokenCount": 590
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "What counts as customer order frequency, and which runbook should I use?"
+          },
+          "id": "chatcmpl-tool-aa183cc2323c2b5b",
+          "name": "edai2__NS__support"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae54-3c46-7925-b572-7049792befa1",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-606cbb9b-de63-484c-9fc4-9efc79753eac",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-aa183cc2323c2b5b",
+          "name": "edai2__NS__support",
+          "response": {
+           "result": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries.",
+           "subagent_session_id": "01a2adb7-f487-7c77-ac32-296df3a56a41"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae54-4cc2-77b3-b369-d08266273aac",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-606cbb9b-de63-484c-9fc4-9efc79753eac",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 711
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae53-b6a1-7963-a67c-6b02d338c0ab",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-606cbb9b-de63-484c-9fc4-9efc79753eac",
+      "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 711
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:51:29.986598291Z"
+     }
+    }
+   ]
+  },
+  "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae54-3c10-7407-9852-04deface7479",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries."
+        }
+       ]
+      }
+     ],
+     "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+     "history": [
+      {
+       "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+       "kind": "message",
+       "messageId": "01a2ae53-dc85-70c3-a587-7b9139a89c0e",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "What counts as customer order frequency, and which runbook should I use?"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+       "kind": "message",
+       "messageId": "01a2ae53-dc85-70c3-a587-7b9139a89c0e",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "What counts as customer order frequency, and which runbook should I use?"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae54-054e-7eae-8f95-37c094252ee6",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-f19146ad-fb02-4552-b851-76cc2d0a93ca",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 28,
+         "promptTokenCount": 486
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "query": "customer order frequency runbook"
+          },
+          "id": "chatcmpl-tool-a890078f15a31118",
+          "name": "search_ecommerce_knowledge"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae54-0618-7984-a329-9950e03f54d9",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-f19146ad-fb02-4552-b851-76cc2d0a93ca",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-a890078f15a31118",
+          "name": "search_ecommerce_knowledge",
+          "response": {
+           "output": {
+            "abstained": false,
+            "embedding_model": "BAAI/bge-small-en-v1.5",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+            "matches": [
+             {
+              "citation": {
+               "category": "runbook",
+               "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+               "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+               "document_id": "customer-order-frequency-runbook",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+              "score": 0.7846929921484386
+             },
+             {
+              "citation": {
+               "category": "metric_definition",
+               "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+               "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+               "document_id": "customer-order-frequency",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+              "score": 0.7431057401769524
+             },
+             {
+              "citation": {
+               "category": "data_contract",
+               "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+               "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+               "document_id": "customer-order-frequency-contract",
+               "effective_from": "2026-11-27T00:00:00Z",
+               "effective_to": null,
+               "kind": "knowledge",
+               "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+               "version": "1.0.0"
+              },
+              "content": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+              "score": 0.7244626180298428
+             }
+            ],
+            "reason": null,
+            "request_id": "84ba09ae-a666-416a-b9db-6b859d8ec6e8",
+            "retrieval_ms": 152.77407400026277
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae54-3c10-7356-98ee-4f391d687e78",
+       "metadata": {
+        "adk_app_name": "edai2__NS__support",
+        "adk_author": "support",
+        "adk_invocation_id": "e-f19146ad-fb02-4552-b851-76cc2d0a93ca",
+        "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 71,
+         "promptTokenCount": 2244
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "The documents indicate that customer order frequency is measured by the metric `f_customer_order_frequency_7d`, which counts valid placed Gold orders for each customer over seven UTC calendar days. The runbook for investigating customer order frequency is the \"Customer order frequency investigation runbook,\" which outlines steps for confirming the metric definition, source coverage, and handling boundaries."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae53-e1cd-788c-a6f6-2dabfbfd78d4",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__support",
+      "adk_author": "support",
+      "adk_invocation_id": "e-f19146ad-fb02-4552-b851-76cc2d0a93ca",
+      "adk_session_id": "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-support",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 71,
+       "promptTokenCount": 2244
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T17:51:25.712266148Z"
+     }
+    }
+   ]
+  },
+  "e4346aa2-0bb1-48e6-ad92-2a9fe15328a5-drift": {
+   "status": 404,
+   "tasks": null
+  }
+ },
+ "notebook-drift-known.response": {
+  "e4e2947e-1992-41f0-86dc-03b5a6fd91ec": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae66-da48-76a2-a713-d197383c4319",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+     "history": [
+      {
+       "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+       "kind": "message",
+       "messageId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-BDG-00000004?\", \"drift_arguments\": {\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+       "kind": "message",
+       "messageId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-BDG-00000004?\", \"drift_arguments\": {\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae65-49b1-780c-b4e3-2ba2f7f5e12a",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-63e48721-6e40-4cd4-b47e-0a5fbd9e2fcf",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 187,
+         "promptTokenCount": 780
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-8162d3831513f15a",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae66-c728-78c9-96c5-4656b7ba1674",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-63e48721-6e40-4cd4-b47e-0a5fbd9e2fcf",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-8162d3831513f15a",
+          "name": "edai2__NS__drift",
+          "response": {
+           "result": "Drift check finished.",
+           "subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae66-da48-7602-9953-42a5eb8d87a4",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-63e48721-6e40-4cd4-b47e-0a5fbd9e2fcf",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 984
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae64-e101-7ee5-8612-a8171cd1a18d",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-63e48721-6e40-4cd4-b47e-0a5fbd9e2fcf",
+      "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 984
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:11:45.864436361Z"
+     }
+    }
+   ]
+  },
+  "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-support": {
+   "status": 404,
+   "tasks": null
+  },
+  "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae66-c6f4-7680-9889-a290a12cb1bd",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+     "history": [
+      {
+       "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+       "kind": "message",
+       "messageId": "01a2ae65-49b4-7388-8cc0-e4c1f1ace8ac",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+       "kind": "message",
+       "messageId": "01a2ae65-49b4-7388-8cc0-e4c1f1ace8ac",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-BDG-00000004\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae65-f091-7cc2-a2fa-69ce8a357a97",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9ce66b28-807e-463b-b035-b356430e4122",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 175,
+         "promptTokenCount": 839
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "baseline_window": {
+            "end": "2026-04-11T00:00:00+00:00",
+            "start": "2026-04-04T00:00:00+00:00"
+           },
+           "candidate_window": {
+            "end": "2026-05-01T00:00:00+00:00",
+            "start": "2026-04-11T00:00:00+00:00"
+           },
+           "feature_name": "f_customer_order_frequency_7d",
+           "id": "CUS-BDG-00000004"
+          },
+          "id": "chatcmpl-tool-a3313f38c42d51c8",
+          "name": "detect_customer_order_drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae65-f11a-7623-9166-a0ce64320bb5",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9ce66b28-807e-463b-b035-b356430e4122",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-a3313f38c42d51c8",
+          "name": "detect_customer_order_drift",
+          "response": {
+           "output": {
+            "baseline_mean": 0.381915427043,
+            "baseline_window": {
+             "end": "2026-04-11T00:00:00Z",
+             "start": "2026-04-04T00:00:00Z"
+            },
+            "candidate_day_count": 20,
+            "candidate_mean": 0.572037439412,
+            "candidate_window": {
+             "end": "2026-05-01T00:00:00Z",
+             "start": "2026-04-11T00:00:00Z"
+            },
+            "customer_context": {
+             "created": "2026-04-24T23:59:00Z",
+             "event_timestamp": "2026-04-24T23:59:00Z",
+             "f_customer_avg_order_value_90d": 3641000,
+             "f_customer_distinct_categories_90d": 1,
+             "f_customer_paid_revenue_90d": 3641000,
+             "f_customer_total_orders_90d": 2,
+             "f_stream_add_to_cart_60m": 0,
+             "f_stream_cart_to_purchase_ratio_60m": 0,
+             "f_stream_checkout_started_60m": 0,
+             "f_stream_order_placed_60m": 0,
+             "f_stream_views_60m": 0,
+             "id": "CUS-BDG-00000004",
+             "manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53"
+            },
+            "customer_context_status": "found",
+            "drift_detected": true,
+            "evidence": {
+             "baseline_date": "2026-04-10",
+             "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+             "feature_name": "f_customer_order_frequency_7d",
+             "kind": "drift",
+             "monitoring_date": "2026-04-30",
+             "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40",
+             "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+             "window_days": 7
+            },
+            "feature_name": "f_customer_order_frequency_7d",
+            "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "observed_at": "2026-12-25T18:10:46.127219Z",
+            "peak_monitoring_date": "2026-04-30",
+            "population_size": 11966,
+            "psi": 0.120526925411,
+            "request_id": "ed7b21ac-e82d-5a25-b7be-48db9d6a99cc",
+            "scope": "population",
+            "status": "warning",
+            "window_days": 7
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae66-c6f4-75f7-9240-2fc94e42e3f0",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-9ce66b28-807e-463b-b035-b356430e4122",
+        "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 6,
+         "promptTokenCount": 1865
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae65-4cdf-7dae-b068-c0de7336d338",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_author": "drift",
+      "adk_invocation_id": "e-9ce66b28-807e-463b-b035-b356430e4122",
+      "adk_session_id": "e4e2947e-1992-41f0-86dc-03b5a6fd91ec-drift",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 6,
+       "promptTokenCount": 1865
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:11:40.916427555Z"
+     }
+    }
+   ]
+  }
+ },
+ "notebook-drift-unknown.response": {
+  "344f65b5-31af-49f0-bb3d-1e458fd6e68c": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae68-d7f2-72f3-b715-412b1a894e37",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+     "history": [
+      {
+       "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+       "kind": "message",
+       "messageId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-L02-UNKNOWN?\", \"drift_arguments\": {\"id\": \"CUS-L02-UNKNOWN\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+       "kind": "message",
+       "messageId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"route\": \"drift\", \"question\": \"Did order frequency change between April 11 and April 30, 2026, and what context can you show for CUS-L02-UNKNOWN?\", \"drift_arguments\": {\"id\": \"CUS-L02-UNKNOWN\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae67-72df-78f8-a47e-ad1f493c22e9",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-f19c87a5-2368-4f28-bed9-ba95b4b00717",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 181,
+         "promptTokenCount": 768
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "request": "{\"id\": \"CUS-L02-UNKNOWN\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          },
+          "id": "chatcmpl-tool-91a7b9eb83a1de93",
+          "name": "edai2__NS__drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call",
+          "kagent_subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae68-98da-7602-a5a4-9d97bbadf3dc",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-f19c87a5-2368-4f28-bed9-ba95b4b00717",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-91a7b9eb83a1de93",
+          "name": "edai2__NS__drift",
+          "response": {
+           "result": "Drift check finished.",
+           "subagent_session_id": "01a2adb7-f488-7291-b81e-cc887080042f"
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae68-d7f2-71ff-8a4f-e1b785ce7d58",
+       "metadata": {
+        "adk_app_name": "edai2__NS__coordinator_v1_primary",
+        "adk_author": "coordinator_v1_primary",
+        "adk_invocation_id": "e-f19c87a5-2368-4f28-bed9-ba95b4b00717",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 4,
+         "promptTokenCount": 966
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Agents finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae66-e3f7-7bc4-a5aa-7eeb2fe7ca58",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__coordinator_v1_primary",
+      "adk_author": "coordinator_v1_primary",
+      "adk_invocation_id": "e-f19c87a5-2368-4f28-bed9-ba95b4b00717",
+      "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 4,
+       "promptTokenCount": 966
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:13:56.338194976Z"
+     }
+    }
+   ]
+  },
+  "344f65b5-31af-49f0-bb3d-1e458fd6e68c-support": {
+   "status": 404,
+   "tasks": null
+  },
+  "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift": {
+   "status": 200,
+   "tasks": [
+    {
+     "artifacts": [
+      {
+       "artifactId": "01a2ae68-98ab-70fd-aba5-43f3c4e412ec",
+       "name": "",
+       "description": "",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ]
+      }
+     ],
+     "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+     "history": [
+      {
+       "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+       "kind": "message",
+       "messageId": "01a2ae67-72e1-7d60-a234-3a070ecdec82",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-L02-UNKNOWN\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+       "kind": "message",
+       "messageId": "01a2ae67-72e1-7d60-a234-3a070ecdec82",
+       "parts": [
+        {
+         "kind": "text",
+         "text": "{\"id\": \"CUS-L02-UNKNOWN\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+        }
+       ],
+       "role": "user",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae67-f5fd-7e5d-a146-d352e5670870",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-217f4670-58b7-4707-8bfe-4f3cf6d6edad",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 169,
+         "promptTokenCount": 833
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "args": {
+           "baseline_window": {
+            "end": "2026-04-11T00:00:00+00:00",
+            "start": "2026-04-04T00:00:00+00:00"
+           },
+           "candidate_window": {
+            "end": "2026-05-01T00:00:00+00:00",
+            "start": "2026-04-11T00:00:00+00:00"
+           },
+           "feature_name": "f_customer_order_frequency_7d",
+           "id": "CUS-L02-UNKNOWN"
+          },
+          "id": "chatcmpl-tool-a7aa62312ce65bed",
+          "name": "detect_customer_order_drift"
+         },
+         "metadata": {
+          "adk_is_long_running": false,
+          "adk_type": "function_call"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae67-f685-7d00-81f1-cc1b4fa4d0f7",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-217f4670-58b7-4707-8bfe-4f3cf6d6edad",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "data",
+         "data": {
+          "id": "chatcmpl-tool-a7aa62312ce65bed",
+          "name": "detect_customer_order_drift",
+          "response": {
+           "output": {
+            "baseline_mean": 0.381915427043,
+            "baseline_window": {
+             "end": "2026-04-11T00:00:00Z",
+             "start": "2026-04-04T00:00:00Z"
+            },
+            "candidate_day_count": 20,
+            "candidate_mean": 0.572037439412,
+            "candidate_window": {
+             "end": "2026-05-01T00:00:00Z",
+             "start": "2026-04-11T00:00:00Z"
+            },
+            "customer_context": null,
+            "customer_context_status": "not_found",
+            "drift_detected": true,
+            "evidence": {
+             "baseline_date": "2026-04-10",
+             "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+             "feature_name": "f_customer_order_frequency_7d",
+             "kind": "drift",
+             "monitoring_date": "2026-04-30",
+             "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40",
+             "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+             "window_days": 7
+            },
+            "feature_name": "f_customer_order_frequency_7d",
+            "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "observed_at": "2026-12-25T18:12:58.587470Z",
+            "peak_monitoring_date": "2026-04-30",
+            "population_size": 11966,
+            "psi": 0.120526925411,
+            "request_id": "45105932-16e2-54cf-b751-c4126e46dd1c",
+            "scope": "population",
+            "status": "warning",
+            "window_days": 7
+           }
+          }
+         },
+         "metadata": {
+          "adk_type": "function_response"
+         }
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      },
+      {
+       "contextId": "",
+       "kind": "message",
+       "messageId": "01a2ae68-98aa-7d2e-b0b1-3cdd8dcdf0ae",
+       "metadata": {
+        "adk_app_name": "edai2__NS__drift",
+        "adk_author": "drift",
+        "adk_invocation_id": "e-217f4670-58b7-4707-8bfe-4f3cf6d6edad",
+        "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+        "adk_usage_metadata": {
+         "candidatesTokenCount": 6,
+         "promptTokenCount": 1617
+        },
+        "adk_user_id": "edai2-chat"
+       },
+       "parts": [
+        {
+         "kind": "text",
+         "text": "Drift check finished."
+        }
+       ],
+       "role": "agent",
+       "taskId": ""
+      }
+     ],
+     "id": "01a2ae67-780d-764e-911f-4d748d2f8746",
+     "kind": "task",
+     "metadata": {
+      "adk_app_name": "edai2__NS__drift",
+      "adk_author": "drift",
+      "adk_invocation_id": "e-217f4670-58b7-4707-8bfe-4f3cf6d6edad",
+      "adk_session_id": "344f65b5-31af-49f0-bb3d-1e458fd6e68c-drift",
+      "adk_usage_metadata": {
+       "candidatesTokenCount": 6,
+       "promptTokenCount": 1617
+      },
+      "adk_user_id": "edai2-chat"
+     },
+     "status": {
+      "state": "completed",
+      "timestamp": "2026-12-25T18:13:40.139069271Z"
+     }
+    }
+   ]
+  }
+ }
+}
