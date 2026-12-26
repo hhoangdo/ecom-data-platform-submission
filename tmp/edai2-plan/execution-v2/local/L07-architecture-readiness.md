@@ -261,7 +261,7 @@ G01 can start its interview with this list. The steps and settings are in the [L
 
 | Input | Value |
 | --- | --- |
-| Code | The last commit of branch `chore/edai2-final-cleanup` when G01 starts. It is only on this computer until the owner approves a push. Jenkins can read only pushed commits |
+| Code | The last commit of branch `chore/edai2-final-cleanup` when G01 starts. The branch was pushed on 2026-12-26. Jenkins can read only pushed commits, so push again after later changes |
 | RAG index image | `infra/orchestration/airflow/Dockerfile`, target `rag` |
 | Five service images | `containers/edai2/Dockerfile`, targets `retrieval_agent`, `drift_agent`, `coordinator`, `feast_offline_writer` and `feast_online_writer` |
 | Model server image | `ghcr.io/llm-d/llm-d-cpu:v0.7.0` |
@@ -272,6 +272,19 @@ G01 can start its interview with this list. The steps and settings are in the [L
 | Release values | Copy of [release-inputs.example.json](../../../../configs/gke/release-inputs.example.json), filled from the Terraform outputs |
 
 Local image IDs are not cloud inputs. Jenkins builds the images again and records their digests.
+
+#### Local computer after the cleanup
+
+On 2026-12-26 the owner removed the local assistant to free disk space. All Docker containers, volumes and images are gone, and so are the unpacked models in `tmp/l06/models`. The offline tests and the strict release render still pass.
+
+| Item | State |
+| --- | --- |
+| Model archives for G02, `tmp/l06/model-cache` | Kept. All four match the manifest |
+| Chart cache, `tmp/l06/charts` | Kept. The render and the tests need it |
+| Original L02 data | Kept on D: until G04 ends |
+| Old Docker volumes and two database dumps | Saved in `D:/vina-bim-shop-local-backup` |
+| Local assistant | To use it again, repeat [Part A of the L06 brief](L06-release-preparation.md#part-a-local-agent-runtime). The model archives save the model download |
+| Ansible | Not installed in WSL Ubuntu. G02 needs it for the Jenkins VM |
 
 #### Resources
 
@@ -290,7 +303,7 @@ A budget alert sends a message. It does not stop the spending.
 1. Choose a project with working billing, and log in to `gcloud` with that account.
 2. Ask Google for N2 quota early. A new project often starts too low.
 3. Accept or change the spending limit and the shutdown time for each session.
-4. Approve a push of this branch.
+4. Done on 2026-12-26: approve a push of this branch.
 
 No domain purchase is needed. The addresses use `sslip.io`.
 
