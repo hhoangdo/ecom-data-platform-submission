@@ -1,0 +1,81 @@
+edai2-l06-model
+model start exit 0
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Started 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Waiting 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Started 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Waiting 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Healthy 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Healthy 
+ Container vbs-l03-20261202t102552z-rag-retrieval-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-drift-1 Starting 
+ Container vbs-l03-20261202t102552z-rag-retrieval-1 Started 
+ Container vbs-l03-20261202t102552z-rag-drift-1 Started 
+compose exit 0
+edai2-l06-control-plane
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+deployment.apps/ate-api-server-deployment restarted
+Waiting for deployment "ate-api-server-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ate-api-server-deployment" rollout to finish: 1 old replicas are pending termination...
+deployment "ate-api-server-deployment" successfully rolled out
+deployment.apps/kagent-controller restarted
+Waiting for deployment "kagent-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "kagent-controller" rollout to finish: 1 old replicas are pending termination...
+deployment "kagent-controller" successfully rolled out
+deployment.apps/edai2-coordinator-deployment restarted
+deployment.apps/edai2-retrieval-deployment restarted
+deployment.apps/edai2-drift-deployment restarted
+Waiting for deployment "edai2-coordinator-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "edai2-coordinator-deployment" rollout to finish: 1 old replicas are pending termination...
+deployment "edai2-coordinator-deployment" successfully rolled out
+deployment "edai2-retrieval-deployment" successfully rolled out
+deployment "edai2-drift-deployment" successfully rolled out
+{"event": "a2a", "trace_id": null, "request_id": "2e4a74ff-ca18-4af2-88f5-8528449f31a4", "agent_session": "2e4a74ff-ca18-4af2-88f5-8528449f31a4-729e3dfb", "destination": "coordinator-v1-primary"}
+pass three_pools_ready
+pass three_agent_types_accepted
+pass snapshot_saved
+pass task_completed
+pass original_tool_reply_read
+verify exit 0

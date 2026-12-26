@@ -1,0 +1,4 @@
+clarification 200 0.1 s | abstain abstain comparison_dates_required | claims 0 | tools []
+knowledge 200 132.3 s | support allow None | claims 3 | tools [('search_ecommerce_knowledge', 'succeeded')]
+drift 200 167.8 s | drift allow None | claims 1 | tools [('detect_customer_order_drift', 'succeeded')]
+combined 200 249.9 s | combined allow None | claims 4 | tools [('search_ecommerce_knowledge', 'succeeded'), ('detect_customer_order_drift', 'succeeded')]

@@ -1,0 +1,17 @@
+INFO:     Started server process [23680]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8094 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52742 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52746 - "GET /readyz HTTP/1.1" 200 OK
+{"event": "chat", "trace_id": null, "request_id": "c7e0e14f-e9b4-4aee-a52a-784b2e6b8e58", "status": 200, "route": "abstain", "safety_action": "abstain", "reason": "comparison_dates_required", "agent_task_id": null}
+INFO:     127.0.0.1:54173 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "a2a", "trace_id": null, "request_id": "36af8a3f-8a2e-47c7-ac1e-08d069a855c9", "agent_session": "36af8a3f-8a2e-47c7-ac1e-08d069a855c9-6ac09318", "destination": "coordinator-v1-primary"}
+{"event": "chat", "trace_id": null, "request_id": "36af8a3f-8a2e-47c7-ac1e-08d069a855c9", "status": 200, "route": "support", "safety_action": "allow", "reason": null, "agent_task_id": "01a2b1a0-33d0-7de9-a65e-bd50abb8fc23"}
+INFO:     127.0.0.1:54174 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "a2a", "trace_id": null, "request_id": "6e656d91-0eaf-49e1-972d-a2b6e2a6ec0e", "agent_session": "6e656d91-0eaf-49e1-972d-a2b6e2a6ec0e-4a108a86", "destination": "coordinator-v1-primary"}
+{"event": "chat", "trace_id": null, "request_id": "6e656d91-0eaf-49e1-972d-a2b6e2a6ec0e", "status": 200, "route": "drift", "safety_action": "allow", "reason": null, "agent_task_id": "01a2b1a2-38d4-7991-8b5d-fc335982ee11"}
+INFO:     127.0.0.1:61077 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "a2a", "trace_id": null, "request_id": "e4421fe2-ce3f-4581-b1d1-54076c2b912a", "agent_session": "e4421fe2-ce3f-4581-b1d1-54076c2b912a-8786d566", "destination": "coordinator-v1-primary"}
+{"event": "chat", "trace_id": null, "request_id": "e4421fe2-ce3f-4581-b1d1-54076c2b912a", "status": 200, "route": "combined", "safety_action": "allow", "reason": null, "agent_task_id": "01a2b1a4-c821-7d79-9891-6c9e94b7f415"}
+INFO:     127.0.0.1:56845 - "POST /v1/chat HTTP/1.1" 200 OK

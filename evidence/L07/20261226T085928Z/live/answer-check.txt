@@ -1,0 +1,9 @@
+pass clarification asks for dates
+pass knowledge cites definition and runbook
+pass drift result
+pass drift customer snapshot
+pass combined knowledge part
+pass combined drift part
+For 2026-04-11 through 2026-04-30 UTC, compared with the 2026-04-10 baseline, PSI peaked at 0.120527 on 2026-04-30 (warning, 11,966 customers).
+
+Customer CUS-BDG-00000004 had 2 orders in the 90-day snapshot at 2026-04-24T23:59:00+00:00.

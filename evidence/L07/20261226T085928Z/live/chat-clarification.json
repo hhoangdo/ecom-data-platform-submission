@@ -1,0 +1,21 @@
+{
+  "request": {
+    "session_id": "66a4a7b0-2bbf-40e4-846e-19cc27283c03",
+    "message": "Did order frequency change recently?"
+  },
+  "status": 200,
+  "seconds": 0.1,
+  "response": {
+    "request_id": "c7e0e14f-e9b4-4aee-a52a-784b2e6b8e58",
+    "route": "abstain",
+    "answer": "Please give the comparison start and end dates in UTC. Published comparison dates are 2026-04-11 through 2026-05-01.",
+    "claims": [],
+    "agent_name": "commerce-coordinator",
+    "agent_version": "local-facade",
+    "model_version": "unavailable",
+    "index_version": null,
+    "tool_calls": [],
+    "safety_action": "abstain",
+    "reason": "comparison_dates_required"
+  }
+}

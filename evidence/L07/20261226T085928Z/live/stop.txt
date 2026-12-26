@@ -1,0 +1,11 @@
+edai2-l06-control-plane
+ Container vbs-l03-20261202t102552z-rag-drift-1 Stopping 
+ Container vbs-l03-20261202t102552z-rag-retrieval-1 Stopping 
+ Container vbs-l03-20261202t102552z-rag-drift-1 Stopped 
+ Container vbs-l03-20261202t102552z-rag-retrieval-1 Stopped 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Stopping 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Stopping 
+ Container vbs-l03-20261202t102552z-rag-postgres-1 Stopped 
+ Container vbs-l03-20261202t102552z-rag-valkey-1 Stopped 
+edai2-l06-model
+containers kept: 19

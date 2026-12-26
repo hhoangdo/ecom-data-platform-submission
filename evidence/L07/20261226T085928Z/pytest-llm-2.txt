@@ -1,0 +1,16 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+........................................................................ [ 84%]
+...................................................                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+tests/unit/llm/test_feature_writers.py::test_lag_is_missing_until_measured_and_zero_only_when_caught_up
+  C:\Users\hhoangdo\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\prometheus_client\metrics.py:258: UserWarning: Clearing labels has not been implemented in multi-process mode yet
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+339 passed, 2 warnings in 90.34s (0:01:30)
