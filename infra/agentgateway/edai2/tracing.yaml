@@ -1,0 +1,31 @@
+# The gateway records the settings and token counts of every model call. It never records prompts or answers.
+# scripts/llm/trace_readback.py reads them for the A/B tests.
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: trace-model-settings
+  namespace: edai2
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: edai2-private-gateway
+  frontend:
+    tracing:
+      backendRef: { name: tempo, port: 4317 }
+      protocol: GRPC
+      randomSampling: request.path.endsWith("/v1/chat/completions")
+      clientSampling: "true"
+      attributes:
+        add:
+          - { name: edai2.model.name, expression: json(request.body).model }
+          - { name: edai2.model.temperature, expression: json(request.body).temperature }
+          - { name: edai2.model.top_p, expression: json(request.body).top_p }
+          - { name: edai2.model.seed, expression: json(request.body).seed }
+          - { name: edai2.model.max_tokens, expression: json(request.body).max_tokens }
+          - { name: edai2.model.tools, expression: 'json(request.body).tools.map(t, t.function.name).join(",")' }
+          - { name: edai2.model.served, expression: json(response.body).model }
+          - { name: edai2.model.input_tokens, expression: json(response.body).usage.prompt_tokens }
+          - { name: edai2.model.output_tokens, expression: json(response.body).usage.completion_tokens }
+          - { name: edai2.model.redacted, expression: 'string(request.body).contains("[REDACTED_EMAIL]")' }
+          - { name: edai2.model.has_email, expression: 'string(request.body).matches("(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}")' }

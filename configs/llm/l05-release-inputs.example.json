@@ -1,0 +1,348 @@
+{
+  "evidence_kind": "deployed",
+  "release": {
+    "revision": "pending: G02 writes this after the deployment",
+    "images": {
+      "coordinator": "pending: G02 writes this after the deployment",
+      "retrieval_agent": "pending: G02 writes this after the deployment",
+      "drift_agent": "pending: G02 writes this after the deployment",
+      "feast_offline_writer": "pending: G02 writes this after the deployment",
+      "feast_online_writer": "pending: G02 writes this after the deployment",
+      "rag_index": "pending: G02 writes this after the deployment"
+    }
+  },
+  "models": {
+    "primary": {
+      "name": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    },
+    "comparison": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  "retrieval_base_url": "http://127.0.0.1:18092",
+  "drift_base_url": "http://127.0.0.1:18093",
+  "chat_base_url": "http://127.0.0.1:18094",
+  "retrieval_bearer_env": null,
+  "drift_bearer_env": null,
+  "chat_bearer_env": null,
+  "trace_readback_url": "http://127.0.0.1:8095/{request_id}",
+  "ready_checks": [
+    "http://127.0.0.1:18092/readyz",
+    "http://127.0.0.1:18093/readyz",
+    "http://127.0.0.1:18094/readyz"
+  ],
+  "tunnels": [
+    [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "port-forward",
+      "service/retrieval-agent",
+      "18092:8080"
+    ],
+    [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "port-forward",
+      "service/drift-agent",
+      "18093:8080"
+    ],
+    [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "port-forward",
+      "service/coordinator",
+      "18094:8080"
+    ],
+    [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "port-forward",
+      "service/tempo",
+      "3200:3200"
+    ]
+  ],
+  "model_settings": {
+    "endpoint": "OpenAI /v1/chat/completions with tools",
+    "seed_supported": true,
+    "temperature_by_runtime": {
+      "v1-primary": 0,
+      "v2-primary": 0.2,
+      "v1-comparison": 0
+    },
+    "top_p": 1,
+    "seed": 20260715,
+    "max_tokens": 512,
+    "readback": "scripts/llm/trace_readback.py reads the values that the gateway saw on each model call",
+    "tokens_source": "usage in the model's reply",
+    "first_token_source": "time of the first streamed text"
+  },
+  "experiments": {
+    "switch": {
+      "agent": [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "set",
+        "env",
+        "deployment/coordinator",
+        "EDAI2_CHAT_EXPERIMENT=agent"
+      ],
+      "model": [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "set",
+        "env",
+        "deployment/coordinator",
+        "EDAI2_CHAT_EXPERIMENT=model"
+      ],
+      "restore": [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "set",
+        "env",
+        "deployment/coordinator",
+        "EDAI2_CHAT_EXPERIMENT-"
+      ]
+    },
+    "agent": {
+      "chat_base_url": "http://127.0.0.1:18094",
+      "model_version_by_runtime": {
+        "v1-primary": "Qwen/Qwen3-1.7B",
+        "v2-primary": "Qwen/Qwen3-1.7B"
+      }
+    },
+    "model": {
+      "chat_base_url": "http://127.0.0.1:18094",
+      "model_version_by_runtime": {
+        "v1-primary": "Qwen/Qwen3-1.7B",
+        "v1-comparison": "Qwen/Qwen2.5-1.5B-Instruct"
+      }
+    }
+  },
+  "serving": {
+    "base_url": "http://127.0.0.1:18000",
+    "model": "Qwen/Qwen3-1.7B",
+    "bearer_env": "EDAI2_MODEL_KEY",
+    "hourly_cost": null,
+    "arms": {
+      "prefix-cache-off": [
+        [
+          "kubectl",
+          "--kubeconfig",
+          "tmp/gke/kubeconfig",
+          "--context",
+          "edai2",
+          "-n",
+          "edai2",
+          "set",
+          "env",
+          "deployment/llmd-primary",
+          "VLLM_SERVER_DEV_MODE=1"
+        ],
+        [
+          "kubectl",
+          "--kubeconfig",
+          "tmp/gke/kubeconfig",
+          "--context",
+          "edai2",
+          "-n",
+          "edai2",
+          "patch",
+          "deployment/llmd-primary",
+          "--type=json",
+          "--patch",
+          "[{\"op\": \"replace\", \"path\": \"/spec/template/spec/containers/0/args/17\", \"value\": \"--no-enable-prefix-caching\"}]"
+        ],
+        [
+          "kubectl",
+          "--kubeconfig",
+          "tmp/gke/kubeconfig",
+          "--context",
+          "edai2",
+          "-n",
+          "edai2",
+          "rollout",
+          "status",
+          "deployment/llmd-primary",
+          "--timeout=20m"
+        ]
+      ],
+      "prefix-cache-on": [
+        [
+          "kubectl",
+          "--kubeconfig",
+          "tmp/gke/kubeconfig",
+          "--context",
+          "edai2",
+          "-n",
+          "edai2",
+          "patch",
+          "deployment/llmd-primary",
+          "--type=json",
+          "--patch",
+          "[{\"op\": \"replace\", \"path\": \"/spec/template/spec/containers/0/args/17\", \"value\": \"--enable-prefix-caching\"}]"
+        ],
+        [
+          "kubectl",
+          "--kubeconfig",
+          "tmp/gke/kubeconfig",
+          "--context",
+          "edai2",
+          "-n",
+          "edai2",
+          "rollout",
+          "status",
+          "deployment/llmd-primary",
+          "--timeout=20m"
+        ]
+      ]
+    },
+    "restore": [
+      [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "patch",
+        "deployment/llmd-primary",
+        "--type=json",
+        "--patch",
+        "[{\"op\": \"replace\", \"path\": \"/spec/template/spec/containers/0/args/17\", \"value\": \"--enable-prefix-caching\"}]"
+      ],
+      [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "set",
+        "env",
+        "deployment/llmd-primary",
+        "VLLM_SERVER_DEV_MODE-"
+      ],
+      [
+        "kubectl",
+        "--kubeconfig",
+        "tmp/gke/kubeconfig",
+        "--context",
+        "edai2",
+        "-n",
+        "edai2",
+        "rollout",
+        "status",
+        "deployment/llmd-primary",
+        "--timeout=20m"
+      ]
+    ],
+    "forward": [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "port-forward",
+      "deployment/llmd-primary",
+      "18000:8000"
+    ],
+    "usage": [
+      "kubectl",
+      "--kubeconfig",
+      "tmp/gke/kubeconfig",
+      "--context",
+      "edai2",
+      "-n",
+      "edai2",
+      "exec",
+      "deployment/llmd-primary",
+      "-c",
+      "model",
+      "--",
+      "cat",
+      "/sys/fs/cgroup/cpu.stat",
+      "/sys/fs/cgroup/memory.peak"
+    ]
+  },
+  "agent_startup": {
+    "kubeconfig": "tmp/gke/kubeconfig",
+    "context": "edai2",
+    "namespace": "edai2",
+    "pools": [
+      "edai2-coordinator",
+      "edai2-retrieval",
+      "edai2-drift"
+    ],
+    "scaled_objects": [
+      "edai2-coordinator",
+      "edai2-retrieval",
+      "edai2-drift"
+    ],
+    "hourly_cost": null
+  },
+  "dashboards": {
+    "grafana_url": "pending: G02 writes this after the deployment",
+    "paths": {
+      "http": "/d/edai2-http",
+      "compute": "/d/edai2-compute",
+      "llm": "/d/edai2-llm",
+      "agents": "/d/edai2-agents",
+      "ab": "/d/edai2-ab",
+      "logs": "/d/edai2-logs",
+      "traces": "/d/edai2-traces"
+    }
+  },
+  "measured_resources": {
+    "model": "pending: G03 measures this",
+    "agent_worker": "pending: G03 measures this",
+    "chat_service": "pending: G03 measures this"
+  },
+  "cost": {
+    "currency": "USD",
+    "rate_date": "pending: G02 writes this after the deployment",
+    "model_node_per_hour": "pending: G02 writes this after the deployment"
+  }
+}

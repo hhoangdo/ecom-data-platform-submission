@@ -477,14 +477,20 @@ def main() -> int:
         except ValueError as error:
             parser.error(str(error))
         if not args.dry_run:
-            parser.error("L06 must supply the verified cache reset or worker state driver before running a v2 live benchmark")
+            if args.release_inputs is None:
+                parser.error("a v2 live benchmark requires --release-inputs")
+            if __package__:
+                from .live_benchmarks import run_live
+            else:
+                from live_benchmarks import run_live
+            payload = run_live(args.phase, payload, json.loads(args.release_inputs.read_text(encoding="utf-8")))
         if args.output:
             output = Path(args.output)
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         else:
             print(json.dumps(payload))
-        return 0
+        return 0 if payload.get("passed", True) else 1
     if args.phase == "warmup" and args.warm_each_endpoint:
         for name in ("kubeconfig", "context", "endpoint_primary", "endpoint_comparison", "prompts"):
             option = "--" + name.replace("_", "-")

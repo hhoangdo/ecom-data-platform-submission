@@ -58,7 +58,8 @@ def paired_sessions(kind: str, run_id: str, cases: dict) -> list[list[dict]]:
         for case in cases.values():
             message = case.get("chat_message", case["message"])
             request = {"message": message}
-            normalized = {**case, "request": request, "message": message, "operation": "chat"}
+            # A chat question sends no category filter, so its answer may cite other documents too.
+            normalized = {**case, "request": request, "message": message, "operation": "chat", "category": None}
             if "chat_reason" in case:
                 normalized.update(reason=case["chat_reason"], facts=[])
             pair = []

@@ -34,6 +34,9 @@ INDEX = "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
 KNOWN = "CUS-BDG-00000004"
 BASELINE = {"start": "2026-04-04T00:00:00Z", "end": "2026-04-11T00:00:00Z"}
 ENDPOINTS = {"retrieval": "/v1/retrieval/search", "drift": "/v1/drift/detect", "chat": "/v1/chat"}
+# The chat service gives up after 300 seconds. The trace readback waits for late spans.
+REQUEST_TIMEOUT_SECONDS = 330
+READBACK_TIMEOUT_SECONDS = 90
 DOCUMENTS = {
     "definition": ("53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
                    "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876"),
@@ -299,7 +302,8 @@ def http_request(case: dict, release: dict, *, base: str | None = None) -> tuple
         payload["session_id"] = str(uuid4())
     started = perf_counter()
     try:
-        response = urlopen(Request(target.rstrip("/") + ENDPOINTS[operation], json.dumps(payload).encode(), headers), timeout=45)
+        response = urlopen(Request(target.rstrip("/") + ENDPOINTS[operation], json.dumps(payload).encode(), headers),
+                           timeout=REQUEST_TIMEOUT_SECONDS)
     except HTTPError as error:
         response = error
     with response:
@@ -322,7 +326,7 @@ def http_request(case: dict, release: dict, *, base: str | None = None) -> tuple
             trace_headers = {}
             if credential := release.get("trace_bearer_env"):
                 trace_headers["Authorization"] = f"Bearer {os.environ[credential]}"
-            with urlopen(Request(url, headers=trace_headers), timeout=10) as observation:
+            with urlopen(Request(url, headers=trace_headers), timeout=READBACK_TIMEOUT_SECONDS) as observation:
                 observed = json.loads(observation.read())
             if not isinstance(observed, dict) or observed.get("request_id") != trace["request_id"]:
                 raise ValueError("unmatched trace readback")

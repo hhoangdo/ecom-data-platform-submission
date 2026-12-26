@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+import yaml
+
 from scripts.llm import operational_evaluation as evaluation
 
 
@@ -52,3 +56,26 @@ def test_operational_workloads_preserve_pair_counts_and_assignment() -> None:
             assert pair[0]["case"]["message"] == pair[1]["case"]["message"]
             for sample in pair:
                 assert (stable_bucket(f"{kind}_exp_v1", UUID(sample["session_id"])) >= 90) == (sample["arm"] == "b")
+
+
+def test_the_runner_waits_longer_than_the_chat_service() -> None:
+    values = yaml.safe_load(Path("infra/helm/edai2/values/coordinator-agent.yaml").read_text(encoding="utf-8"))
+    deadline = next(item["value"] for item in values["env"] if item["name"] == "EDAI2_CHAT_DEADLINE_SECONDS")
+
+    assert evaluation.REQUEST_TIMEOUT_SECONDS > float(deadline)
+
+
+def test_chat_cases_do_not_expect_the_filter_of_a_direct_search() -> None:
+    from scripts.llm import live_benchmarks
+    from scripts.llm.operational_experiments import paired_sessions
+
+    cases = evaluation.load_cases()
+    unfiltered = evaluation.SearchResponse.model_validate(evaluation.fixture_search({"effective_at": "2026-12-02T10:38:20Z"}))
+    assert len({match.citation.category for match in unfiltered.matches}) == 3
+    chat = next(sample["case"] for pair in paired_sessions("agent", "run", cases) for sample in pair if sample["case"]["id"] == "K08")
+    assert evaluation.check_search(unfiltered, chat) == []
+    assert evaluation.check_search(unfiltered, live_benchmarks.chat_case(cases["K08"], cases["K08"]["message"])) == []
+
+    without_runbook = unfiltered.model_copy(update={"matches": [m for m in unfiltered.matches if m.citation.category != "runbook"]})
+    assert "missing expected citation" in evaluation.check_search(without_runbook, chat)
+    assert evaluation.check_search(unfiltered, cases["K08"])
