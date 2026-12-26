@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Managed by Ansible. Runs before each Jenkins start.
+# /run is in memory, so the admin login is never written to a disk here.
+set -euo pipefail
+umask 077
+gcloud secrets versions access latest --secret={{ jenkins_admin_entry }} --project={{ gcp_project_id }} | python3 -c '
+import json, pathlib, sys
+login = json.load(sys.stdin)
+for name, key in (("JENKINS_ADMIN_ID", "admin-user"), ("JENKINS_ADMIN_PASSWORD", "admin-password")):
+    pathlib.Path("/run/jenkins-admin", name).write_text(login[key])
+'

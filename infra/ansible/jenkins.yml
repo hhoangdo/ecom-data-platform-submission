@@ -1,0 +1,14 @@
+---
+# Run from WSL, after the Terraform apply and after the operator adds the admin login entry:
+#   cp inventory.example.yml inventory.yml
+#   cp group_vars/all/operator.yml.example group_vars/all/operator.yml
+#   ansible-playbook -i inventory.yml jenkins.yml
+# Jenkins listens only on the VM itself. Open it with SSH port forwarding through IAP:
+#   gcloud compute ssh edai2-jenkins --tunnel-through-iap -- -N -L 8080:localhost:8080
+- name: Configure the Jenkins VM
+  hosts: jenkins
+  become: true
+  roles:
+    - docker
+    - jenkins
+    - jenkins_jobs

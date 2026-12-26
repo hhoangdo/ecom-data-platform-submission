@@ -1,0 +1,8 @@
+---
+# These match the Terraform defaults. Override them in operator.yml if you change Terraform.
+gcp_region: us-central1
+gcp_zone: us-central1-a
+gke_cluster_name: edai2
+
+# Lets a task run as the jenkins user without a world-readable temporary file.
+ansible_pipelining: true

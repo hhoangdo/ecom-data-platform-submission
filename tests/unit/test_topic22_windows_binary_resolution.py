@@ -137,7 +137,7 @@ def _fake_runner_factory(calls: list[tuple[str, str]]):
                     workload: {
                         "ksa": f"member-{workload}",
                         "gsa": f"edai2-{workload}@topic22-test-project.iam.gserviceaccount.com",
-                        "prefixes": ["model-cache/"],
+                        "prefixes": [],
                     }
                     for workload in ("retrieval", "drift", "coordinator", "workers")
                 }},
@@ -166,7 +166,8 @@ def test_kms_policy_uses_get_with_policy_version(tmp_path: Path) -> None:
         if "serviceAccounts" in url and ":getIamPolicy" in url:
             gsa = url.split("serviceAccounts/", 1)[1].split(":")[0]
             workload = gsa.split("@")[0].removeprefix("edai2-")
-            return {"bindings": [{"role": "roles/iam.workloadIdentityUser", "members": ["member-" + workload]}]}
+            return {"bindings": [{"role": "roles/iam.workloadIdentityUser", "members": ["member-" + workload] + (
+                ["serviceAccount:topic22-test-project.svc.id.goog[ate-system/atelet]"] if workload == "coordinator" else [])}]}
         if url.endswith("/serviceAccount"):
             return {"emailAddress": "gcs-agent@example.iam.gserviceaccount.com"}
         if "/budgets" in url:
@@ -182,12 +183,12 @@ def test_kms_policy_uses_get_with_policy_version(tmp_path: Path) -> None:
             return {"items": {}}
         if "instanceGroupManagers" in url:
             return {"items": {"zones/us-central1-a": {"instanceGroupManagers": [
-                {"selfLink": "https://example/platform", "targetSize": 0},
-                {"selfLink": "https://example/spot", "targetSize": 0},
+                {"selfLink": "https://example/tools", "targetSize": 0},
+                {"selfLink": "https://example/agents", "targetSize": 0},
             ]}}}
         if url.endswith("/iam"):
             bindings = []
-            for prefix in ("model-cache/", "agent-substrate/", "langfuse-events/", "airflow-logs/", "backups/"):
+            for prefix in ("agent-substrate/", "airflow-logs/", "backups/"):
                 bindings.append({
                     "role": "roles/storage.objectUser",
                     "condition": {"expression": "resource.name.startsWith('projects/_/buckets/x/objects/" + prefix + "')"},
@@ -201,7 +202,7 @@ def test_kms_policy_uses_get_with_policy_version(tmp_path: Path) -> None:
             return {"repositories": repos}
         if url.endswith("/nodePools"):
             pools = []
-            for name, machine, spot, maximum in (("platform", "e2-highmem-4", False, 1), ("spot", "e2-standard-8", True, 2)):
+            for name, machine, spot, maximum in (("tools", "e2-highmem-4", False, 2), ("agents", "n2-standard-8", False, 2)):
                 pools.append({
                     "name": "projects/x/zones/us-central1-a/clusters/edai2/nodePools/" + name,
                     "autoscaling": {"minNodeCount": 0, "maxNodeCount": maximum},
@@ -215,8 +216,7 @@ def test_kms_policy_uses_get_with_policy_version(tmp_path: Path) -> None:
         if "/buckets/" in url:
             return {"location": "US-CENTRAL1", "encryption": {"defaultKmsKeyName": "k"},
                     "lifecycle": {"rule": [
-                        {"action": {"type": "Delete"}, "condition": {"age": 7, "matchesPrefix": ["agent-substrate/", "langfuse-events/"]}},
-                        {"action": {"type": "Delete"}, "condition": {"age": 90, "matchesPrefix": ["airflow-logs/", "backups/", "model-cache/"]}},
+                        {"action": {"type": "Delete"}, "condition": {"age": 90, "matchesPrefix": ["agent-substrate/", "airflow-logs/", "backups/"]}},
                     ]},
                     "iamConfiguration": {"uniformBucketLevelAccess": {"enabled": True}}}
         if "/projects/" in url:

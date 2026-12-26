@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -29,8 +30,8 @@ def _load(relative: str, name: str):
 
 def _typed_readbacks() -> dict[str, object]:
     workload_identity = [
-        {"workload": "retrieval", "ksa": "edai2-retrieval-agent", "ksa_member_sha256": "7" * 64, "gsa_sha256": "8" * 64, "prefixes": ["model-cache/"]},
-        {"workload": "drift", "ksa": "edai2-drift-agent", "ksa_member_sha256": "9" * 64, "gsa_sha256": "a" * 64, "prefixes": ["langfuse-events/"]},
+        {"workload": "retrieval", "ksa": "edai2-retrieval-agent", "ksa_member_sha256": "7" * 64, "gsa_sha256": "8" * 64, "prefixes": []},
+        {"workload": "drift", "ksa": "edai2-drift-agent", "ksa_member_sha256": "9" * 64, "gsa_sha256": "a" * 64, "prefixes": []},
         {"workload": "coordinator", "ksa": "edai2-coordinator", "ksa_member_sha256": "b" * 64, "gsa_sha256": "c" * 64, "prefixes": ["agent-substrate/", "backups/"]},
         {"workload": "workers", "ksa": "edai2-worker", "ksa_member_sha256": "d" * 64, "gsa_sha256": "e" * 64, "prefixes": ["airflow-logs/"]},
     ]
@@ -39,8 +40,8 @@ def _typed_readbacks() -> dict[str, object]:
         "project_number_sha256": "2" * 64,
         "cluster": {"name": "edai2", "zone": "us-central1-a", "workload_pool_sha256": "3" * 64},
         "node_pools": [
-            {"name": "platform", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 1, "current": 0},
-            {"name": "spot", "machine_type": "e2-standard-8", "spot": True, "min": 0, "max": 2, "current": 0},
+            {"name": "agents", "machine_type": "n2-standard-8", "spot": False, "min": 0, "max": 2, "current": 0},
+            {"name": "tools", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 2, "current": 0},
         ],
         "registries": [
             {"name": name, "format": "DOCKER", "location": "us-central1"}
@@ -53,7 +54,7 @@ def _typed_readbacks() -> dict[str, object]:
             "name_sha256": "4" * 64,
             "location": "US-CENTRAL1",
             "cmek_sha256": "5" * 64,
-            "lifecycle": {"7": ["agent-substrate/", "langfuse-events/"], "90": ["airflow-logs/", "backups/", "model-cache/"]},
+            "lifecycle": {"90": ["agent-substrate/", "airflow-logs/", "backups/"]},
             "uniform_access": True,
         },
         "kms": {"key_sha256": "5" * 64, "rotation_seconds": 7_776_000, "gcs_service_agent_sha256": "6" * 64, "gcs_role": "roles/cloudkms.cryptoKeyEncrypterDecrypter"},
@@ -61,10 +62,10 @@ def _typed_readbacks() -> dict[str, object]:
         "prefix_iam": [
             {"prefix": prefix, "gsa_sha256": fingerprint, "role": "roles/storage.objectUser"}
             for prefix, fingerprint in (
-                ("model-cache/", "8" * 64), ("langfuse-events/", "a" * 64),
                 ("agent-substrate/", "c" * 64), ("backups/", "c" * 64), ("airflow-logs/", "e" * 64),
             )
         ],
+        "model_cache_readers": ["edai2/airflow-worker", "edai2/edai2-coordinator", "edai2/edai2-drift-agent", "edai2/edai2-model", "edai2/edai2-retrieval-agent"],
         "budget": {"currency": "VND", "amount_vnd": 6_000_000, "trial_credit_vnd": 7_500_000, "normalized_usd": 240, "thresholds": [0.5, 0.75, 0.9, 1.0], "project_number_sha256": "2" * 64, "project_number_filter_matches": True, "notification_channel_sha256": "f" * 64, "notification_channel_matches": True},
         "backend": {"bucket_sha256": "4" * 64, "prefix_sha256": "f" * 64, "remote_state_present": True},
         "forwarding_rules": [],
@@ -306,6 +307,8 @@ def test_typed_reducer_rejects_count_only_entries_and_accepts_exact_adapter_sche
         lambda value: value["registries"][0].update(location="europe-west1"),
         lambda value: value["bucket"].update(location="US"),
         lambda value: value["prefix_iam"][0].update(role="roles/storage.admin"),
+        lambda value: value["model_cache_readers"].append("edai2/other"),
+        lambda value: value["model_cache_readers"].pop(),
         lambda value: value["kms"].update(gcs_role="roles/owner"),
         lambda value: value["workload_identity"][0].update(ksa_member_sha256=""),
         lambda value: value["budget"].update(amount_vnd=1),
@@ -1041,7 +1044,7 @@ def test_sanitizer_requires_exact_project_service_create_set_and_non_destructive
     third = _load("tests/unit/test_topic22_third_repair.py", "topic22_fourth_project_services_fixture")
     plan = third._realistic_plan()
     record = capture.sanitize_terraform_payload(plan, required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget", "project-services"})
-    assert len(record["invariants"]["project_services"]) == 11
+    assert len(record["invariants"]["project_services"]) == 13
     service = next(change for change in plan["resource_changes"] if change["type"] == "google_project_service")
     service["change"]["after"]["disable_on_destroy"] = True
     with pytest.raises(ValueError, match="project service"):
@@ -1065,12 +1068,16 @@ def test_topic22_terraform_enables_required_apis_before_all_foundation_modules()
     expected = {
         "artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com", "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com",
         "compute.googleapis.com", "container.googleapis.com", "iam.googleapis.com", "monitoring.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com",
+        "iap.googleapis.com", "secretmanager.googleapis.com",
     }
     assert 'resource "google_project_service" "topic22"' in main
     assert "disable_on_destroy = false" in main
     for service in expected:
         assert service in main
-    assert main.count("google_project_service.topic22") == 6
+    blocks = re.findall(r'^(?:module|resource) "[^\n]+ \{\n.*?^\}', main, re.MULTILINE | re.DOTALL)
+    dependents = [block for block in blocks if '"google_project_service" "topic22"' not in block]
+    assert len(dependents) == 10
+    assert all("google_project_service.topic22" in block for block in dependents)
     assert "serviceusage.services.enable" in permissions["project"]
 
 
@@ -1079,12 +1086,14 @@ def test_topic22_permission_manifest_and_terraform_dependencies_cover_real_opera
     permissions = json.loads((ROOT / "configs" / "gke" / "required_permissions.json").read_text(encoding="utf-8"))
     project = set(permissions["project"])
     billing = set(permissions["billing_account"])
-    assert "resourcemanager.projects.setIamPolicy" not in project
+    # Terraform sets one project role. Test the plan sanitizer to see that it accepts no other one.
+    assert {item for item in project if item.startswith("resourcemanager.")} == {
+        "resourcemanager.projects.get", "resourcemanager.projects.getIamPolicy", "resourcemanager.projects.setIamPolicy"}
     assert {"serviceusage.services.enable", "servicemanagement.services.bind", "container.clusters.create", "artifactregistry.repositories.create", "storage.buckets.create", "storage.buckets.setIamPolicy", "cloudkms.cryptoKeys.setIamPolicy", "iam.serviceAccounts.setIamPolicy", "monitoring.notificationChannels.get", "compute.instanceGroupManagers.list"} <= project
     assert {"billing.accounts.get", "billing.resourceAssociations.list", "billing.budgets.create", "billing.budgets.get", "billing.budgets.list", "billing.budgets.update"} <= billing
     main = (ROOT / "infra" / "terraform" / "edai2" / "main.tf").read_text(encoding="utf-8")
     assert "[google_project_service.topic22, module.kms]" in main
-    assert "[google_project_service.topic22, module.gcs]" in main
+    assert "[google_project_service.topic22, module.gcs, module.gke]" in main
 
 
 def test_required_permissions_reconcile_every_topic22_operation_to_its_scope() -> None:

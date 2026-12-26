@@ -1,0 +1,6 @@
+---
+# Copy to operator.yml, which Git ignores. Put no login or key here.
+gcp_project_id: replace-with-operator-project-id
+substrate_bucket_name: replace-with-unique-edai2-bucket
+jenkins_repository_url: replace-with-repository-https-url
+jenkins_repository_branch: main

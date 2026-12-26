@@ -1,0 +1,61 @@
+---
+- name: Add the Google Cloud signing key
+  ansible.builtin.get_url:
+    url: https://packages.cloud.google.com/apt/doc/apt-key.gpg
+    dest: /etc/apt/keyrings/google-cloud.asc
+    checksum: sha256:3ecc63922b7795eb23fdc449ff9396f9114cb3cf186d6f5b53ad4cc3ebfbb11f
+    mode: "0644"
+
+- name: Add the Google Cloud package source
+  ansible.builtin.copy:
+    content: "deb [signed-by=/etc/apt/keyrings/google-cloud.asc] https://packages.cloud.google.com/apt cloud-sdk main\n"
+    dest: /etc/apt/sources.list.d/google-cloud-sdk.list
+    mode: "0644"
+
+- name: Install gcloud and the GKE login plugin
+  ansible.builtin.apt:
+    name:
+      - "google-cloud-cli={{ jenkins_gcloud_version }}"
+      - "google-cloud-cli-gke-gcloud-auth-plugin={{ jenkins_gcloud_version }}"
+      - git
+    update_cache: true
+
+- name: Install kubectl
+  ansible.builtin.get_url:
+    url: "https://dl.k8s.io/release/v{{ jenkins_kubectl_version }}/bin/linux/amd64/kubectl"
+    dest: /usr/local/bin/kubectl
+    checksum: "sha256:{{ jenkins_kubectl_sha256 }}"
+    mode: "0755"
+
+- name: Download Helm
+  ansible.builtin.get_url:
+    url: "https://get.helm.sh/helm-v{{ jenkins_helm_version }}-linux-amd64.tar.gz"
+    dest: "/opt/helm-{{ jenkins_helm_version }}.tar.gz"
+    checksum: "sha256:{{ jenkins_helm_sha256 }}"
+    mode: "0644"
+
+- name: Install Helm
+  ansible.builtin.unarchive:
+    src: "/opt/helm-{{ jenkins_helm_version }}.tar.gz"
+    dest: /usr/local/bin
+    remote_src: true
+    include: [linux-amd64/helm]
+    extra_opts: [--strip-components=1]
+    owner: root
+    group: root
+
+- name: Download uv
+  ansible.builtin.get_url:
+    url: "https://github.com/astral-sh/uv/releases/download/{{ jenkins_uv_version }}/uv-x86_64-unknown-linux-gnu.tar.gz"
+    dest: "/opt/uv-{{ jenkins_uv_version }}.tar.gz"
+    checksum: "sha256:{{ jenkins_uv_sha256 }}"
+    mode: "0644"
+
+- name: Install uv
+  ansible.builtin.unarchive:
+    src: "/opt/uv-{{ jenkins_uv_version }}.tar.gz"
+    dest: /usr/local/bin
+    remote_src: true
+    extra_opts: [--strip-components=1]
+    owner: root
+    group: root

@@ -1,0 +1,23 @@
+---
+- name: Define the release jobs
+  ansible.builtin.template:
+    src: jobs.yaml.j2
+    dest: /etc/jenkins/casc/jobs.yaml
+    mode: "0644"
+  notify: Restart Jenkins
+
+- name: Apply pending Jenkins changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Start Jenkins
+  ansible.builtin.systemd_service:
+    name: jenkins
+    state: started
+
+- name: Wait for the login page
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8080/login
+  register: jenkins_jobs_login
+  until: jenkins_jobs_login.status == 200
+  retries: 30
+  delay: 10

@@ -1,0 +1,162 @@
+---
+- name: Install the release tools
+  ansible.builtin.import_tasks: tools.yml
+
+# systemd formats the disk only when it is empty.
+- name: Mount the data disk at the Jenkins home
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    regexp: "^/dev/disk/by-id/google-jenkins-data\\s"
+    line: "/dev/disk/by-id/google-jenkins-data {{ jenkins_home }} ext4 defaults,nofail,x-systemd.makefs,x-systemd.growfs 0 2"
+
+- name: Start the data disk mount
+  ansible.builtin.systemd_service:
+    name: var-lib-jenkins.mount
+    daemon_reload: true
+    state: started
+
+- name: Add the Jenkins signing key
+  ansible.builtin.get_url:
+    url: https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+    dest: /etc/apt/keyrings/jenkins.asc
+    checksum: sha256:d3b7e4096fed593eebdba3a2554c8cb9aafebe736910584e69e924b143e7b3d4
+    mode: "0644"
+
+- name: Add the Jenkins package source
+  ansible.builtin.copy:
+    content: "deb [signed-by=/etc/apt/keyrings/jenkins.asc] https://pkg.jenkins.io/debian-stable binary/\n"
+    dest: /etc/apt/sources.list.d/jenkins.list
+    mode: "0644"
+
+- name: Create the configuration directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /etc/jenkins/casc
+    - /etc/systemd/system/jenkins.service.d
+
+- name: Add the admin login script
+  ansible.builtin.template:
+    src: fetch-admin.sh.j2
+    dest: /usr/local/bin/jenkins-fetch-admin
+    mode: "0755"
+  notify: Restart Jenkins
+
+- name: Bind Jenkins to localhost
+  ansible.builtin.template:
+    src: override.conf.j2
+    dest: /etc/systemd/system/jenkins.service.d/override.conf
+    mode: "0644"
+  notify: Restart Jenkins
+
+# Code 101 stops the package from starting Jenkins before it is configured.
+- name: Install Jenkins
+  ansible.builtin.apt:
+    name:
+      - fontconfig
+      - openjdk-21-jre-headless
+      - "jenkins={{ jenkins_version }}"
+    update_cache: true
+    policy_rc_d: 101
+  notify: Restart Jenkins
+
+# The docker group is equal to root on this VM. Only release jobs run here.
+- name: Let Jenkins use Docker
+  ansible.builtin.user:
+    name: jenkins
+    groups: docker
+    append: true
+  notify: Restart Jenkins
+
+- name: Give the Jenkins user its directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: jenkins
+    group: jenkins
+    mode: "0750"
+  loop:
+    - "{{ jenkins_home }}"
+    - "{{ jenkins_home }}/.docker"
+    - "{{ jenkins_home }}/.kube"
+
+- name: Use the VM identity for registry logins
+  ansible.builtin.copy:
+    content: "{{ {'credHelpers': {gcp_region ~ '-docker.pkg.dev': 'gcloud'}} | to_nice_json }}\n"
+    dest: "{{ jenkins_home }}/.docker/config.json"
+    owner: jenkins
+    group: jenkins
+    mode: "0640"
+
+# The file names the login plugin and holds no credential.
+- name: Write the cluster connection file
+  ansible.builtin.command:
+    argv:
+      - gcloud
+      - container
+      - clusters
+      - get-credentials
+      - "{{ gke_cluster_name }}"
+      - "--zone={{ gcp_zone }}"
+      - "--project={{ gcp_project_id }}"
+  environment:
+    KUBECONFIG: "{{ jenkins_kubeconfig }}"
+  become: true
+  become_user: jenkins
+  changed_when: false
+
+- name: Check that the VM can read the admin login
+  ansible.builtin.command: >-
+    gcloud secrets versions access latest
+    --secret={{ jenkins_admin_entry }} --project={{ gcp_project_id }}
+  become: true
+  become_user: jenkins
+  changed_when: false
+  no_log: true
+
+- name: Download the plugin installer
+  ansible.builtin.get_url:
+    url: "https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/\
+      {{ jenkins_plugin_manager_version }}/jenkins-plugin-manager-{{ jenkins_plugin_manager_version }}.jar"
+    dest: /opt/jenkins-plugin-manager.jar
+    checksum: "sha256:{{ jenkins_plugin_manager_sha256 }}"
+    mode: "0644"
+
+- name: Add the pinned plugin list
+  ansible.builtin.copy:
+    src: plugins.txt
+    dest: /etc/jenkins/plugins.txt
+    mode: "0644"
+
+# The marker name changes with the list, so an interrupted install runs again.
+- name: Install the pinned plugins
+  ansible.builtin.shell:
+    cmd: >-
+      java -jar /opt/jenkins-plugin-manager.jar
+      --war /usr/share/java/jenkins.war
+      --plugin-file /etc/jenkins/plugins.txt
+      --plugin-download-directory {{ jenkins_home }}/plugins
+      --clean-download-directory
+      --latest false
+      && touch {{ jenkins_plugins_marker }}
+    creates: "{{ jenkins_plugins_marker }}"
+  vars:
+    jenkins_plugins_marker: "{{ jenkins_home }}/plugins/.installed-{{ lookup('ansible.builtin.file', 'plugins.txt') | hash('sha256') }}"
+  become: true
+  become_user: jenkins
+  notify: Restart Jenkins
+
+- name: Add the Jenkins configuration
+  ansible.builtin.copy:
+    src: jenkins.yaml
+    dest: /etc/jenkins/casc/jenkins.yaml
+    mode: "0644"
+  notify: Restart Jenkins
+
+- name: Start Jenkins with the VM
+  ansible.builtin.systemd_service:
+    name: jenkins
+    enabled: true
+    daemon_reload: true

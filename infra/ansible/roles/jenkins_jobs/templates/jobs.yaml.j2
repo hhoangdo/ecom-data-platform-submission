@@ -1,0 +1,18 @@
+# Managed by Ansible from ci/jenkins/jobs.yaml.
+jobs:
+{% for job in jenkins_jobs_catalog.jobs %}
+  - script: |
+      pipelineJob('{{ job.name }}') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('{{ jenkins_repository_url }}') }
+                branch('{{ jenkins_repository_branch }}')
+              }
+            }
+            scriptPath('{{ job.jenkinsfile }}')
+          }
+        }
+      }
+{% endfor %}

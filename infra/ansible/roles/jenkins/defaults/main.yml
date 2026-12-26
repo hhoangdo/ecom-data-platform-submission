@@ -1,0 +1,24 @@
+---
+jenkins_version: "2.580.3"
+jenkins_plugin_manager_version: "2.17.0"
+jenkins_plugin_manager_sha256: 791f4b82363b6ee5686c180cb203237b4452d25154102caa3c960d662714f497
+jenkins_gcloud_version: "596.0.2-0"
+jenkins_kubectl_version: "1.36.1"
+jenkins_kubectl_sha256: 629d3f410e09bf49b64ae7079f7f0bda1191efed311f7d37fdbab0ad5b0ec2b7
+jenkins_helm_version: "4.3.0"
+jenkins_helm_sha256: 86584a54def73570558f66f5111cc53dfed56689637ae32c1201205d494f54fb
+jenkins_uv_version: "0.11.7"
+jenkins_uv_sha256: 6681d691eb7f9c00ac6a3af54252f7ab29ae72f0c8f95bdc7f9d1401c23ea868
+
+jenkins_home: /var/lib/jenkins
+jenkins_kubeconfig: "{{ jenkins_home }}/.kube/edai2.yaml"
+# A JSON object with the keys admin-user and admin-password.
+jenkins_admin_entry: edai2-jenkins-controller
+
+# ci/jenkins/scripts/release.sh reads these names.
+jenkins_release_environment:
+  GCP_PROJECT_ID: "{{ gcp_project_id }}"
+  AR_LOCATION: "{{ gcp_region }}"
+  SUBSTRATE_BUCKET_NAME: "{{ substrate_bucket_name }}"
+  EDAI2_KUBECONFIG: "{{ jenkins_kubeconfig }}"
+  EDAI2_KUBE_CONTEXT: "gke_{{ gcp_project_id }}_{{ gcp_zone }}_{{ gke_cluster_name }}"

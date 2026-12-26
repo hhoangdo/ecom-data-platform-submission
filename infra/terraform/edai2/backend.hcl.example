@@ -1,0 +1,3 @@
+# Copy to backend.hcl, which Git ignores. Then run: terraform init -backend-config=backend.hcl
+bucket = "replace-with-operator-state-bucket"
+prefix = "edai2/topic22"

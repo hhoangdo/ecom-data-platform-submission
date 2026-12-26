@@ -1,18 +1,18 @@
 schema_version: 1
 profiles:
   suspended:
-    platform_nodes: 0
-    spot_nodes: 0
+    tools_nodes: 0
+    agents_nodes: 0
     ingress_enabled: false
     workload_replicas: 0
   core:
-    platform_nodes: 1
-    spot_nodes: 1
+    tools_nodes: 1
+    agents_nodes: 1
     ingress_enabled: false
     workload_replicas: 1
   rubric-evidence:
-    platform_nodes: 1
-    spot_nodes: 2
+    tools_nodes: 1
+    agents_nodes: 2
     ingress_enabled: true
     workload_replicas: 1
 retention:

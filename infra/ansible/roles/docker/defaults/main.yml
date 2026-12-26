@@ -1,0 +1,4 @@
+---
+docker_version: "5:29.10.2-1~ubuntu.24.04~noble"
+docker_containerd_version: "2.4.3-1~ubuntu.24.04~noble"
+docker_buildx_version: "0.39.1-1~ubuntu.24.04~noble"

@@ -1,4 +1,4 @@
-"""Fail-closed EDAI2 teardown: scale both node pools to zero and record command output."""
+"""Fail-closed EDAI2 teardown: scale both node pools to zero, stop the Jenkins VM, and record command output."""
 
 from __future__ import annotations
 
@@ -15,10 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "evidence" / "04_2_llm_design" / "gke" / "teardown.json"
 ZERO_PDBS = (
-    ("edai2", "langfuse-web-pdb"),
-    ("edai2", "langfuse-worker-pdb"),
     ("edai2", "opensearch-cluster-master-pdb"),
-    ("vault", "vault"),
 )
 
 
@@ -125,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--project", required=True)
     parser.add_argument("--zone", required=True)
     parser.add_argument("--cluster", required=True)
+    parser.add_argument("--jenkins-vm", default=None, help="name of the Jenkins VM, from terraform output jenkins_vm_name")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--wait-seconds", type=int, default=900)
@@ -136,11 +134,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.execute:
         for namespace, name in ZERO_PDBS:
             actions.append(run([*kube, "-n", namespace, "delete", "pdb", name, "--ignore-not-found"]))
-        for pool in ("platform", "spot"):
+        for pool in ("tools", "agents"):
             actions.append(run([
                 "gcloud", "container", "clusters", "resize", args.cluster,
                 "--node-pool", pool, "--num-nodes", "0", "--zone", args.zone,
                 "--project", args.project, "--quiet",
+            ]))
+        if args.jenkins_vm:
+            actions.append(run([
+                "gcloud", "compute", "instances", "stop", args.jenkins_vm,
+                "--zone", args.zone, "--project", args.project, "--quiet",
             ]))
         deadline = time.monotonic() + args.wait_seconds
         while True:

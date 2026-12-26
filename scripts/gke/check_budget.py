@@ -41,14 +41,21 @@ from vina_bim_shop.topic22_private import (
 TOPIC22_REQUIRED_SERVICES = frozenset({
     "artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com",
     "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
-    "container.googleapis.com", "iam.googleapis.com", "monitoring.googleapis.com",
-    "serviceusage.googleapis.com", "storage.googleapis.com",
+    "container.googleapis.com", "iam.googleapis.com", "iap.googleapis.com", "monitoring.googleapis.com",
+    "secretmanager.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com",
 })
 
 TOPIC22_OPERATION_PERMISSIONS = {
     "project_read": {"scope": "project", "permissions": ("resourcemanager.projects.get", "resourcemanager.projects.getIamPolicy")},
     "project_service": {"scope": "project", "permissions": ("serviceusage.services.enable", "serviceusage.services.get", "serviceusage.services.list", "servicemanagement.services.bind")},
-    "artifact_registry": {"scope": "project", "permissions": ("artifactregistry.repositories.create", "artifactregistry.repositories.get", "artifactregistry.repositories.list")},
+    "artifact_registry": {"scope": "project", "permissions": ("artifactregistry.repositories.create", "artifactregistry.repositories.get", "artifactregistry.repositories.list", "artifactregistry.repositories.getIamPolicy", "artifactregistry.repositories.setIamPolicy")},
+    # Terraform needs this for one binding: the Jenkins VM gets roles/container.clusterViewer.
+    # The plan sanitizer rejects any other project role or member.
+    "project_role_binding": {"scope": "project", "permissions": ("resourcemanager.projects.getIamPolicy", "resourcemanager.projects.setIamPolicy")},
+    "secret_manager": {"scope": "project", "permissions": ("secretmanager.secrets.create", "secretmanager.secrets.get", "secretmanager.secrets.getIamPolicy", "secretmanager.secrets.setIamPolicy")},
+    "network": {"scope": "project", "permissions": ("compute.addresses.create", "compute.addresses.get", "compute.addresses.setLabels", "compute.firewalls.create", "compute.firewalls.get", "compute.networks.create", "compute.networks.get", "compute.networks.updatePolicy", "compute.routers.create", "compute.routers.get", "compute.routers.update", "compute.subnetworks.create", "compute.subnetworks.get")},
+    "jenkins_vm": {"scope": "project", "permissions": ("compute.disks.create", "compute.disks.get", "compute.disks.setLabels", "compute.disks.use", "compute.instances.create", "compute.instances.get", "compute.instances.setLabels", "compute.instances.setMetadata", "compute.instances.setServiceAccount", "compute.subnetworks.use", "compute.zones.get", "iam.serviceAccounts.actAs")},
+    "compute_operations": {"scope": "project", "permissions": ("compute.globalOperations.get", "compute.regionOperations.get", "compute.zoneOperations.get")},
     "gke": {"scope": "project", "permissions": ("container.clusters.create", "container.clusters.get", "container.clusters.list", "container.clusters.update")},
     "compute_inventory": {"scope": "project", "permissions": ("compute.instances.list", "compute.instanceGroupManagers.list", "compute.forwardingRules.list", "compute.networks.list", "compute.subnetworks.list", "compute.firewalls.list", "compute.addresses.list")},
     "storage": {"scope": "project", "permissions": ("storage.buckets.create", "storage.buckets.get", "storage.buckets.list", "storage.buckets.getIamPolicy", "storage.buckets.setIamPolicy", "storage.objects.create", "storage.objects.delete", "storage.objects.get", "storage.objects.list", "storage.objects.update")},

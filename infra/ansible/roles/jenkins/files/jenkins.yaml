@@ -1,0 +1,18 @@
+jenkins:
+  # The VM runs one build at a time, so six jobs cannot overload it.
+  numExecutors: 1
+  # No remote agent connects.
+  slaveAgentPort: -1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        # Both values come from files in /run/jenkins-admin. See fetch-admin.sh.j2.
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+unclassified:
+  location:
+    url: http://localhost:8080/

@@ -5,15 +5,16 @@ trial_credit_usd: 300
 terraform_budget_usd: 240
 pre_deployment_forecast_ceiling_usd: 180
 ceilings:
-  regular_platform_node_hours: 150
-  aggregate_spot_node_hours: 150
-  second_spot_node_hours: 16
+  tools_node_hours: 150
+  agents_node_hours: 150
+  jenkins_vm_hours: 150
   public_ingress_hours: 24
   evidence_session_ttl_hours: 6
   balanced_disk_gib: 80
+  jenkins_vm_disk_gib: 80
   combined_gcs_artifact_registry_gib: 15
 rules:
   - measured_sku_price_is_required_before_runtime
-  - spot_price_is_rechecked_before_acquisition
+  - node_and_vm_prices_are_rechecked_before_acquisition
   - no_static_cost_claim_is_evidence
   - forecast_must_not_exceed_180_usd

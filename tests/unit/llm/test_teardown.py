@@ -23,7 +23,7 @@ def _payload(**overrides):
         "load_balancers": {"items": []},
         "forwarding_rules": [],
         "nodes": {"items": []},
-        "cluster": {"currentNodeCount": 0, "nodePools": [{"name": "platform", "status": "RUNNING", "initialNodeCount": 0}]},
+        "cluster": {"currentNodeCount": 0, "nodePools": [{"name": "tools", "status": "RUNNING", "initialNodeCount": 0}]},
         "actions": [],
         "lease_files": [],
         "observed_at": "2026-10-19T00:00:00Z",
@@ -64,9 +64,23 @@ def test_teardown_accepts_lagging_cluster_count_after_successful_resizes() -> No
         nodes={"items": []},
         cluster={"currentNodeCount": 1},
         actions=[
-            {"command": "gcloud container clusters resize edai2 --node-pool platform --num-nodes 0", "returncode": 0},
-            {"command": "gcloud container clusters resize edai2 --node-pool spot --num-nodes 0", "returncode": 0},
+            {"command": "gcloud container clusters resize edai2 --node-pool tools --num-nodes 0", "returncode": 0},
+            {"command": "gcloud container clusters resize edai2 --node-pool agents --num-nodes 0", "returncode": 0},
         ],
     )
     assert payload["ok"] is True
     assert payload["proof"]["pools_zero"] is True
+
+
+def test_teardown_stops_the_jenkins_vm(monkeypatch, tmp_path: Path) -> None:
+    """The VM is outside the node pools, so an empty cluster would leave it running and billed."""
+    script = _load_script()
+    commands: list[list[str]] = []
+
+    def run(command, **options):
+        commands.append(command)
+        return {"command": " ".join(command), "returncode": 0, "stdout": "{}", "stdout_tail": "", "stderr": ""}
+    monkeypatch.setattr(script, "run", run)
+    script.main(["--kubeconfig", "k", "--context", "c", "--project", "p", "--zone", "z", "--cluster", "edai2",
+                 "--jenkins-vm", "edai2-jenkins", "--execute", "--wait-seconds", "0", "--output", str(tmp_path / "t.json")])
+    assert ["gcloud", "compute", "instances", "stop", "edai2-jenkins", "--zone", "z", "--project", "p", "--quiet"] in commands

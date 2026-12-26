@@ -17,38 +17,15 @@ from pathlib import Path
 
 
 SUBSYSTEMS = (
-    "postgres", "feast", "substrate_valkey", "redpanda", "clickhouse_langfuse",
-    "opensearch_datahub", "agent_registry", "jenkins", "vault", "pvc", "gcs",
+    "postgres", "feast", "substrate_valkey", "redpanda",
+    "opensearch_datahub", "agent_registry", "jenkins", "pvc", "gcs",
     "observability", "platform", "workloads",
-)
-_VAULT_METADATA_FIELDS = (
-    "initialized", "seal_type", "key_names", "key_name_fingerprints",
-    "policy_results", "disaster_safe", "root_revoked",
 )
 _SECRET = re.compile(r"(?i)(password|token|secret|api[_-]?key|customer[_-]?id|bearer|authorization|[\w.+-]+@[\w.-]+\.[a-z]{2,})")
 
 
 def _utcnow() -> str:
     return datetime.now(UTC).isoformat()
-
-
-def vault_canary_metadata(bootstrap: dict) -> dict:
-    """Extract the non-secret Vault identity; secret fields never leave the file."""
-    if not isinstance(bootstrap, dict):
-        raise ValueError("vault bootstrap evidence is invalid")
-    metadata = {field: bootstrap.get(field) for field in _VAULT_METADATA_FIELDS}
-    if metadata["initialized"] is not True:
-        raise ValueError("vault is not initialized")
-    key_names = metadata.get("key_names")
-    if not isinstance(key_names, list) or not key_names or any(not re.fullmatch(r"[a-z][a-z0-9-]*", name) for name in key_names):
-        raise ValueError("vault key names are invalid")
-    fingerprints = metadata.get("key_name_fingerprints", [])
-    if not isinstance(fingerprints, list) or any(not re.fullmatch(r"[0-9a-f]{64}", item) for item in fingerprints):
-        raise ValueError("vault key fingerprints are invalid")
-    rest = {key: value for key, value in metadata.items() if key not in ("key_names", "key_name_fingerprints")}
-    if _SECRET.search(json.dumps(rest, sort_keys=True)):
-        raise ValueError("vault metadata contains secret material")
-    return metadata
 
 
 def capture_fingerprint(*, readers: dict[str, Callable[[], dict]], revision: str) -> dict:
@@ -62,9 +39,7 @@ def capture_fingerprint(*, readers: dict[str, Callable[[], dict]], revision: str
         summary = reader()
         if not isinstance(summary, dict):
             raise ValueError(f"fingerprint reader is invalid: {name}")
-        if name != "vault" and _SECRET.search(json.dumps(summary, sort_keys=True)):
-            # vault_canary_metadata() already enforces its own allowlist and omits
-            # values, tokens, shares, and recovery material; key *names* are not secrets.
+        if _SECRET.search(json.dumps(summary, sort_keys=True)):
             raise ValueError(f"fingerprint reader leaked secret material: {name}")
         subsystems[name] = summary
     return {"revision": revision, "captured_at": _utcnow(), "subsystems": subsystems}
@@ -124,7 +99,7 @@ def build_readers(args: argparse.Namespace) -> dict[str, Callable[[], dict]]:
             payload = _kubectl_json(kubeconfig, context, "get", kind, "-A", "-o", "json")
             for item in payload.get("items", []):
                 namespace = item["metadata"].get("namespace", "")
-                if namespace not in ("edai2", "kagent", "vault"):
+                if namespace not in ("edai2", "kagent", "ate-system"):
                     continue
                 observed[f"{namespace}/{item['metadata']['name']}"] = {
                     "generation": item["metadata"].get("generation"),
@@ -173,10 +148,6 @@ def build_readers(args: argparse.Namespace) -> dict[str, Callable[[], dict]]:
             payload = json.loads(Path(args.jobs_evidence).read_text(encoding="utf-8"))
             return {job["job"]: job.get("expected_digest") for job in payload.get("jobs", [])}
         readers["jenkins"] = jobs
-    if args.vault_evidence is not None:
-        def vault() -> dict:
-            return vault_canary_metadata(json.loads(Path(args.vault_evidence).read_text(encoding="utf-8")))
-        readers["vault"] = vault
     if args.platform_inventory is not None:
         def platform() -> dict:
             raw = Path(args.platform_inventory).read_bytes()
@@ -191,7 +162,7 @@ def build_readers(args: argparse.Namespace) -> dict[str, Callable[[], dict]]:
             blobs = client.list_blobs(bucket_name, prefix=prefix)
             return {blob.name: {"generation": blob.generation, "crc32c": blob.crc32c} for blob in blobs}
         readers["gcs"] = gcs
-    for deferred in ("feast", "substrate_valkey", "redpanda", "clickhouse_langfuse", "opensearch_datahub", "agent_registry", "observability"):
+    for deferred in ("feast", "substrate_valkey", "redpanda", "opensearch_datahub", "agent_registry", "observability"):
         readers.setdefault(deferred, lambda d=deferred: {"status": "deferred", "reason": f"{d} reader pending owning-topic accessor contract"})
     return readers
 
@@ -210,7 +181,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--postgres-db", default=None)
     parser.add_argument("--postgres-password-env", default=None)
     parser.add_argument("--jobs-evidence", type=Path, default=None)
-    parser.add_argument("--vault-evidence", type=Path, default=None)
     parser.add_argument("--platform-inventory", type=Path, default=None)
     parser.add_argument("--gcs-uri", default=None)
     args = parser.parse_args(argv)

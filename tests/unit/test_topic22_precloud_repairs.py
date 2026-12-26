@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -246,7 +247,23 @@ def test_terraform_foundation_encrypts_gcs_and_binds_each_workload_identity() ->
     assert "serviceAccount:${var.project_id}.svc.id.goog" in iam
     assert '"atelet_workload_identity"' in iam
     assert 'google_service_account.workload_identity["coordinator"].name' in iam
-    assert "svc.id.goog[edai2/atelet]" in iam
+    assert "svc.id.goog[ate-system/atelet]" in iam
+
+
+def test_terraform_lets_exactly_five_accounts_read_the_model_cache() -> None:
+    """Catches a wider role or path, or a grant that runs before the cluster creates its identity pool."""
+    iam = (ROOT / "infra/terraform/modules/iam/main.tf").read_text(encoding="utf-8")
+    main = (ROOT / "infra/terraform/edai2/main.tf").read_text(encoding="utf-8")
+    accounts = iam.split("model_cache_readers = toset([", 1)[1].split("])", 1)[0]
+    assert re.findall(r'"([^"]+)"', accounts) == [
+        "airflow-worker", "edai2-coordinator", "edai2-drift-agent", "edai2-model", "edai2-retrieval-agent"]
+    grant = iam.split('resource "google_storage_bucket_iam_member" "model_cache"', 1)[1].split("\nresource ", 1)[0]
+    assert '"roles/storage.objectViewer"' in grant
+    assert "/subject/ns/edai2/sa/${each.value}" in grant
+    assert "objects/model-cache/')" in grant
+    assert "objects/model-cache/" not in iam.replace(grant, "") and '"model-cache/"' not in iam
+    module = main.split('module "iam"', 1)[1].split("\n}", 1)[0]
+    assert "module.gke" in module.split("depends_on", 1)[1]
 
 
 def test_terraform_outputs_are_safe_and_budget_is_vnd_parameterized() -> None:

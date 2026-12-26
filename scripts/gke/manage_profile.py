@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--kubeconfig")
     parser.add_argument("--context")
-    parser.add_argument("--stage", choices=("vault", "platform"))
+    parser.add_argument("--stage", choices=("platform",))
     parser.add_argument("--owner")
     parser.add_argument("--commit-sha")
     parser.add_argument("--lease-file", default=DEFAULT_LEASE_FILE)

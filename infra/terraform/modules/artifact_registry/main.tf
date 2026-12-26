@@ -8,3 +8,10 @@ resource "google_artifact_registry_repository" "images" {
   format        = "DOCKER"
   docker_config { immutable_tags = true }
 }
+resource "google_artifact_registry_repository_iam_member" "writer" {
+  for_each   = google_artifact_registry_repository.images
+  location   = each.value.location
+  repository = each.value.name
+  role       = "roles/artifactregistry.writer"
+  member     = var.writer_member
+}

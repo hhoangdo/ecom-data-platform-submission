@@ -1,0 +1,11 @@
+---
+# Copy to inventory.yml, which Git ignores.
+jenkins:
+  hosts:
+    edai2-jenkins:
+      ansible_user: replace-with-os-login-user
+      ansible_ssh_private_key_file: ~/.ssh/google_compute_engine
+      # %h is the VM name. IAP opens the connection, so the VM needs no public address.
+      ansible_ssh_common_args: >-
+        -o ProxyCommand="gcloud compute start-iap-tunnel %h %p --listen-on-stdin
+        --project {{ gcp_project_id }} --zone {{ gcp_zone }} --verbosity=warning"

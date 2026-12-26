@@ -148,7 +148,7 @@ def test_study_mode_relaxes_spend_reconciliation_and_freshness() -> None:
         conversion_observed_at=stale_48h,
         spend_observed_at=stale_48h,
         requested_ttl_hours=6,
-        trial_expires_at="2026-10-25T00:00:00Z",
+        trial_expires_at=(now + timedelta(days=30)).isoformat(),
         now=now,
         study_mode=True,
     )

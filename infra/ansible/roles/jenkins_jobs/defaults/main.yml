@@ -1,0 +1,2 @@
+---
+jenkins_jobs_catalog: "{{ lookup('ansible.builtin.file', playbook_dir ~ '/../../ci/jenkins/jobs.yaml') | from_yaml }}"

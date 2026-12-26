@@ -51,8 +51,8 @@ def test_pg_password_travels_over_stdin_never_argv(monkeypatch: pytest.MonkeyPat
 def test_capture_lists_every_subsystem_with_revision() -> None:
     fp = _load_script()
     assert set(fp.SUBSYSTEMS) >= {
-        "postgres", "feast", "substrate_valkey", "redpanda", "clickhouse_langfuse",
-        "opensearch_datahub", "agent_registry", "jenkins", "vault", "pvc", "gcs",
+        "postgres", "feast", "substrate_valkey", "redpanda",
+        "opensearch_datahub", "agent_registry", "jenkins", "pvc", "gcs",
         "observability", "platform", "workloads",
     }
     payload = fp.capture_fingerprint(readers=_readers(), revision=REVISION)
@@ -72,19 +72,6 @@ def test_compare_matches_identical_and_names_diffs() -> None:
     result = fp.compare_fingerprints(before, altered)
     assert result["match"] is False and result["diffs"] == ["workloads"]
 
-
-def test_vault_metadata_allowlist_never_copies_secrets(tmp_path: Path) -> None:
-    """Admin tokens, shares, and recovery material must never enter the fingerprint."""
-    fp = _load_script()
-    bootstrap = json.loads((ROOT / "evidence/04_2_llm_design/security/vault_bootstrap.json").read_text(encoding="utf-8"))
-    metadata = fp.vault_canary_metadata(bootstrap)
-    text = json.dumps(metadata, sort_keys=True)
-    assert "admin_token" not in text and "recovery_shares" not in text and "recovery_material" not in text
-    for value in (bootstrap.get("admin_token"),):
-        if value:
-            assert str(value) not in text
-    assert metadata["initialized"] is True and metadata["seal_type"] == bootstrap["seal_type"]
-    assert metadata["key_names"] == bootstrap["key_names"]
 
 def test_after_phase_writes_both_output_and_summary(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """The after phase must persist persistence_after.json, not only the summary."""

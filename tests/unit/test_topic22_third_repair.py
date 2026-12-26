@@ -205,28 +205,80 @@ def test_gcloud_adapter_rejects_malformed_or_cross_project_resource_manager_sche
         adapter.project()
 
 
+JENKINS_EMAIL = "edai2-jenkins@secret-project.iam.gserviceaccount.com"
+SECRET_ENTRIES = (
+    "edai2-platform-agentregistry", "edai2-platform-airflow", "edai2-platform-datahub", "edai2-platform-grafana",
+    "edai2-platform-kagent", "edai2-platform-opensearch", "edai2-platform-postgres", "edai2-platform-postgres-app",
+    "edai2-platform-redpanda", "edai2-platform-valkey", "edai2-ingress-chat-basic-auth", "edai2-facade-gateway-entry",
+    "edai2-kagent-gateway-keys", "edai2-jenkins-controller",
+)
+
+
+def _jenkins_and_credential_resources() -> list[tuple]:
+    """The VM, network, registry, project role and Secret Manager part of the real plan shape."""
+    vm, member = "module.jenkins_vm", f"serviceAccount:{JENKINS_EMAIL}"
+    reader = "principal://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/secret-project.svc.id.goog/subject/ns/external-secrets/sa/external-secrets"
+
+    def managed(address: str, kind: str, name: str, after: dict[str, object]) -> tuple:
+        return (address, "managed", kind, name, ["create"], after)
+
+    rows = [
+        managed("google_compute_address.ingress", "google_compute_address", "ingress", {"name": "edai2-ingress", "address_type": "EXTERNAL"}),
+        managed("google_project_iam_member.jenkins_cluster_viewer", "google_project_iam_member", "jenkins_cluster_viewer", {"role": "roles/container.clusterViewer", "member": member}),
+        managed(f"{vm}.google_service_account.jenkins", "google_service_account", "jenkins", {"account_id": "edai2-jenkins", "email": JENKINS_EMAIL, "member": member}),
+        managed(f"{vm}.google_compute_network.jenkins", "google_compute_network", "jenkins", {"name": "edai2-jenkins", "auto_create_subnetworks": False}),
+        managed(f"{vm}.google_compute_subnetwork.jenkins", "google_compute_subnetwork", "jenkins", {"name": "edai2-jenkins"}),
+        managed(f"{vm}.google_compute_router.jenkins", "google_compute_router", "jenkins", {"name": "edai2-jenkins"}),
+        managed(f"{vm}.google_compute_router_nat.jenkins", "google_compute_router_nat", "jenkins", {"name": "edai2-jenkins"}),
+        managed(f"{vm}.google_compute_disk.data", "google_compute_disk", "data", {"name": "edai2-jenkins-data"}),
+        managed(f"{vm}.google_compute_firewall.iap_ssh", "google_compute_firewall", "iap_ssh", {"source_ranges": ["35.235.240.0/20"], "allow": [{"protocol": "tcp", "ports": ["22"]}], "target_service_accounts": [JENKINS_EMAIL]}),
+        managed(f"{vm}.google_compute_instance.jenkins", "google_compute_instance", "jenkins", {
+            "name": "edai2-jenkins", "metadata": {"enable-oslogin": "TRUE"}, "network_interface": [{"access_config": []}],
+            "boot_disk": [{"disk_encryption_key_raw": None}], "service_account": [{"email": JENKINS_EMAIL}]}),
+        managed("module.secrets.google_secret_manager_secret_iam_member.jenkins", "google_secret_manager_secret_iam_member", "jenkins", {"role": "roles/secretmanager.secretAccessor", "member": member, "secret_id": "edai2-jenkins-controller"}),
+    ]
+    for entry in SECRET_ENTRIES:
+        rows.append(managed(f'module.secrets.google_secret_manager_secret.edai2["{entry}"]', "google_secret_manager_secret", "edai2", {"secret_id": entry}))
+        rows.append(managed(f'module.secrets.google_secret_manager_secret_iam_member.external_secrets["{entry}"]', "google_secret_manager_secret_iam_member", "external_secrets", {"role": "roles/secretmanager.secretAccessor", "member": reader, "secret_id": entry}))
+    for name in ("rag-index", "retrieval-agent", "drift-agent", "coordinator", "feast-offline-writer", "feast-online-writer"):
+        rows.append(managed(f'module.artifact_registry.google_artifact_registry_repository_iam_member.writer["edai2-{name}"]', "google_artifact_registry_repository_iam_member", "writer", {"role": "roles/artifactregistry.writer", "member": member}))
+    return rows
+
+
+MODEL_READERS = ("edai2/airflow-worker", "edai2/edai2-coordinator", "edai2/edai2-drift-agent", "edai2/edai2-model", "edai2/edai2-retrieval-agent")
+
+
+def _model_reader_member(account: str) -> str:
+    namespace, name = account.split("/")
+    return f"principal://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/secret-project.svc.id.goog/subject/ns/{namespace}/sa/{name}"
+
+
+def _model_reader_address(account: str) -> str:
+    return f'module.iam.google_storage_bucket_iam_member.model_cache["{account.split("/")[1]}"]'
+
+
 def _realistic_plan() -> dict[str, object]:
     services = (
         "artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com",
         "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
-        "container.googleapis.com", "iam.googleapis.com", "monitoring.googleapis.com",
-        "serviceusage.googleapis.com", "storage.googleapis.com",
+        "container.googleapis.com", "iam.googleapis.com", "iap.googleapis.com", "monitoring.googleapis.com",
+        "secretmanager.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com",
     )
     resources = [
         ("data.google_project.current", "data", "google_project", "current", ["read"], {"number": "123456789"}),
         ("module.kms.data.google_storage_project_service_account.gcs", "data", "google_storage_project_service_account", "gcs", ["read"], {"email_address": "service-123@gs-project-accounts.iam.gserviceaccount.com"}),
         ("module.gke.google_container_cluster.edai2", "managed", "google_container_cluster", "edai2", ["create"], {"name": "edai2", "location": "us-central1-a", "workload_identity_config": [{"workload_pool": "secret-project.svc.id.goog"}]}),
-        ("module.gke.google_container_node_pool.platform", "managed", "google_container_node_pool", "platform", ["create"], {"name": "platform", "location": "us-central1-a", "node_count": 0, "autoscaling": [{"min_node_count": 0, "max_node_count": 1}], "node_config": [{"machine_type": "e2-highmem-4", "spot": False}]}),
-        ("module.gke.google_container_node_pool.spot", "managed", "google_container_node_pool", "spot", ["create"], {"name": "spot", "location": "us-central1-a", "node_count": 0, "autoscaling": [{"min_node_count": 0, "max_node_count": 2}], "node_config": [{"machine_type": "e2-standard-8", "spot": True}]}),
+        ("module.gke.google_container_node_pool.tools", "managed", "google_container_node_pool", "tools", ["create"], {"name": "tools", "location": "us-central1-a", "initial_node_count": 0, "autoscaling": [{"min_node_count": 0, "max_node_count": 2}], "node_config": [{"machine_type": "e2-highmem-4", "spot": False, "preemptible": False}]}),
+        ("module.gke.google_container_node_pool.agents", "managed", "google_container_node_pool", "agents", ["create"], {"name": "agents", "location": "us-central1-a", "initial_node_count": 0, "autoscaling": [{"min_node_count": 0, "max_node_count": 2}], "node_config": [{"machine_type": "n2-standard-8", "min_cpu_platform": "Intel Ice Lake", "spot": False, "preemptible": False}]}),
         ("module.registry.google_artifact_registry_repository.images", "managed", "google_artifact_registry_repository", "images", ["create"], {"repository_id": "edai2-images", "location": "us-central1", "format": "DOCKER"}),
-        ("module.gcs.google_storage_bucket.edai2", "managed", "google_storage_bucket", "edai2", ["create"], {"location": "US-CENTRAL1", "uniform_bucket_level_access": True, "encryption": [{"default_kms_key_name": "projects/secret/locations/us/keyRings/edai2/cryptoKeys/edai2"}], "lifecycle_rule": [{"action": [{"type": "Delete"}], "condition": [{"age": 7, "matches_prefix": ["langfuse-events/", "agent-substrate/"]}]}, {"action": [{"type": "Delete"}], "condition": [{"age": 90, "matches_prefix": ["backups/", "model-cache/", "airflow-logs/"]}]}]}),
+        ("module.gcs.google_storage_bucket.edai2", "managed", "google_storage_bucket", "edai2", ["create"], {"location": "US-CENTRAL1", "uniform_bucket_level_access": True, "encryption": [{"default_kms_key_name": "projects/secret/locations/us/keyRings/edai2/cryptoKeys/edai2"}], "lifecycle_rule": [{"action": [{"type": "Delete"}], "condition": [{"age": 90, "matches_prefix": ["agent-substrate/", "backups/", "airflow-logs/"]}]}]}),
         ("module.kms.google_kms_crypto_key.edai2", "managed", "google_kms_crypto_key", "edai2", ["create"], {"rotation_period": "7776000s"}),
         ("module.kms.google_kms_crypto_key_iam_member.gcs_service_agent", "managed", "google_kms_crypto_key_iam_member", "gcs_service_agent", ["create"], {"role": "roles/cloudkms.cryptoKeyEncrypterDecrypter", "member": "serviceAccount:service-123@gs-project-accounts.iam.gserviceaccount.com"}),
         ("module.budget.google_billing_budget.edai2", "managed", "google_billing_budget", "edai2", ["create"], {"amount": [{"specified_amount": [{"currency_code": "VND", "units": "6000000"}]}], "budget_filter": [{"projects": ["projects/123456789"]}], "threshold_rules": [{"threshold_percent": 0.5}, {"threshold_percent": 0.75}, {"threshold_percent": 0.9}, {"threshold_percent": 1.0}]}),
     ]
     resources.extend((f"google_project_service.topic22[{service!r}]", "managed", "google_project_service", "topic22", ["create"], {"project": "secret-project", "service": service, "disable_on_destroy": False}) for service in services)
     prefix_roles = {
-        "retrieval": ["model-cache/"], "drift": ["langfuse-events/"],
+        "retrieval": [], "drift": [],
         "coordinator": ["agent-substrate/", "backups/"], "workers": ["airflow-logs/"],
     }
     for workload, prefixes in prefix_roles.items():
@@ -238,6 +290,11 @@ def _realistic_plan() -> dict[str, object]:
         ])
         for prefix in prefixes:
             resources.append((f"module.iam.google_storage_bucket_iam_member.prefix_access[{prefix!r}]", "managed", "google_storage_bucket_iam_member", "prefix_access", ["create"], {"role": "roles/storage.objectUser", "member": f"serviceAccount:{gsa}", "condition": [{"expression": f"resource.name.startsWith('projects/_/buckets/redacted/objects/{prefix}')"}]}))
+    for account in MODEL_READERS:
+        resources.append((_model_reader_address(account), "managed", "google_storage_bucket_iam_member", "model_cache", ["create"], {"bucket": "redacted", "role": "roles/storage.objectViewer", "member": _model_reader_member(account), "condition": [{"title": "model-cache-read", "expression": "resource.name.startsWith('projects/_/buckets/redacted/objects/model-cache/')"}]}))
+    coordinator = "edai2-coordinator@secret-project.iam.gserviceaccount.com"
+    resources.append(("module.iam.google_service_account_iam_member.atelet_workload_identity", "managed", "google_service_account_iam_member", "atelet_workload_identity", ["create"], {"role": "roles/iam.workloadIdentityUser", "member": "serviceAccount:secret-project.svc.id.goog[ate-system/atelet]", "service_account_id": f"projects/secret-project/serviceAccounts/{coordinator}"}))
+    resources.extend(_jenkins_and_credential_resources())
     return {"format_version": "1.2", "applyable": True, "complete": True, "errored": False, "resource_changes": [
         {"address": address, "mode": mode, "type": kind, "name": name, "change": {"actions": actions, "after": after, "after_sensitive": {}}}
         for address, mode, kind, name, actions, after in resources
@@ -262,16 +319,17 @@ def test_plan_authorization_record_validates_exact_invariants_and_binds_three_ha
     assert record["revision"] == revision
     assert record["invariants"] == {
         "zone": "us-central1-a", "cluster": "edai2",
-        "node_pools": [{"name": "platform", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 1}, {"name": "spot", "machine_type": "e2-standard-8", "spot": True, "min": 0, "max": 2}],
-        "cmek": True, "bucket_lifecycle": {"7": ["agent-substrate/", "langfuse-events/"], "90": ["airflow-logs/", "backups/", "model-cache/"]},
-        "prefix_iam_count": 5, "workload_identity_count": 4,
+        "node_pools": [{"name": "agents", "machine_type": "n2-standard-8", "spot": False, "min": 0, "max": 2}, {"name": "tools", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 2}],
+        "cmek": True, "bucket_lifecycle": {"90": ["agent-substrate/", "airflow-logs/", "backups/"]},
+        "prefix_iam_count": 3, "model_cache_readers": list(MODEL_READERS), "workload_identity_count": 4,
+        "credential_entry_count": 14, "project_role_bindings": ["roles/container.clusterViewer"],
         "budget": {"currency": "VND", "amount_vnd": 6_000_000, "trial_credit_vnd": 7_500_000, "normalized_usd": 240, "thresholds": [0.5, 0.75, 0.9, 1.0], "project_number_filter": True},
-        "project_services": ["artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com", "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com", "container.googleapis.com", "iam.googleapis.com", "monitoring.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com"],
+        "project_services": ["artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com", "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com", "container.googleapis.com", "iam.googleapis.com", "iap.googleapis.com", "monitoring.googleapis.com", "secretmanager.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com"],
         "data_reads": ["google_project", "google_storage_project_service_account"], "prohibited_resources": 0,
     }
     rendered = json.dumps(record)
     assert "@secret-project" not in rendered and "service-123" not in rendered and "123456789" not in rendered
-    assert len(record["principal_fingerprints"]) == 5
+    assert len(record["principal_fingerprints"]) == 6
 
 
 def test_plan_budget_binds_each_trial_credit_to_its_conservative_vnd_amount() -> None:
@@ -305,6 +363,102 @@ def test_plan_authorization_rejects_destructive_sensitive_or_invariant_mismatch(
         capture.sanitize_terraform_payload(plan, required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget"}, plan_sha256="a" * 64, forecast_sha256="b" * 64, revision="c" * 40)
 
 
+PROJECT_ROLE = "google_project_iam_member.jenkins_cluster_viewer"
+JENKINS_VM = "module.jenkins_vm.google_compute_instance.jenkins"
+
+
+@pytest.mark.parametrize("address,change,match", [
+    (PROJECT_ROLE, {"role": "roles/owner"}, "project role"),
+    (PROJECT_ROLE, {"role": "roles/editor"}, "project role"),
+    (PROJECT_ROLE, {"role": "roles/container.admin"}, "project role"),
+    (PROJECT_ROLE, {"member": "serviceAccount:edai2-coordinator@secret-project.iam.gserviceaccount.com"}, "project role"),
+    (PROJECT_ROLE, {"member": "user:person@example.test"}, "secret-looking"),
+    (JENKINS_VM, {"network_interface": [{"access_config": [{}]}]}, "Jenkins VM"),
+    ("module.jenkins_vm.google_compute_firewall.iap_ssh", {"source_ranges": ["0.0.0.0/0"]}, "firewall"),
+    ("module.gke.google_container_node_pool.agents", {"node_config": [{"machine_type": "n2-standard-8", "min_cpu_platform": "Intel Ice Lake", "spot": True}]}, "node pool"),
+    ('module.secrets.google_secret_manager_secret_iam_member.external_secrets["edai2-platform-valkey"]', {"role": "roles/secretmanager.admin"}, "Secret Manager"),
+    ("module.iam.google_service_account_iam_member.atelet_workload_identity", {"member": "serviceAccount:secret-project.svc.id.goog[edai2/atelet]"}, "atelet"),
+])
+def test_plan_authorization_rejects_access_broader_than_the_design(address: str, change: dict[str, object], match: str) -> None:
+    """Catches a wider project role, a public VM, open SSH, Spot nodes or a wider reader reaching authorization."""
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_broader_access")
+    plan = _realistic_plan()
+    next(item for item in plan["resource_changes"] if item["address"] == address)["change"]["after"].update(change)
+    with pytest.raises(ValueError, match=match):
+        capture.sanitize_terraform_payload(plan, required_resources=set())
+
+
+@pytest.mark.parametrize("change", [
+    {"member": _model_reader_member("edai2/other")},
+    {"member": _model_reader_member("default/edai2-model")},
+    {"member": _model_reader_member("edai2/edai2-drift-agent")},
+    {"member": "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/secret-project.svc.id.goog/*"},
+    {"member": "allUsers"},
+    {"member": None},
+    {"role": "roles/storage.objectUser"},
+    {"role": "roles/storage.admin"},
+    {"condition": []},
+    {"condition": [{"expression": "resource.name.startsWith('projects/_/buckets/redacted/objects/')"}]},
+    {"condition": [{"expression": "resource.name.startsWith('projects/_/buckets/redacted/objects/model-cache/') || true"}]},
+    {"condition": [{"expression": "resource.name.startsWith('projects/_/buckets/other/objects/model-cache/')"}]},
+])
+def test_plan_authorization_rejects_any_other_model_cache_access(change: dict[str, object]) -> None:
+    """Catches another account, a wider role or a wider path next to the five approved readers."""
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_model_reader")
+    plan = _realistic_plan()
+    next(item for item in plan["resource_changes"] if item["address"] == _model_reader_address("edai2/edai2-model"))["change"]["after"].update(change)
+    with pytest.raises(ValueError):
+        capture.sanitize_terraform_payload(plan, required_resources=set())
+
+
+@pytest.mark.parametrize("extra", [True, False])
+def test_plan_authorization_needs_exactly_the_five_model_cache_readers(extra: bool) -> None:
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_model_reader_set")
+    plan = _realistic_plan()
+    reader = next(item for item in plan["resource_changes"] if item["address"] == _model_reader_address("edai2/edai2-model"))
+    if extra:
+        plan["resource_changes"].append({**reader, "address": _model_reader_address("edai2/other")})
+    else:
+        plan["resource_changes"].remove(reader)
+    with pytest.raises(ValueError, match="model cache"):
+        capture.sanitize_terraform_payload(plan, required_resources=set())
+
+
+def test_first_plan_may_leave_the_model_reader_project_number_unknown() -> None:
+    """Terraform reads the project number only after the cluster exists."""
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_model_reader_unknown")
+    plan = _realistic_plan()
+    for item in plan["resource_changes"]:
+        if ".model_cache[" in item["address"]:
+            del item["change"]["after"]["member"]
+            item["change"]["after_unknown"] = {"member": True}
+    record = capture.sanitize_terraform_payload(plan, required_resources=set())
+    assert record["invariants"]["model_cache_readers"] == list(MODEL_READERS)
+
+
+def test_plan_authorization_rejects_a_second_project_role_binding() -> None:
+    """Catches an extra project role next to the approved one."""
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_second_role")
+    plan = _realistic_plan()
+    approved = next(item for item in plan["resource_changes"] if item["address"] == PROJECT_ROLE)
+    plan["resource_changes"].append({**approved, "address": "google_project_iam_member.extra", "name": "extra"})
+    with pytest.raises(ValueError, match="unexpected Terraform resource"):
+        capture.sanitize_terraform_payload(plan, required_resources=set())
+
+
+def test_plan_ignores_sensitivity_marks_on_unset_provider_fields_only() -> None:
+    """The provider marks an unset disk key as sensitive. A real or unknown key must still fail."""
+    capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_null_marks")
+    plan = _realistic_plan()
+    vm = next(item for item in plan["resource_changes"] if item["address"] == JENKINS_VM)["change"]
+    vm["after_sensitive"] = {"boot_disk": [{"disk_encryption_key_raw": True}]}
+    capture.sanitize_terraform_payload(plan, required_resources=set())
+    for disk in ({"disk_encryption_key_raw": "value"}, {}):
+        vm["after"]["boot_disk"] = [disk]
+        with pytest.raises(ValueError, match="sensitive"):
+            capture.sanitize_terraform_payload(plan, required_resources=set())
+
+
 def test_inventory_cli_reduces_complete_typed_adapter_readback_without_raw_principals(tmp_path: Path) -> None:
     """Catches cluster-only/count-only inventory or a CLI that bypasses the injected production boundary."""
     capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_third_inventory")
@@ -312,17 +466,18 @@ def test_inventory_cli_reduces_complete_typed_adapter_readback_without_raw_princ
     raw = {
         "project_alias_sha256": "1" * 64, "project_number_sha256": "2" * 64,
         "cluster": {"name": "edai2", "zone": "us-central1-a", "workload_pool_sha256": "3" * 64},
-        "node_pools": [{"name": "platform", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 1, "current": 0}, {"name": "spot", "machine_type": "e2-standard-8", "spot": True, "min": 0, "max": 2, "current": 0}],
+        "node_pools": [{"name": "agents", "machine_type": "n2-standard-8", "spot": False, "min": 0, "max": 2, "current": 0}, {"name": "tools", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 2, "current": 0}],
         "registries": [{"name": name, "format": "DOCKER", "location": "us-central1"} for name in ("edai2-rag-index", "edai2-retrieval-agent", "edai2-drift-agent", "edai2-coordinator", "edai2-feast-offline-writer", "edai2-feast-online-writer")],
-        "bucket": {"name_sha256": "4" * 64, "location": "US-CENTRAL1", "cmek_sha256": "5" * 64, "lifecycle": {"7": ["agent-substrate/", "langfuse-events/"], "90": ["airflow-logs/", "backups/", "model-cache/"]}, "uniform_access": True},
+        "bucket": {"name_sha256": "4" * 64, "location": "US-CENTRAL1", "cmek_sha256": "5" * 64, "lifecycle": {"90": ["agent-substrate/", "airflow-logs/", "backups/"]}, "uniform_access": True},
         "kms": {"key_sha256": "5" * 64, "rotation_seconds": 7_776_000, "gcs_service_agent_sha256": "6" * 64, "gcs_role": "roles/cloudkms.cryptoKeyEncrypterDecrypter"},
         "workload_identity": [
-            {"workload": "retrieval", "ksa": "edai2-retrieval-agent", "ksa_member_sha256": "7" * 64, "gsa_sha256": "8" * 64, "prefixes": ["model-cache/"]},
-            {"workload": "drift", "ksa": "edai2-drift-agent", "ksa_member_sha256": "9" * 64, "gsa_sha256": "a" * 64, "prefixes": ["langfuse-events/"]},
+            {"workload": "retrieval", "ksa": "edai2-retrieval-agent", "ksa_member_sha256": "7" * 64, "gsa_sha256": "8" * 64, "prefixes": []},
+            {"workload": "drift", "ksa": "edai2-drift-agent", "ksa_member_sha256": "9" * 64, "gsa_sha256": "a" * 64, "prefixes": []},
             {"workload": "coordinator", "ksa": "edai2-coordinator", "ksa_member_sha256": "b" * 64, "gsa_sha256": "c" * 64, "prefixes": ["agent-substrate/", "backups/"]},
             {"workload": "workers", "ksa": "edai2-worker", "ksa_member_sha256": "d" * 64, "gsa_sha256": "e" * 64, "prefixes": ["airflow-logs/"]},
         ],
-        "prefix_iam": [{"prefix": prefix, "gsa_sha256": fingerprint, "role": "roles/storage.objectUser"} for prefix, fingerprint in (("model-cache/", "8" * 64), ("langfuse-events/", "a" * 64), ("agent-substrate/", "c" * 64), ("backups/", "c" * 64), ("airflow-logs/", "e" * 64))],
+        "prefix_iam": [{"prefix": prefix, "gsa_sha256": fingerprint, "role": "roles/storage.objectUser"} for prefix, fingerprint in (("agent-substrate/", "c" * 64), ("backups/", "c" * 64), ("airflow-logs/", "e" * 64))],
+        "model_cache_readers": list(MODEL_READERS),
         "budget": {"currency": "VND", "amount_vnd": 6_000_000, "trial_credit_vnd": 7_500_000, "normalized_usd": 240, "thresholds": [0.5, 0.75, 0.9, 1.0], "project_number_sha256": "2" * 64, "project_number_filter_matches": True, "notification_channel_sha256": "f" * 64, "notification_channel_matches": True},
         "backend": {"bucket_sha256": "4" * 64, "prefix_sha256": "f" * 64, "remote_state_present": True},
         "forwarding_rules": [],
@@ -357,8 +512,8 @@ def test_production_inventory_adapter_uses_rest_and_private_terraform_runtime_wi
     raw_bucket, backend_bucket = "secret-foundation-bucket", "secret-state-bucket"
     key = f"projects/{raw_project}/locations/us-central1/keyRings/edai2/cryptoKeys/edai2"
     bindings = {
-        "retrieval": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-retrieval-agent]", "gsa": f"edai2-retrieval@{raw_project}.iam.gserviceaccount.com", "prefixes": ["model-cache/"]},
-        "drift": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-drift-agent]", "gsa": f"edai2-drift@{raw_project}.iam.gserviceaccount.com", "prefixes": ["langfuse-events/"]},
+        "retrieval": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-retrieval-agent]", "gsa": f"edai2-retrieval@{raw_project}.iam.gserviceaccount.com", "prefixes": []},
+        "drift": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-drift-agent]", "gsa": f"edai2-drift@{raw_project}.iam.gserviceaccount.com", "prefixes": []},
         "coordinator": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-coordinator]", "gsa": f"edai2-coordinator@{raw_project}.iam.gserviceaccount.com", "prefixes": ["agent-substrate/", "backups/"]},
         "workers": {"ksa": f"serviceAccount:{raw_project}.svc.id.goog[edai2/edai2-worker]", "gsa": f"edai2-workers@{raw_project}.iam.gserviceaccount.com", "prefixes": ["airflow-logs/"]},
     }
@@ -381,26 +536,40 @@ def test_production_inventory_adapter_uses_rest_and_private_terraform_runtime_wi
             return "memory-token\n"
         return json.dumps(outputs)
 
+    # Storage joins members that share one role and one condition.
+    model_bindings = [{"role": "roles/storage.objectViewer", "members": [_model_reader_member(account) for account in MODEL_READERS],
+                       "condition": {"expression": f"resource.name.startsWith('projects/_/buckets/{raw_bucket}/objects/model-cache/')"}},
+                      {"role": "roles/storage.legacyBucketOwner", "members": [f"projectOwner:{raw_project}"]}]
+
     def requester(_method: str, url: str, _headers, _payload):
         if "cloudresourcemanager" in url: return {"name": "projects/123456789", "projectId": raw_project, "state": "ACTIVE"}
-        if "/clusters/edai2/nodePools" in url: return {"nodePools": [{"name": "platform", "instanceGroupUrls": ["https://compute.example/platform"], "autoscaling": {"minNodeCount": 0, "maxNodeCount": 1}, "config": {"machineType": "e2-highmem-4"}}, {"name": "spot", "instanceGroupUrls": ["https://compute.example/spot"], "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "e2-standard-8", "spot": True}}]}
+        if "/clusters/edai2/nodePools" in url: return {"nodePools": [{"name": "tools", "instanceGroupUrls": ["https://compute.example/tools"], "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "e2-highmem-4"}}, {"name": "agents", "instanceGroupUrls": ["https://compute.example/agents"], "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "n2-standard-8"}}]}
         if "/clusters/edai2" in url: return {"name": "edai2", "location": "us-central1-a", "workloadIdentityConfig": {"workloadPool": f"{raw_project}.svc.id.goog"}}
         if "artifactregistry" in url: return {"repositories": [{"name": f"projects/x/locations/us-central1/repositories/{name}", "format": "DOCKER"} for name in ("edai2-rag-index", "edai2-retrieval-agent", "edai2-drift-agent", "edai2-coordinator", "edai2-feast-offline-writer", "edai2-feast-online-writer")]}
-        if url.endswith("/iam") and "storage" in url: return {"bindings": [{"role": "roles/storage.objectUser", "members": [f"serviceAccount:{entry['gsa']}"], "condition": {"expression": f"resource.name.startsWith('projects/_/buckets/{raw_bucket}/objects/{prefix}')"}} for entry in bindings.values() for prefix in entry["prefixes"]]}
-        if "storage.googleapis.com/storage/v1/b/" in url and "/o?" not in url: return {"name": raw_bucket, "location": "US-CENTRAL1", "iamConfiguration": {"uniformBucketLevelAccess": {"enabled": True}}, "encryption": {"defaultKmsKeyName": key}, "lifecycle": {"rule": [{"action": {"type": "Delete"}, "condition": {"age": 7, "matchesPrefix": ["agent-substrate/", "langfuse-events/"]}}, {"action": {"type": "Delete"}, "condition": {"age": 90, "matchesPrefix": ["airflow-logs/", "backups/", "model-cache/"]}}]}}
+        if url.endswith("/iam") and "storage" in url: return {"bindings": [{"role": "roles/storage.objectUser", "members": [f"serviceAccount:{entry['gsa']}"], "condition": {"expression": f"resource.name.startsWith('projects/_/buckets/{raw_bucket}/objects/{prefix}')"}} for entry in bindings.values() for prefix in entry["prefixes"]] + model_bindings}
+        if "storage.googleapis.com/storage/v1/b/" in url and "/o?" not in url: return {"name": raw_bucket, "location": "US-CENTRAL1", "iamConfiguration": {"uniformBucketLevelAccess": {"enabled": True}}, "encryption": {"defaultKmsKeyName": key}, "lifecycle": {"rule": [{"action": {"type": "Delete"}, "condition": {"age": 90, "matchesPrefix": ["agent-substrate/", "airflow-logs/", "backups/"]}}]}}
         if "storage.googleapis.com/storage/v1/projects/" in url: return {"emailAddress": "service-123@gs-project-accounts.iam.gserviceaccount.com"}
         if "/o?" in url: return {"items": [{"name": "edai2/topic22/default.tfstate"}]}
         if "cloudkms" in url and "getIamPolicy" in url: return {"bindings": [{"role": "roles/cloudkms.cryptoKeyEncrypterDecrypter", "members": ["serviceAccount:service-123@gs-project-accounts.iam.gserviceaccount.com"]}]}
         if "cloudkms" in url: return {"name": key, "rotationPeriod": "7776000s"}
-        if "iam.googleapis.com" in url: return {"bindings": [{"role": "roles/iam.workloadIdentityUser", "members": [entry["ksa"] for entry in bindings.values() if entry["gsa"] in url]}]}
+        if "iam.googleapis.com" in url: return {"bindings": [{"role": "roles/iam.workloadIdentityUser", "members": [entry["ksa"] for entry in bindings.values() if entry["gsa"] in url] + ([f"serviceAccount:{raw_project}.svc.id.goog[ate-system/atelet]"] if "edai2-coordinator@" in url else [])}]}
         if "billingbudgets" in url: return {"budgets": [{"amount": {"specifiedAmount": {"currencyCode": "VND", "units": "6000000"}}, "budgetFilter": {"projects": ["projects/123456789"]}, "allUpdatesRule": {"monitoringNotificationChannels": [notification]}, "thresholdRules": [{"thresholdPercent": value} for value in (0.5, 0.75, 0.9, 1.0)]}]}
         if "forwardingRules" in url: return {"items": {}}
-        if "instanceGroupManagers" in url: return {"items": {"zones/us-central1-a": {"instanceGroupManagers": [{"selfLink": "https://compute.example/platform", "targetSize": 0}, {"selfLink": "https://compute.example/spot", "targetSize": 0}]}}}
+        if "instanceGroupManagers" in url: return {"items": {"zones/us-central1-a": {"instanceGroupManagers": [{"selfLink": "https://compute.example/tools", "targetSize": 0}, {"selfLink": "https://compute.example/agents", "targetSize": 0}]}}}
         raise AssertionError(url)
 
     adapter = capture.GcloudRestTopic22InventoryAdapter(workspace=tmp_path, operator_loader=lambda _path, _workspace: operator, runner=runner, requester=requester)
     sanitized = capture.sanitize_apply_inventory(adapter.read(private / "operator.json"), revision="d" * 40)
     assert sanitized["result"] == "successful"
+    assert sanitized["model_cache_readers"] == list(MODEL_READERS)
+    original = dict(model_bindings[0])
+    for wrong in ({"members": original["members"][1:]}, {"members": [*original["members"], _model_reader_member("edai2/other")]},
+                  {"members": ["allUsers"]}, {"role": "roles/storage.admin"}, {"condition": None},
+                  {"condition": {"expression": f"resource.name.startsWith('projects/_/buckets/{raw_bucket}/objects/')"}}):
+        model_bindings[0] = {**original, **wrong}
+        with pytest.raises(ValueError):
+            capture.sanitize_apply_inventory(adapter.read(private / "operator.json"), revision="d" * 40)
+    del commands[2:], command_environments[2:]
     assert commands == [["terraform", "-chdir=infra/terraform/edai2", "output", "-json"], ["gcloud", "auth", "print-access-token"]]
     assert command_environments[1]["CLOUDSDK_CONFIG"] == str(private)
     assert command_environments[1]["GOOGLE_APPLICATION_CREDENTIALS"] == str(tfvars)
@@ -476,7 +645,7 @@ def test_terraform_png_and_manifest_visibly_bind_machine_record_plan_and_revisio
     assert entry["linked_machine_evidence"] == [{"path": "terraform_apply.json", "sha256": capture.hash_file(machine)}]
     assert entry["approved_plan_sha256"] == plan_sha
     extracted = capture.topic22_png_text(output)
-    for visible in ("EDAI2 Topic 22 Terraform apply evidence", "Result: successful", revision, plan_sha, str(machine), capture.hash_file(machine), "Zone: us-central1-a", "platform", "spot"):
+    for visible in ("EDAI2 Topic 22 Terraform apply evidence", "Result: successful", revision, plan_sha, str(machine), capture.hash_file(machine), "Zone: us-central1-a", "tools", "agents"):
         assert visible in extracted
     capture.verify_topic22_screenshots(manifest, root, ["terraform_apply.png"], revision=revision, workspace=tmp_path)
     machine.write_text("{}\n", encoding="utf-8")

@@ -71,11 +71,11 @@ def test_realistic_terraform_show_is_sanitized_and_forbidden_resource_rejected(t
     document = third._realistic_plan() | {"format_version": "1.2", "terraform_version": "1.15.8", "variables": {"project_id": {"value": "private"}, "trial_credit_vnd": {"value": 7_500_000}}, "planned_values": {"root_module": {}}, "resource_drift": [], "configuration": {"provider_config": {}}}
     output = tmp_path / "sanitized.json"
     plan = tmp_path / "plan"; plan.write_bytes(b"binary-plan")
-    capture.sanitize_terraform_plan(plan, output, runner=lambda _: json.dumps(document), required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget"}, forbidden_resources={"vm"})
+    capture.sanitize_terraform_plan(plan, output, runner=lambda _: json.dumps(document), required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget"}, forbidden_resources={"cloud-build"})
     assert "private" not in output.read_text(encoding="utf-8")
-    document["resource_changes"][2]["type"] = "google_compute_instance"
+    document["resource_changes"][2]["type"] = "google_cloudbuild_trigger"
     with pytest.raises(ValueError, match="forbidden Terraform resource"):
-        capture.sanitize_terraform_payload(document, required_resources=set(), forbidden_resources={"vm"})
+        capture.sanitize_terraform_payload(document, required_resources=set(), forbidden_resources={"cloud-build"})
 
 
 def test_terraform_show_rejects_secret_like_values_outside_resource_changes() -> None:
@@ -162,7 +162,7 @@ def test_workload_identity_helm_values_bind_only_declared_ksa_gsa_pairs() -> Non
 def test_sanitized_apply_inventory_requires_every_topic22_foundation_category() -> None:
     """Catches a successful Terraform image being rendered from cluster-only evidence."""
     capture = _load("scripts/qa/capture_edai2_evidence.py", "topic22_inventory")
-    payload = {"cluster": {"workloadIdentityConfig": {}}, "node_pools": [{"name": "platform", "autoscaling": {"minNodeCount": 0, "maxNodeCount": 1}, "config": {"machineType": "e2-highmem-4", "spot": False}}, {"name": "spot", "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "e2-standard-8", "spot": True}}], "zone": "us-central1-a", "project_alias_sha256": "a" * 64, "revision": "b" * 40}
+    payload = {"cluster": {"workloadIdentityConfig": {}}, "node_pools": [{"name": "tools", "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "e2-highmem-4", "spot": False}}, {"name": "agents", "autoscaling": {"minNodeCount": 0, "maxNodeCount": 2}, "config": {"machineType": "n2-standard-8", "spot": False}}], "zone": "us-central1-a", "project_alias_sha256": "a" * 64, "revision": "b" * 40}
     with pytest.raises(ValueError, match="foundation"):
         capture.sanitize_apply_inventory(payload)
     with pytest.raises(ValueError, match="foundation"):

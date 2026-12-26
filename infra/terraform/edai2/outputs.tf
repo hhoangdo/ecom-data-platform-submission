@@ -9,3 +9,6 @@ output "workload_identity_bindings" { value = module.iam.workload_identity_bindi
 output "budget_id" { value = module.budget.budget_id }
 output "normalized_budget_usd" { value = module.budget.normalized_budget_usd }
 output "budget_amount_vnd" { value = module.budget.budget_amount_vnd }
+output "ingress_address" { value = google_compute_address.ingress.address }
+output "jenkins_vm_name" { value = module.jenkins_vm.name }
+output "jenkins_service_account_email" { value = module.jenkins_vm.service_account_email }
