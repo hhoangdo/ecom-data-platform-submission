@@ -419,7 +419,7 @@ $env:PYTHONPATH = 'src'
 uv run python -m uvicorn vina_bim_shop.llm.api.chat:app --host 127.0.0.1 --port 8094
 ```
 
-Open `http://127.0.0.1:8094` and ask a question. An answer can take up to four minutes on a CPU.
+Open `http://127.0.0.1:8094` and ask a question. On a CPU, most answers take two to three minutes. A question that needs both agents can take more than four.
 
 To stop everything, press Ctrl+C, then run:
 

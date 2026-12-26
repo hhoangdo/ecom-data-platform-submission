@@ -2,15 +2,7 @@
 
 These five classes follow one question from the prepared knowledge to the checked answer.
 
-```text
-Before the question     RagIndexPipeline ──> stores
-                                               │
-                              FeastRetrievalService   DriftDetectionService
-                                               │         │
-                                             agents and tools
-                                                    │
-During the question     CommerceAgentCoordinator <──> KagentHttpTransport
-```
+The first one works before anyone asks. The next two answer the agents' requests. The last two run inside the chat service.
 
 | Class | In one sentence | Runs in |
 | --- | --- | --- |
