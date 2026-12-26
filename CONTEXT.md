@@ -35,3 +35,16 @@ The approved collection of **operational knowledge** selected for live retrieval
 
 **Knowledge citation**:
 A reference that lets an **analyst** identify the exact passage and the document version that supports it.
+
+**Model release**:
+An exact model version offered to the **data operations assistant** for use or comparison.
+
+**Release check**:
+A test of real behavior after a new version starts, judged against known expected results.
+_Avoid_: Health check, which shows only that a service responds
+
+**Rollback drill**:
+A planned bad release that shows the previous version returns and still passes its **release check**.
+
+**Verified partial answer**:
+An answer that keeps the parts whose evidence passed and names the part that is unavailable.

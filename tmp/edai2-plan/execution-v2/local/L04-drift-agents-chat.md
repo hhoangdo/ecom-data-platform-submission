@@ -169,6 +169,8 @@ $compose = @('compose', '-p', 'vbs-l03-20261202t102552z', '-f', 'docker-compose.
 rtk proxy docker @compose exec -T airflow-scheduler python /workspace/scripts/llm/build_index.py --readback --index-version $index --section03-manifest "/workspace/$manifest" --output "/workspace/$proof/candidate-readback.json"
 ```
 
+The `rag-retrieval` container has the same image, so it can run this command without starting Airflow. Its checkout is read-only. Write the output to `/tmp` there and copy it to `$proof`.
+
 **Active-index rehearsal.** With explicit index activation authorization, apply the [L03 activation recipe](L03-rag-knowledge-lifecycle.md#4-run-and-verify-locally-after-authorization) to the named candidate and the freshly read prior pointer. Preserve the validation and governance records, the activation receipt, pointer readbacks, and retrieval readiness after restart. Confirm the before-activation search returns 409 `index_unavailable` if the pointer is still empty. Confirm the after-activation search returns the exact eligible passages. Compare the candidate and active results for source, version, content, and hash.
 
 **Active Section 03 rehearsal.** Use the same PostgreSQL active view locally and on the release. The current Helm import job passes the bare `FeastPostgresAdapter` as its factory. That factory lacks the configured connection and real Feast and Valkey activation hooks required by the loader. L06 supplies the working factory and runtime environment. On an authorized setup, use `infra/postgres/edai2/003_section03_features.sql` for the Section 03 schema. The existing L03 PostgreSQL service does not mount that file. Confirm the schema and read the feature-only projection in Feast for the selected manifest. With separate explicit bundle activation authorization, run the loader through that factory in the selected runtime, using the mounted manifest path and existing credential injection. Capture stdout, exit code, the prior and selected hashes, row counts, and real readback fingerprints.
@@ -183,9 +185,14 @@ Require `activated` or a verified same-hash `noop`, followed by a real view and 
 **Direct HTTP checks.** Use these proposed loopback bindings for the rehearsal and record the actual ports if any are occupied. Start the existing `rag-retrieval` service on 8092 after authorized setup. Start each other ASGI app in its configured environment, using the selected manifest and real store or A2A settings supplied by the agreed runtime. Within Compose, bind the container ports and publish only to loopback. Use explicit POST bodies for the worked dates. The existing drift smoke script chooses its dates relative to the end of publication.
 
 ```powershell
-rtk proxy docker @compose up -d rag-retrieval
-# Run each ASGI process in a separate terminal with its runtime environment.
-& $python -m uvicorn vina_bim_shop.llm.api.drift:app --host 127.0.0.1 --port 8093
+# Add '-f', 'compose/rag.l06.yml' to $compose first. It supplies the drift service on port 8093.
+rtk proxy docker @compose up -d rag-retrieval rag-drift
+# Run the chat service in its own terminal. Read the key from the Git-ignored local file.
+$env:EDAI2_COORDINATOR_A2A_URL = 'http://127.0.0.1:18080/a2a/coordinator/edai2'
+$env:EDAI2_COORDINATOR_A2A_KEY = (Select-String '^EDAI2_LOCAL_FACADE_KEY=(.+)$' tmp/l06/local-secrets.env).Matches[0].Groups[1].Value
+$env:EDAI2_SECTION03_MANIFEST = $manifest
+$env:EDAI2_CHAT_DEADLINE_SECONDS = '300'  # For this CPU only. The default stays 22.
+$env:PYTHONPATH = 'src'
 & $python -m uvicorn vina_bim_shop.llm.api.chat:app --host 127.0.0.1 --port 8094
 ```
 
@@ -194,9 +201,10 @@ $retrieval = 'http://127.0.0.1:8092'
 $drift = 'http://127.0.0.1:8093'
 $chat = 'http://127.0.0.1:8094'
 function Save-L04Probe ($name, $uri, $body = $null) {
-    $argsForCurl = @('--silent', '--show-error', '--max-time', '60', '--output', "$proof/$name.json", '--write-out', '%{http_code}')
+    $argsForCurl = @('--silent', '--show-error', '--max-time', '360', '--output', "$proof/$name.json", '--write-out', '%{http_code}')
     if ($null -ne $body) {
-        $body | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath "$proof/$name.request.json" -Encoding utf8NoBOM
+        # Works in Windows PowerShell 5.1, which cannot write UTF-8 without a byte order mark through Set-Content.
+        [IO.File]::WriteAllText("$((Get-Location).Path)/$proof/$name.request.json", ($body | ConvertTo-Json -Depth 8))
         $argsForCurl += @('--header', 'Content-Type: application/json', '--data-binary', "@$proof/$name.request.json")
     }
     & curl.exe @argsForCurl $uri | Tee-Object "$proof/$name.status.txt"
@@ -252,8 +260,8 @@ $env:EDAI2_RAG_INDEX_VERSION = $index
 $env:EDAI2_RUN_ID = $run
 $env:EDAI2_L04_EVIDENCE_DIR = (Resolve-Path $proof).Path
 if ($env:EDAI2_INFERENCE_MODE -notin @('live', 'fixture')) { throw 'Record the actual inference mode first' }
-rtk proxy $python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --output-dir "$proof/notebooks" notebooks/edai2/drift_agent_mcp.ipynb
-rtk proxy $python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --output-dir "$proof/notebooks" notebooks/edai2/retrieval_agent_mcp.ipynb
+rtk proxy $python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=400 --output-dir "$proof/notebooks" notebooks/edai2/drift_agent_mcp.ipynb
+rtk proxy $python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=400 --output-dir "$proof/notebooks" notebooks/edai2/retrieval_agent_mcp.ipynb
 ```
 
 Run the two baseline chat requests, the combined request, and the clarification case. Use the same probe with a new name to capture retrieval timeout with successful drift and drift failure with successful retrieval in an isolated failure check. Verify the selected route, actual specialist calls, result provenance, and text the analyst sees. Use bounded test dependencies for those failures. Direct HTTP proves API behavior. Direct MCP proves the wire contract. A real specialist calling MCP proves agent interaction. Record separately whether inference used a fixture or a real model.
