@@ -41,13 +41,13 @@ These are interview questions, not preselected implementation requirements. Pres
 
 ## Acceptance criteria
 
-- [ ] Rough whole-platform composition is reviewed before adding logos. It connects data/features to actual agents/RAG, shows the analyst and response, and keeps CI/evidence off the application path.
-- [ ] Existing mini Excalidraw is preserved. The whole-platform overview and focused LLM deployment view have one editable source each and readable matching PNG/SVG exports.
-- [ ] Main overview uses meaningful labelled data arrows and only line styles that actually appear; proposed components are explicitly distinguished from verified implementation.
-- [ ] Root README truthfully explains both data and LLM work with TOC, structure and links to detailed annotated evidence under docs/. Obsolete out-of-scope LLM claims are reconciled.
-- [ ] Five real classes have responsibilities/interfaces linked to source; relevant module/class/function docstrings are checked without an unrelated code-wide rewrite.
-- [ ] Staged local commands reproduce the agreed outputs within machine resources. Record actual results and separate normal G03 runtime measurements from unresolved local implementation defects.
-- [ ] G01 handoff lists exact source/image/config/data/index inputs, required quotas/resources, remaining cloud-only checks and human account/domain/login actions. No claim that the entire platform has run in the cloud.
+- [x] Rough whole-platform composition is reviewed before adding logos. It connects data/features to actual agents/RAG, shows the analyst and response, and keeps CI/evidence off the application path.
+- [x] Existing mini Excalidraw is preserved. The whole-platform overview and focused LLM deployment view have one editable source each and readable matching PNG/SVG exports.
+- [x] Main overview uses meaningful labelled data arrows and only line styles that actually appear; proposed components are explicitly distinguished from verified implementation.
+- [x] Root README truthfully explains both data and LLM work with TOC, structure and links to detailed annotated evidence under docs/. Obsolete out-of-scope LLM claims are reconciled.
+- [x] Five real classes have responsibilities/interfaces linked to source; relevant module/class/function docstrings are checked without an unrelated code-wide rewrite.
+- [x] Staged local commands reproduce the agreed outputs within machine resources. Record actual results and separate normal G03 runtime measurements from unresolved local implementation defects.
+- [x] G01 handoff lists exact source/image/config/data/index inputs, required quotas/resources, remaining cloud-only checks and human account/domain/login actions. No claim that the entire platform has run in the cloud.
 
 ## Simplifications and limitations to explain
 
@@ -230,3 +230,85 @@ Run the full offline test suite in the same seven parts as `evidence/L05/2026122
 - L07 proves local readiness only. G01 to G03 own all cloud proof.
 - L05's coverage and mutation results stay valid only if the syntax tree check passes. L07 does not rerun mutation testing.
 - Approving this plan allows the local file changes, the two deletions, the PlantUML image download, starting and stopping the existing local services, and small local commits. It does not allow a push, a cloud action or a Jenkins run.
+
+### Result
+
+L07 finished on 2026-12-26. All seven checks under [Verification](#verification) pass. [Rehearsal results](../../../../evidence/L07/20261226T085928Z/README.md)
+
+| Item | Result |
+| --- | --- |
+| Diagrams | [Whole platform](../../../../architecture/diagrams/platform-overview.svg) and [LLM deployment](../../../../architecture/diagrams/llm-deployment.svg), each with one source file |
+| Pages | [Architecture](../../../../docs/architecture.md), [five key classes](../../../../docs/llm-key-classes.md), [index](../../../../docs/README.md) and the root README |
+| Docstrings | 450 missing ones added, and 13 false or outdated ones corrected. Code without docstrings is identical, and so are both MCP tool descriptions |
+| Schema pictures | Both show `dim_product_price_history` |
+| Change to the plan | The README's dbt command failed in the rehearsal, so the README, the Makefile and two deliverables now use the working one |
+
+These possible faults came from reading the code. L07 did not test or change them.
+
+| Place | Possible fault |
+| --- | --- |
+| `kafka` topic setup in the `gke-rpk` mode | The readback needs `retention_ms`, which some topics do not define. Check this before G02 creates topics |
+| `orchestration` feature check, outside strict mode | It compares dates with placeholder values, so any training row would fail |
+| `flink` commerce job | Correction numbers are kept in memory, so a job restart can send a correction as a new metric |
+| `datahub_lineage/spark_lineage.py` | Silver tables get the tag `bronze`, and some Gold tables get `silver` |
+| `llm/adapters/direct.py` | The search time it reports is the model call's time. The live chat path does not use this adapter |
+
+### Handoff to G01
+
+G01 can start its interview with this list. The steps and settings are in the [L06 handoffs for G01, G02 and G03](L06-release-preparation.md#handoffs).
+
+#### Exact inputs
+
+| Input | Value |
+| --- | --- |
+| Code | The last commit of branch `chore/edai2-final-cleanup` when G01 starts. It is only on this computer until the owner approves a push. Jenkins can read only pushed commits |
+| RAG index image | `infra/orchestration/airflow/Dockerfile`, target `rag` |
+| Five service images | `containers/edai2/Dockerfile`, targets `retrieval_agent`, `drift_agent`, `coordinator`, `feast_offline_writer` and `feast_online_writer` |
+| Model server image | `ghcr.io/llm-d/llm-d-cpu:v0.7.0` |
+| Models and revisions | [models.yaml](../../../../configs/llm/models.yaml): main, comparison and embedding |
+| Verified feature files | [Manifest](../../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json), SHA-256 `3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53` |
+| Index to reproduce | `rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3` |
+| Terraform values | Copies of [terraform.tfvars.example](../../../../infra/terraform/edai2/terraform.tfvars.example) and [backend.hcl.example](../../../../infra/terraform/edai2/backend.hcl.example) |
+| Release values | Copy of [release-inputs.example.json](../../../../configs/gke/release-inputs.example.json), filled from the Terraform outputs |
+
+Local image IDs are not cloud inputs. Jenkins builds the images again and records their digests.
+
+#### Resources
+
+| Resource | Amount |
+| --- | --- |
+| Agents pool | `n2-standard-8`, Ice Lake, 0 to 2 nodes. Needs N2 quota for 16 CPUs |
+| Tools pool | `e2-highmem-4`, 0 to 2 nodes. Needs E2 quota for 8 CPUs |
+| Jenkins VM | `e2-standard-4`, without a public address. Needs 4 more E2 CPUs |
+| Network | One reserved public address |
+| Limits | [cost_envelope.yaml](../../../../configs/gke/cost_envelope.yaml): 240 USD budget, 180 USD forecast, 150 hours for each pool and for Jenkins, 24 hours of public access, 6 hours for each session |
+
+A budget alert sends a message. It does not stop the spending.
+
+#### Owner actions
+
+1. Choose a project with working billing, and log in to `gcloud` with that account.
+2. Ask Google for N2 quota early. A new project often starts too low.
+3. Accept or change the spending limit and the shutdown time for each session.
+4. Approve a push of this branch.
+
+No domain purchase is needed. The addresses use `sslip.io`.
+
+#### Checks that need the cloud
+
+| Rubric rows | What to prove | Topic |
+| --- | --- | --- |
+| E48 | Terraform creates the resources | G01 |
+| E49 | Ansible sets up the Jenkins VM, and a second run changes nothing | G02 |
+| E35–E40 | Six real Jenkins jobs, each with a failed release that returns to the old version | G02, captured in G03 |
+| E03, E04, E06, E07 | Model server, gateway settings and agent registry run on GKE | G02, captured in G03 |
+| E12–E15, E18–E21, E24, E25 | Updates, scaling, sandbox limits and registry entries | G03 |
+| E08–E11, E16, E17, E22, E23 | The local behavior again, on the deployed release | G03 |
+| E41–E47 | Seven web addresses with login, HTTPS and a rate limit | G03 |
+| E50–E55 | Dashboards, logs and traces from real questions | G03 |
+| E58 | A service uses a secret from Secret Manager | G03 |
+| E05, E26, E31, E56, E57 | Speed, startup, load and A/B results | G03 |
+
+#### Open decision for G03
+
+**E05 quality check.** Many answers stop at the 128-token limit, so the check cannot tell whether the faster setting changed the quality. Before the full run, G03 must either raise the limit or compare something other than exact quotes. A higher limit makes each request slower.

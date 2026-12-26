@@ -21,7 +21,7 @@ The only topic execution status board is in [README.md](README.md). Add proof pa
 
 | ID | Points | Plain-language goal | Owner | Planned proof | Proof environment | Claim |
 |---|---:|---|---|---|---|---|
-| M02 | 10 | Explain domain, deployment, repo structure/TOC and code documentation. | L07 | Truthful README linked to detailed docs; diagram with deployable units/data arrows; relevant module/class/function descriptions. | Local; final G04 review | Pending |
+| M02 | 10 | Explain domain, deployment, repo structure/TOC and code documentation. | L07 | Truthful README linked to detailed docs; diagram with deployable units/data arrows; relevant module/class/function descriptions. | Local; final G04 review | Ready for the G04 review. [README](../../../README.md), [architecture](../../../docs/architecture.md), [docstring test](../../../tests/unit/test_public_documentation_audit.py) |
 | M03 | 1 | Use Docker and Compose. | L02 | Real Compose startup and image-size before/after context required by shared proof heading. | Local | [Demonstrated](../../../docs/l02-mini-coursework-evidence.md#l02-evidence) |
 | M04 | 1 | Optimize Dockerfile. | L02 | Applied Dockerfile method and native measured image sizes before/after. | Local | [Demonstrated](../../../docs/l02-mini-coursework-evidence.md#l02-evidence) |
 | M05 | 2 | Generate offline skew. | L02 | Config, generated source and measured city/category distribution. | Local | [Demonstrated](../../../docs/l02-mini-coursework-evidence.md#l02-evidence) |
@@ -130,7 +130,7 @@ Mini points total: **100**. Airflow connections/variables should be reusable in 
 | E57 | 1 | Compare different model versions on the inference platform. | L05 | Two named model versions, actual samples and comparison dashboard. | GCP G03 | Pending |
 | E58 | 1 | Centralize secrets using Vault or a similar tool. | L06 | Actual centrally stored secret consumed by a workload and sanitized native proof. | Local integration; GCP G03 | Pending |
 | E59 | 2 | Keep a clean repo and demonstrate a real design pattern. | L01 | Reviewed artifact/navigation cleanup plus explanation of an existing useful pattern in actual code. | Local; final G04 review | Demonstrated locally. [Reviewed cleanup](local/L01-baseline-cleanup-tools.md#cleanup-result), [adapter explanation](../../../deliverables/04.2_llm_design.md#retrieval-adapter-pattern), and [native source documentation](../../../evidence/L01/rehearsal/20261123T175449+0700/04-adapter-pattern.png). |
-| E60 | 1 | Explain five main classes. | L07 | Five actual central classes, responsibilities, interfaces and linked source. | Local; final G04 review | Pending |
+| E60 | 1 | Explain five main classes. | L07 | Five actual central classes, responsibilities, interfaces and linked source. | Local; final G04 review | Ready for the G04 review. [Five key classes](../../../docs/llm-key-classes.md) |
 | E61 | 2 | Prove novel idea 1. | L05 | Existing candidate assessed first; bounded additional technique and measured working result. | Local or GCP G03, decided in L05 | [Demonstrated](../../../docs/l05-tests-experiments-evidence.md) locally with the retained L03 candidate |
 | E62 | 2 | Prove novel idea 2. | L05 | Separate idea, implementation, original output and limitation. | Local or GCP G03, decided in L05 | [Demonstrated](../../../docs/l05-tests-experiments-evidence.md) locally with live agents |
 
