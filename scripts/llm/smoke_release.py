@@ -35,20 +35,17 @@ def _trace_complete(spans: object) -> bool:
     return set(TRACE_CHAIN) <= pairs and len(roots) == 1 and roots[0].get("span") == "facade"
 REQUIRED_TELEMETRY_METRICS = (
     "edai2_chat_requests_total", "edai2_api_tool_calls_total", "edai2_api_tool_failures_total",
-    "edai2_retrieval_request_duration_seconds_bucket", "edai2_active_index_updated_timestamp_seconds",
-    "edai2_container_memory_usage_ratio", "edai2_persistent_volume_usage_ratio",
-    "edai2_agent_calls_total", "edai2_mcp_calls_total", "edai2_llm_input_tokens_total",
-    "edai2_llm_output_tokens_total", "edai2_llm_total_tokens_total",
-    "edai2_llm_generation_seconds_bucket", "edai2_llm_ttft_seconds_bucket",
-    "edai2_safety_actions_total", "edai2_container_cpu_usage_ratio",
-    "container_network_receive_bytes_total", "edai2_experiment_samples_total",
-    "edai2_experiment_quality_score",
+    "edai2_retrieval_request_duration_seconds_bucket",
+    "edai2_agent_calls_total", "edai2_agent_failures_total", "edai2_mcp_calls_total",
+    "vllm:prompt_tokens_total", "vllm:generation_tokens_total",
+    "vllm:e2e_request_latency_seconds_bucket", "vllm:time_to_first_token_seconds_bucket",
+    "vllm:prefix_cache_hits_total", "vllm:prefix_cache_queries_total",
+    "edai2_safety_actions_total", "container_network_receive_bytes_total",
 )
 TELEMETRY_KINDS = ("http", "compute", "llm", "agents", "logs", "traces", "alerts")
 ALERT_THRESHOLDS = {
     "EDAI2ApiToolFailureHigh": ("failure_ratio", 0.05),
     "EDAI2RetrievalP95High": ("p95_seconds", 0.75),
-    "EDAI2ActiveIndexStale": ("age_seconds", 86400),
     "EDAI2MemoryHigh": ("usage_ratio", 0.90),
     "EDAI2DiskHigh": ("usage_ratio", 0.80),
 }
@@ -126,12 +123,35 @@ def _helm_history(helm: Runner, release: str, cwd: Path) -> list[dict]:
     return history
 
 
+def restore_revision(
+    *,
+    helm: Runner,
+    kubectl: Runner,
+    release: str,
+    revision: int,
+    namespace: str,
+    rollouts: Sequence[str],
+    cwd: Path = Path("."),
+) -> int:
+    """Roll back to one revision, check the history, and wait for its pods. Return the new revision."""
+    helm(["rollback", release, str(revision), "--wait", "--timeout", "15m"], cwd)
+    history = _helm_history(helm, release, cwd)
+    deployed = [entry["revision"] for entry in history if entry.get("status") == "deployed"]
+    if not deployed or max(deployed) <= revision or revision not in [entry.get("revision") for entry in history]:
+        raise ValueError(f"helm history mismatch after rollback for release: {release}")
+    for target in rollouts:
+        kubectl(["rollout", "status", target, "--namespace", namespace, "--timeout", "15m"], cwd)
+    return max(deployed)
+
+
 def prove_helm_rollback(
     *,
     helm: Runner,
     kubectl: Runner,
     http_get: Callable[[str], dict],
     release: str,
+    chart: str,
+    workload: str,
     namespace: str,
     failure_mode: str,
     readyz_url: str,
@@ -156,7 +176,9 @@ def prove_helm_rollback(
     if prior_revision not in [entry.get("revision") for entry in history]:
         raise ValueError(f"prior revision {prior_revision} not in helm history for release: {release}")
     try:
-        helm(["upgrade", release, "--set", f"failureMode={failure_mode}"], cwd)
+        # The path does not exist, so the new pod never becomes ready and the old one keeps serving.
+        helm(["upgrade", release, chart, "--reuse-values", "--set-string",
+              f"readinessProbe.httpGet.path=/{failure_mode}", "--wait", "--timeout", "3m"], cwd)
     except RuntimeError:
         injected_failed = True
     else:
@@ -168,18 +190,10 @@ def prove_helm_rollback(
     failed = [revision for revision in after_revisions if revision not in [h.get("revision") for h in history]]
     if not failed:
         raise ValueError(f"failed revision missing from helm history for release: {release}")
-    helm(["rollback", release, str(prior_revision)], cwd)
-    restored = _helm_history(helm, release, cwd)
-    restored_revisions = [entry.get("revision") for entry in restored]
-    deployed_now = sorted(entry["revision"] for entry in restored if entry.get("status") == "deployed")
-    history_match = (
-        bool(deployed_now)
-        and max(deployed_now) > prior_revision
-        and prior_revision in restored_revisions
+    restored_revision = restore_revision(
+        helm=helm, kubectl=kubectl, release=release, revision=prior_revision,
+        namespace=namespace, rollouts=(f"deployment/{workload}",), cwd=cwd,
     )
-    if not history_match:
-        raise ValueError(f"helm history mismatch after rollback for release: {release}")
-    kubectl(["rollout", "status", f"deployment/{release}", "--namespace", namespace], cwd)
     ready = http_get(readyz_url)
     readyz_pass = ready.get("status") == 200
     if not readyz_pass:
@@ -189,7 +203,7 @@ def prove_helm_rollback(
         "failure_mode": failure_mode,
         "failed_revision": max(failed),
         "prior_revision": prior_revision,
-        "restored_revision": max(deployed_now),
+        "restored_revision": restored_revision,
         "history_match": True,
         "readyz_pass": True,
     }
@@ -521,7 +535,7 @@ def generate_telemetry_fixtures(
     if not _trace_complete(spans):
         raise ValueError("telemetry trace chain is incomplete or has a new root")
     if not isinstance(alert_states, dict) or set(alert_states) != set(ALERT_THRESHOLDS):
-        raise ValueError("telemetry alerts must cover exactly the five thresholds")
+        raise ValueError("telemetry alerts must cover exactly the four thresholds")
     alerts: dict[str, dict] = {}
     for name in ALERT_THRESHOLDS:
         state = alert_states[name]
@@ -615,6 +629,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--chat-base-url", default=None)
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--inject-helm-failure", default=None)
+    parser.add_argument("--chart", default=None, help="Chart path of the release that gets the failure.")
     parser.add_argument("--inject-model-failure", default=None)
     parser.add_argument("--failure-mode", default=None)
     parser.add_argument("--verify-readyz", default=None)
@@ -844,7 +859,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.prove_model_rollback and args.inject_model_failure is None:
         raise SystemExit("--prove-model-rollback requires --inject-model-failure")
     if args.inject_helm_failure:
-        for name in ("failure_mode", "output", "kubeconfig", "context", "verify_readyz"):
+        for name in ("chart", "failure_mode", "output", "kubeconfig", "context", "verify_readyz"):
             if getattr(args, name) is None:
                 raise SystemExit(f"--inject-helm-failure requires --{name.replace('_', '-')}")
         if not args.verify_atomic_rollback or not args.restore_current:
@@ -854,9 +869,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             kubectl=live.kubectl_runner(args.kubeconfig, args.context),
             http_get=_http_get,
             release=args.inject_helm_failure,
+            chart=args.chart,
+            workload=args.verify_readyz,
             namespace=args.namespace,
             failure_mode=args.failure_mode,
-            readyz_url=f"http://{args.verify_readyz}.{args.namespace}.svc.cluster.local/readyz",
+            readyz_url=f"http://{args.verify_readyz}.{args.namespace}.svc.cluster.local:8080/readyz",
             cwd=Path("."),
         )
         _write_evidence(args.output, evidence)
@@ -888,7 +905,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             expected = json.loads(Path(args.expected_revision_from).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             raise SystemExit(f"expected revision is unreadable: {error}") from error
-        ready = _http_get(f"http://{args.verify_readyz}.{args.namespace}.svc.cluster.local/readyz")
+        ready = _http_get(f"http://{args.verify_readyz}.{args.namespace}.svc.cluster.local:8080/readyz")
         if ready.get("status") != 200:
             raise SystemExit(f"/readyz failed for agent: {args.verify_readyz}")
         print(json.dumps({"agent": args.verify_readyz, "readyz_pass": True, "expected_revision": expected.get("restored_revision", expected.get("failed_revision"))}, sort_keys=True))

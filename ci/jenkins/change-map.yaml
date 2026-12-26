@@ -6,20 +6,33 @@ all_jobs:
   - edai2-coordinator
   - edai2-feast-offline-writer
   - edai2-feast-online-writer
+# One file may belong to several jobs. A file that no rule names starts every job.
 rules:
   - job: edai2-rag-index
     paths:
       - data/knowledge/ecommerce/**
+      - data/knowledge/operations/**
       - src/vina_bim_shop/llm/indexing.py
+      - src/vina_bim_shop/llm/adapters/datahub.py
+      - src/vina_bim_shop/llm/adapters/feast_online.py
+      - src/vina_bim_shop/llm/adapters/feast_postgres.py
+      - src/vina_bim_shop/llm/adapters/operations_rag.py
       - src/vina_bim_shop/orchestration/rag_index_pipeline.py
+      - src/vina_bim_shop/orchestration/operations_rag_runtime.py
       - infra/orchestration/airflow/**
       - infra/feast/**
+      - infra/helm/edai2/values/airflow.yaml
   - job: edai2-retrieval-agent
     paths:
+      - src/vina_bim_shop/llm/indexing.py
       - src/vina_bim_shop/llm/retrieval.py
       - src/vina_bim_shop/llm/api/retrieval.py
       - src/vina_bim_shop/llm/mcp/retrieval.py
       - src/vina_bim_shop/llm/safety.py
+      - src/vina_bim_shop/llm/adapters/feast_online.py
+      - src/vina_bim_shop/llm/adapters/feast_postgres.py
+      - src/vina_bim_shop/llm/adapters/operations_rag.py
+      - infra/helm/edai2/values/retrieval-agent.yaml
       - infra/helm/edai2/workloads/retrieval.yaml
   - job: edai2-drift-agent
     paths:
@@ -27,6 +40,11 @@ rules:
       - src/vina_bim_shop/llm/section03_ingestion.py
       - src/vina_bim_shop/llm/api/drift.py
       - src/vina_bim_shop/llm/mcp/drift.py
+      - src/vina_bim_shop/llm/adapters/feast_online.py
+      - src/vina_bim_shop/llm/adapters/feast_postgres.py
+      - src/vina_bim_shop/llm/adapters/operations_rag.py
+      - src/vina_bim_shop/llm/adapters/section03_activation.py
+      - infra/helm/edai2/values/drift-agent.yaml
       - infra/helm/edai2/workloads/drift.yaml
       - src/vina_bim_shop/generators/**
   - job: edai2-coordinator
@@ -34,18 +52,33 @@ rules:
       - src/vina_bim_shop/llm/inference.py
       - src/vina_bim_shop/llm/routing.py
       - src/vina_bim_shop/llm/coordinator.py
+      - src/vina_bim_shop/llm/drift.py
+      - src/vina_bim_shop/llm/evaluation.py
+      - src/vina_bim_shop/llm/safety.py
+      - src/vina_bim_shop/llm/section03_ingestion.py
       - src/vina_bim_shop/llm/api/chat.py
+      - src/vina_bim_shop/llm/api/chat_page.py
+      - src/vina_bim_shop/llm/adapters/direct.py
       - src/vina_bim_shop/llm/adapters/kagent.py
+      - src/vina_bim_shop/llm/adapters/llmd.py
+      - infra/helm/edai2/values/coordinator-agent.yaml
+      - infra/helm/edai2/workloads/coordinator.yaml
       - infra/kagent/**
       - infra/agentregistry/**
   - job: edai2-feast-offline-writer
     paths:
+      - src/vina_bim_shop/llm/adapters/feature_updates.py
+      - src/vina_bim_shop/llm/streaming/consumer.py
       - src/vina_bim_shop/llm/streaming/offline_writer.py
       - scripts/feast/run_offline_writer.py
       - infra/helm/edai2/workloads/feast-offline-writer.yaml
       - infra/kafka/schemas/customer_feature_updates-offline.schema.json
   - job: edai2-feast-online-writer
     paths:
+      - src/vina_bim_shop/llm/adapters/feature_updates.py
+      - src/vina_bim_shop/llm/streaming/consumer.py
+      # The online writer uses the topic, group and base class in this file.
+      - src/vina_bim_shop/llm/streaming/offline_writer.py
       - src/vina_bim_shop/llm/streaming/online_writer.py
       - scripts/feast/run_online_writer.py
       - infra/helm/edai2/workloads/feast-online-writer.yaml
@@ -59,6 +92,10 @@ shared_paths:
   - infra/agentgateway/**
   - infra/security/**
   - infra/observability/**
+  - src/vina_bim_shop/llm/__init__.py
+  - src/vina_bim_shop/llm/*/__init__.py
+  - src/vina_bim_shop/llm/api/common.py
   - src/vina_bim_shop/llm/contracts.py
+  - src/vina_bim_shop/llm/observability.py
   - src/vina_bim_shop/llm/ports.py
   - src/vina_bim_shop/llm/telemetry.py

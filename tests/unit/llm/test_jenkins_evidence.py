@@ -30,7 +30,7 @@ def test_jenkins_evidence_passes_on_six_digest_matched_records() -> None:
     capture = _load_script()
     result = capture.verify_jenkins_evidence(
         _jobs(), expected_commit=JOBS_COMMIT, expected_jobs=6,
-        require_buildkit_serialization=True, require_wave_order=True,
+        require_digest_chain=True, require_wave_order=True,
     )
     assert result["jobs"] == 6 and result["commit_sha"] == JOBS_COMMIT
 
@@ -40,7 +40,7 @@ def test_jenkins_evidence_rejects_commit_mismatch() -> None:
     with pytest.raises(ValueError, match="commit"):
         capture.verify_jenkins_evidence(
             _jobs(), expected_commit="0" * 40, expected_jobs=6,
-            require_buildkit_serialization=True, require_wave_order=True,
+            require_digest_chain=True, require_wave_order=True,
         )
 
 
@@ -49,7 +49,7 @@ def test_jenkins_evidence_rejects_count_mismatch() -> None:
     with pytest.raises(ValueError, match="job count"):
         capture.verify_jenkins_evidence(
             _jobs(), expected_commit=JOBS_COMMIT, expected_jobs=5,
-            require_buildkit_serialization=True, require_wave_order=True,
+            require_digest_chain=True, require_wave_order=True,
         )
 
 
@@ -62,7 +62,7 @@ def test_jenkins_evidence_rejects_broken_digest_chain() -> None:
     with pytest.raises(ValueError, match="digest"):
         capture.verify_jenkins_evidence(
             tampered, expected_commit=JOBS_COMMIT, expected_jobs=6,
-            require_buildkit_serialization=True, require_wave_order=True,
+            require_digest_chain=True, require_wave_order=True,
         )
 
 
@@ -74,5 +74,5 @@ def test_jenkins_evidence_rejects_wave_order_violation() -> None:
     with pytest.raises(ValueError, match="wave"):
         capture.verify_jenkins_evidence(
             tampered, expected_commit=JOBS_COMMIT, expected_jobs=6,
-            require_buildkit_serialization=True, require_wave_order=True,
+            require_digest_chain=True, require_wave_order=True,
         )

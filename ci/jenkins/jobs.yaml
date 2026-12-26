@@ -1,9 +1,7 @@
 schema_version: 1
+# Ansible reads this list. The VM has one executor, so one job runs at a time.
 controller:
-  num_executors: 0
-buildkit_lock:
-  name: edai2-buildkit-slot
-  capacity: 1
+  num_executors: 1
 jobs:
   - name: edai2-rag-index
     jenkinsfile: ci/jenkins/Jenkinsfile.rag-index

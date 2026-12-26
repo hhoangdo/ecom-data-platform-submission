@@ -46,6 +46,8 @@ def test_helm_rollback_rejects_history_mismatch(tmp_path: Path) -> None:
             kubectl=kubectl,
             http_get=lambda url: {"status": 200},
             release="retrieval",
+            chart="infra/helm/edai2/service-agent",
+            workload="retrieval-agent",
             namespace="edai2",
             failure_mode="bad-readiness",
             readyz_url="http://retrieval.edai2.svc.cluster.local/readyz",
@@ -80,6 +82,8 @@ def test_helm_rollback_restores_prior_revision_and_passes_readyz(tmp_path: Path)
         kubectl=kubectl,
         http_get=lambda url: {"status": 200},
         release="retrieval",
+        chart="infra/helm/edai2/service-agent",
+        workload="retrieval-agent",
         namespace="edai2",
         failure_mode="bad-readiness",
         readyz_url="http://retrieval.edai2.svc.cluster.local/readyz",
@@ -92,7 +96,11 @@ def test_helm_rollback_restores_prior_revision_and_passes_readyz(tmp_path: Path)
     assert evidence["history_match"] is True
     assert evidence["readyz_pass"] is True
     rollbacks = [call for call in calls if call[:2] == ["rollback", "retrieval"]]
-    assert rollbacks == [["rollback", "retrieval", "7"]]
+    assert rollbacks == [["rollback", "retrieval", "7", "--wait", "--timeout", "15m"]]
+    upgrade = next(call for call in calls if call[0] == "upgrade")
+    assert upgrade[2] == "infra/helm/edai2/service-agent"
+    assert "readinessProbe.httpGet.path=/bad-readiness" in upgrade and "--wait" in upgrade
+    assert ["rollout", "status", "deployment/retrieval-agent"] in [call[:3] for call in calls]
 
 
 def test_helm_rollback_rejects_missing_failed_revision(tmp_path: Path) -> None:
@@ -111,6 +119,8 @@ def test_helm_rollback_rejects_missing_failed_revision(tmp_path: Path) -> None:
             kubectl=lambda command, cwd: "ok",
             http_get=lambda url: {"status": 200},
             release="retrieval",
+            chart="infra/helm/edai2/service-agent",
+            workload="retrieval-agent",
             namespace="edai2",
             failure_mode="bad-readiness",
             readyz_url="http://retrieval.edai2.svc.cluster.local/readyz",
@@ -135,6 +145,8 @@ def test_helm_rollback_rejects_inject_that_did_not_fail(tmp_path: Path) -> None:
             kubectl=lambda command, cwd: "ok",
             http_get=lambda url: {"status": 200},
             release="retrieval",
+            chart="infra/helm/edai2/service-agent",
+            workload="retrieval-agent",
             namespace="edai2",
             failure_mode="bad-readiness",
             readyz_url="http://retrieval.edai2.svc.cluster.local/readyz",
@@ -235,7 +247,8 @@ def test_verify_readyz_gate_checks_live_readiness(tmp_path: Path, monkeypatch: p
     module = _smoke()
     expected = tmp_path / "helm.json"
     expected.write_text(json.dumps({"restored_revision": 9, "failed_revision": 8}), encoding="utf-8")
-    monkeypatch.setattr(module, "_http_get", lambda url: {"status": 200})
+    urls: list[str] = []
+    monkeypatch.setattr(module, "_http_get", lambda url: urls.append(url) or {"status": 200})
 
     assert (
         module.main(
@@ -249,6 +262,7 @@ def test_verify_readyz_gate_checks_live_readiness(tmp_path: Path, monkeypatch: p
         )
         == 0
     )
+    assert urls == ["http://retrieval.edai2.svc.cluster.local:8080/readyz"]
 
     monkeypatch.setattr(module, "_http_get", lambda url: {"status": 503})
     with pytest.raises(SystemExit, match="readyz failed"):
@@ -271,6 +285,8 @@ def test_inject_requires_verify_and_restore_flags() -> None:
             [
                 "--inject-helm-failure",
                 "retrieval",
+                "--chart",
+                "infra/helm/edai2/service-agent",
                 "--failure-mode",
                 "bad-readiness",
                 "--verify-readyz",
@@ -355,6 +371,8 @@ def test_helm_rollback_fails_closed_on_namespace_mismatch(tmp_path: Path) -> Non
             kubectl=kubectl,
             http_get=lambda url: {"status": 200},
             release="retrieval",
+            chart="infra/helm/edai2/service-agent",
+            workload="retrieval-agent",
             namespace="edai2",
             failure_mode="bad-readiness",
             readyz_url="http://retrieval.edai2.svc.cluster.local/readyz",

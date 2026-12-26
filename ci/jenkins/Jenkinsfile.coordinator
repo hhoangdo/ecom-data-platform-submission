@@ -1,2 +1,4 @@
-def ci = load 'ci/jenkins/pipeline.groovy'
-ci.pipelineFor('edai2-coordinator', 'coordinator', 'service-agent', 'infra/helm/edai2/values/coordinator-agent.yaml', 'coordinator', 'edai2-coordinator', 'infra/helm/edai2/workloads/coordinator.yaml')
+node('built-in') {
+  def source = checkout scm
+  load('ci/jenkins/pipeline.groovy').release('edai2-coordinator', source)
+}
