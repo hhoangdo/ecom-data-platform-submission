@@ -86,5 +86,147 @@ Execution starts only after I explicitly request it. If the host is in Plan mode
 
 ## Agreed design and detailed execution plan
 
-Not yet agreed. Replace this section in place after the interview and shared-understanding confirmation. Do not prefill an implementation or create a competing plan elsewhere.
+Agreed and approved for local execution on 2026-12-26.
 
+### Context
+
+The platform is built and tested locally, but no picture or page explains it as a whole. The root README covers only the data platform, `deliverables/04.2_llm_design.md` is 13 lines, and two PlantUML diagrams show parts we removed (Langfuse, Vault, an old model). L07 fixes this and then hands G01 a checklist, so paid cloud time isn't spent on local problems.
+
+**Marks:** M02 (10), E60 (1), Sheet3 A2 (0). None is claimed until G04's final review.
+
+### Agreed decisions
+
+| Topic | Decision |
+|---|---|
+| Runtime areas | Two: data platform (Docker Compose, local) and assistant (Kubernetes, "tested locally, cloud pending") |
+| Main diagram | 15 named boxes and two numbered, coloured flows: data and analyst |
+| Feature files | Drawn as they work: the generator writes them. Spark calculates the same values and checks they match |
+| LLM deployment view | Three numbered flows: analyst, knowledge index, developer. Supporting services at the side |
+| Feature stream | Only in the LLM view, labelled "test events only" |
+| Drawing | One Excalidraw file per diagram, exported to SVG and PNG. Plain boxes are reviewed before icons |
+| Old diagrams | Delete the two files in `architecture/diagrams/platform_deployment/`. Keep the mini Excalidraw files and `whole_course_diagram.png` |
+| Documents | New pages in `docs/`, with an index that also links `deliverables/`. Nothing moves |
+| Five classes | `RagIndexPipeline`, `FeastRetrievalService`, `DriftDetectionService`, `CommerceAgentCoordinator`, `KagentHttpTransport` |
+| Docstrings | All public code under `src/vina_bim_shop`: about 370 functions and classes, and about 70 files |
+| "45 Satisfied" | Keep it, with "45 rows pass the file check. This is not a grade." |
+| Rehearsal | README quick path, offline tests and four live chat questions |
+
+**My defaults, open to change:** the file names below, one new glossary term, and redrawing the two old schema pictures with PlantUML in Docker. That needs one image download and sends nothing to an outside server.
+
+### Steps
+
+#### 1. Record the plan
+- Replace the final section of `tmp/edai2-plan/execution-v2/local/L07-architecture-readiness.md` with this plan. Set L07 to **In progress** in the roadmap README.
+- Add to `CONTEXT.md`: **Verified feature files**: customer features, labels and daily health values that a second, separate calculation has confirmed.
+
+#### 2. Test the export, then draw the rough boxes
+- Draw a small slice: analyst, chat service, answer. Export SVG and PNG from the VS Code Excalidraw extension, reopen both and check the text. L01 did not test PNG export. If it fails, export the PNG from the SVG in a local browser with Playwright.
+- Draw `architecture/diagrams/platform-overview.excalidraw` and `architecture/diagrams/llm-deployment.excalidraw` as plain boxes.
+- **Stop for your review. No icons before you approve.**
+
+**Main diagram**
+
+| Flow | Numbered arrows |
+|---|---|
+| Data | Generator → Kafka (events) and MinIO (snapshots). Kafka → MinIO (replay logs, through Kafka Connect). MinIO ↔ Spark (Bronze in, Gold out). MinIO → Trino (Gold tables). Kafka ↔ Flink (events in, metrics out). Kafka → Pinot (metrics). Generator → stores (verified feature files). Spark → feature files (match check) |
+| Analyst | Question → chat → gateway → coordinator → specialist agent → tool service → stores. The original tool reply returns to the chat service, which checks it and answers. Agents reach the model through the gateway |
+
+Airflow → stores (passages and vectors) and the DataHub metadata arrows are thin side arrows. The cloud release has its own Airflow and DataHub, shown in the LLM view.
+
+**LLM view**
+
+| Flow | Numbered arrows |
+|---|---|
+| Analyst | Login and rate limit → chat → gateway → agents → tools → stores → verified answer |
+| Knowledge | Documents → Airflow RAG job → PostgreSQL and Valkey → DataHub |
+| Developer | Git push → Jenkins VM → Artifact Registry → GKE → release check or rollback |
+
+Check every arrow against the code or config before drawing it: `infra/agentgateway/edai2/`, `infra/ingress/edai2/ingresses.yaml`, `infra/helm/edai2/releases.yaml`, `adapters/kagent.py`. SDKs such as Feast appear in arrow labels, never as boxes.
+
+#### 3. Finish the diagrams
+- After approval, add icons in the same files. Export matching SVG and PNG files.
+- Delete the two old PlantUML files. Update `architecture/diagrams/README.md` and keep the phrases its test requires.
+- Redraw `architecture/diagrams/erd/physical_gold_model.png` and `evidence/02_schema_design/screenshots/schema_design.png` from their current sources. Check that `dim_product_price_history` is visible. If a manifest records the old picture's hash, update it with its own script.
+
+#### 4. Docstrings
+- Add one short, specific line to each public function, class and file that has none.
+- **Do not edit existing docstrings on the MCP tools or the API request and response models.** The model reads that text, so changing it can change agent behavior.
+- Correct an existing docstring only if it is false and the model never sees it. Example: `DatahubIndexCatalogAdapter` says "test doubles only", but L03 used it with real DataHub.
+- Add one test to `tests/unit/test_public_documentation_audit.py` that fails when a public item or file has no docstring.
+- Prove that behavior is unchanged: compare each file's syntax tree before and after with docstrings removed, and compare both MCP tool schemas. Both must be identical.
+
+#### 5. Pages
+
+| File | Content |
+|---|---|
+| `docs/README.md` (new) | Index of `docs/` and `deliverables/` by rubric area |
+| `docs/architecture.md` (new) | Both diagrams, each flow in words, the six limitations, and a table of what is proven locally and what waits for the cloud |
+| `docs/llm-key-classes.md` (new) | Each class's job, main methods, inputs and outputs, and source link |
+| `README.md` | Both halves of the project, new main diagram, contents list, repo structure, assistant quick start, limitations, file-check wording. Keep the links and phrases its tests require |
+| `deliverables/04.2_llm_design.md` | Current design in short form, with links to the pages above |
+
+**Six limitations:** the data platform runs only locally; the generator writes the feature files and Spark checks them; no real source feeds the feature stream; the model answers one question at a time; drift shows a change, not its cause; one zone and one operator are not full high availability.
+
+Then rebuild the coverage file and the rubric manifest, because the manifest stores the README's hash.
+
+#### 6. Rehearsal
+Save everything in `evidence/L07/<UTC-run-id>/`: commit, commands, output and versions.
+
+**Stage 1. No services.** Use run-local paths, and never `--clean`, so your existing data stays.
+```powershell
+$python = '.venv/Scripts/python.exe'
+& $python scripts/generate/run_generator.py --scale smoke --mode full --seed 42 --raw-root "$work/raw" --evidence-root "$work/evidence"
+$env:VBS_DBT_DUCKDB_PATH = "$work/smoke.duckdb"
+& .venv/Scripts/dbt.exe build --project-dir infra/analytics/dbt --profiles-dir infra/analytics/dbt --target-path "$work/dbt-target" --vars "{raw_root: $work/raw}"
+```
+Run the full offline test suite in the same seven parts as `evidence/L05/20261226T064819Z/`, a few at a time. Leave out `live_mcp` and `live_l05_citation_partial`.
+
+**Stage 2. Live chat, after stage 1 has finished.**
+1. Start the existing `edai2-l06-model` container, then `rag-postgres`, `rag-valkey`, `rag-retrieval` and `rag-drift` with the L04 brief's Compose command.
+2. Run `scripts/kind/run_l06_local.ps1 -Phase Start`, then `-Phase Verify`, with `-Kubeconfig tmp/l06/kubeconfig -Context kind-edai2-l06`.
+3. Start the chat service and send the four questions from the L04 brief, section 3 onward.
+4. Stop everything again. Remove no container or volume.
+
+| Question | Expected |
+|---|---|
+| Knowledge | Definition and runbook, both cited |
+| Drift | PSI 0.120527 on April 30, 11,966 customers, and the customer snapshot |
+| Combined | Both parts verified |
+| Clarification | Asks for the dates |
+
+#### 7. G01 handoff and close
+- Add the checklist to the L07 brief. Link L06's G01 to G03 handoffs instead of copying them.
+- **Exact inputs:** commit, six images and their Dockerfiles, model and embedding revisions, feature file hash `3d686f3b…b6c53`, index `rag-02c57656…`, and the config files to fill in.
+- **Resources:** N2 and E2 quotas, node pools, Jenkins VM, reserved address, and the limits in `configs/gke/cost_envelope.yaml`.
+- **Your actions:** choose a funded project, log in, accept the spending limit and shutdown time.
+- **Cloud-only checks:** by rubric row, with the topic that owns each.
+- **Open decision for G03:** how to correct the E05 check, because many answers stop at 128 tokens.
+- Update the rubric map links and the roadmap board. Set L07 to **Done** only if every check below passes.
+
+### If something fails
+
+| Problem | Action |
+|---|---|
+| A diagram arrow has no matching code or config | Remove it or label it "planned" |
+| A syntax tree or tool schema changed | Undo that file's edit |
+| A chat question times out | Save the result, then retry once. L06 saw this when memory was low. If it fails again, L07 stays open |
+| A hanging question after restart | Check for old Valkey addresses and old worker records, as described in the L06 brief |
+| The change breaks a test | Fix the change. Do not weaken the test |
+
+### Verification
+
+1. `pytest` passes for the README, diagram, deliverables and documentation tests, and then for the full offline suite.
+2. `scripts/qa/audit_public_documentation.py --output evidence/final_integration/public_documentation_coverage.json` reports 100%. The new docstring test passes.
+3. `scripts/qa/build_mini_coursework_rubric_manifest.py --verify --manifest evidence/final_integration/mini_coursework_rubric_manifest.json` passes.
+4. A link check finds no broken relative link in the README, `docs/` or `deliverables/`.
+5. Both diagrams are readable at README width. SVG, PNG and source show the same boxes and arrows.
+6. The four live answers match the table above.
+7. A search finds no Langfuse, Vault or `Qwen2.5-0.5B` in current docs or diagrams, except where marked historical.
+
+**Screenshots:** one of the open README with the main diagram, and one of the key-classes page. If I can't capture them, open each file in VS Code preview, press Win+Shift+S and save to `evidence/L07/<UTC-run-id>/shots/`.
+
+### Limits and permissions
+
+- L07 proves local readiness only. G01 to G03 own all cloud proof.
+- L05's coverage and mutation results stay valid only if the syntax tree check passes. L07 does not rerun mutation testing.
+- Approving this plan allows the local file changes, the two deletions, the PlantUML image download, starting and stopping the existing local services, and small local commits. It does not allow a push, a cloud action or a Jenkins run.

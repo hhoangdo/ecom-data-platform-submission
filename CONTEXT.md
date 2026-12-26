@@ -23,6 +23,9 @@ _Avoid_: Root cause, model failure
 **Customer snapshot**:
 A customer's feature values at a recorded cutoff. The snapshot provides context about that customer for a drift investigation.
 
+**Verified feature files**:
+Customer features, labels and daily health values that a second, separate calculation has confirmed.
+
 **Operational knowledge**:
 Metric definitions, data contracts and runbooks that explain how an analyst should understand and investigate the marketplace data.
 _Avoid_: Customer policy corpus
