@@ -1,0 +1,54 @@
+C:\Users\user\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[12/25/26 21:03:27] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/v1/models                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/metrics                     
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:03:53] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+knowledge-1: FAIL 32.526s invented filters ['category']
+[12/25/26 21:04:00] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:04:09] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+knowledge-2: FAIL 16.165s invented filters ['category']
+[12/25/26 21:04:16] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:05:05] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+drift-1: pass 62.822s 
+[12/25/26 21:05:18] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:05:44] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+drift-2: pass 39.932s 
+[12/25/26 21:05:58] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:06:56] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+combined-1: pass 73.584s 
+[12/25/26 21:07:12] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:07:52] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+combined-2: pass 55.621s 
+[12/25/26 21:08:08] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/metrics                     
+                             "HTTP/1.1 200 OK"                                 
+4/6 passed. Report: evidence\L06\20261225T135231Z\a2-challenger-wording2.json

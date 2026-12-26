@@ -1,0 +1,37 @@
+# promtool test rules. Each alert must stay quiet below its limit and fire five minutes after passing it.
+rule_files: [alerting_rules.yml]
+evaluation_interval: 15s
+tests:
+  - name: above every limit
+    interval: 15s
+    input_series:
+      - { series: 'edai2_api_tool_failures_total{tool="t"}', values: '0+1x80' }
+      - { series: 'edai2_agent_failures_total{agent="a"}', values: '0+0x80' }
+      - { series: 'edai2_api_tool_calls_total{tool="t"}', values: '0+5x80' }
+      - { series: 'edai2_agent_calls_total{agent="a"}', values: '0+5x80' }
+      - { series: 'edai2_retrieval_request_duration_seconds_bucket{le="0.75"}', values: '0+1x80' }
+      - { series: 'edai2_retrieval_request_duration_seconds_bucket{le="1"}', values: '0+10x80' }
+      - { series: 'edai2_retrieval_request_duration_seconds_bucket{le="+Inf"}', values: '0+10x80' }
+      - { series: 'container_memory_working_set_bytes{namespace="edai2",pod="p",container="c"}', values: '95x80' }
+      - { series: 'kube_pod_container_resource_limits{namespace="edai2",pod="p",container="c",resource="memory"}', values: '100x80' }
+      - { series: 'kubelet_volume_stats_used_bytes{namespace="edai2",persistentvolumeclaim="v"}', values: '85x80' }
+      - { series: 'kubelet_volume_stats_capacity_bytes{namespace="edai2",persistentvolumeclaim="v"}', values: '100x80' }
+    promql_expr_test:
+      - { expr: 'count(ALERTS{alertstate="firing"}) or vector(0)', eval_time: 4m, exp_samples: [{ labels: '{}', value: 0 }] }
+      - { expr: 'count(ALERTS{alertstate="pending"})', eval_time: 4m, exp_samples: [{ labels: '{}', value: 4 }] }
+      - { expr: 'count(ALERTS{alertstate="firing"})', eval_time: 7m, exp_samples: [{ labels: '{}', value: 4 }] }
+  - name: below every limit
+    interval: 15s
+    input_series:
+      - { series: 'edai2_api_tool_failures_total{tool="t"}', values: '0+0x80' }
+      - { series: 'edai2_agent_failures_total{agent="a"}', values: '0+0x80' }
+      - { series: 'edai2_api_tool_calls_total{tool="t"}', values: '0+5x80' }
+      - { series: 'edai2_agent_calls_total{agent="a"}', values: '0+5x80' }
+      - { series: 'edai2_retrieval_request_duration_seconds_bucket{le="0.5"}', values: '0+10x80' }
+      - { series: 'edai2_retrieval_request_duration_seconds_bucket{le="+Inf"}', values: '0+10x80' }
+      - { series: 'container_memory_working_set_bytes{namespace="edai2",pod="p",container="c"}', values: '50x80' }
+      - { series: 'kube_pod_container_resource_limits{namespace="edai2",pod="p",container="c",resource="memory"}', values: '100x80' }
+      - { series: 'kubelet_volume_stats_used_bytes{namespace="edai2",persistentvolumeclaim="v"}', values: '50x80' }
+      - { series: 'kubelet_volume_stats_capacity_bytes{namespace="edai2",persistentvolumeclaim="v"}', values: '100x80' }
+    promql_expr_test:
+      - { expr: 'count(ALERTS) or vector(0)', eval_time: 15m, exp_samples: [{ labels: '{}', value: 0 }] }

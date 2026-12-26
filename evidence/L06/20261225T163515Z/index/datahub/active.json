@@ -1,0 +1,21 @@
+{
+  "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+  "info": {
+    "customProperties": {},
+    "description": "Active index rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3, Airflow l06-20261225T163515Z-activate",
+    "env": "PROD",
+    "flowUrn": "urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local)",
+    "name": "promote_compare_and_swap",
+    "type": {
+      "string": "BATCH_SCHEDULED"
+    }
+  },
+  "job": "urn:li:dataJob:(urn:li:dataFlow:(airflow,rag_index_pipeline,vina-bim-shop-local),promote_compare_and_swap)",
+  "lineage": {
+    "inputDatasets": [
+      "urn:li:dataset:(urn:li:dataPlatform:feast,vina_bim_shop.rag_chunk_lookup.rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3,PROD)"
+    ],
+    "outputDatasets": []
+  },
+  "run_id": "l06-20261225T163515Z-activate"
+}

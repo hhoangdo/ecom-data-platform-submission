@@ -1,0 +1,216 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "passed": 2,
+  "total": 6,
+  "peak_memory_bytes": 7335399424,
+  "cache_before": {
+    "vllm:prefix_cache_queries_total": 0.0,
+    "vllm:prefix_cache_hits_total": 0.0
+  },
+  "cache_after": {
+    "vllm:prefix_cache_queries_total": 5262.0,
+    "vllm:prefix_cache_hits_total": 3072.0
+  },
+  "cases": [
+    {
+      "id": "knowledge-1",
+      "agent": "support",
+      "passed": false,
+      "problem": "expected one specialist tool call, got []",
+      "calls": [],
+      "seconds": 25.922,
+      "turns": [
+        {
+          "text": "The term \"customer order frequency\" refers to how often customers place orders with a specific merchant or brand. It is typically measured in terms of the number of times a customer has made purchases over a certain period.",
+          "calls": [],
+          "seconds": 25.922,
+          "first_token_seconds": 19.941,
+          "prompt_tokens": 433,
+          "completion_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "knowledge-2",
+      "agent": "support",
+      "passed": false,
+      "problem": "expected one specialist tool call, got []",
+      "calls": [],
+      "seconds": 5.375,
+      "turns": [
+        {
+          "text": "The analyst should review the details of the feature health alert for any issues or anomalies reported by the system.",
+          "calls": [],
+          "seconds": 5.375,
+          "first_token_seconds": 2.658,
+          "prompt_tokens": 438,
+          "completion_tokens": 22
+        }
+      ]
+    },
+    {
+      "id": "drift-1",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-11T00:00:00+00:00",
+              "end": "2026-05-01T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 57.39,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-af7ec0d295b7bbca",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 48.778,
+          "first_token_seconds": 29.017,
+          "prompt_tokens": 591,
+          "completion_tokens": 163
+        },
+        {
+          "text": "The tool detected no significant population drift between the baseline and candidate windows for the specified feature.",
+          "calls": [],
+          "seconds": 8.612,
+          "first_token_seconds": 6.345,
+          "prompt_tokens": 777,
+          "completion_tokens": 19
+        }
+      ]
+    },
+    {
+      "id": "drift-2",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-15T00:00:00+00:00",
+              "end": "2026-04-26T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 34.603,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-8f2b5fbd959af521",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-15T00:00:00+00:00\", \"end\": \"2026-04-26T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 25.832,
+          "first_token_seconds": 4.95,
+          "prompt_tokens": 591,
+          "completion_tokens": 163
+        },
+        {
+          "text": "The tool detected no significant population drift between the baseline and candidate windows for the specified feature.",
+          "calls": [],
+          "seconds": 8.771,
+          "first_token_seconds": 6.235,
+          "prompt_tokens": 777,
+          "completion_tokens": 19
+        }
+      ]
+    },
+    {
+      "id": "combined-1",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "expected each specialist once, got []",
+      "calls": [],
+      "seconds": 27.643,
+      "turns": [
+        {
+          "text": "The drift agent will analyze the drift in customer order frequency from April 11th to April 30th based on the baseline window of April 4th to April 11th.",
+          "calls": [],
+          "seconds": 27.643,
+          "first_token_seconds": 22.009,
+          "prompt_tokens": 503,
+          "completion_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "combined-2",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "drift request lost dates ['2026-04-04', '2026-04-11', '2026-04-26']",
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25."
+          }
+        },
+        {
+          "name": "edai2__NS__drift",
+          "arguments": {
+            "request": "Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25."
+          }
+        }
+      ],
+      "seconds": 27.998,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-88fa81b22097098e",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25.\"}"
+            },
+            {
+              "id": "chatcmpl-tool-bdd8dffffe1bd06a",
+              "name": "edai2__NS__drift",
+              "arguments": "{\"request\": \"Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25.\"}"
+            }
+          ],
+          "seconds": 21.109,
+          "first_token_seconds": 7.148,
+          "prompt_tokens": 500,
+          "completion_tokens": 115
+        },
+        {
+          "text": "Both agents answered.",
+          "calls": [],
+          "seconds": 6.889,
+          "first_token_seconds": 6.266,
+          "prompt_tokens": 652,
+          "completion_tokens": 5
+        }
+      ]
+    }
+  ]
+}

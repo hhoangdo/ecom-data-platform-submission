@@ -1,0 +1,106 @@
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299] 
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev1+g693c2d11e
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299]   █▄█▀ █     █     █     █  model   /models/baseline
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:299] 
+(APIServer pid=1) INFO 12-25 13:52:47 [utils.py:233] non-default args: {'enable_auto_tool_choice': True, 'tool_call_parser': 'hermes', 'host': '0.0.0.0', 'model': '/models/baseline', 'dtype': 'bfloat16', 'max_model_len': 4096, 'served_model_name': ['Qwen/Qwen2.5-1.5B-Instruct'], 'enable_prefix_caching': True, 'max_num_seqs': 1}
+(APIServer pid=1) INFO 12-25 13:52:58 [importing.py:44] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+(APIServer pid=1) INFO 12-25 13:52:58 [importing.py:68] Triton not installed or not compatible; certain GPU-related functions will not be available.
+(APIServer pid=1) INFO 12-25 13:52:59 [model.py:549] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1) INFO 12-25 13:52:59 [model.py:1678] Using max model len 4096
+(APIServer pid=1) INFO 12-25 13:52:59 [vllm.py:790] Asynchronous scheduling is enabled.
+(EngineCore pid=78) INFO 12-25 13:53:06 [core.py:105] Initializing a V1 LLM engine (v0.1.dev1+g693c2d11e) with config: model='/models/baseline', speculative_config=None, tokenizer='/models/baseline', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=Qwen/Qwen2.5-1.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.DYNAMO_TRACE_ONCE: 2>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'dce': True, 'nan_asserts': False, 'epilogue_fusion': True, 'cpp.dynamic_threads': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=78) INFO 12-25 13:53:06 [importing.py:44] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+(EngineCore pid=78) INFO 12-25 13:53:06 [importing.py:68] Triton not installed or not compatible; certain GPU-related functions will not be available.
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:236] auto thread-binding list (id, physical core): [(1, 0), (3, 1), (5, 2), (7, 3), (9, 4), (11, 5), (13, 6), (15, 7)]
+get_mempolicy: Operation not permitted
+[W1225 13:53:08.380813877 utils.cpp:76] Warning: numa_migrate_pages failed. errno: 1 (function init_cpu_threads_env)
+set_mempolicy: Operation not permitted
+[W1225 13:53:08.380841736 utils.cpp:100] Warning: numa_set_membind failed. errno: 1 (function init_cpu_threads_env)
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] OMP threads binding of Process 78:
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 78, core 1
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 107, core 3
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 108, core 5
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 109, core 7
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 110, core 9
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 111, core 11
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 112, core 13
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 	OMP tid: 113, core 15
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_worker.py:109] 
+(EngineCore pid=78) INFO 12-25 13:53:08 [parallel_state.py:1400] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.17.0.2:46705 backend=gloo
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(EngineCore pid=78) INFO 12-25 13:53:08 [parallel_state.py:1716] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=78) INFO 12-25 13:53:08 [cpu_model_runner.py:71] Starting to load model /models/baseline...
+(EngineCore pid=78) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=78) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:10<00:00, 10.51s/it]
+(EngineCore pid=78) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:10<00:00, 10.51s/it]
+(EngineCore pid=78) 
+(EngineCore pid=78) INFO 12-25 13:53:19 [default_loader.py:384] Loading weights took 10.82 seconds
+(EngineCore pid=78) INFO 12-25 13:53:19 [kv_cache_utils.py:1319] GPU KV cache size: 37,376 tokens
+(EngineCore pid=78) INFO 12-25 13:53:19 [kv_cache_utils.py:1324] Maximum concurrency for 4,096 tokens per request: 9.12x
+(EngineCore pid=78) INFO 12-25 13:53:19 [cpu_model_runner.py:82] Warming up model for the compilation...
+(EngineCore pid=78) INFO 12-25 13:54:16 [decorators.py:655] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/2548c9426112ffb6815a926e241c4aa67a0deec260550f5b1c4b567d729906e8/rank_0_0/model
+(EngineCore pid=78) INFO 12-25 13:54:17 [monitor.py:76] Initial profiling/warmup run took 0.89 s
+(EngineCore pid=78) INFO 12-25 13:54:17 [cpu_model_runner.py:92] Warming up done.
+(EngineCore pid=78) INFO 12-25 13:54:17 [core.py:283] init engine (profile, create kv cache, warmup model) took 57.78 seconds
+(EngineCore pid=78) INFO 12-25 13:54:18 [vllm.py:790] Asynchronous scheduling is disabled.
+(EngineCore pid=78) WARNING 12-25 13:54:18 [vllm.py:859] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=1) INFO 12-25 13:54:18 [api_server.py:592] Supported tasks: ['generate']
+(APIServer pid=1) WARNING 12-25 13:54:18 [__init__.py:14] SECURITY WARNING: Development endpoints are enabled! This should NOT be used in production!
+(APIServer pid=1) INFO 12-25 13:54:19 [parser_manager.py:202] "auto" tool choice has been enabled.
+(APIServer pid=1) WARNING 12-25 13:54:19 [model.py:1435] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-25 13:54:19 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) INFO 12-25 13:54:19 [api_server.py:596] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:37] Available routes are:
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /sleep, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /wake_up, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /is_sleeping, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /collective_rpc, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /reset_prefix_cache, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /reset_mm_cache, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /reset_encoder_cache, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /server_info, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /pause, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /resume, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /is_paused, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /init_weight_transfer_engine, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /update_weights, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /get_world_size, Methods: GET
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-25 13:54:19 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1) INFO:     Started server process [1]
+(APIServer pid=1) INFO:     Waiting for application startup.
+(APIServer pid=1) INFO:     Application startup complete.
+(APIServer pid=1) INFO:     172.17.0.1:58260 - "GET /health HTTP/1.1" 200 OK

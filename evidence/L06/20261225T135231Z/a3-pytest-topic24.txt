@@ -1,0 +1,2561 @@
+.......FFFFFFFF.......................FFFFF.FFFF....F.F..........F...F.F [ 26%]
+FF.....FFF........FFF........FFFF....F.FF..FF.FF.FFF.........FF......... [ 53%]
+....FF.................FFF....F...........................FFFFFFF....... [ 79%]
+...FFF.FF..FFFFFFFF.F..................................                  [100%]
+================================== FAILURES ===================================
+_______________ test_render_bundled_postgres_statefulset_absent _______________
+
+    def test_render_bundled_postgres_statefulset_absent() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+____________________ test_render_has_no_gone_bitnami_image ____________________
+
+    def test_render_has_no_gone_bitnami_image() -> None:
+>       manifest = _render()
+                   ^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_workload_images_exact ______________________
+
+    def test_render_workload_images_exact() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_pvc_sizes_fit_budget _______________________
+
+    def test_render_pvc_sizes_fit_budget() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_____________________ test_render_predicts_log_pvc_names ______________________
+
+    def test_render_predicts_log_pvc_names() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_______________ test_render_db_env_uses_secret_ref_not_literal ________________
+
+    def test_render_db_env_uses_secret_ref_not_literal() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_______________ test_render_orphan_metadata_secret_unreferenced _______________
+
+    def test_render_orphan_metadata_secret_unreferenced() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_services_private_only ______________________
+
+    def test_render_services_private_only() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_______________________ test_platform_cpu_fits_ceiling ________________________
+
+    def test_platform_cpu_fits_ceiling() -> None:
+>       totals = _platform_totals()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:223: in _platform_totals
+    docs = _split_docs(_render_helm(release))
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+_______________________ test_platform_mem_fits_ceiling ________________________
+
+    def test_platform_mem_fits_ceiling() -> None:
+>       totals = _platform_totals()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:223: in _platform_totals
+    docs = _split_docs(_render_helm(release))
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+_________ test_remaining_components_do_not_have_unbounded_containers __________
+
+    def test_remaining_components_do_not_have_unbounded_containers() -> None:
+        missing = []
+        for release in PLATFORM_RELEASES + INFRA_RELEASES + ["vault", "substrate", "kagent", "agentregistry", "agentgateway"]:
+>           for document in _split_docs(_render_helm(release)):
+                                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+________________________ test_tuning_adds_zero_new_pvc ________________________
+
+    def test_tuning_adds_zero_new_pvc() -> None:
+        # OUR tuning (resources.requests ONLY) adds ZERO new PVCs: tuned-scope new
+        # 0Gi + 79Gi live = 79Gi <= 80Gi PASS. Full remaining new 26Gi
+        # (prometheus 10 + loki 4 + tempo 4 + jenkins 8, pre-existing in values,
+        # NOT introduced by tuning) is reported in
+        # test_full_new_pvc_reported_as_residual_risk (not asserted) for the leased
+        # agent to address via persistence disables for caches (outside LOCAL scope).
+>       totals = _platform_totals()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:223: in _platform_totals
+    docs = _split_docs(_render_helm(release))
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+_________________ test_full_new_pvc_reported_as_residual_risk _________________
+
+    def test_full_new_pvc_reported_as_residual_risk() -> None:
+>       totals = _platform_totals()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:223: in _platform_totals
+    docs = _split_docs(_render_helm(release))
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+__________________ test_opensearch_redpanda_clickhouse_tuned __________________
+
+    def test_opensearch_redpanda_clickhouse_tuned() -> None:
+>       totals = _platform_totals()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:223: in _platform_totals
+    docs = _split_docs(_render_helm(release))
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+___________________ test_infra_releases_rendered_separately ___________________
+
+    def test_infra_releases_rendered_separately() -> None:
+        for release in INFRA_RELEASES:
+>           manifest = _render_helm(release)
+                       ^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'external-secrets'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template external-secrets failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+_______________ test_full_pvc_orphan_adjusted_fits_80gi_ceiling _______________
+
+    def test_full_pvc_orphan_adjusted_fits_80gi_ceiling() -> None:
+        """Current live baseline plus every remaining rendered claim fits 80 GiB."""
+        assert LIVE_PVC_GI == 71.0
+        assert abs(ADJUSTED_LIVE_PVC_GI - 71.0) < 1e-6
+>       per = _remaining_pvc_gi()
+              ^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:377: in _remaining_pvc_gi
+    out[release] = _pvc_gi(_split_docs(_render_helm(release)))
+                                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'prometheus'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template prometheus failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+___ test_remaining_pvc_breakdown_telemetry_ephemeral_jenkins_8gi_zero_rest ____
+
+    def test_remaining_pvc_breakdown_telemetry_ephemeral_jenkins_8gi_zero_rest() -> None:
+        """Breakdown: prometheus/loki/tempo 0 (ephemeral), jenkins 8Gi kept, rest 0.
+    
+        - prometheus 0 via `server.persistentVolume.enabled=false` (real key, helm
+          show values prometheus-community/prometheus 29.36.1 server.persistentVolume
+          enabled:true default -> emptyDir) + `alertmanager.persistence.enabled=false`
+          (real key, alertmanager.persistence enabled:true/size 2Gi default -> emptyDir).
+        - loki 0 via `singleBinary.persistence.enabled=false` (real key, helm show
+          values grafana/loki 7.3.0 singleBinary.persistence enabled:true/size 10Gi
+          default, NO emptyDir fallback -- false alone renders NO data volume) +
+          `singleBinary.extraVolumes: [{name: storage, emptyDir: {}}]` /
+          `singleBinary.extraVolumeMounts: [{name: storage, mountPath: /var/loki}]`
+          (real keys, singleBinary.extraVolumes/extraVolumeMounts: []; live fix for
+          CrashLoopBackOff `mkdir /var/loki: read-only file system`; template-proof
+          emptyDir volume + mount, VCT None = 0 PVC, readOnlyRootFilesystem true
+          kept).
+        - tempo 0 via `persistence.enabled=false` (real key, helm show values
+          grafana/tempo 1.24.4 persistence enabled:false/size 10Gi default; prior
+          values enabled:true/size 4Gi rendered 4Gi VCT).
+        - jenkins 8Gi KEPT via chart default `persistence.size=8Gi` (real key, helm
+          show values jenkins/jenkins 5.9.68 persistence enabled:true/size 8Gi) —
+          controller state for Topic 25, no edit.
+        - grafana/alloy/langfuse/agentgateway-family/llmd 0 (defaults already
+          ephemeral; grafana persistence.enabled:false, alloy no PVC, langfuse bundled
+          stores deploy:false, llmd no claims).
+        """
+>       per = _remaining_pvc_gi()
+              ^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_capacity_ceilings.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_capacity_ceilings.py:377: in _remaining_pvc_gi
+    out[release] = _pvc_gi(_split_docs(_render_helm(release)))
+                                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'prometheus'
+
+    @functools.lru_cache(maxsize=None)
+    def _render_helm(release: str) -> str:
+        pins = _catalog_pins()
+        entry = pins[release]
+        chart = CHART_NAME_OVERRIDES.get(release, release)
+        target = ["--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"), "--kube-context", "edai2-gke"]
+        source = str(entry["repo"])
+        cmd = ["helm", *target, "template", release]
+        if source.startswith("oci://"):
+            cached = ROOT / "tmp/edai2-gcp/topic24-finalize/charts" / release
+            assert entry.get("artifact_digest"), "Cached OCI render needs previously verified artifact provenance"
+            assert cached.is_dir(), "Pinned OCI chart cache missing"
+            metadata = yaml.safe_load((cached / "Chart.yaml").read_text(encoding="utf-8"))
+            assert str(metadata["version"]).lstrip("v") == str(entry["version"]).lstrip("v")
+            cmd += [str(cached)]
+        else:
+            cmd += [chart, "--repo", source]
+        namespace = {"kagent": "kagent", "vault": "vault", "external-secrets": "external-secrets", "cert-manager": "cert-manager", "ingress-nginx": "ingress-nginx", "keda": "keda"}.get(release, "edai2")
+        cmd += ["--version", str(entry["version"]), "-n", namespace]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template prometheus failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_capacity_ceilings.py:153: AssertionError
+____________ test_manage_profile_render_only_writes_capacity_file _____________
+
+argv = ['core', '--ttl', '2h', '--render-only', '--kubeconfig', 'tmp/edai2-gcp/kubeconfig', ...]
+
+    def main(argv: list[str] | None = None) -> int:
+        parser = argparse.ArgumentParser()
+        parser.add_argument("profile", choices=("suspended", "core", "rubric-evidence"))
+        parser.add_argument("--ttl")
+        parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--kubeconfig")
+        parser.add_argument("--context")
+        parser.add_argument("--stage", choices=("vault", "platform"))
+        parser.add_argument("--owner")
+        parser.add_argument("--commit-sha")
+        parser.add_argument("--lease-file", default=DEFAULT_LEASE_FILE)
+        parser.add_argument("--acquire-session-lease", action="store_true")
+        parser.add_argument("--release-session-lease", action="store_true")
+        parser.add_argument("--require-evidence-manifest")
+        parser.add_argument("--render-only", action="store_true")
+        parser.add_argument("--output")
+        parser.add_argument("--resume-existing-ttl", action="store_true")
+        args = parser.parse_args(argv)
+        try:
+            if args.kubeconfig or args.context:
+                if not (args.kubeconfig and args.context):
+                    raise ValueError("kubeconfig and context are required together")
+>               check_kube_target(args.kubeconfig, args.context)
+
+scripts\gke\manage_profile.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\gke\manage_profile.py:108: in check_kube_target
+    text = Path(kubeconfig).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('tmp/edai2-gcp/kubeconfig'), mode = 'r', buffering = -1
+encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tmp\\edai2-gcp\\kubeconfig'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_manage_profile_render_onl0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000017EE89DD970>
+
+    def test_manage_profile_render_only_writes_capacity_file(tmp_path: Path, capsys) -> None:
+        module = _load("manage_profile", "scripts/gke/manage_profile.py")
+        out = tmp_path / "platform_capacity.json"
+>       rc = module.main([
+            "core", "--ttl", "2h", "--render-only",
+            "--kubeconfig", DEDICATED_KUBECONFIG, "--context", DEDICATED_CONTEXT,
+            "--output", str(out),
+        ])
+
+tests\unit\test_topic24_cli_surface.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\gke\manage_profile.py:170: in main
+    parser.error(str(error))
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2671: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='__main__.py', usage=None, description=None, formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "__main__.py: error: [Errno 2] No such file or directory: 'tmp\\\\edai2-gcp\\\\kubeconfig'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2658: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] [--ttl TTL] [--dry-run] [--kubeconfig KUBECONFIG]
+                   [--context CONTEXT] [--stage {vault,platform}]
+                   [--owner OWNER] [--commit-sha COMMIT_SHA]
+                   [--lease-file LEASE_FILE] [--acquire-session-lease]
+                   [--release-session-lease]
+                   [--require-evidence-manifest REQUIRE_EVIDENCE_MANIFEST]
+                   [--render-only] [--output OUTPUT] [--resume-existing-ttl]
+                   {suspended,core,rubric-evidence}
+__main__.py: error: [Errno 2] No such file or directory: 'tmp\\edai2-gcp\\kubeconfig'
+_____________ test_manage_profile_resume_existing_ttl_uses_lease ______________
+
+argv = ['core', '--resume-existing-ttl', '--owner', 'topic24-platform', '--stage', 'platform', ...]
+
+    def main(argv: list[str] | None = None) -> int:
+        parser = argparse.ArgumentParser()
+        parser.add_argument("profile", choices=("suspended", "core", "rubric-evidence"))
+        parser.add_argument("--ttl")
+        parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--kubeconfig")
+        parser.add_argument("--context")
+        parser.add_argument("--stage", choices=("vault", "platform"))
+        parser.add_argument("--owner")
+        parser.add_argument("--commit-sha")
+        parser.add_argument("--lease-file", default=DEFAULT_LEASE_FILE)
+        parser.add_argument("--acquire-session-lease", action="store_true")
+        parser.add_argument("--release-session-lease", action="store_true")
+        parser.add_argument("--require-evidence-manifest")
+        parser.add_argument("--render-only", action="store_true")
+        parser.add_argument("--output")
+        parser.add_argument("--resume-existing-ttl", action="store_true")
+        args = parser.parse_args(argv)
+        try:
+            if args.kubeconfig or args.context:
+                if not (args.kubeconfig and args.context):
+                    raise ValueError("kubeconfig and context are required together")
+>               check_kube_target(args.kubeconfig, args.context)
+
+scripts\gke\manage_profile.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\gke\manage_profile.py:108: in check_kube_target
+    text = Path(kubeconfig).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('tmp/edai2-gcp/kubeconfig'), mode = 'r', buffering = -1
+encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'tmp\\edai2-gcp\\kubeconfig'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_manage_profile_resume_exi0')
+
+    def test_manage_profile_resume_existing_ttl_uses_lease(tmp_path: Path) -> None:
+        module = _load("manage_profile", "scripts/gke/manage_profile.py")
+        lease = tmp_path / "lease.json"
+        module.acquire_lease(lease, owner="topic24-platform", profile="core", ttl_hours=2, commit_sha="b" * 40)
+        out = tmp_path / "platform_install.json"
+>       rc = module.main([
+            "core", "--resume-existing-ttl", "--owner", "topic24-platform",
+            "--stage", "platform", "--lease-file", str(lease),
+            "--kubeconfig", DEDICATED_KUBECONFIG, "--context", DEDICATED_CONTEXT,
+            "--output", str(out),
+        ])
+
+tests\unit\test_topic24_cli_surface.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\gke\manage_profile.py:170: in main
+    parser.error(str(error))
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2671: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='__main__.py', usage=None, description=None, formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "__main__.py: error: [Errno 2] No such file or directory: 'tmp\\\\edai2-gcp\\\\kubeconfig'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\argparse.py:2658: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] [--ttl TTL] [--dry-run] [--kubeconfig KUBECONFIG]
+                   [--context CONTEXT] [--stage {vault,platform}]
+                   [--owner OWNER] [--commit-sha COMMIT_SHA]
+                   [--lease-file LEASE_FILE] [--acquire-session-lease]
+                   [--release-session-lease]
+                   [--require-evidence-manifest REQUIRE_EVIDENCE_MANIFEST]
+                   [--render-only] [--output OUTPUT] [--resume-existing-ttl]
+                   {suspended,core,rubric-evidence}
+__main__.py: error: [Errno 2] No such file or directory: 'tmp\\edai2-gcp\\kubeconfig'
+________________ test_opensearch_has_no_compat_flag_native_2x _________________
+
+    def test_opensearch_has_no_compat_flag_native_2x() -> None:
+        """Native 2.x needs NO compat flag: `compatibility.*` must be ABSENT.
+    
+        Record (2026-10-09 re-pin 3.9.0 -> 2.38.0): DataHub 1.1.6 version-detects
+        `OpenSearch expected 2.x`, so the chart is natively 2.x and no
+        version-override flag is needed. The 3.x-era workaround
+        (`compatibility.override_main_response_version`, removed in 3.0 -- would
+        CrashLoop on 3.x) must NOT appear in values or the render; on native 2.x
+        it is meaningless.
+        """
+        values = _load(OS_VALUES)
+        dumped = yaml.safe_dump(values)
+        assert "compatibility" not in dumped.lower(), (
+            "opensearch.yaml must carry NO compatibility/compat flag (native 2.x)"
+        )
+        assert "override_main_response_version" not in dumped, (
+            "opensearch.yaml must not set override_main_response_version (native 2.x)"
+        )
+>       manifest = _render_os()
+                   ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_os() -> str:
+        proc = subprocess.run(
+            ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
+             "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template opensearch failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:160: AssertionError
+___________ test_opensearch_render_has_disabled_no_demo_no_httpoff ____________
+
+    def test_opensearch_render_has_disabled_no_demo_no_httpoff() -> None:
+        """Render proof: disabled + NO demo + NO http-off."""
+>       docs = _docs(_render_os())
+                     ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:398: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_os() -> str:
+        proc = subprocess.run(
+            ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
+             "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template opensearch failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:160: AssertionError
+______________________ test_opensearch_render_exit_zero _______________________
+
+    def test_opensearch_render_exit_zero() -> None:
+        assert isinstance(
+>           _render_os(), str
+            ^^^^^^^^^^^^
+        )
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:456: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_os() -> str:
+        proc = subprocess.run(
+            ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
+             "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template opensearch failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:160: AssertionError
+_________________ test_opensearch_render_has_disabled_config __________________
+
+    def test_opensearch_render_has_disabled_config() -> None:
+>       docs = _docs(_render_os())
+                     ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:461: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_os() -> str:
+        proc = subprocess.run(
+            ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
+             "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template opensearch failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:160: AssertionError
+________________ test_opensearch_render_private_single_replica ________________
+
+    def test_opensearch_render_private_single_replica() -> None:
+>       docs = _docs(_render_os())
+                     ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_os() -> str:
+        proc = subprocess.run(
+            ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
+             "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template opensearch failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:160: AssertionError
+________________________ test_datahub_render_exit_zero ________________________
+
+    def test_datahub_render_exit_zero() -> None:
+        assert isinstance(
+>           _render_dh(), str
+            ^^^^^^^^^^^^
+        )
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:617: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_dh() -> str:
+        proc = subprocess.run(
+            ["helm", "template", DH_RELEASE, DH_CHART,
+             "--version", DH_VERSION, "-n", "edai2", "-f", str(DH_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {DH_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:171: AssertionError
+_____________ test_datahub_render_job_and_gms_have_es_secret_auth _____________
+
+    def test_datahub_render_job_and_gms_have_es_secret_auth() -> None:
+        """Template proofs: system-update Job (_upgrade.tpl 71-81) AND GMS
+        Deployment (deployment.yaml 278-289) render secretKeyRef, no literal.
+    
+        Fallback note: against the no-auth backend these envs are UNENFORCED but
+        harmless; they are retained so Topics 27/31 re-harden without a values
+        change to datahub.
+        """
+>       docs = _docs(_render_dh())
+                     ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:629: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_dh() -> str:
+        proc = subprocess.run(
+            ["helm", "template", DH_RELEASE, DH_CHART,
+             "--version", DH_VERSION, "-n", "edai2", "-f", str(DH_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {DH_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:171: AssertionError
+_____________________ test_datahub_render_keeps_http_url ______________________
+
+    def test_datahub_render_keeps_http_url() -> None:
+>       manifest = _render_dh()
+                   ^^^^^^^^^^^^
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:656: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_dh() -> str:
+        proc = subprocess.run(
+            ["helm", "template", DH_RELEASE, DH_CHART,
+             "--version", DH_VERSION, "-n", "edai2", "-f", str(DH_VALUES),
+             "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {DH_RELEASE} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_datahub_opensearch_local_auth.py:171: AssertionError
+_________________________ test_feast_render_exit_zero _________________________
+
+    def test_feast_render_exit_zero() -> None:
+>       assert isinstance(_render(FEAST_RELEASE, FEAST_CHART_REF, FEAST_VERSION, FEAST_VALUES), str)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'feast', chart_ref = 'feast-charts/feast', version = '0.45.0'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/feast.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template feast failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+____________ test_feast_render_has_bundled_redis_no_gcs_no_valkey _____________
+
+    def test_feast_render_has_bundled_redis_no_gcs_no_valkey() -> None:
+>       manifest = _render(FEAST_RELEASE, FEAST_CHART_REF, FEAST_VERSION, FEAST_VALUES)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'feast', chart_ref = 'feast-charts/feast', version = '0.45.0'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/feast.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template feast failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+______________ test_feast_render_services_private_single_replica ______________
+
+    def test_feast_render_services_private_single_replica() -> None:
+>       docs = _docs(_render(FEAST_RELEASE, FEAST_CHART_REF, FEAST_VERSION, FEAST_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'feast', chart_ref = 'feast-charts/feast', version = '0.45.0'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/feast.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template feast failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+________________________ test_datahub_render_exit_zero ________________________
+
+    def test_datahub_render_exit_zero() -> None:
+>       assert isinstance(_render(DATAHUB_RELEASE, DATAHUB_CHART_REF, DATAHUB_VERSION, DATAHUB_VALUES), str)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart_ref = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+_______________ test_datahub_render_env_wired_no_prerequisites ________________
+
+    def test_datahub_render_env_wired_no_prerequisites() -> None:
+>       manifest = _render(DATAHUB_RELEASE, DATAHUB_CHART_REF, DATAHUB_VERSION, DATAHUB_VALUES)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart_ref = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+__________________ test_datahub_render_services_private_only __________________
+
+    def test_datahub_render_services_private_only() -> None:
+>       docs = _docs(_render(DATAHUB_RELEASE, DATAHUB_CHART_REF, DATAHUB_VERSION, DATAHUB_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:409: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart_ref = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+_____________________ test_datahub_render_single_replica ______________________
+
+    def test_datahub_render_single_replica() -> None:
+>       docs = _docs(_render(DATAHUB_RELEASE, DATAHUB_CHART_REF, DATAHUB_VERSION, DATAHUB_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_feast_datahub_local.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart_ref = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart_ref: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart_ref, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_datahub_local.py:132: AssertionError
+_______________ test_render_transformation_absent_when_disabled _______________
+
+    def test_render_transformation_absent_when_disabled() -> None:
+        # Same re-enable condition as above: upstream image with grpc_reflection present.
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+_____________ test_render_bundled_redis_no_valkey_no_placeholder ______________
+
+    def test_render_bundled_redis_no_valkey_no_placeholder() -> None:
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+_________________ test_render_images_and_no_registry_literal __________________
+
+    def test_render_images_and_no_registry_literal() -> None:
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+______________ test_render_feature_server_registry_mount_aligned ______________
+
+    def test_render_feature_server_registry_mount_aligned() -> None:
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+________________ test_render_registry_delivery_has_no_literals ________________
+
+    def test_render_registry_delivery_has_no_literals() -> None:
+>       manifest = _render()
+                   ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+_________________________ test_no_sql_registry_wiring _________________________
+
+    def test_no_sql_registry_wiring() -> None:
+        # PATH B guard: chart 0.45.0 has NO SQL-registry support; values + render
+        # must carry ZERO registry_type/sql/jdbc/postgres keys (setting them is fake).
+        # Comments may name platform hosts to document the non-wiring; scan the
+        # parsed values (comments stripped) instead of raw text.
+        import io as _io
+    
+        values = _load(FEAST_VALUES)
+        dumped = yaml.safe_dump(values).lower()
+        for token in ("registry_type", "jdbc:", "postgresql://", "postgres-postgresql"):
+            assert token not in dumped, f"feast values must not fake SQL wiring via {token!r}"
+>       manifest = _render().lower()
+                   ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+_____________ test_bundled_redis_footprint_and_capacity_headroom ______________
+
+    def test_bundled_redis_footprint_and_capacity_headroom() -> None:
+        # Footprint (helm template proof): 1 Deployment (feature-server) +
+        # 1 StatefulSet (feast-redis-master, single master since cluster.enabled=false)
+        # + master Service + headless Service; ZERO slave workloads; ZERO new PVCs
+        # (emptyDir). Capacity: live Bound 69Gi edai2 + 10Gi vault = 79Gi; ceiling
+        # 80Gi -> headroom 1Gi. Rendered NEW claim sizes must be <=1Gi (here 0Gi).
+        import re as _re
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+__________________ test_render_redis_statefulset_image_exact __________________
+
+    def test_render_redis_statefulset_image_exact() -> None:
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:460: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+__________________ test_render_zero_bitnami_and_zero_latest ___________________
+
+    def test_render_zero_bitnami_and_zero_latest() -> None:
+>       manifest = _render()
+                   ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+____________________ test_render_full_image_list_no_drift _____________________
+
+    def test_render_full_image_list_no_drift() -> None:
+        # Full rendered image list (Deployments + StatefulSets only — the only
+        # workload kinds this chart renders with containers). Records NO other
+        # image drift: exactly feature-server-java:0.45.0 + fixed redis image.
+>       docs = _docs(_render())
+                     ^^^^^^^^^
+
+tests\unit\test_topic24_feast_local_registry_fix.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            ["helm", "template", FEAST_RELEASE, FEAST_CHART_REF, "--version", FEAST_VERSION,
+             "-n", "edai2", "-f", str(FEAST_VALUES), "--dry-run=client"],
+            capture_output=True, text=True, timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\feast-charts-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'feast', 'feast-charts/feast', '--version', '0.45.0', '-n', 'edai2', '-f', ...oangdo\\AppData\\Local\\Temp\\helm\\repository\\feast-charts-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_feast_local_registry_fix.py:49: AssertionError
+___ test_gateway_auth_has_five_route_scoped_allow_pairs_and_twenty_denials ____
+
+    def test_gateway_auth_has_five_route_scoped_allow_pairs_and_twenty_denials() -> None:
+        policies = documents(ROOT / "infra/agentgateway/edai2/policies.yaml")
+        assert len(policies) == 5
+        observed = set()
+        for policy in policies:
+            assert policy["kind"] == "AgentgatewayPolicy"
+            spec = policy["spec"]
+            route_name, _, _, _ = ROUTES[policy["metadata"]["name"].removeprefix("auth-")]
+            assert spec["targetRefs"] == [{
+                "group": "gateway.networking.k8s.io", "kind": "HTTPRoute", "name": route_name
+            }]
+            auth = spec["traffic"]["apiKeyAuthentication"]
+            assert auth["mode"] == "Strict"
+            assert auth["secretSelector"] == {
+                "matchLabels": {"edai2.gateway-auth-route": policy["metadata"]["name"].removeprefix("auth-")}
+            }
+            logical_route = policy["metadata"]["name"].removeprefix("auth-")
+            authorization = spec["traffic"]["authorization"]
+            assert authorization["action"] == "Require"
+            assert authorization["policy"]["matchExpressions"] == [
+                f"apiKey.route == '{logical_route}'"
+            ]
+            if logical_route == "model-route":
+                # v1.3.1 removes inbound credentials after authentication; explicitly
+                # restore the validated bearer token for vLLM's own API-key check.
+>               assert spec["backend"]["auth"]["passthrough"] == {}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'passthrough'
+
+tests\unit\test_topic24_gateway_model.py:108: KeyError
+__ test_private_routes_rewrite_service_paths_and_never_route_back_to_gateway __
+
+    def test_private_routes_rewrite_service_paths_and_never_route_back_to_gateway() -> None:
+        routes = {
+            item["metadata"]["name"]: item
+            for path in (
+                ROOT / "infra/agentgateway/edai2/model-route.yaml",
+                ROOT / "infra/agentgateway/edai2/mcp-routes.yaml",
+                ROOT / "infra/agentgateway/edai2/a2a-routes.yaml",
+            )
+            for item in documents(path)
+        }
+        for logical_name, (route_name, prefix, backend, port) in ROUTES.items():
+            route = routes[route_name]
+            rule = route["spec"]["rules"][0]
+            assert rule["matches"] == [{"path": {"type": "PathPrefix", "value": prefix}}]
+>           assert rule["backendRefs"] == [{"name": backend, "port": port}]
+E           AssertionError: assert [{'name': 're...'port': 8080}] == [{'name': 're...'port': 8080}]
+E             
+E             At index 0 diff: {'name': 'retrieval-agent', 'port': 8080} != {'name': 'retrieval-mcp', 'port': 8080}
+E             Use -v to get more diff
+
+tests\unit\test_topic24_gateway_model.py:137: AssertionError
+_____________ test_no_unexpected_latest_images_in_pinned_renders ______________
+
+    def test_no_unexpected_latest_images_in_pinned_renders() -> None:
+        actual: dict[str, set[str]] = {}
+        for entry in _catalog_pins():
+            release = str(entry["name"])
+            chart = CHART_NAME_OVERRIDES.get(release, release)
+>           manifest = _render(release, chart, str(entry["repo"]), str(entry["version"]))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_helm_images.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'vault', chart = 'vault', repo = 'https://helm.releases.hashicorp.com'
+version = '0.34.1'
+
+    def _render(release: str, chart: str, repo: str, version: str) -> str:
+        cmd = [
+            "helm", "--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"),
+            "--kube-context", "edai2-gke", "template", release, chart,
+            "--repo", repo,
+            "--version", version,
+            "-n", "edai2",
+        ]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} ({chart} {version}) failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template vault (vault 0.34.1) failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_helm_images.py:131: AssertionError
+_____________________ test_loki_latest_is_test_hook_only ______________________
+
+    def test_loki_latest_is_test_hook_only() -> None:
+        pins = {str(e["name"]): e for e in _catalog_pins()}
+        entry = pins["loki"]
+>       manifest = _render("loki", "loki", str(entry["repo"]), str(entry["version"]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_helm_images.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'loki', chart = 'loki', repo = 'https://grafana.github.io/helm-charts'
+version = '7.3.0'
+
+    def _render(release: str, chart: str, repo: str, version: str) -> str:
+        cmd = [
+            "helm", "--kubeconfig", str(ROOT / "tmp/edai2-gcp/kubeconfig"),
+            "--kube-context", "edai2-gke", "template", release, chart,
+            "--repo", repo,
+            "--version", version,
+            "-n", "edai2",
+        ]
+        values_file = VALUES_DIR / f"{release}.yaml"
+        if values_file.is_file():
+            cmd += ["-f", str(values_file)]
+        cmd += ["--dry-run=client"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, (
+            f"helm template {release} ({chart} {version}) failed: {proc.stderr[:2000]}"
+        )
+E       AssertionError: helm template loki (loki 7.3.0) failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', '--kubeconfig', 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-pla...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_helm_images.py:131: AssertionError
+___________________ test_loki_var_loki_has_writable_volume ____________________
+
+    def test_loki_var_loki_has_writable_volume() -> None:
+        """Rendered loki StatefulSet must mount a WRITABLE /var/loki.
+    
+        Accept: emptyDir volume named `storage` mounted at /var/loki (preferred,
+        0 PVC) OR a small PVC (<=1Gi) keeping orphan-adjusted total <=80Gi.
+        Pre-fix FAIL: no /var/loki mount at all (volumes tmp/config/
+        runtime-config/sc-rules-volume only) -> mkdir /var/loki crashes on
+        read-only rootfs.
+        """
+>       docs = _split_docs(_render_loki())
+                           ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_loki_writable_storage.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_loki() -> str:
+        cmd = [
+            "helm", "template", "loki", "loki",
+            "--repo", "https://grafana.github.io/helm-charts",
+            "--version", "7.3.0",
+            "-n", "edai2",
+            "-f", str(VALUES_FILE),
+            "--dry-run=client",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, f"helm template loki failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template loki failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'loki', 'loki', '--repo', 'https://grafana.github.io/helm-charts', '--versi...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_loki_writable_storage.py:59: AssertionError
+____________________ test_loki_readonly_rootfs_stays_true _____________________
+
+    def test_loki_readonly_rootfs_stays_true() -> None:
+        """Container hardening must stay: readOnlyRootFilesystem=true.
+    
+        The fix adds a mounted writable /var/loki; it must NOT flip the
+        read-only rootfs flag (mechanism (c) rejected).
+        """
+>       docs = _split_docs(_render_loki())
+                           ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_loki_writable_storage.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_loki() -> str:
+        cmd = [
+            "helm", "template", "loki", "loki",
+            "--repo", "https://grafana.github.io/helm-charts",
+            "--version", "7.3.0",
+            "-n", "edai2",
+            "-f", str(VALUES_FILE),
+            "--dry-run=client",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, f"helm template loki failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template loki failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'loki', 'loki', '--repo', 'https://grafana.github.io/helm-charts', '--versi...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_loki_writable_storage.py:59: AssertionError
+_______________ test_loki_single_replica_clusterip_no_large_pvc _______________
+
+    def test_loki_single_replica_clusterip_no_large_pvc() -> None:
+        """Single-replica + ClusterIP + no new large PVC (<=1Gi, 0 preferred)."""
+>       docs = _split_docs(_render_loki())
+                           ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_loki_writable_storage.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render_loki() -> str:
+        cmd = [
+            "helm", "template", "loki", "loki",
+            "--repo", "https://grafana.github.io/helm-charts",
+            "--version", "7.3.0",
+            "-n", "edai2",
+            "-f", str(VALUES_FILE),
+            "--dry-run=client",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+>       assert proc.returncode == 0, f"helm template loki failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template loki failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'loki', 'loki', '--repo', 'https://grafana.github.io/helm-charts', '--versi...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_loki_writable_storage.py:59: AssertionError
+_________ test_opensearch_template_renders_admin_password_from_secret _________
+
+    def test_opensearch_template_renders_admin_password_from_secret() -> None:
+        proc = subprocess.run(
+            [
+                "helm", "template", "opensearch", "opensearch",
+                "--repo", "https://opensearch-project.github.io/helm-charts",
+                "--version", "2.38.0",
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\hashicorp-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'opensearch', 'opensearch', '--repo', 'https://opensearch-project.github.io...\user\\AppData\\Local\\Temp\\helm\\repository\\hashicorp-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_opensearch_password.py:134: AssertionError
+_______________________ test_redpanda_render_exit_zero ________________________
+
+    def test_redpanda_render_exit_zero() -> None:
+>       assert isinstance(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES), str)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda', chart = 'redpanda/redpanda', version = '26.2.4'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/redpanda.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\redpanda-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'redpanda', 'redpanda/redpanda', '--version', '26.2.4', '-n', 'edai2', '-f'...\\user\\AppData\\Local\\Temp\\helm\\repository\\redpanda-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+____________________ test_redpanda_render_kafka_plaintext _____________________
+
+    def test_redpanda_render_kafka_plaintext() -> None:
+>       cfg = _rp_configmap_redpanda_yaml(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda', chart = 'redpanda/redpanda', version = '26.2.4'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/redpanda.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\redpanda-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'redpanda', 'redpanda/redpanda', '--version', '26.2.4', '-n', 'edai2', '-f'...\\user\\AppData\\Local\\Temp\\helm\\repository\\redpanda-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+_____________ test_redpanda_render_console_switches_to_plaintext ______________
+
+    def test_redpanda_render_console_switches_to_plaintext() -> None:
+>       manifest = _render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda', chart = 'redpanda/redpanda', version = '26.2.4'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/redpanda.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\redpanda-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'redpanda', 'redpanda/redpanda', '--version', '26.2.4', '-n', 'edai2', '-f'...\\user\\AppData\\Local\\Temp\\helm\\repository\\redpanda-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+___________ test_redpanda_render_service_keeps_kafka_9093_clusterip ___________
+
+    def test_redpanda_render_service_keeps_kafka_9093_clusterip() -> None:
+>       docs = _docs(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'redpanda', chart = 'redpanda/redpanda', version = '26.2.4'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/redpanda.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template redpanda failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\redpanda-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'redpanda', 'redpanda/redpanda', '--version', '26.2.4', '-n', 'edai2', '-f'...\\user\\AppData\\Local\\Temp\\helm\\repository\\redpanda-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+________________________ test_datahub_render_exit_zero ________________________
+
+    def test_datahub_render_exit_zero() -> None:
+>       assert isinstance(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES), str)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+__________ test_datahub_render_job_and_gms_have_plaintext_bootstrap ___________
+
+    def test_datahub_render_job_and_gms_have_plaintext_bootstrap() -> None:
+>       docs = _docs(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+___________________ test_datahub_render_services_clusterip ____________________
+
+    def test_datahub_render_services_clusterip() -> None:
+>       docs = _docs(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+release = 'datahub', chart = 'datahub/datahub', version = '1.1.6'
+values = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/infra/helm/edai2/values/datahub.yaml')
+
+    def _render(release: str, chart: str, version: str, values: Path) -> str:
+        proc = subprocess.run(
+            ["helm", "template", release, chart, "--version", version,
+             "-n", "edai2", "-f", str(values), "--dry-run=client"],
+            capture_output=True, text=True, timeout=300,
+        )
+>       assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template datahub failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\datahub-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'datahub', 'datahub/datahub', '--version', '1.1.6', '-n', 'edai2', '-f', 'C...s\\user\\AppData\\Local\\Temp\\helm\\repository\\datahub-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_redpanda_kafka_plaintext_local.py:130: AssertionError
+_ test_topic24_inventory_requires_fresh_provenance_and_resource_backed_proof __
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_inventory_require0')
+
+    def test_topic24_inventory_requires_fresh_provenance_and_resource_backed_proof(tmp_path: Path) -> None:
+        module = _module()
+        kubeconfig = tmp_path / "kubeconfig"
+        _kubeconfig(kubeconfig)
+>       payload = _payload(module, kubeconfig, tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:145: in _payload
+    root, marker = _proof_root(tmp_path, module)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________ test_topic24_rejects_unlinked_generic_runtime_image_digest __________
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_rejects_unlinked_0')
+
+    def test_topic24_rejects_unlinked_generic_runtime_image_digest(tmp_path: Path) -> None:
+        module = _module()
+>       root, marker = _proof_root(tmp_path, module)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_____ test_topic24_inventory_rejects_wrong_context_and_stale_fingerprints _____
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_inventory_rejects0')
+
+    def test_topic24_inventory_rejects_wrong_context_and_stale_fingerprints(tmp_path: Path) -> None:
+        module = _module()
+        kubeconfig = tmp_path / "kubeconfig"
+        _kubeconfig(kubeconfig)
+>       payload = _payload(module, kubeconfig, tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:145: in _payload
+    root, marker = _proof_root(tmp_path, module)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+___ test_topic24_inventory_rejects_endpoint_mutations_and_empty_ready_sets ____
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_inventory_rejects1')
+
+    def test_topic24_inventory_rejects_endpoint_mutations_and_empty_ready_sets(tmp_path: Path) -> None:
+        module = _module()
+        kubeconfig = tmp_path / "kubeconfig"
+        _kubeconfig(kubeconfig)
+        for field, value in (("service_uid", "altered-service"), ("service_port", 81), ("target_port", 81), ("selector_sha256", "c" * 64), ("ready_endpoint_uids", [])):
+>           payload = _payload(module, kubeconfig, tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:145: in _payload
+    root, marker = _proof_root(tmp_path, module)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+__ test_topic24_exclusions_need_live_resources_and_reject_forbidden_objects ___
+
+    def test_topic24_exclusions_need_live_resources_and_reject_forbidden_objects() -> None:
+        module = _module()
+>       payload = {"live_resources": _live_resources(module, ROOT)}
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_workload_provenance_records_version_tags_and_accepted_floating_images[docker.io] _
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_workload_provenance_recor0')
+registry = 'docker.io'
+
+    @pytest.mark.parametrize("registry", ["docker.io", "registry-1.docker.io"])
+    def test_workload_provenance_records_version_tags_and_accepted_floating_images(tmp_path: Path, registry: str) -> None:
+        module = _module()
+>       root, marker = _proof_root(tmp_path, module)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_workload_provenance_records_version_tags_and_accepted_floating_images[registry-1.docker.io] _
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_workload_provenance_recor1')
+registry = 'registry-1.docker.io'
+
+    @pytest.mark.parametrize("registry", ["docker.io", "registry-1.docker.io"])
+    def test_workload_provenance_records_version_tags_and_accepted_floating_images(tmp_path: Path, registry: str) -> None:
+        module = _module()
+>       root, marker = _proof_root(tmp_path, module)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_exclusions_allow_retained_platform_stores_but_reject_bundled_duplicates _
+
+    def test_exclusions_allow_retained_platform_stores_but_reject_bundled_duplicates() -> None:
+        module = _module()
+>       live = _live_resources(module, ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:358: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_exclusions_reject_actual_application_and_builtin_resource_kinds[SandboxAgent] _
+
+kind = 'SandboxAgent'
+
+    @pytest.mark.parametrize("kind", ["SandboxAgent", "RemoteMCPServer", "Agent", "Tool"])
+    def test_exclusions_reject_actual_application_and_builtin_resource_kinds(kind: str) -> None:
+        module = _module()
+>       live = _live_resources(module, ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_exclusions_reject_actual_application_and_builtin_resource_kinds[RemoteMCPServer] _
+
+kind = 'RemoteMCPServer'
+
+    @pytest.mark.parametrize("kind", ["SandboxAgent", "RemoteMCPServer", "Agent", "Tool"])
+    def test_exclusions_reject_actual_application_and_builtin_resource_kinds(kind: str) -> None:
+        module = _module()
+>       live = _live_resources(module, ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_exclusions_reject_actual_application_and_builtin_resource_kinds[Agent] _
+
+kind = 'Agent'
+
+    @pytest.mark.parametrize("kind", ["SandboxAgent", "RemoteMCPServer", "Agent", "Tool"])
+    def test_exclusions_reject_actual_application_and_builtin_resource_kinds(kind: str) -> None:
+        module = _module()
+>       live = _live_resources(module, ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_exclusions_reject_actual_application_and_builtin_resource_kinds[Tool] __
+
+kind = 'Tool'
+
+    @pytest.mark.parametrize("kind", ["SandboxAgent", "RemoteMCPServer", "Agent", "Tool"])
+    def test_exclusions_reject_actual_application_and_builtin_resource_kinds(kind: str) -> None:
+        module = _module()
+>       live = _live_resources(module, ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:39: in _live_resources
+    build = json.loads((proof_root / "tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_____ test_topic24_secret_field_is_rejected_without_blocking_chart_names ______
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_secret_field_is_r0')
+
+    def test_topic24_secret_field_is_rejected_without_blocking_chart_names(tmp_path: Path) -> None:
+        module = _module()
+        kubeconfig = tmp_path / "kubeconfig"
+        _kubeconfig(kubeconfig)
+>       payload = _payload(module, kubeconfig, tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:145: in _payload
+    root, marker = _proof_root(tmp_path, module)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+____ test_topic24_substrate_proof_binds_build_digest_and_cache_generation _____
+
+tmp_path = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/l06/pt-topic24/test_topic24_substrate_proof_b0')
+
+    def test_topic24_substrate_proof_binds_build_digest_and_cache_generation(tmp_path: Path) -> None:
+        module = _module()
+>       root, marker = _proof_root(tmp_path, module)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_strict_evidence.py:403: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_strict_evidence.py:81: in _proof_root
+    target.write_bytes(source.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/user/Documents/Personal Projects/FSDS/ecom-data-platform-submission/tmp/edai2-gcp/topic24-finalize/remote-build-provenance.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Documents\\Personal Projects\\FSDS\\ecom-data-platform-submission\\tmp\\edai2-gcp\\topic24-finalize\\remote-build-provenance.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_bundled_postgres_statefulset_absent
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_has_no_gone_bitnami_image
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_workload_images_exact
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_pvc_sizes_fit_budget
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_predicts_log_pvc_names
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_db_env_uses_secret_ref_not_literal
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_orphan_metadata_secret_unreferenced
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_services_private_only
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_platform_cpu_fits_ceiling
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_platform_mem_fits_ceiling
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_remaining_components_do_not_have_unbounded_containers
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_tuning_adds_zero_new_pvc
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_full_new_pvc_reported_as_residual_risk
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_opensearch_redpanda_clickhouse_tuned
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_infra_releases_rendered_separately
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_full_pvc_orphan_adjusted_fits_80gi_ceiling
+FAILED tests/unit/test_topic24_capacity_ceilings.py::test_remaining_pvc_breakdown_telemetry_ephemeral_jenkins_8gi_zero_rest
+FAILED tests/unit/test_topic24_cli_surface.py::test_manage_profile_render_only_writes_capacity_file
+FAILED tests/unit/test_topic24_cli_surface.py::test_manage_profile_resume_existing_ttl_uses_lease
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_opensearch_has_no_compat_flag_native_2x
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_opensearch_render_has_disabled_no_demo_no_httpoff
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_opensearch_render_exit_zero
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_opensearch_render_has_disabled_config
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_opensearch_render_private_single_replica
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_datahub_render_exit_zero
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_datahub_render_job_and_gms_have_es_secret_auth
+FAILED tests/unit/test_topic24_datahub_opensearch_local_auth.py::test_datahub_render_keeps_http_url
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_feast_render_exit_zero
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_feast_render_has_bundled_redis_no_gcs_no_valkey
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_feast_render_services_private_single_replica
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_datahub_render_exit_zero
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_datahub_render_env_wired_no_prerequisites
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_datahub_render_services_private_only
+FAILED tests/unit/test_topic24_feast_datahub_local.py::test_datahub_render_single_replica
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_transformation_absent_when_disabled
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_bundled_redis_no_valkey_no_placeholder
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_images_and_no_registry_literal
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_feature_server_registry_mount_aligned
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_registry_delivery_has_no_literals
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_no_sql_registry_wiring
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_bundled_redis_footprint_and_capacity_headroom
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_redis_statefulset_image_exact
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_zero_bitnami_and_zero_latest
+FAILED tests/unit/test_topic24_feast_local_registry_fix.py::test_render_full_image_list_no_drift
+FAILED tests/unit/test_topic24_gateway_model.py::test_gateway_auth_has_five_route_scoped_allow_pairs_and_twenty_denials
+FAILED tests/unit/test_topic24_gateway_model.py::test_private_routes_rewrite_service_paths_and_never_route_back_to_gateway
+FAILED tests/unit/test_topic24_helm_images.py::test_no_unexpected_latest_images_in_pinned_renders
+FAILED tests/unit/test_topic24_helm_images.py::test_loki_latest_is_test_hook_only
+FAILED tests/unit/test_topic24_loki_writable_storage.py::test_loki_var_loki_has_writable_volume
+FAILED tests/unit/test_topic24_loki_writable_storage.py::test_loki_readonly_rootfs_stays_true
+FAILED tests/unit/test_topic24_loki_writable_storage.py::test_loki_single_replica_clusterip_no_large_pvc
+FAILED tests/unit/test_topic24_opensearch_password.py::test_opensearch_template_renders_admin_password_from_secret
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_redpanda_render_exit_zero
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_redpanda_render_kafka_plaintext
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_redpanda_render_console_switches_to_plaintext
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_redpanda_render_service_keeps_kafka_9093_clusterip
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_datahub_render_exit_zero
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_datahub_render_job_and_gms_have_plaintext_bootstrap
+FAILED tests/unit/test_topic24_redpanda_kafka_plaintext_local.py::test_datahub_render_services_clusterip
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_inventory_requires_fresh_provenance_and_resource_backed_proof
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_rejects_unlinked_generic_runtime_image_digest
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_inventory_rejects_wrong_context_and_stale_fingerprints
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_inventory_rejects_endpoint_mutations_and_empty_ready_sets
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_exclusions_need_live_resources_and_reject_forbidden_objects
+FAILED tests/unit/test_topic24_strict_evidence.py::test_workload_provenance_records_version_tags_and_accepted_floating_images[docker.io]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_workload_provenance_records_version_tags_and_accepted_floating_images[registry-1.docker.io]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_exclusions_allow_retained_platform_stores_but_reject_bundled_duplicates
+FAILED tests/unit/test_topic24_strict_evidence.py::test_exclusions_reject_actual_application_and_builtin_resource_kinds[SandboxAgent]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_exclusions_reject_actual_application_and_builtin_resource_kinds[RemoteMCPServer]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_exclusions_reject_actual_application_and_builtin_resource_kinds[Agent]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_exclusions_reject_actual_application_and_builtin_resource_kinds[Tool]
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_secret_field_is_rejected_without_blocking_chart_names
+FAILED tests/unit/test_topic24_strict_evidence.py::test_topic24_substrate_proof_binds_build_digest_and_cache_generation
+73 failed, 198 passed in 111.44s (0:01:51)

@@ -1,0 +1,80 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 61%]
+........................................................................ [ 82%]
+...............................................................          [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 3 durations =============================
+2.38s call     tests/unit/llm/test_e29_e.py::test_feast_online_publish_applies_objects_and_writes_both_views
+0.92s setup    tests/unit/llm/test_e29_d.py::test_parse_args_full_readback_command
+0.61s call     tests/unit/llm/test_e29_e.py::test_feast_online_init_builds_feature_store_from_repo
+351 passed, 1 warning in 15.93s
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+.............................................................            [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+tests/unit/llm/test_feature_writers.py::test_lag_is_missing_until_measured_and_zero_only_when_caught_up
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\prometheus_client\metrics.py:258: UserWarning: Clearing labels has not been implemented in multi-process mode yet
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 3 durations =============================
+7.97s call     tests/unit/llm/test_feature_writers.py::test_online_writer_writes_through_feast_and_retries_after_a_store_failure
+3.74s call     tests/unit/llm/test_evaluation.py::test_working_tree_scope_accepts_the_v2_inventory
+2.36s call     tests/unit/llm/test_capture_ui_jenkins.py::test_capture_ui_set_records_ten_named_views
+277 passed, 3 warnings in 70.46s (0:01:10)
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/unit/llm/test_l06_request_metrics.py::test_a2a_carries_the_trace_and_the_request_id
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 3 durations =============================
+15.17s call     tests/unit/llm/test_section03_activation.py::test_activation_from_no_prior_bundle_sets_both_markers
+4.40s call     tests/unit/llm/test_indexing.py::test_build_index_cli_requires_explicit_candidate_dry_run
+3.45s call     tests/unit/llm/test_l06_request_metrics.py::test_a_valid_request_id_is_kept_and_any_other_value_is_replaced
+200 passed, 2 warnings in 42.10s
+...................................                                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  C:\Users\<user>\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 3 durations =============================
+3.38s call     tests/contract/llm/test_api_contracts.py::test_known_keyed_row_and_chunk_share_the_retained_identity
+0.65s call     tests/property/llm/test_idempotency.py::test_nearest_rank_p95_is_deterministic
+0.65s call     tests/contract/llm/test_section03_contract.py::test_study_mode_carves_out_only_stale_runtime_manifests
+35 passed, 3 deselected, 2 warnings in 14.57s
+........................................................................ [ 88%]
+.........                                                                [100%]
+============================= slowest 3 durations =============================
+8.06s call     tests/unit/test_edai2_repository_contract.py::test_topic16_release_script_has_valid_bash_syntax_and_dispatch_metadata
+2.86s call     tests/unit/test_edai2_repository_contract.py::test_topic16_change_map_handles_required_fan_out_cases
+2.35s call     tests/integration/llm/test_section03_ingestion.py::test_verify_only_returns_hash_bound_bundle_without_activation
+81 passed in 38.81s

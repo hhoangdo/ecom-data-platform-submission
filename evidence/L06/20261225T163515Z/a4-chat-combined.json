@@ -1,0 +1,226 @@
+{
+  "question": "What counts as customer order frequency, and did it change from 2026-04-11 to 2026-04-30?",
+  "seconds": 243.5,
+  "response": {
+    "request_id": "d6898d80-c658-4929-b606-050c43d9858d",
+    "route": "combined",
+    "answer": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).\n\n# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).\n\n# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).\n\n3-handoff-trino.json).\n\nFor 2026-04-11 through 2026-04-30 UTC, compared with the 2026-04-10 baseline, PSI peaked at 0.120527 on 2026-04-30 (warning, 11,966 customers).",
+    "claims": [
+      {
+        "text": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+        "citations": [
+          {
+            "kind": "knowledge",
+            "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+            "document_id": "customer-order-frequency",
+            "category": "metric_definition",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+            "source_path": "data/knowledge/operations/customer-order-frequency.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        ]
+      },
+      {
+        "text": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+        "citations": [
+          {
+            "kind": "knowledge",
+            "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+            "document_id": "customer-order-frequency-contract",
+            "category": "data_contract",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+            "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        ]
+      },
+      {
+        "text": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+        "citations": [
+          {
+            "kind": "knowledge",
+            "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+            "document_id": "customer-order-frequency-runbook",
+            "category": "runbook",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+            "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        ]
+      },
+      {
+        "text": "3-handoff-trino.json).",
+        "citations": [
+          {
+            "kind": "knowledge",
+            "chunk_id": "93937feb17bd1269178f1fa12de9bdceb3fcf9e919fd57648b99b8decdb1b430",
+            "document_id": "customer-order-frequency-contract",
+            "category": "data_contract",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "84099e81d5840267ab6d5af9245b36fdadb6b75073d1874f4fb547cc07b45f83",
+            "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        ]
+      },
+      {
+        "text": "For 2026-04-11 through 2026-04-30 UTC, compared with the 2026-04-10 baseline, PSI peaked at 0.120527 on 2026-04-30 (warning, 11,966 customers).",
+        "citations": [
+          {
+            "kind": "drift",
+            "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+            "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+            "feature_name": "f_customer_order_frequency_7d",
+            "window_days": 7,
+            "baseline_date": "2026-04-10",
+            "monitoring_date": "2026-04-30",
+            "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40"
+          }
+        ]
+      }
+    ],
+    "agent_name": "commerce-coordinator",
+    "agent_version": "coordinator-v1-primary",
+    "model_version": "unreported",
+    "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+    "tool_calls": [
+      {
+        "tool": "search_ecommerce_knowledge",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-9cbad1813c33f52e"
+      },
+      {
+        "tool": "detect_customer_order_drift",
+        "status": "succeeded",
+        "duration_ms": null,
+        "error_code": null,
+        "call_id": "chatcmpl-tool-a6a94bc5c4c2842c"
+      }
+    ],
+    "safety_action": "allow",
+    "knowledge_evidence": {
+      "request_id": "f3ee04ed-283d-415e-887f-13e52bf25c56",
+      "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "matches": [
+        {
+          "content": "# Customer order frequency\n\nThe monitored feature `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days. Count each order ID once. A placed order with a failed payment still counts when it meets the other eligibility rules.\n\nUse the same customer cohort for the baseline and comparison. Include customers with a non-null customer ID who were created before midnight at the end of the baseline day. Record a zero for a cohort customer with no eligible order.\n\nOn April 30, 2026, include orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts. An order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nSee the [L02 feature contract](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#feature-contracts-for-l03-l04-and-l06) and [boundary results](../../../evidence/L02/20261127T042828Z/medium/window-boundary-trino.json).",
+          "score": 0.7575833941946404,
+          "citation": {
+            "kind": "knowledge",
+            "chunk_id": "53a84e178eb8a913798ff8a291a018ba429ea5ccdf2e6598f2fb270b3a111d06",
+            "document_id": "customer-order-frequency",
+            "category": "metric_definition",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "19db7af63cc88389dff6e1d01106f31646745c5e080d29eb20e902a4db4c5876",
+            "source_path": "data/knowledge/operations/customer-order-frequency.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        },
+        {
+          "content": "# Customer order frequency data contract\n\nUse `agg_feature_health_daily` for the monitored population distribution. The row identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. The verified L02 bundle contains dates April 10 through May 1, 2026. Its source coverage ends May 1 at 23:59 UTC.\n\nUse `feat_customer_unified` for an individual snapshot. The export maps `customer_id` to `id`. In the verified bundle, `event_timestamp` and `created` are both the cutoff, April 24, 2026 at 23:59 UTC. At that cutoff customer `CUS-BDG-00000004` has two 90-day orders, 3,641,000 in 90-day paid revenue, and zero 60-minute stream orders.\n\nThe future-payment label lives in the training output. Its window ends May 1, 2026 at 23:59 UTC. Customer snapshot lookups return the input features and their cutoff.\n\nSee the [verified manifest](../../../evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json) and [Trino readback](../../../evidence/L02/20261127T042828Z/medium/section03-handoff-trino.json).",
+          "score": 0.7416812489412726,
+          "citation": {
+            "kind": "knowledge",
+            "chunk_id": "7388d362b611b9d75d86376435b0fd6310f07e830d25a76557b879cc15d8b0a5",
+            "document_id": "customer-order-frequency-contract",
+            "category": "data_contract",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "7cbdadbbf03464fd93f1e979f2016a75d03f93efeb6f15f2e6662e2910f1114e",
+            "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        },
+        {
+          "content": "# Customer order frequency investigation runbook\n\n1. Confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. Check the placement and creation timestamps for orders around the window boundaries.\n2. Confirm that both distributions use the same fixed customer cohort, including customers with zero eligible orders.\n3. Compare the frequency buckets and the mean, then read the PSI and drift status in the daily health output. Investigate changes in order eligibility and source completeness before drawing a conclusion about the cause.\n\nIn the L02 example the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. PSI peaked at 0.120527 on April 30, a warning. It measures a change in the distribution. Use individual customer snapshots for context when the investigation calls for them.\n\nSee the [distribution readback](../../../evidence/L02/20261127T042828Z/medium/frequency-distributions.json) and [execution review](../../../tmp/edai2-plan/execution-v2/local/L02-mini-coursework-pipelines.md#execution-review-and-next-action).",
+          "score": 0.6935587914717586,
+          "citation": {
+            "kind": "knowledge",
+            "chunk_id": "6c82e0edbc01cfbd382ee5c58082ec75f812396495d2e4780c91e89fd8a7ecb0",
+            "document_id": "customer-order-frequency-runbook",
+            "category": "runbook",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "716b7a8095dc5b1425705e671dfcab7a5e1c8948e85767e149bb5742aeb8d392",
+            "source_path": "data/knowledge/operations/customer-order-frequency-runbook.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        },
+        {
+          "content": "3-handoff-trino.json).",
+          "score": 0.5288027805803558,
+          "citation": {
+            "kind": "knowledge",
+            "chunk_id": "93937feb17bd1269178f1fa12de9bdceb3fcf9e919fd57648b99b8decdb1b430",
+            "document_id": "customer-order-frequency-contract",
+            "category": "data_contract",
+            "version": "1.0.0",
+            "effective_from": "2026-11-27T00:00:00Z",
+            "effective_to": null,
+            "content_sha256": "84099e81d5840267ab6d5af9245b36fdadb6b75073d1874f4fb547cc07b45f83",
+            "source_path": "data/knowledge/operations/customer-order-frequency-contract.md",
+            "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+          }
+        }
+      ],
+      "retrieval_ms": 182.20985399966594,
+      "abstained": false,
+      "reason": null
+    },
+    "drift_evidence": {
+      "request_id": "28471770-5bf6-5011-8923-eeb4e621a9d0",
+      "scope": "population",
+      "feature_name": "f_customer_order_frequency_7d",
+      "window_days": 7,
+      "baseline_window": {
+        "start": "2026-04-04T00:00:00Z",
+        "end": "2026-04-11T00:00:00Z"
+      },
+      "candidate_window": {
+        "start": "2026-04-11T00:00:00Z",
+        "end": "2026-05-01T00:00:00Z"
+      },
+      "population_size": 11966,
+      "candidate_day_count": 20,
+      "baseline_mean": 0.381915427043,
+      "candidate_mean": 0.572037439412,
+      "psi": 0.120526925411,
+      "status": "warning",
+      "drift_detected": true,
+      "feature_service_version": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+      "customer_context": null,
+      "observed_at": "2026-12-25T17:12:47.252281Z",
+      "peak_monitoring_date": "2026-04-30",
+      "evidence": {
+        "kind": "drift",
+        "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+        "feature_health_sha256": "0d9a304b49fdae14aca134a11b8e3420fd202bf093535f1d7904fae8d020963f",
+        "feature_name": "f_customer_order_frequency_7d",
+        "window_days": 7,
+        "baseline_date": "2026-04-10",
+        "monitoring_date": "2026-04-30",
+        "result_sha256": "58da8d501bd4583e567b5c0165ac9bbebff0f36bae043e442f856b7a8c5fca40"
+      },
+      "customer_context_status": null
+    },
+    "agent_task_id": "01a2ae2f-9b7b-7998-9f3f-16bc3b722240"
+  }
+}

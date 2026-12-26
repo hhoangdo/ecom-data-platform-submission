@@ -1,0 +1,13 @@
+Every metric value here comes from fixture pods, not from our services. Compute, logs and traces are real for the test pods.
+
+1. kubectl create namespace l06-telemetry, and a Secret "grafana" with a random password that was not kept.
+2. kubectl kustomize infra/observability, with the namespace changed from edai2 to l06-telemetry, then kubectl apply.
+3. python fixtures.py l06-telemetry | kubectl apply -f -
+4. bash local-reduced-resources.sh        five pinned charts, committed values, smaller memory
+5. promtool in the Prometheus pod          promtool.txt, alert-tests.yaml
+6. PYTHONPATH=src python verify.py ...     result.json and the screenshots, through kubectl port-forward
+7. python grpc_and_disk.py                 grpc-and-disk.txt
+8. The two lookup pages were added later. Steps 1 to 4 were repeated without Prometheus, then
+   PYTHONPATH=src python verify_lookup.py ...   result-lookup.json, grafana-logs.png, grafana-traces.png
+9. helm uninstall and kubectl delete namespace   cleanup.txt
+Every kubectl and helm command named tmp/l06/kubeconfig and the context kind-edai2-l06.

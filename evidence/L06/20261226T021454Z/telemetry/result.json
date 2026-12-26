@@ -1,0 +1,380 @@
+{
+  "anonymous": {
+    "/api/search": 401,
+    "/api/dashboards/uid/edai2-http": 401,
+    "/api/datasources": 401
+  },
+  "dashboards": {
+    "edai2-ab": "/d/edai2-ab/edai2-a-b",
+    "edai2-agents": "/d/edai2-agents/edai2-agents",
+    "edai2-compute": "/d/edai2-compute/edai2-compute",
+    "edai2-http": "/d/edai2-http/edai2-http",
+    "edai2-llm": "/d/edai2-llm/edai2-llm"
+  },
+  "data_sources": {
+    "prometheus": "OK",
+    "loki": "OK",
+    "tempo": "OK"
+  },
+  "trace": {
+    "trace_id": "faf788e48fd53bddd899842c0a446461",
+    "log_stream": {
+      "container": "fixture",
+      "detected_level": "unknown",
+      "instance": "l06-telemetry/fixture-coordinator:fixture",
+      "job": "loki.source.kubernetes.pods",
+      "log_scope": "application",
+      "namespace": "l06-telemetry",
+      "pod": "fixture-coordinator",
+      "service": "coordinator",
+      "service_name": "coordinator"
+    },
+    "log_line": "{\"event\": \"fixture_request\", \"trace_id\": \"faf788e48fd53bddd899842c0a446461\", \"note\": \"telemetry check\"}",
+    "tempo_status": 200,
+    "through_grafana": 200
+  },
+  "log_scopes": {
+    "application": [
+      "coordinator",
+      "drift-agent",
+      "feast-offline-writer",
+      "feast-online-writer",
+      "llmd-primary",
+      "retrieval-agent"
+    ],
+    "system": [
+      "alloy",
+      "grafana",
+      "loki",
+      "prometheus",
+      "tempo",
+      "unrelated-pod"
+    ]
+  },
+  "targets": [
+    [
+      "kubernetes-nodes",
+      "",
+      "up"
+    ],
+    [
+      "kubernetes-nodes-cadvisor",
+      "",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-coordinator",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-drift-agent",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-feast-offline-writer",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-feast-online-writer",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-llmd-primary",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-retrieval-agent",
+      "up"
+    ],
+    [
+      "kubernetes-pods",
+      "fixture-unrelated-pod",
+      "up"
+    ],
+    [
+      "kubernetes-service-endpoints",
+      "",
+      "up"
+    ],
+    [
+      "prometheus",
+      "",
+      "up"
+    ]
+  ],
+  "alerts": {
+    "EDAI2ApiToolFailureHigh": "firing / ok",
+    "EDAI2RetrievalP95High": "inactive / ok",
+    "EDAI2MemoryHigh": "inactive / ok",
+    "EDAI2DiskHigh": "inactive / ok"
+  },
+  "log_line_has_tempo_link": true,
+  "trace_shown_after_click": true,
+  "panels": {
+    "http": {
+      "panel Failures A": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Failures B": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Failures C": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Failures behind HTTP 200 A": {
+        "http": 200,
+        "error": null,
+        "rows": 132
+      },
+      "panel Failures behind HTTP 200 B": {
+        "http": 200,
+        "error": null,
+        "rows": 88
+      },
+      "panel RPS A": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel RPS B": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel RPS C": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Request count A": {
+        "http": 200,
+        "error": null,
+        "rows": 1
+      },
+      "panel Request count B": {
+        "http": 200,
+        "error": null,
+        "rows": 1
+      },
+      "panel Request count C": {
+        "http": 200,
+        "error": null,
+        "rows": 1
+      },
+      "panel Response time (p95) A": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Response time (p95) B": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      },
+      "panel Response time (p95) C": {
+        "http": 200,
+        "error": null,
+        "rows": 44
+      }
+    },
+    "compute": {
+      "panel CPU A": {
+        "http": 200,
+        "error": null,
+        "rows": 590
+      },
+      "panel CPU, share of limit A": {
+        "http": 200,
+        "error": null,
+        "rows": 636
+      },
+      "panel Disk A": {
+        "http": 200,
+        "error": null,
+        "rows": 0
+      },
+      "panel Disk B": {
+        "http": 200,
+        "error": null,
+        "rows": 46
+      },
+      "panel Network A": {
+        "http": 200,
+        "error": null,
+        "rows": 591
+      },
+      "panel Network B": {
+        "http": 200,
+        "error": null,
+        "rows": 591
+      },
+      "panel RAM A": {
+        "http": 200,
+        "error": null,
+        "rows": 623
+      },
+      "panel RAM, share of limit A": {
+        "http": 200,
+        "error": null,
+        "rows": 682
+      }
+    },
+    "llm": {
+      "panel Generation RTT A": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel Generation RTT B": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel Input tokens A": {
+        "http": 200,
+        "error": null,
+        "rows": 2
+      },
+      "panel Output tokens A": {
+        "http": 200,
+        "error": null,
+        "rows": 2
+      },
+      "panel Prefix-cache hit ratio A": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel Safety/PII A": {
+        "http": 200,
+        "error": null,
+        "rows": 180
+      },
+      "panel TTFT A": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel TTFT B": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel Tokens per question A": {
+        "http": 200,
+        "error": null,
+        "rows": 90
+      },
+      "panel Total tokens A": {
+        "http": 200,
+        "error": null,
+        "rows": 2
+      }
+    },
+    "agents": {
+      "panel Active requests A": {
+        "http": 200,
+        "error": null,
+        "rows": 141
+      },
+      "panel Agent calls A": {
+        "http": 200,
+        "error": null,
+        "rows": 3
+      },
+      "panel Agent failures A": {
+        "http": 200,
+        "error": null,
+        "rows": 3
+      },
+      "panel Application logs A": {
+        "http": 200,
+        "error": null,
+        "rows": 177
+      },
+      "panel MCP calls A": {
+        "http": 200,
+        "error": null,
+        "rows": 184
+      },
+      "panel Tool calls A": {
+        "http": 200,
+        "error": null,
+        "rows": 2
+      },
+      "panel Tool failures A": {
+        "http": 200,
+        "error": null,
+        "rows": 2
+      },
+      "panel Writer lag A": {
+        "http": 200,
+        "error": null,
+        "rows": 47
+      },
+      "panel Writer lag B": {
+        "http": 200,
+        "error": null,
+        "rows": 47
+      }
+    },
+    "ab": {
+      "panel Agent arms A": {
+        "http": 200,
+        "error": null,
+        "rows": 141
+      },
+      "panel Agent failure ratio A": {
+        "http": 200,
+        "error": null,
+        "rows": 141
+      },
+      "panel Model TTFT A": {
+        "http": 200,
+        "error": null,
+        "rows": 94
+      },
+      "panel Model TTFT B": {
+        "http": 200,
+        "error": null,
+        "rows": 94
+      },
+      "panel Model arms A": {
+        "http": 200,
+        "error": null,
+        "rows": 94
+      },
+      "panel Model latency A": {
+        "http": 200,
+        "error": null,
+        "rows": 94
+      },
+      "panel Model latency B": {
+        "http": 200,
+        "error": null,
+        "rows": 94
+      },
+      "panel Sample counts A": {
+        "http": 200,
+        "error": null,
+        "rows": 3
+      }
+    }
+  },
+  "panel_errors": [],
+  "panels_without_data": [
+    "compute: panel Disk A"
+  ]
+}

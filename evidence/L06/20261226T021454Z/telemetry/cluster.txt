@@ -1,0 +1,27 @@
+NAME                                                 READY   STATUS    RESTARTS   AGE
+pod/alloy-5b77c9dc6b-kzh4h                           2/2     Running   0          15m
+pod/fixture-coordinator                              1/1     Running   0          15m
+pod/fixture-drift-agent                              1/1     Running   0          15m
+pod/fixture-feast-offline-writer                     1/1     Running   0          15m
+pod/fixture-feast-online-writer                      1/1     Running   0          15m
+pod/fixture-llmd-primary                             1/1     Running   0          15m
+pod/fixture-retrieval-agent                          1/1     Running   0          15m
+pod/fixture-unrelated-pod                            1/1     Running   0          15m
+pod/grafana-6bd7f5dc66-tm4rc                         1/1     Running   0          15m
+pod/loki-0                                           1/1     Running   0          15m
+pod/prometheus-kube-state-metrics-5558dc67dc-6jlw7   1/1     Running   0          15m
+pod/prometheus-server-7b85556558-j9x4f               2/2     Running   0          7m44s
+pod/tempo-0                                          1/1     Running   0          15m
+
+NAME                                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                                                                                                   AGE
+service/alloy                           ClusterIP   10.96.190.164   <none>        12345/TCP                                                                                                 15m
+service/grafana                         ClusterIP   10.96.104.204   <none>        80/TCP                                                                                                    15m
+service/loki                            ClusterIP   10.96.146.181   <none>        3100/TCP,9095/TCP                                                                                         15m
+service/loki-headless                   ClusterIP   None            <none>        3100/TCP                                                                                                  15m
+service/loki-memberlist                 ClusterIP   None            <none>        7946/TCP                                                                                                  15m
+service/prometheus-kube-state-metrics   ClusterIP   10.96.105.195   <none>        8080/TCP                                                                                                  15m
+service/prometheus-server               ClusterIP   10.96.214.166   <none>        80/TCP                                                                                                    15m
+service/tempo                           ClusterIP   10.96.105.81    <none>        6831/UDP,6832/UDP,3200/TCP,14268/TCP,14250/TCP,9411/TCP,55680/TCP,55681/TCP,4317/TCP,4318/TCP,55678/TCP   15m
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/prometheus-server   Bound    pvc-28711676-7c20-4a4d-a759-b0a8f3b12ee3   8Gi        RWO            standard       <unset>                 15m

@@ -1,0 +1,216 @@
+{
+  "written_at_utc": "2026-12-25T18:28:01Z",
+  "purpose": "Local preparation for L04 and L05 E62. It is not cloud evidence.",
+  "inference_mode": "live",
+  "revision": "3a2ee5c10d2518625ccb1da0925522374db597c9",
+  "working_tree": "Uncommitted changes. See changed_file_sha256.",
+  "addresses": {
+    "retrieval_base_url": "http://127.0.0.1:8092",
+    "drift_base_url": "http://127.0.0.1:8093",
+    "chat_base_url": "http://127.0.0.1:8094",
+    "retrieval_mcp_url": "http://127.0.0.1:8092/mcp",
+    "drift_mcp_url": "http://127.0.0.1:8093/mcp",
+    "coordinator_a2a_url": "http://127.0.0.1:18080/a2a/coordinator/edai2",
+    "model_base_url": "http://127.0.0.1:8000"
+  },
+  "credential_variables": {
+    "coordinator_a2a_key": "EDAI2_COORDINATOR_A2A_KEY",
+    "source": "EDAI2_LOCAL_FACADE_KEY in tmp/l06/local-secrets.env, which Git ignores"
+  },
+  "chat_settings": {
+    "EDAI2_CHAT_DEADLINE_SECONDS": 300,
+    "EDAI2_SECTION03_MANIFEST": "evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json",
+    "note": "The default deadline stays 22 seconds. 300 is for this CPU only."
+  },
+  "data": {
+    "section03_manifest_sha256": "3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53",
+    "index_version": "rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3"
+  },
+  "model": {
+    "served": [
+      "Qwen/Qwen3-1.7B"
+    ],
+    "image": "ghcr.io/llm-d/llm-d-cpu:v0.7.0@sha256:f4abcce2b3a3c00521d220dfeabe7aeb5b800823451f8f49fc2b3f9cb5441584",
+    "image_id": "sha256:f4abcce2b3a3c00521d220dfeabe7aeb5b800823451f8f49fc2b3f9cb5441584",
+    "arguments": [
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "/models/challenger",
+      "--served-model-name",
+      "Qwen/Qwen3-1.7B",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--dtype",
+      "bfloat16",
+      "--max-model-len",
+      "4096",
+      "--max-num-seqs",
+      "1",
+      "--enable-auto-tool-choice",
+      "--tool-call-parser",
+      "hermes",
+      "--enable-prefix-caching",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "memory_limit_bytes": 7516192768
+  },
+  "services": {
+    "rag-retrieval": {
+      "image": "vina-bim-shop/airflow:2.10.5-rag",
+      "image_id": "sha256:e4878d979cbcde65639b4caf2c06c14b363e62022f0d8dee93010413bdeca963"
+    },
+    "rag-drift": {
+      "image": "vina-bim-shop/airflow:2.10.5-rag",
+      "image_id": "sha256:e4878d979cbcde65639b4caf2c06c14b363e62022f0d8dee93010413bdeca963"
+    },
+    "rag-postgres": {
+      "image": "pgvector/pgvector:0.8.1-pg16",
+      "image_id": "sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337"
+    },
+    "rag-valkey": {
+      "image": "valkey/valkey:8.1.10-alpine",
+      "image_id": "sha256:081c2f5cb575efc901aa80ff9cdbd1ec6a301682fd35e1ebb4b0990a4a4a8507"
+    }
+  },
+  "cluster": {
+    "kubeconfig": "tmp/l06/kubeconfig",
+    "context": "kind-edai2-l06",
+    "node": {
+      "image": "kindest/node:v1.35.5@sha256:ce977ae6d65918d0b58a5f8b5e940429c2ce42fa3a5619ec2bbc60b949c0ac95",
+      "image_id": "sha256:ce977ae6d65918d0b58a5f8b5e940429c2ce42fa3a5619ec2bbc60b949c0ac95"
+    },
+    "charts": [
+      {
+        "name": "agentgateway",
+        "namespace": "edai2",
+        "chart": "agentgateway-v1.3.1",
+        "app_version": "v1.3.1"
+      },
+      {
+        "name": "agentgateway-crds",
+        "namespace": "edai2",
+        "chart": "agentgateway-crds-v1.3.1",
+        "app_version": "v1.3.1"
+      },
+      {
+        "name": "kagent",
+        "namespace": "kagent",
+        "chart": "kagent-0.9.9",
+        "app_version": ""
+      },
+      {
+        "name": "kagent-crds",
+        "namespace": "kagent",
+        "chart": "kagent-crds-0.9.9",
+        "app_version": ""
+      },
+      {
+        "name": "substrate",
+        "namespace": "ate-system",
+        "chart": "substrate-0.0.6",
+        "app_version": "v0.0.6"
+      },
+      {
+        "name": "substrate-crds",
+        "namespace": "ate-system",
+        "chart": "substrate-crds-0.0.6",
+        "app_version": "v0.0.6"
+      }
+    ],
+    "pod_images": [
+      "cr.agentgateway.dev/agentgateway@sha256:c3ce7b75da90fef70239befcc1c3adc05152d7b9dd21fcb8351178026a2c4381",
+      "cr.agentgateway.dev/controller@sha256:10ba2e2232df4d131ad41855b1a7cdb33556a63d89f42adf299979b124fe6170",
+      "cr.kagent.dev/kagent-dev/kagent/controller@sha256:0d613a47a04510a76e46728c41ee33663884765cfa3b6218bacd3f6cb7b6a557",
+      "cr.kagent.dev/kagent-dev/kagent/ui@sha256:c45a9f0cc0e9eeb2ee8b70d3ff78eaf44d24215231e53b50b9cea798dab7e5f9",
+      "docker.io/library/postgres@sha256:54451ecb8ab38c24c3ec123f2fd501303a3a1856a5c66e98cecf2460d5e1e9d7",
+      "ghcr.io/kagent-dev/substrate/ateom-gvisor@sha256:831a6b6878816bd9993b5cb8a0bb1cf32b080e2bbf60b7bcb072947ba9f8ea7c"
+    ],
+    "agents": {
+      "coordinator-v1-comparison": {
+        "Accepted": "True",
+        "Ready": "True"
+      },
+      "coordinator-v1-primary": {
+        "Accepted": "True",
+        "Ready": "True"
+      },
+      "coordinator-v2-primary": {
+        "Accepted": "True",
+        "Ready": "True"
+      },
+      "drift": {
+        "Accepted": "True",
+        "Ready": "True"
+      },
+      "support": {
+        "Accepted": "True",
+        "Ready": "True"
+      }
+    }
+  },
+  "ready_checks": [
+    {
+      "url": "http://127.0.0.1:8092/readyz",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8093/readyz",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8094/readyz",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/health",
+      "status": 200
+    }
+  ],
+  "known_limits": [
+    "The model answers one question at a time.",
+    "After stopping the kind node, use the Start phase of scripts/kind/run_l06_local.ps1. A plain docker start leaves old addresses behind."
+  ],
+  "changed_file_sha256": {
+    "compose/rag.l06.yml": "8e6e48fd8ceb21738f58273b3da2858b45cd5f591751dbd3d76c880702b81624",
+    "configs/llm/models.yaml": "fad8bc9b9854141641045e01174c7dfc73040804ab0ae4161d3a4ea69a2d39db",
+    "infra/agentgateway/edai2/a2a-routes.yaml": "7cd7cb0eb31b0e6a4c1807d317fcbd7723556f56bda283d1089d42cc0387d1d1",
+    "infra/agentgateway/edai2/policies.yaml": "aa03d2ec70d1beb1cc132dea64affa9057cacdae1343203be821414f1f329b0c",
+    "infra/helm/edai2/service-agent/templates/sandboxagent.yaml": "4ca9761f79d22a0e0b15232b5381094cd2aadc2294a61679f668c09fe681a8e7",
+    "infra/helm/edai2/values/kagent.yaml": "e9bcc9073f3f1ddbfc4edb3d06c5009b64a5265f4863bc46585c144667adb2a6",
+    "infra/kind/edai2-l06/host-services.yaml": "c9948c7dbc0241c1ad3d64800147c9cefa7fc9e6a306587def0dbf463b64d242",
+    "infra/kind/edai2-l06/kind-config.yaml": "6f66ef94fca3bd821da9a7eb7e86d0f6b5e89eda58fade569b13e8f28209b730",
+    "infra/kind/edai2-l06/model-configs.yaml": "7c1be996d9cfa8684e87f96f1e1b20635fff370ed11106c90e5894b177b106fb",
+    "infra/kind/edai2-l06/namespaces.yaml": "1b7ba33bc6b9a1ab040efff033013c3663a3baca10a02ef3f62ba3c7f3b67641",
+    "infra/kind/edai2-l06/values/kagent.yaml": "4497399358454a682d742227a5a40982cd6c5ee1673e9c2cd22c1f436d46d978",
+    "infra/kind/edai2-l06/values/substrate.yaml": "80f2ef4a346330d887ec9825c2480b4a21f0babfe4f0c6ff563d7dae6043a274",
+    "infra/kind/edai2-l06/worker-pools.yaml": "e005069245f6ff365f970f55272f8da665516458befac5cf7df052ee2bb1e4d8",
+    "infra/orchestration/airflow/Dockerfile": "24f6338abf5bd71928db6ceb64e5906fd071658c7d4db72021fafd7263d88b4a",
+    "infra/orchestration/airflow/dags/rag_index_pipeline.py": "75629b9bfab5963f7047d297b48bf457e30017868370d8a312056958afbdc20b",
+    "notebooks/edai2/drift_agent_mcp.ipynb": "eda1934a87c36ed2e8b2d2914ad18b89cce41cf3efe7a05cb8c1af566d60d602",
+    "notebooks/edai2/retrieval_agent_mcp.ipynb": "f479dddbbf86f8b0307101dd4074217515cb78f22a3e2c383f79eb9ac11b6150",
+    "pyproject.toml": "0aafee2f34ec812601cbbfb4dd08b81edd2df2c2eaa4d5c3dc27cb3ed462d5cf",
+    "scripts/kind/run_l06_local.ps1": "4802b68186a2e9acf3a3c4d1d4bb580addfffd2bb1e9b96abebec8da1d7f998c",
+    "scripts/kind/verify_l06_local.py": "11c470849fdd4ac5d9b43f086c7e33827af6784c65be1b6d1a84bb9f7d2809cf",
+    "scripts/llm/build_index.py": "4d28b99dd1aa797e4ce792ccb631112d5f107dbb05aa4e87bfce8dc29dc2cdb2",
+    "scripts/llm/check_model_runtime.py": "626ddcd0c834725b837adc425682ba731ea9de7df7751c9d91829efb0b51159f",
+    "src/vina_bim_shop/llm/adapters/feast_online.py": "3b8afca88cf912ad86b537fb05123e9d7c70f7130405f2459dc92ce122217c73",
+    "src/vina_bim_shop/llm/adapters/kagent.py": "633cd9a89324061b625d47e0281c77196dd82ed7ab5996fb599c8eb43b2f4f90",
+    "src/vina_bim_shop/llm/adapters/operations_rag.py": "2efc3be1976a23bdb3dec6b367a550aa1aee1981cfd2d09a510e079be9cff686",
+    "src/vina_bim_shop/llm/adapters/section03_activation.py": "c3de09c815d60b02590a548b0595de795268a9e6ecd16d9e2502799c7a4b4a3f",
+    "src/vina_bim_shop/llm/api/chat.py": "5d0d4aeba2eb2777f32556add18365de7bb57bbb246c6eb09887995a5492b0f2",
+    "src/vina_bim_shop/llm/api/drift.py": "966fd8a2683111b49035eb569a5e35a111542adcd57e404ab0bb1d0c8c8f4276",
+    "src/vina_bim_shop/llm/api/retrieval.py": "e57107d6dfce67a7db7433ade6df2cf78eb2e6f2b47edf7b993ef53319232359",
+    "src/vina_bim_shop/llm/contracts.py": "7f160dbcf6c338ea5432fa5ebe58bc4a287935e0baab20bb82231157e4682924",
+    "src/vina_bim_shop/llm/coordinator.py": "162743339eafe420a9a440d495de4a507f9afd7c29c70fb4ac06df4a7ec62849",
+    "src/vina_bim_shop/llm/mcp/drift.py": "49034427eadce3df339fe168c275a00e0cbabdb0930265a4368b4c7ea9a04c94",
+    "src/vina_bim_shop/llm/mcp/retrieval.py": "a368ed64fad5f51d250c9e7489fcbfa462e8e74b4ca7766612e658c360282249",
+    "src/vina_bim_shop/llm/routing.py": "f9c94c4a6dcb1a889695b2edc00efbb26dea77e9ac4829da2c93ec9139c75415",
+    "src/vina_bim_shop/llm/telemetry.py": "94b751d212ee5d647ab571492f9f98f3cbf4898a228fab5aa6f9d31330097224",
+    "src/vina_bim_shop/orchestration/operations_rag_runtime.py": "d759a1306d41b5cd031d5cf935ab06cf3a25cb5e69d21a0eb37b9bea1671dd74",
+    "uv.lock": "1c98a35765c5c11c4e8f60933d3beda9ca8b07b6d7ebee6a777bce74217738d4"
+  }
+}

@@ -1,0 +1,4 @@
+8092 health 200
+8092 ready: {"status":"not_ready","service":"edai2-retrieval-agent"} 503
+8093 health 200
+8093 ready: {"status":"not_ready","service":"edai2-drift-agent","manifest_sha256":"3d686f3bfbf4cbf8148dbf5ab5f2fa72b64900b3581e0dde5922cc92b34b6c53","baseline_date":"2026-04-10","monitoring_start":"2026-04-10","monitoring_end":"2026-05-01"} 503

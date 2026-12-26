@@ -1,0 +1,31 @@
+{
+  "request_ids": [
+    "f4f3c64f-d318-4b45-9a86-b4536cd8f5a9",
+    "83f10d0d-b861-4113-abba-6b13eab008c8"
+  ],
+  "trace_ids": [
+    "87e4f665f730c997597334f72b898a8b",
+    "cc418763f2d53413ca4435f4661072cf"
+  ],
+  "address_after_login": "http://127.0.0.1:13000/d/edai2-logs/edai2-logs",
+  "logs, no filter": {
+    "first shown": true,
+    "second shown": true,
+    "error": false
+  },
+  "logs, first request": {
+    "first shown": true,
+    "second shown": false,
+    "error": false
+  },
+  "traces, no filter": {
+    "first shown": true,
+    "second shown": true,
+    "error": false
+  },
+  "traces, first request": {
+    "first shown": true,
+    "second shown": false,
+    "error": false
+  }
+}

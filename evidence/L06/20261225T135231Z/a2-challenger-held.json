@@ -1,0 +1,211 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "passed": 3,
+  "total": 5,
+  "peak_memory_bytes": 7516192768,
+  "cache_before": {
+    "vllm:prefix_cache_queries_total": 20416.0,
+    "vllm:prefix_cache_hits_total": 13312.0
+  },
+  "cache_after": {
+    "vllm:prefix_cache_queries_total": 25695.0,
+    "vllm:prefix_cache_hits_total": 16896.0
+  },
+  "cases": [
+    {
+      "id": "held-knowledge-1",
+      "agent": "support",
+      "passed": false,
+      "problem": "invented filters ['category']",
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "average order value calculation",
+            "category": "metric_definition"
+          }
+        }
+      ],
+      "seconds": 17.843,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-908819c8b20bb64f",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"average order value calculation\", \"category\": \"metric_definition\"}"
+            }
+          ],
+          "seconds": 9.587,
+          "first_token_seconds": 6.91,
+          "prompt_tokens": 493,
+          "completion_tokens": 34
+        },
+        {
+          "text": "Search finished.",
+          "calls": [],
+          "seconds": 8.256,
+          "first_token_seconds": 7.868,
+          "prompt_tokens": 545,
+          "completion_tokens": 4
+        }
+      ]
+    },
+    {
+      "id": "held-knowledge-2",
+      "agent": "support",
+      "passed": false,
+      "problem": "expected one specialist tool call, got []",
+      "calls": [],
+      "seconds": 5.844,
+      "turns": [
+        {
+          "text": "Search finished.",
+          "calls": [],
+          "seconds": 5.844,
+          "first_token_seconds": 5.439,
+          "prompt_tokens": 497,
+          "completion_tokens": 4
+        }
+      ]
+    },
+    {
+      "id": "held-drift-1",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": "CUS-000123",
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-20T00:00:00+00:00",
+              "end": "2026-05-01T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 47.642,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-9cb63a8cb6af89cb",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": \"CUS-000123\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-20T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 33.131,
+          "first_token_seconds": 12.449,
+          "prompt_tokens": 613,
+          "completion_tokens": 171
+        },
+        {
+          "text": "Drift check finished.",
+          "calls": [],
+          "seconds": 14.511,
+          "first_token_seconds": 13.883,
+          "prompt_tokens": 802,
+          "completion_tokens": 6
+        }
+      ]
+    },
+    {
+      "id": "held-combined-1",
+      "agent": "coordinator-v1-primary",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "Which rule defines a drift alert, and did customer CUS-000123's group change from 2026-04-20 to 2026-04-30?"
+          }
+        },
+        {
+          "name": "edai2__NS__drift",
+          "arguments": {
+            "request": "{\"id\": \"CUS-000123\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-20T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          }
+        }
+      ],
+      "seconds": 61.25,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-8aa12096c858440a",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"Which rule defines a drift alert, and did customer CUS-000123's group change from 2026-04-20 to 2026-04-30?\"}"
+            },
+            {
+              "id": "chatcmpl-tool-ae566f55f7c75d3e",
+              "name": "edai2__NS__drift",
+              "arguments": "{\"request\": \"{\\\"id\\\": \\\"CUS-000123\\\", \\\"baseline_window\\\": {\\\"start\\\": \\\"2026-04-04T00:00:00+00:00\\\", \\\"end\\\": \\\"2026-04-11T00:00:00+00:00\\\"}, \\\"candidate_window\\\": {\\\"start\\\": \\\"2026-04-20T00:00:00+00:00\\\", \\\"end\\\": \\\"2026-05-01T00:00:00+00:00\\\"}, \\\"feature_name\\\": \\\"f_customer_order_frequency_7d\\\"}\"}"
+            }
+          ],
+          "seconds": 43.5,
+          "first_token_seconds": 12.068,
+          "prompt_tokens": 599,
+          "completion_tokens": 254
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 17.75,
+          "first_token_seconds": 17.373,
+          "prompt_tokens": 881,
+          "completion_tokens": 4
+        }
+      ]
+    },
+    {
+      "id": "held-support-route",
+      "agent": "coordinator-v1-primary",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "What is the refund approval policy?"
+          }
+        }
+      ],
+      "seconds": 14.488,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-a0c399a5b52cb175",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"What is the refund approval policy?\"}"
+            }
+          ],
+          "seconds": 10.787,
+          "first_token_seconds": 8.64,
+          "prompt_tokens": 400,
+          "completion_tokens": 31
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 3.701,
+          "first_token_seconds": 3.313,
+          "prompt_tokens": 449,
+          "completion_tokens": 4
+        }
+      ]
+    }
+  ]
+}

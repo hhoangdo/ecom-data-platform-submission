@@ -1,0 +1,206 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "passed": 3,
+  "total": 6,
+  "peak_memory_bytes": 7516192768,
+  "cache_before": {
+    "vllm:prefix_cache_queries_total": 0.0,
+    "vllm:prefix_cache_hits_total": 0.0
+  },
+  "cache_after": {
+    "vllm:prefix_cache_queries_total": 5132.0,
+    "vllm:prefix_cache_hits_total": 2688.0
+  },
+  "cases": [
+    {
+      "id": "knowledge-1",
+      "agent": "support",
+      "passed": false,
+      "problem": "expected one specialist tool call, got []",
+      "calls": [],
+      "seconds": 23.717,
+      "turns": [
+        {
+          "text": "The tool is searching for the answer to the question \"What counts as customer order frequency?\" using the search_ecommerce_knowledge function.",
+          "calls": [],
+          "seconds": 23.717,
+          "first_token_seconds": 20.137,
+          "prompt_tokens": 437,
+          "completion_tokens": 29
+        }
+      ]
+    },
+    {
+      "id": "knowledge-2",
+      "agent": "support",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "What should an analyst check when a feature health alert fires?",
+            "category": "returns"
+          }
+        }
+      ],
+      "seconds": 14.781,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-acebb91d3bd6d5bb",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"What should an analyst check when a feature health alert fires?\", \"category\": \"returns\"}"
+            }
+          ],
+          "seconds": 8.077,
+          "first_token_seconds": 4.482,
+          "prompt_tokens": 442,
+          "completion_tokens": 40
+        },
+        {
+          "text": "Yes, the tool returned a result.",
+          "calls": [],
+          "seconds": 6.704,
+          "first_token_seconds": 5.693,
+          "prompt_tokens": 500,
+          "completion_tokens": 9
+        }
+      ]
+    },
+    {
+      "id": "drift-1",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-11T00:00:00+00:00",
+              "end": "2026-05-01T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 63.043,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-900bbdae6e919915",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 48.487,
+          "first_token_seconds": 28.889,
+          "prompt_tokens": 595,
+          "completion_tokens": 163
+        },
+        {
+          "text": "The tool returned a result.",
+          "calls": [],
+          "seconds": 14.556,
+          "first_token_seconds": 13.748,
+          "prompt_tokens": 776,
+          "completion_tokens": 7
+        }
+      ]
+    },
+    {
+      "id": "drift-2",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-15T00:00:00+00:00",
+              "end": "2026-04-26T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 38.885,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-9fa9259fd5a2b150",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-15T00:00:00+00:00\", \"end\": \"2026-04-26T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 25.38,
+          "first_token_seconds": 5.572,
+          "prompt_tokens": 595,
+          "completion_tokens": 163
+        },
+        {
+          "text": "The tool returned a result.",
+          "calls": [],
+          "seconds": 13.505,
+          "first_token_seconds": 12.689,
+          "prompt_tokens": 776,
+          "completion_tokens": 7
+        }
+      ]
+    },
+    {
+      "id": "combined-1",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "expected each specialist once, got []",
+      "calls": [],
+      "seconds": 24.304,
+      "turns": [
+        {
+          "text": "The agents answered.",
+          "calls": [],
+          "seconds": 24.304,
+          "first_token_seconds": 23.781,
+          "prompt_tokens": 507,
+          "completion_tokens": 5
+        }
+      ]
+    },
+    {
+      "id": "combined-2",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "expected each specialist once, got []",
+      "calls": [],
+      "seconds": 7.172,
+      "turns": [
+        {
+          "text": "The agents are ready to assist with the query.",
+          "calls": [],
+          "seconds": 7.172,
+          "first_token_seconds": 5.893,
+          "prompt_tokens": 504,
+          "completion_tokens": 11
+        }
+      ]
+    }
+  ]
+}

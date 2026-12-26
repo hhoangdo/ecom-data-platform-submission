@@ -1,0 +1,232 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "passed": 5,
+  "total": 5,
+  "peak_memory_bytes": 7516192768,
+  "cache_before": {
+    "vllm:prefix_cache_queries_total": 32707.0,
+    "vllm:prefix_cache_hits_total": 22784.0
+  },
+  "cache_after": {
+    "vllm:prefix_cache_queries_total": 37850.0,
+    "vllm:prefix_cache_hits_total": 26880.0
+  },
+  "cases": [
+    {
+      "id": "held-knowledge-1",
+      "agent": "support",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "Which columns must the orders table contain?"
+          }
+        }
+      ],
+      "seconds": 14.704,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-a3b2880d3c611ad5",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"Which columns must the orders table contain?\"}"
+            }
+          ],
+          "seconds": 7.084,
+          "first_token_seconds": 4.777,
+          "prompt_tokens": 320,
+          "completion_tokens": 31
+        },
+        {
+          "text": "The tool found documents that discuss the structure of the orders table and the required columns.",
+          "calls": [],
+          "seconds": 7.62,
+          "first_token_seconds": 5.477,
+          "prompt_tokens": 369,
+          "completion_tokens": 18
+        }
+      ]
+    },
+    {
+      "id": "held-knowledge-2",
+      "agent": "support",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "Who owns the fix when the feature health check fails?",
+            "top_k": 4
+          }
+        }
+      ],
+      "seconds": 15.2,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-b8e54316a2e0f2c0",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"Who owns the fix when the feature health check fails?\", \"top_k\": 4}"
+            }
+          ],
+          "seconds": 8.368,
+          "first_token_seconds": 4.966,
+          "prompt_tokens": 323,
+          "completion_tokens": 40
+        },
+        {
+          "text": "The tool returned a result.",
+          "calls": [],
+          "seconds": 6.832,
+          "first_token_seconds": 6.024,
+          "prompt_tokens": 381,
+          "completion_tokens": 7
+        }
+      ]
+    },
+    {
+      "id": "held-drift-1",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": "CUS-000123",
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-20T00:00:00+00:00",
+              "end": "2026-05-01T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 29.559,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-973c00c764ac0039",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": \"CUS-000123\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-20T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 27.064,
+          "first_token_seconds": 6.368,
+          "prompt_tokens": 613,
+          "completion_tokens": 171
+        },
+        {
+          "text": "Drift check finished.",
+          "calls": [],
+          "seconds": 2.495,
+          "first_token_seconds": 1.86,
+          "prompt_tokens": 802,
+          "completion_tokens": 6
+        }
+      ]
+    },
+    {
+      "id": "held-combined-1",
+      "agent": "coordinator-v1-primary",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "When is a metric considered unhealthy, and did customer CUS-000123's group change from 2026-04-20 to 2026-04-30?"
+          }
+        },
+        {
+          "name": "edai2__NS__drift",
+          "arguments": {
+            "request": "{\"id\": \"CUS-000123\", \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-20T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+          }
+        }
+      ],
+      "seconds": 55.289,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-bae427012be12f5d",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"When is a metric considered unhealthy, and did customer CUS-000123's group change from 2026-04-20 to 2026-04-30?\"}"
+            },
+            {
+              "id": "chatcmpl-tool-a4f0e7f95c4a7cb4",
+              "name": "edai2__NS__drift",
+              "arguments": "{\"request\": \"{\\\"id\\\": \\\"CUS-000123\\\", \\\"baseline_window\\\": {\\\"start\\\": \\\"2026-04-04T00:00:00+00:00\\\", \\\"end\\\": \\\"2026-04-11T00:00:00+00:00\\\"}, \\\"candidate_window\\\": {\\\"start\\\": \\\"2026-04-20T00:00:00+00:00\\\", \\\"end\\\": \\\"2026-05-01T00:00:00+00:00\\\"}, \\\"feature_name\\\": \\\"f_customer_order_frequency_7d\\\"}\"}"
+            }
+          ],
+          "seconds": 37.38,
+          "first_token_seconds": 5.984,
+          "prompt_tokens": 599,
+          "completion_tokens": 254
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 17.909,
+          "first_token_seconds": 17.522,
+          "prompt_tokens": 881,
+          "completion_tokens": 4
+        }
+      ]
+    },
+    {
+      "id": "held-support-route",
+      "agent": "coordinator-v1-primary",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "What does the 7-day window include?"
+          }
+        }
+      ],
+      "seconds": 8.874,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-a57f23cd2203cd4c",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"What does the 7-day window include?\"}"
+            }
+          ],
+          "seconds": 5.136,
+          "first_token_seconds": 2.702,
+          "prompt_tokens": 402,
+          "completion_tokens": 33
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 3.738,
+          "first_token_seconds": 3.335,
+          "prompt_tokens": 453,
+          "completion_tokens": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "passed": 4,
+  "total": 6,
+  "peak_memory_bytes": 7339728896,
+  "cache_before": {
+    "vllm:prefix_cache_queries_total": 0.0,
+    "vllm:prefix_cache_hits_total": 0.0
+  },
+  "cache_after": {
+    "vllm:prefix_cache_queries_total": 6702.0,
+    "vllm:prefix_cache_hits_total": 4224.0
+  },
+  "cases": [
+    {
+      "id": "knowledge-1",
+      "agent": "support",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "customer order frequency"
+          }
+        }
+      ],
+      "seconds": 22.799,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-9c92798fdc16c612",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"customer order frequency\"}"
+            }
+          ],
+          "seconds": 16.534,
+          "first_token_seconds": 14.978,
+          "prompt_tokens": 315,
+          "completion_tokens": 26
+        },
+        {
+          "text": "The tool returned information on what constitutes customer order frequency.",
+          "calls": [],
+          "seconds": 6.265,
+          "first_token_seconds": 4.969,
+          "prompt_tokens": 364,
+          "completion_tokens": 12
+        }
+      ]
+    },
+    {
+      "id": "knowledge-2",
+      "agent": "support",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "search_ecommerce_knowledge",
+          "arguments": {
+            "query": "feature health alert checks"
+          }
+        }
+      ],
+      "seconds": 15.311,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-b83df38903cdfe77",
+              "name": "search_ecommerce_knowledge",
+              "arguments": "{\"query\": \"feature health alert checks\"}"
+            }
+          ],
+          "seconds": 6.22,
+          "first_token_seconds": 4.519,
+          "prompt_tokens": 320,
+          "completion_tokens": 27
+        },
+        {
+          "text": "The analyst should check the specific details of the feature health alert, such as the type of issue reported, any associated metrics, and the recommended actions based on the alert.",
+          "calls": [],
+          "seconds": 9.091,
+          "first_token_seconds": 5.014,
+          "prompt_tokens": 370,
+          "completion_tokens": 35
+        }
+      ]
+    },
+    {
+      "id": "drift-1",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-11T00:00:00+00:00",
+              "end": "2026-05-01T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 54.679,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-99fdd68bdf3e96e6",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-11T00:00:00+00:00\", \"end\": \"2026-05-01T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 47.307,
+          "first_token_seconds": 28.669,
+          "prompt_tokens": 601,
+          "completion_tokens": 163
+        },
+        {
+          "text": "Drift check finished.",
+          "calls": [],
+          "seconds": 7.372,
+          "first_token_seconds": 6.768,
+          "prompt_tokens": 787,
+          "completion_tokens": 6
+        }
+      ]
+    },
+    {
+      "id": "drift-2",
+      "agent": "drift",
+      "passed": true,
+      "problem": null,
+      "calls": [
+        {
+          "name": "detect_customer_order_drift",
+          "arguments": {
+            "id": null,
+            "baseline_window": {
+              "start": "2026-04-04T00:00:00+00:00",
+              "end": "2026-04-11T00:00:00+00:00"
+            },
+            "candidate_window": {
+              "start": "2026-04-15T00:00:00+00:00",
+              "end": "2026-04-26T00:00:00+00:00"
+            },
+            "feature_name": "f_customer_order_frequency_7d"
+          }
+        }
+      ],
+      "seconds": 31.002,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-b6d2521dede82be8",
+              "name": "detect_customer_order_drift",
+              "arguments": "{\"id\": null, \"baseline_window\": {\"start\": \"2026-04-04T00:00:00+00:00\", \"end\": \"2026-04-11T00:00:00+00:00\"}, \"candidate_window\": {\"start\": \"2026-04-15T00:00:00+00:00\", \"end\": \"2026-04-26T00:00:00+00:00\"}, \"feature_name\": \"f_customer_order_frequency_7d\"}"
+            }
+          ],
+          "seconds": 23.782,
+          "first_token_seconds": 5.477,
+          "prompt_tokens": 601,
+          "completion_tokens": 163
+        },
+        {
+          "text": "Drift check finished.",
+          "calls": [],
+          "seconds": 7.22,
+          "first_token_seconds": 6.635,
+          "prompt_tokens": 787,
+          "completion_tokens": 6
+        }
+      ]
+    },
+    {
+      "id": "combined-1",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "drift request lost dates ['2026-04-04', '2026-04-11', '2026-04-11', '2026-05-01']",
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "Define 'customer order frequency'."
+          }
+        },
+        {
+          "name": "edai2__NS__drift",
+          "arguments": {
+            "request": "Measure drift in customer order frequency from April 11th to May 1st."
+          }
+        }
+      ],
+      "seconds": 36.361,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-ad3595c9d4fa0559",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"Define 'customer order frequency'.\"}"
+            },
+            {
+              "id": "chatcmpl-tool-b7aab15a6d705839",
+              "name": "edai2__NS__drift",
+              "arguments": "{\"request\": \"Measure drift in customer order frequency from April 11th to May 1st.\"}"
+            }
+          ],
+          "seconds": 33.7,
+          "first_token_seconds": 26.484,
+          "prompt_tokens": 576,
+          "completion_tokens": 74
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 2.661,
+          "first_token_seconds": 2.308,
+          "prompt_tokens": 687,
+          "completion_tokens": 4
+        }
+      ]
+    },
+    {
+      "id": "combined-2",
+      "agent": "coordinator-v1-primary",
+      "passed": false,
+      "problem": "drift request lost dates ['2026-04-04', '2026-04-11', '2026-04-26']",
+      "calls": [
+        {
+          "name": "edai2__NS__support",
+          "arguments": {
+            "request": "Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25."
+          }
+        },
+        {
+          "name": "edai2__NS__drift",
+          "arguments": {
+            "request": "Compare customer order frequency from 2026-04-15 to 2026-04-25."
+          }
+        }
+      ],
+      "seconds": 25.761,
+      "turns": [
+        {
+          "text": "",
+          "calls": [
+            {
+              "id": "chatcmpl-tool-8b1236951bf57a9e",
+              "name": "edai2__NS__support",
+              "arguments": "{\"request\": \"Explain customer order frequency and compare it from 2026-04-15 to 2026-04-25.\"}"
+            },
+            {
+              "id": "chatcmpl-tool-abf03b1e0c27dac3",
+              "name": "edai2__NS__drift",
+              "arguments": "{\"request\": \"Compare customer order frequency from 2026-04-15 to 2026-04-25.\"}"
+            }
+          ],
+          "seconds": 21.607,
+          "first_token_seconds": 9.916,
+          "prompt_tokens": 573,
+          "completion_tokens": 111
+        },
+        {
+          "text": "Agents finished.",
+          "calls": [],
+          "seconds": 4.154,
+          "first_token_seconds": 3.78,
+          "prompt_tokens": 721,
+          "completion_tokens": 4
+        }
+      ]
+    }
+  ]
+}

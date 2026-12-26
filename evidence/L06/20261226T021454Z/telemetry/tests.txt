@@ -1,0 +1,4 @@
+...........F...............                                              [100%]
+=========================== short test summary info ===========================
+FAILED tests/unit/llm/test_observability.py::test_ingress_contract_is_temporary_one_replica_and_rate_limited
+1 failed, 26 passed in 4.92s

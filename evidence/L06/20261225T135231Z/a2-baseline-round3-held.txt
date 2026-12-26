@@ -1,0 +1,47 @@
+C:\Users\user\Documents\Personal Projects\FSDS\ecom-data-platform-submission\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[12/25/26 21:24:46] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/v1/models                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/metrics                     
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:24:52] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+held-knowledge-1: pass 11.868s 
+[12/25/26 21:24:58] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:25:05] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+held-knowledge-2: pass 14.609s 
+[12/25/26 21:25:13] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:25:43] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+held-drift-1: pass 32.955s 
+[12/25/26 21:25:46] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:26:05] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+held-combined-1: FAIL 23.739s drift request lost dates ['2026-04-04', '2026-04-11', '2026-04-20', '2026-05-01']
+[12/25/26 21:26:09] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+[12/25/26 21:26:19] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:8000/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                         
+held-support-route: pass 13.78s 
+[12/25/26 21:26:23] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:8000/metrics                     
+                             "HTTP/1.1 200 OK"                                 
+4/5 passed. Report: evidence\L06\20261225T135231Z\a2-baseline-round3-held.json

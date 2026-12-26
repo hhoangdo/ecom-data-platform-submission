@@ -1,0 +1,4 @@
+After cleanup:
+namespace l06-telemetry: gone
+telemetry cluster roles and bindings: none
+telemetry volumes: none

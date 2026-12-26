@@ -1,0 +1,8 @@
+2.10.5-rag e4878d979cbc About a minute ago
+2.10.5-rag-before-l06 b0adf978df24 3 weeks ago
+2.10.5-gx 4205d59df085 4 weeks ago
+ Container vbs-l03-20261202t102552z-rag-retrieval-run-bf73a56af843 Creating 
+ Container vbs-l03-20261202t102552z-rag-retrieval-run-bf73a56af843 Created 
+{'mcp': '1.29.0', 'fastapi': '0.165.0', 'starlette': '1.10.0', 'uvicorn': '0.34.0', 'feast': '0.65.0', 'numpy': '2.2.6', 'torch': '2.13.0+cpu', 'protobuf': '6.33.6', 'apache-airflow': '2.10.5', 'sentence-transformers': '6.3.0'}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  41%|████      | 81/199 [00:00<00:00, 793.66it/s]Loading weights:  81%|████████  | 161/199 [00:00<00:00, 739.96it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 914.44it/s]
+imports ok /workspace/src/vina_bim_shop/__init__.py

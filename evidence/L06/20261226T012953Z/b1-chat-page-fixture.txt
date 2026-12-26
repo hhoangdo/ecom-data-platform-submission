@@ -1,0 +1,14 @@
+while waiting: Checking the evidence. 1 s | button disabled: True
+{"event": "chat", "trace_id": null, "request_id": "0ebfa9a4-8f6c-49e0-a828-57cbd0f097f2", "status": 200, "route": "combined", "safety_action": "allow", "reason": null, "agent_task_id": "fixture-task"}
+citations = data/knowledge/operations/customer-order-frequency-runbook.md, version 1.0.0 (716b7a8095dc)
+data/knowledge/operations/customer-order-frequency.md, version 1.0.0 (19db7af63cc8)
+data/knowledge/operations/customer-order-frequency-contract.md, version 1.0.0 (7cbdadbbf034)
+data/knowledge/operations/customer-order-frequency-contract.md, version 1.0.0 (84099e81d584)
+Drift result for 2026-04-30, compared with 2026-04-10 (d0ca4b493a82)
+safety = allow
+request-id = 0ebfa9a4-8f6c-49e0-a828-57cbd0f097f2
+answer ends: 1 through 2026-04-30 UTC, compared with the 2026-04-10 baseline, PSI peaked at 0.120527 on 2026-04-30 (warning, 11,966 customers).
+429: Too many questions at once. Wait a few seconds, then ask again.
+offline: The assistant could not be reached. Check your connection, then ask again.
+requests: [('GET', 'http://127.0.0.1:8095/'), ('POST', 'http://127.0.0.1:8095/v1/chat'), ('POST', 'http://127.0.0.1:8095/v1/chat'), ('POST', 'http://127.0.0.1:8095/v1/chat')]
+console: ['Failed to load resource: the server responded with a status of 429 (Too Many Requests)', 'Failed to load resource: net::ERR_FAILED']

@@ -1,0 +1,272 @@
+.......FFFFFFFF                                                          [100%]
+================================== FAILURES ===================================
+_______________ test_render_bundled_postgres_statefulset_absent _______________
+
+    def test_render_bundled_postgres_statefulset_absent() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+____________________ test_render_has_no_gone_bitnami_image ____________________
+
+    def test_render_has_no_gone_bitnami_image() -> None:
+>       manifest = _render()
+                   ^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_workload_images_exact ______________________
+
+    def test_render_workload_images_exact() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_pvc_sizes_fit_budget _______________________
+
+    def test_render_pvc_sizes_fit_budget() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_____________________ test_render_predicts_log_pvc_names ______________________
+
+    def test_render_predicts_log_pvc_names() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_______________ test_render_db_env_uses_secret_ref_not_literal ________________
+
+    def test_render_db_env_uses_secret_ref_not_literal() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+_______________ test_render_orphan_metadata_secret_unreferenced _______________
+
+    def test_render_orphan_metadata_secret_unreferenced() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+______________________ test_render_services_private_only ______________________
+
+    def test_render_services_private_only() -> None:
+>       docs = _render_docs()
+               ^^^^^^^^^^^^^^
+
+tests\unit\test_topic24_airflow_local.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_topic24_airflow_local.py:126: in _render_docs
+    return [d for d in yaml.safe_load_all(_render()) if isinstance(d, dict)]
+                                          ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _render() -> str:
+        proc = subprocess.run(
+            [
+                "helm", "template", RELEASE, f"{CHART}/{CHART}",
+                "--version", VERSION,
+                "-n", "edai2",
+                "-f", str(VALUES_FILE),
+                "--dry-run=client",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+>       assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
+E       AssertionError: helm template failed: Error: no cached repo found. (try 'helm repo update'): open C:\Users\user\AppData\Local\Temp\helm\repository\airflow-index.yaml: The system cannot find the file specified.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['helm', 'template', 'airflow', 'airflow/airflow', '--version', '1.16.0', '-n', 'edai2', '-f', '...s\\user\\AppData\\Local\\Temp\\helm\\repository\\airflow-index.yaml: The system cannot find the file specified.\n").returncode
+
+tests\unit\test_topic24_airflow_local.py:121: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_bundled_postgres_statefulset_absent
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_has_no_gone_bitnami_image
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_workload_images_exact
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_pvc_sizes_fit_budget
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_predicts_log_pvc_names
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_db_env_uses_secret_ref_not_literal
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_orphan_metadata_secret_unreferenced
+FAILED tests/unit/test_topic24_airflow_local.py::test_render_services_private_only
+8 failed, 7 passed in 2.22s

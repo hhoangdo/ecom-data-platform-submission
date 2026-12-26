@@ -1,0 +1,173 @@
+namespace/edai2 unchanged
+namespace/kagent unchanged
+namespace/ate-system unchanged
+customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io serverside-applied
+validatingadmissionpolicy.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io serverside-applied
+validatingadmissionpolicybinding.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io serverside-applied
+secret/gateway-auth-model-route configured
+secret/gateway-auth-retrieval-mcp configured
+secret/gateway-auth-drift-mcp configured
+secret/gateway-auth-coordinator-specialist configured
+secret/gateway-auth-facade-coordinator configured
+secret/kagent-model-route-key configured
+secret/kagent-model-route-key configured
+secret/kagent-gateway-keys configured
+Pulled: cr.agentgateway.dev/charts/agentgateway-crds:v1.3.1
+Digest: sha256:65586179d1f784030b82c148852df935dce22468b90072c195dd0664a78a8bff
+Release "agentgateway-crds" has been upgraded. Happy Helming!
+NAME: agentgateway-crds
+LAST DEPLOYED: Fri Dec 25 21:51:22 2026
+NAMESPACE: edai2
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+Thank you for installing the agentgateway-crds chart.
+
+Your release "agentgateway-crds" has been deployed in the "edai2" namespace.
+
+This chart installs the Custom Resource Definitions (CRDs) required by agentgateway.
+
+To check the installed CRDs:
+
+  kubectl get crds | grep agentgateway.dev
+Pulled: cr.agentgateway.dev/charts/agentgateway:v1.3.1
+Digest: sha256:14958daeb59df2958dbfec204126860f6afe809b5146d2f04733125ef462ed2e
+Release "agentgateway" has been upgraded. Happy Helming!
+NAME: agentgateway
+LAST DEPLOYED: Fri Dec 25 21:51:33 2026
+NAMESPACE: edai2
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+Thank you for installing the agentgateway chart.
+
+Your release "agentgateway" has been deployed in the "edai2" namespace.
+
+To check the status of the deployment:
+
+  helm status agentgateway --namespace edai2
+
+To view the resources created by this chart:
+
+  kubectl get all -n edai2
+
+To learn how to access and use agentgateway, please visit the official documentation:
+
+  https://agentgateway.dev/docs/kubernetes/latest/
+
+To uninstall the agentgateway deployment:
+
+  helm uninstall agentgateway --namespace edai2
+Release "substrate-crds" does not exist. Installing it now.
+Pulled: ghcr.io/kagent-dev/substrate/helm/substrate-crds:0.0.6
+Digest: sha256:08288f647f08398e36830fc16f2c38a46793c5a23db1c2ddd209f2b5b8072949
+NAME: substrate-crds
+LAST DEPLOYED: Fri Dec 25 21:51:35 2026
+NAMESPACE: ate-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+Release "substrate" does not exist. Installing it now.
+Pulled: ghcr.io/kagent-dev/substrate/helm/substrate:0.0.6
+Digest: sha256:6a77620b8b946270d6720db7006fb78b48eb24dd1235ab9a208ef2834f5b5796
+NAME: substrate
+LAST DEPLOYED: Fri Dec 25 21:51:38 2026
+NAMESPACE: ate-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+substrate v0.0.6 installed in mode: jwt
+
+
+JWT mode is active.
+JWT bootstrap resources are managed by this chart. Existing key material is
+reused on upgrade.
+configmap/kagent-ateapi-ca configured
+Pulled: ghcr.io/kagent-dev/kagent/helm/kagent-crds:0.9.9
+Digest: sha256:2ad63e1be9680f9597909fe13fccd827a150ee773818939a39c60102af76a9e4
+Release "kagent-crds" has been upgraded. Happy Helming!
+NAME: kagent-crds
+LAST DEPLOYED: Fri Dec 25 21:52:00 2026
+NAMESPACE: kagent
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+Pulled: ghcr.io/kagent-dev/kagent/helm/kagent:0.9.9
+Digest: sha256:be08504485a73dc67d2ef8a52063e472f756089d720d2451b9ee52651e485bbc
+Release "kagent" has been upgraded. Happy Helming!
+NAME: kagent
+LAST DEPLOYED: Fri Dec 25 21:52:05 2026
+NAMESPACE: kagent
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+################################################################################
+#                            KAGENT DEPLOYED                                  #
+################################################################################
+
+Kagent has been successfully deployed to namespace: kagent
+
+ACCESSING THE UI:
+  1. Forward the UI service port:
+     kubectl -n kagent port-forward service/kagent-ui 8080:8080
+
+  2. Open your browser and visit:
+     http://localhost:8080
+
+ACCESSING THE CONTROLLER API:
+  kubectl -n kagent port-forward service/kagent-controller 8083:8083
+  
+  API endpoint: http://localhost:8083/api
+
+DEPLOYED COMPONENTS:
+  - Controller: kagent-controller (manages Kubernetes resources)
+  - Engine: kagent-engine (AI agent runtime)
+  - UI: kagent-ui (web interface)
+
+ENABLED TOOLS:
+
+ENABLED AGENTS:
+
+USEFUL COMMANDS:
+  # View all kagent resources
+  kubectl -n kagent get agents,modelconfigs,toolservers,memories
+
+  # Get agents
+  kubectl -n kagent get agents
+
+  # View logs
+  kubectl -n kagent logs -l app.kubernetes.io/name=kagent -f
+
+TROUBLESHOOTING:
+  - Check pod status: kubectl -n kagent get pods
+  - View events: kubectl -n kagent get events --sort-by='.lastTimestamp'
+  - Controller logs: kubectl -n kagent logs -l app.kubernetes.io/component=controller -f
+DOCUMENTATION:
+  Visit https://kagent.dev for comprehensive documentation and examples.
+################################################################################
+# WARNING: BUNDLED DATABASE IN USE                                             #
+################################################################################
+  The bundled PostgreSQL instance is enabled. It is intended for development and
+  evaluation only — not suitable for production use. Data may be lost if the
+  pod is restarted or rescheduled.
+
+  To use an external database, set:
+    database.postgres.url=<your-connection-string> or database.postgres.urlFile=<path>
+################################################################################

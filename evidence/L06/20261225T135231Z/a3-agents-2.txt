@@ -1,0 +1,38 @@
+service/retrieval-agent unchanged
+endpointslice.discovery.k8s.io/retrieval-agent-host configured
+service/drift-agent unchanged
+endpointslice.discovery.k8s.io/drift-agent-host configured
+service/llmd-router unchanged
+endpointslice.discovery.k8s.io/llmd-router-host configured
+service/edai2-gateway-local unchanged
+workerpool.ate.dev/edai2-coordinator created
+workerpool.ate.dev/edai2-retrieval created
+workerpool.ate.dev/edai2-drift created
+role.rbac.authorization.k8s.io/ate-api-env-sources unchanged
+rolebinding.rbac.authorization.k8s.io/ate-api-env-sources configured
+httproute.gateway.networking.k8s.io/coordinator-specialist-route configured
+httproute.gateway.networking.k8s.io/facade-coordinator-route configured
+referencegrant.gateway.networking.k8s.io/edai2-kagent-a2a unchanged
+gateway.gateway.networking.k8s.io/edai2-private-gateway configured
+httproute.gateway.networking.k8s.io/retrieval-mcp-route configured
+httproute.gateway.networking.k8s.io/drift-mcp-route configured
+httproute.gateway.networking.k8s.io/model-route configured
+agentgatewayparameters.agentgateway.dev/edai2-private-gateway unchanged
+agentgatewaypolicy.agentgateway.dev/auth-model-route unchanged
+agentgatewaypolicy.agentgateway.dev/auth-retrieval-mcp unchanged
+agentgatewaypolicy.agentgateway.dev/auth-drift-mcp unchanged
+agentgatewaypolicy.agentgateway.dev/auth-coordinator-specialist unchanged
+agentgatewaypolicy.agentgateway.dev/auth-facade-coordinator unchanged
+modelconfig.kagent.dev/default-model-config unchanged
+modelconfig.kagent.dev/edai2-comparison unchanged
+gateway.gateway.networking.k8s.io/edai2-private-gateway condition met
+remotemcpserver.kagent.dev/retrieval-mcp unchanged
+sandboxagent.kagent.dev/support created
+remotemcpserver.kagent.dev/drift-mcp unchanged
+sandboxagent.kagent.dev/drift created
+sandboxagent.kagent.dev/coordinator-v1-primary created
+sandboxagent.kagent.dev/coordinator-v2-primary created
+sandboxagent.kagent.dev/coordinator-v1-comparison created
+sandboxagent.kagent.dev/support condition met
+sandboxagent.kagent.dev/drift condition met
+sandboxagent.kagent.dev/coordinator-v1-primary condition met
