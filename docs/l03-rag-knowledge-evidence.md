@@ -21,6 +21,19 @@ On December 3, 2026 (Asia/Saigon), the same Compose project resumed with DataHub
 
 DataHub returned HTTP 200 before Airflow’s scheduled retry. Attempt two succeeded and the run finished with all nine tasks successful. The six upstream tasks kept their original timestamps, attempt numbers, and outputs. Independent DataHub readback confirmed the same lineage, schema, contract, and three successful assertions for the recovery run. PostgreSQL recorded exactly one governance row with the same validation hash. The active pointer remained empty and the activation count stayed zero. [GMS restored][drill-health] · [Successful retry log][drill-retry] · [Airflow task states][drill-state] · [DataHub readback][drill-gms] · [Store after recovery][drill-store] · [Closeout verification][drill-verification]
 
+## Activation and recovery after activation
+
+The candidate is now the active index on this computer. The L06 run `l06-20261225T163515Z-activate` switched the empty pointer to it after the stored checks and the DataHub readback passed. [Active state](../evidence/L06/20261225T163515Z/a4-active-state.txt) · [Airflow results](../evidence/L06/20261225T163515Z/index/airflow/)
+
+On December 26, 2026, the last step of that run was repeated with DataHub stopped, and then again with DataHub running.
+
+| DataHub | Publish step | Active index |
+| --- | --- | --- |
+| Stopped | Failed, because DataHub could not be reached | Did not change |
+| Running again | Succeeded, and DataHub returned the active record for the same run | Did not change |
+
+Only the publish step ran again. The index was not rebuilt or activated a second time. [Both attempts and the pointer](../evidence/L03/20261226T064126Z/post-activation-retry.txt) · [Error](../evidence/L03/20261226T064126Z/failed-attempt-error.txt) · [DataHub record after the retry](../evidence/L03/20261226T064126Z/active-lineage-after-retry.json)
+
 ## L04 lookup handoff
 
 | Interface | Key and result |
@@ -47,7 +60,7 @@ Treat eligible empty retrieval as `no_matching_knowledge`. A citation integrity 
 - Build the Airflow `rag` image target and use the recorded run config and three Markdown snapshots. The build report contains the source, version, chunk, vector, and embedding-configuration digests. The run receipt identifies the checkout revision and dirty runtime file bytes. [Run configuration][config] · [Sources][sources] · [Build report][build] · [Run receipt][receipt] · [Image identities][images]
 - Mount the verified `BAAI/bge-small-en-v1.5` revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. Use its pinned tokenizer, 400-token maximum, and 320-token stride (80-token overlap). Mount the selected Section03 data and model read-only and provide writable, separate handoff and evidence directories. [Model file digests][model] · [Index configuration][index-config] · [Verified Section03 manifest][l02-manifest]
 - Use scoped pgvector PostgreSQL for ranking and the Feast SQL registry and source projections, Valkey with append-only persistence for the Feast online store, and DataHub GMS for catalog readback. Resolve the Feast chart's bundled ephemeral Redis and empty registry during deployment. Locally the Airflow UI is on `127.0.0.1:8082`, DataHub UI on `127.0.0.1:9002`, and GMS on `127.0.0.1:8087` or `datahub-gms:8080` inside Compose. [Compose configuration][compose] · [Feast connection configuration][feast-config] · [DataHub URNs][catalog]
-- Promotion requires separate authorization, recorded candidate validation and DataHub readback, and compare-and-swap against the expected active index. Live retrieval and the post-activation metadata retry still need runtime evidence. G03 owns canonical cloud proof for E08–E09. [Activation plan][plan]
+- Promotion requires separate authorization, recorded candidate validation and DataHub readback, and compare-and-swap against the expected active index. Live retrieval works in the [L04 rehearsal](l04-drift-agents-evidence.md), and the retry after activation is shown above. G03 owns canonical cloud proof for E08–E09. [Activation plan][plan]
 
 ## Windows Terminal captures
 

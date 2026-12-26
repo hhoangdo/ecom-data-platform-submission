@@ -1,0 +1,20 @@
+# DataHub stopped 2026-12-26T06:41:51Z
+DataHub: exited
+## pointer before
+active alias|active|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|2026-12-25 16:53:01.089968+00|l06-20261225T163515Z-activate
+activation|l06-20261225T163515Z-activate|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|
+cleared exit 0
+## task result: failed
+## pointer after
+active alias|active|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|2026-12-25 16:53:01.089968+00|l06-20261225T163515Z-activate
+activation|l06-20261225T163515Z-activate|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|
+# DataHub back, same step retried 2026-12-26T06:44:03Z
+DataHub: running
+## pointer before
+active alias|active|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|2026-12-25 16:53:01.089968+00|l06-20261225T163515Z-activate
+activation|l06-20261225T163515Z-activate|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|
+cleared exit 0
+## task result: success
+## pointer after
+active alias|active|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|2026-12-25 16:53:01.089968+00|l06-20261225T163515Z-activate
+activation|l06-20261225T163515Z-activate|rag-02c576560355c146a5012eb0260e3fb6df675cbc7cb2ce0e8d23e2ed13d00cb3|
