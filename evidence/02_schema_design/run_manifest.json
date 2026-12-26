@@ -36,5 +36,17 @@
     "screenshots/schema_design.png",
     "screenshots/gold_schema_inventory.png",
     "screenshots/dbt_test_summary.png"
-  ]
+  ],
+  "schema_design_redraw": {
+    "redrawn_on": "2026-12-26",
+    "reason": "The picture now shows dim_product_price_history. The dbt results above were not rerun.",
+    "schema_design_sha256": "ba7c7aa76f5c7540800a2a9a7a797374f86238bef753228582ddd67acb660cce",
+    "schema_design_model_counts": {
+      "bronze": 16,
+      "silver": 14,
+      "gold": 27
+    },
+    "renderer": "plantuml/plantuml:1.2026.1, local Docker, no network",
+    "screenshot_sha256": "9673cc0444d28cc80d2ddb74d579f7a8c3c6827111955d27858670c3d6c87dc8"
+  }
 }
