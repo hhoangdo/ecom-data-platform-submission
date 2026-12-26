@@ -1,0 +1,4 @@
+# Applied after infra/helm/edai2/values/substrate.yaml. RustFS replaces the cloud bucket.
+auth: { jwt: { issuer: "https://kubernetes.default.svc.cluster.local" } }
+rustfs: { enabled: true, bucket: ate-snapshots }
+atelet: { storageBackend: s3 }

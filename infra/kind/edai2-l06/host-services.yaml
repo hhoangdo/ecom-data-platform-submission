@@ -1,0 +1,72 @@
+# The run script replaces __HOST_IP__ with this computer's address as seen from the kind node.
+apiVersion: v1
+kind: Service
+metadata: { name: retrieval-agent, namespace: edai2 }
+spec:
+  ports: [{ name: http, port: 8080, targetPort: 8092 }]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: retrieval-agent-host
+  namespace: edai2
+  labels: { kubernetes.io/service-name: retrieval-agent }
+addressType: IPv4
+ports: [{ name: http, port: 8092, protocol: TCP }]
+endpoints: [{ addresses: ["__HOST_IP__"] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: drift-agent, namespace: edai2 }
+spec:
+  ports: [{ name: http, port: 8080, targetPort: 8093 }]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: drift-agent-host
+  namespace: edai2
+  labels: { kubernetes.io/service-name: drift-agent }
+addressType: IPv4
+ports: [{ name: http, port: 8093, protocol: TCP }]
+endpoints: [{ addresses: ["__HOST_IP__"] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: llmd-router, namespace: edai2 }
+spec:
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: llmd-router-host
+  namespace: edai2
+  labels: { kubernetes.io/service-name: llmd-router }
+addressType: IPv4
+ports: [{ name: http, port: 8000, protocol: TCP }]
+endpoints: [{ addresses: ["__HOST_IP__"] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tempo, namespace: edai2 }
+spec:
+  ports: [{ name: otlp-grpc, port: 4317, targetPort: 4317 }]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: tempo-host
+  namespace: edai2
+  labels: { kubernetes.io/service-name: tempo }
+addressType: IPv4
+ports: [{ name: otlp-grpc, port: 4317, protocol: TCP }]
+endpoints: [{ addresses: ["__HOST_IP__"] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: edai2-gateway-local, namespace: edai2 }
+spec:
+  type: NodePort
+  selector: { edai2.private-gateway: "true" }
+  ports: [{ name: http, port: 8080, targetPort: 8080, nodePort: 30080 }]

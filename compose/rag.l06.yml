@@ -1,0 +1,63 @@
+# Adds the drift API, the two feature writers and a trace store to the L03 stores. Use it after compose/rag.local.yml.
+x-feature-writer: &feature-writer
+  image: vina-bim-shop/airflow:2.10.5-rag
+  entrypoint: []
+  environment:
+    EDAI2_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    EDAI2_POSTGRES_DSN: postgresql://edai2_rag:${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}@rag-postgres:5432/edai2_rag
+    EDAI2_RAG_POSTGRES_PASSWORD: ${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}
+    EDAI2_RAG_POSTGRES_HOST: rag-postgres
+    EDAI2_VALKEY_URL: rag-valkey:6379
+    EDAI2_FEAST_REPO: /workspace/infra/feast
+    PYTHONPATH: /workspace/src
+  volumes:
+    - ./:/workspace:ro
+  depends_on:
+    kafka:
+      condition: service_healthy
+    rag-postgres:
+      condition: service_healthy
+    rag-valkey:
+      condition: service_healthy
+
+services:
+  feature-offline-writer:
+    <<: *feature-writer
+    command: ["python", "/workspace/scripts/feast/run_offline_writer.py", "--serve"]
+  feature-online-writer:
+    <<: *feature-writer
+    command: ["python", "/workspace/scripts/feast/run_online_writer.py", "--serve"]
+  tempo:
+    image: grafana/tempo:2.9.0
+    command: ["-config.file=/etc/tempo.yaml"]
+    ports:
+      - "127.0.0.1:3200:3200"
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./infra/kind/edai2-l06/tempo.yaml:/etc/tempo.yaml:ro
+  rag-retrieval:
+    environment:
+      EDAI2_OTEL_ENDPOINT: http://tempo:4318/v1/traces
+  rag-drift:
+    image: vina-bim-shop/airflow:2.10.5-rag
+    entrypoint: []
+    command: ["python", "-m", "uvicorn", "vina_bim_shop.llm.api.drift:app", "--host", "0.0.0.0", "--port", "8093"]
+    environment:
+      EDAI2_POSTGRES_DSN: postgresql://edai2_rag:${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}@rag-postgres:5432/edai2_rag
+      EDAI2_RAG_POSTGRES_PASSWORD: ${VBS_L03_POSTGRES_PASSWORD:-l03-local-only}
+      EDAI2_RAG_POSTGRES_HOST: rag-postgres
+      EDAI2_VALKEY_URL: rag-valkey:6379
+      EDAI2_FEAST_REPO: /workspace/infra/feast
+      EDAI2_OTEL_ENDPOINT: http://tempo:4318/v1/traces
+      EDAI2_SECTION03_MANIFEST: /workspace/evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json
+      PYTHONPATH: /workspace/src
+    ports:
+      - "127.0.0.1:8093:8093"
+    volumes:
+      - ./:/workspace:ro
+    depends_on:
+      rag-postgres:
+        condition: service_healthy
+      rag-valkey:
+        condition: service_healthy

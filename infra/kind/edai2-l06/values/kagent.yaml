@@ -1,0 +1,13 @@
+# Applied after infra/helm/edai2/values/kagent.yaml. The local cluster uses the chart's own database.
+database:
+  postgres:
+    urlFile: ""
+    bundled: { enabled: true }
+controller:
+  volumes:
+    - name: ateapi-ca
+      configMap:
+        name: kagent-ateapi-ca
+        items: [{ key: ca.crt, path: ca.crt }]
+  volumeMounts:
+    - { name: ateapi-ca, mountPath: /etc/edai2-ca, readOnly: true }
