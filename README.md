@@ -1,8 +1,11 @@
-# Vina Bim Shop Data Platform
+# Vina Bim Shop
 
-`vina-bim-shop` is a staged, runnable local data platform for a Shopee-inspired Vietnamese marketplace. It demonstrates how a modern e-commerce system can support both realtime operational analytics and batch-reconciled historical analytics through a Lambda-style architecture.
+Vina Bim Shop is a made-up online marketplace in Vietnam, inspired by Shopee. This project has two parts:
 
-The project brings together data generation, event ingestion, lakehouse storage, batch and streaming processing, serving, orchestration, quality, and governance in one locally runnable platform.
+- **Data platform.** It turns shop events and tables into checked reports, live metrics and customer features. It runs on one computer with Docker Compose.
+- **Data operations assistant.** An internal analyst asks what a metric means, which runbook to use, or whether customer order frequency changed. The answer always shows its source. It was tested on a local Kubernetes cluster, and the cloud run is pending.
+
+For example, an analyst can ask: "Explain what counts, then check April 11–30, 2026." The assistant answers with the definition of order frequency, the runbook, and the measured change on the worst day.
 
 ---
 
@@ -14,6 +17,7 @@ The project brings together data generation, event ingestion, lakehouse storage,
 - [Problem Definition](#problem-definition)
 - [Project Status](#project-status)
 - [Platform Implementation Overview](#platform-implementation-overview)
+- [Data Operations Assistant](#data-operations-assistant)
 - [Repository Structure](#repository-structure)
 - [Prerequisites](#prerequisites)
 - [Installation & Setup](#installation--setup)
@@ -26,12 +30,14 @@ The project brings together data generation, event ingestion, lakehouse storage,
 
 ## System Architecture
 
-![Vina Bim Shop system architecture](architecture/diagrams/detailed-architecture.svg)
+[![Data platform and data operations assistant](architecture/diagrams/platform-overview.png)](architecture/diagrams/platform-overview.svg)
 
-The detailed architecture view shows the project as a staged local platform: synthetic source contracts feed Kafka and local batch snapshots, Spark and Flink process the two analytical paths, Trino and Pinot expose different serving surfaces, and Airflow, Great Expectations, DataHub, and evidence artifacts make the run auditable.
+Green numbers follow the data, from the generator to the checked files that the assistant reads. Blue numbers follow one question, from the analyst to the answer. [Architecture](docs/architecture.md) explains each step.
 
 Related diagrams:
 
+- [Assistant on Google Cloud](architecture/diagrams/llm-deployment.svg)
+- [Data platform in detail](architecture/diagrams/detailed-architecture.svg)
 - [Detailed PlantUML architecture](architecture/diagrams/detailed-lambda_architecture.puml)
 - [Runnable Lambda architecture](architecture/diagrams/lambda_architecture.puml)
 - [Schema design overview](architecture/diagrams/schema_design.puml)
@@ -52,6 +58,10 @@ Related diagrams:
 | Serving | Trino, Apache Pinot, DuckDB | Serve canonical Gold SQL, provisional realtime OLAP, and portable local analysis marts. |
 | Orchestration and quality | Apache Airflow, Great Expectations | Trigger control-plane workflows and publish validation evidence. |
 | Governance | DataHub, Elasticsearch | Emit metadata, tags, glossary terms, quality assertions, indexed search, and lineage evidence. |
+| Assistant agents | kagent, Agent Substrate, agentgateway | Run a coordinator and two specialist agents in sandboxes, behind one private gateway. |
+| Assistant tools and stores | FastAPI, MCP, Feast, PostgreSQL with pgvector, Valkey | Search the knowledge passages and read customer snapshots and drift scores. |
+| Assistant model | vLLM on CPU, Qwen3-1.7B, bge-small-en-v1.5 | Choose the tools, and turn text into vectors for search. |
+| Cloud release | GKE, Terraform, Helm, Jenkins, Ansible | Install and update the assistant. Prepared, not run yet. |
 | Runtime | Docker Compose profiles, `uv`, pytest | Run the local stack, Python tooling, and verification suite. |
 
 ---
@@ -106,8 +116,8 @@ For the original Sections 01/02 submission boundary, Spark, Flink, Apache Pinot,
 
 Section 03 is implemented as a reproducible local drift/label/monitoring
 contract. It owns the `customer_order_frequency` scenario, the exact
-`id,label` output, and the Feast-ready offline training join; it does not claim
-Feast serving or live Airflow/DataHub execution.
+`id,label` output, and the Feast-ready offline training join. The assistant
+serves these files through Feast.
 
 Historical Section 01/02 artifacts and evidence:
 
@@ -255,21 +265,42 @@ Key docs:
 
 ---
 
+## Data Operations Assistant
+
+| Question | What the analyst gets |
+| --- | --- |
+| "What counts as customer order frequency, and which runbook should I use?" | The definition and the runbook, both with a source |
+| "Did order frequency change between April 11 and April 30, 2026?" | The drift score (PSI), its date and the number of customers |
+| Both in one message | Both parts. If one fails, the other part still arrives with a note |
+| "Did order frequency change recently?" | A request for the start and end dates |
+
+The model chooses which tool to use. The chat service builds the answer from the original tool replies and checks every hash first, so the model cannot invent a number or a source.
+
+- [Architecture and limits](docs/architecture.md)
+- [Five key classes](docs/llm-key-classes.md)
+- [LLM design](deliverables/04.2_llm_design.md)
+- [Test results by topic](docs/README.md#llm-coursework)
+
+---
+
 ## Repository Structure
 
 ```text
 vina-bim-shop/
 |-- architecture/             # Domain contracts, PlantUML, DBML, and Excalidraw architecture assets
 |-- compose/                  # Domain Compose files included by the root compatibility entry point
-|-- configs/                  # Generator, scenario, and pipeline configuration
+|-- configs/                  # Generator, scenario, pipeline, model, and cloud configuration
+|-- containers/               # Dockerfiles for the assistant's services
 |-- data/                     # Gitignored local raw and Gold outputs, with folder-intent .gitignore files
 |-- deliverables/             # Project writeups and service-level documentation
+|-- docs/                     # Architecture, key classes, and results by topic
 |-- evidence/                 # Committed evidence packages, screenshots, manifests, reports, and query outputs
-|-- infra/                    # Docker images, service config, Airflow DAGs, and dbt project assets
+|-- infra/                    # Docker images, service config, Airflow DAGs, dbt, Helm, Terraform, and Ansible files
 |-- scripts/                  # CLI entrypoints for generation, bootstrap, smoke tests, evidence, reset, and exports
-|-- src/vina_bim_shop/        # Python packages for generation, Kafka, lakehouse, Flink, Pinot, quality, and governance
+|-- src/vina_bim_shop/        # Python packages for each platform stage. The assistant is in llm/
 |-- tests/                    # Unit and integration checks for contracts, runtime helpers, evidence, and docs
 |-- docker-compose.yml        # Root Docker Compose compatibility entry point
+|-- CONTEXT.md                # Glossary of project terms
 |-- pyproject.toml            # Python project metadata and dependencies
 `-- uv.lock                   # Locked Python dependency graph
 ```
@@ -311,7 +342,7 @@ The repository ships a root [Makefile](Makefile) that wraps the most common comm
 | `make generate-section03 SCALE=medium SEED=42` | Run the configured Section 03 drift/label generator path. |
 | `make build-section03-dbt SCALE=medium` | Build the configuration-derived Section 03 dbt graph. |
 | `make test-section03` | Run the focused Section 03 drift and generator contract tests. |
-| `make build-dbt` | Run `dbt build` against the local DuckDB profile. |
+| `make build-dbt` | Build all Gold tables and run their checks in the local DuckDB database. `SCALE` must match the generated data. |
 | `make test` | Run `pytest`. |
 | `make finalize` | Produce the final Section 01/02 evidence package. |
 | `make reset` | Run `scripts/qa/reset_all.py` (destructive; forwards `RESET_FLAGS=...`, e.g. `--dry-run`, `--force`, `--force --clean-local-data`). |
@@ -331,13 +362,18 @@ Use this path when you want reproducible Section 01/02 evidence without starting
 
 ```powershell
 uv run python scripts/generate/run_generator.py --scale medium --mode full --clean --seed 42
-uv run dbt build --project-dir infra/analytics/dbt --profiles-dir infra/analytics/dbt
+uv run python scripts/analytics/run_section03_dbt.py --scale medium --all-gold
 uv run pytest
 ```
 
-For the local Section 03 contract path, use the documented `rtk make`
-commands above. The finalizer and runtime capture commands are reserved for
-the Topic 07 execution handoff.
+`--clean` deletes the old files in `data/raw/`. To keep them, or to try a small data set first, use your own folder. This takes about two minutes:
+
+```powershell
+uv run python scripts/generate/run_generator.py --scale smoke --mode full --seed 42 --raw-root tmp/try/raw --evidence-root tmp/try/evidence
+uv run python scripts/analytics/run_section03_dbt.py --scale smoke --all-gold --raw-root tmp/try/raw --duckdb-path tmp/try/smoke.duckdb
+```
+
+For the local Section 03 contract path, use these commands:
 
 ```powershell
 rtk make generate-section03 SCALE=medium SEED=42
@@ -361,13 +397,45 @@ docker compose --profile orchestration up -d
 docker compose --profile ingestion --profile lakehouse --profile governance up -d
 ```
 
-### 4. Generate final Section 01/02 package evidence
+### 4. Start the assistant
+
+The first setup builds a local Kubernetes cluster, downloads the model and loads the stores. Follow [Part A of the L06 brief](tmp/edai2-plan/execution-v2/local/L06-release-preparation.md#part-a-local-agent-runtime) once. It needs about 32 GB of memory, so stop the data platform first.
+
+After that, start it like this:
+
+```powershell
+$env:VBS_L03_MODEL_ROOT = './tmp/l03/20261202T102552Z/model'  # Your model folder
+$compose = @('compose', '-p', 'vbs-l03-20261202t102552z', '-f', 'docker-compose.yml', '-f', 'compose/rag.local.yml', '-f', 'compose/rag.l06.yml',
+  '--profile', 'ingestion', '--profile', 'lakehouse', '--profile', 'batch', '--profile', 'orchestration', '--profile', 'governance')
+docker start edai2-l06-model
+docker @compose up -d --no-deps rag-postgres rag-valkey rag-retrieval rag-drift
+scripts/kind/run_l06_local.ps1 -Phase Start -Kubeconfig tmp/l06/kubeconfig -Context kind-edai2-l06
+
+$env:EDAI2_COORDINATOR_A2A_URL = 'http://127.0.0.1:18080/a2a/coordinator/edai2'
+$env:EDAI2_COORDINATOR_A2A_KEY = (Select-String '^EDAI2_LOCAL_FACADE_KEY=(.+)$' tmp/l06/local-secrets.env).Matches[0].Groups[1].Value
+$env:EDAI2_SECTION03_MANIFEST = 'evidence/L02/20261127T042828Z/medium/rederived-v2/section03/section03_manifest.json'
+$env:EDAI2_CHAT_DEADLINE_SECONDS = '300'  # A CPU needs more than the default 22 seconds
+$env:PYTHONPATH = 'src'
+uv run python -m uvicorn vina_bim_shop.llm.api.chat:app --host 127.0.0.1 --port 8094
+```
+
+Open `http://127.0.0.1:8094` and ask a question. An answer can take up to four minutes on a CPU.
+
+To stop everything, press Ctrl+C, then run:
+
+```powershell
+scripts/kind/run_l06_local.ps1 -Phase Stop -Kubeconfig tmp/l06/kubeconfig -Context kind-edai2-l06
+docker @compose stop rag-drift rag-retrieval rag-valkey rag-postgres
+docker stop edai2-l06-model
+```
+
+### 5. Generate final Section 01/02 package evidence
 
 ```powershell
 uv run python scripts/qa/finalize_sections_01_02.py
 ```
 
-### 5. Export the local executive mart
+### 6. Export the local executive mart
 
 Run this after Spark Gold tables are available through Trino.
 
@@ -375,7 +443,7 @@ Run this after Spark Gold tables are available through Trino.
 uv run python scripts/spark/export_executive_mart.py --duckdb-path data/gold/vina_bim_shop_executive.duckdb --evidence-root evidence/05_spark_batch
 ```
 
-### 6. Reset local runtime state
+### 7. Reset local runtime state
 
 ```powershell
 # Preview what would be destroyed
@@ -434,11 +502,16 @@ These are current runtime, data-truth, and scope boundaries to keep in mind when
 - DataHub requires separate ingestion recipe runs after the platform services are healthy.
 - DataHub recovery verification currently covers indexed search and a rendered `vina_bim_shop.fact_order` lineage page after a frontend restart.
 
-### Scope boundaries
+### Assistant
 
-- The LLM retrieval, drift, coordinator, indexing, API and adapter code is documented in the [LLM deliverable](deliverables/04.2_llm_design.md). The [v2 roadmap](tmp/edai2-plan/execution-v2/README.md) tracks integration, observability, security and CI/CD verification.
-- Local and cloud runs share one implementation baseline and the same correctness requirements. Addresses, credentials and resource sizes can vary. Treat fakes, direct shortcuts and study-specific paths as limited to their documented purpose.
-- Section 03 drift, labels, PSI monitoring and schema relationships are documented and tested locally. Historical runtime results and their limitations are indexed in [Evidence](evidence/README.md).
+- The data platform runs only locally. The cloud release holds the assistant and its own Airflow, DataHub and stores.
+- The generator writes the feature files, and Spark checks them.
+- No real source feeds the feature stream. Its two writers work with test events only.
+- The model answers one question at a time.
+- Drift shows that a distribution changed, not why.
+- One zone and one operator are not full high availability.
+
+[Architecture](docs/architecture.md#limits) explains each limit. The [roadmap](tmp/edai2-plan/execution-v2/README.md) lists the remaining cloud work. Older runs and their limits are in [Evidence](evidence/README.md).
 
 ---
 
@@ -474,19 +547,22 @@ Runtime service profiles:
 
 This section is optional and intended for reviewers or maintainers who need to trace the project to its generated evidence. It is not part of the normal runtime setup.
 
-The central proof index is [the implementation and evidence index](deliverables/13_mini_coursework_rubric_evidence.md). Its machine-verifiable source of truth is the [Mini-Coursework manifest](evidence/final_integration/mini_coursework_rubric_manifest.json), verified with the documented `--verify` command. Current verification summary: **45 Satisfied · 0 Partial · 0 Missing**.
+The central proof index is [the implementation and evidence index](deliverables/13_mini_coursework_rubric_evidence.md). Its machine-verifiable source of truth is the [Mini-Coursework manifest](evidence/final_integration/mini_coursework_rubric_manifest.json), verified with the documented `--verify` command. Current verification summary: **45 Satisfied · 0 Partial · 0 Missing**. 45 rows pass the file check. This is not a grade.
+
+The [rubric map](tmp/edai2-plan/execution-v2/rubric-map.md) covers the LLM rows. Rows that need the cloud run are still pending there.
 
 Quick links:
 
 - [Business domain and platform purpose](#introduction)
-- [Reviewer-facing deployment diagram](architecture/diagrams/detailed-architecture.svg) and [diagram conventions](architecture/diagrams/README.md)
+- [Reviewer-facing deployment diagram](architecture/diagrams/platform-overview.svg) and [diagram conventions](architecture/diagrams/README.md)
+- [Documentation index](docs/README.md)
 - [Repository map](#repository-structure) and [staged deployment order](#3-start-the-distributed-platform-in-stages)
 - [Declared public API coverage](evidence/final_integration/public_documentation_coverage.json)
 - [Implementation and evidence index](deliverables/13_mini_coursework_rubric_evidence.md)
 
 ### Public API documentation
 
-The project exposes a deliberately small public API surface. The coverage report lists the supported modules and symbols below; internal helpers remain internal. Every listed module and symbol must have a nonempty docstring.
+The project exposes a deliberately small public API surface. The coverage report lists the supported modules and symbols below; internal helpers remain internal. Every listed module and symbol must have a nonempty docstring. A [test](tests/unit/test_public_documentation_audit.py) also requires a docstring on every other public file, class and function in the package.
 
 | Module | Declared symbols |
 | --- | --- |

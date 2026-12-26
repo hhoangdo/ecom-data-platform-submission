@@ -63,6 +63,9 @@ architecture/decisions/
 /docs/*
 !/docs/agents/
 !/docs/adr/
+!/docs/README.md
+!/docs/architecture.md
+!/docs/llm-key-classes.md
 !/docs/l02-mini-coursework-evidence.md
 !/docs/l03-rag-knowledge-evidence.md
 !/docs/l04-drift-agents-evidence.md

@@ -14,6 +14,7 @@ This folder contains the importable Python package for the coursework platform. 
 | `orchestration/` | Python functions used by Airflow DAG wrappers and local evidence workflows. |
 | `datahub_lineage/` | DataHub metadata, lineage, and assertion emitters. |
 | `quality/` | Shared quality report and policy helpers. |
+| `llm/` | Data operations assistant: knowledge index, retrieval, drift, coordinator, chat API, and MCP tools. See [five key classes](../../docs/llm-key-classes.md). |
 
 ## How To Read It
 

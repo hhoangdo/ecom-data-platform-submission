@@ -6,7 +6,7 @@
         "evidence/final_integration/public_documentation_coverage.json"
       ],
       "evidence_sha256": {
-        "evidence/final_integration/public_documentation_coverage.json": "74c36c6261026129c1b4bd2c1482bf141560628f5befe1cce7e513287eb7bd3a"
+        "evidence/final_integration/public_documentation_coverage.json": "4585d9d68abcc66e5f10c7916be0a362195c8c02dc2f3db32a64608b861615f1"
       },
       "implementation_paths": [
         "README.md",
@@ -15,8 +15,8 @@
         "scripts/qa/audit_public_documentation.py"
       ],
       "implementation_sha256": {
-        "README.md": "9bb8e787a720b53ac771b062889819d7a29ce5a832db46517cea8fa1cf30024b",
-        "architecture/diagrams/README.md": "9a892e3973ed01663dd92b4b034c3f2881d2ed7bf9b60fa83e2cd38b306f6c80",
+        "README.md": "dd2b3d089787fc98079f3b902c21b9fe8679f8ec5cc660f132a1084afdb51ea7",
+        "architecture/diagrams/README.md": "9ed26b39371b986bc5d12949a9b4161cd747bc3cac457f2c8b7714e0e955e60f",
         "deliverables/13_mini_coursework_rubric_evidence.md": "a650e85912c9438e2f73df84936a2e74bbe3855657f9650b4c785a272432fecb",
         "scripts/qa/audit_public_documentation.py": "9707281e8827e452000b62f21e236a8cff22f85f48ae73f8a18c10998271df4f"
       },
@@ -83,15 +83,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 5 evidence.",
       "points": 2,
@@ -110,15 +110,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 6 evidence.",
       "points": 2,
@@ -137,15 +137,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 7 evidence.",
       "points": 2,
@@ -164,15 +164,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 8 evidence.",
       "points": 2,
@@ -191,15 +191,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 9 evidence.",
       "points": 2,
@@ -218,15 +218,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 10 evidence.",
       "points": 2,
@@ -245,15 +245,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 11 evidence.",
       "points": 2,
@@ -272,15 +272,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 12 evidence.",
       "points": 2,
@@ -299,15 +299,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 13 evidence.",
       "points": 2,
@@ -326,15 +326,15 @@
       ],
       "evidence_sha256": {
         "evidence/01_data_generator/rubric_evidence_summary.md": "2e119ae08e259361bb360a0d2b59a38bb53cd64de57ff7d30bfae45fb763b4fe",
-        "evidence/01_data_generator/run_manifest.json": "0cf8bb381e952ee1d2af21abf6589e6e9eccd7711c359403541f43cd1dfa634c"
+        "evidence/01_data_generator/run_manifest.json": "2de00686610932fec88b1643fa25dd610271ac3a914cb4d832147e9406407bb2"
       },
       "implementation_paths": [
         "configs/generator/base.yaml",
         "src/vina_bim_shop/generators/runner.py"
       ],
       "implementation_sha256": {
-        "configs/generator/base.yaml": "5c5029fea77d93c3941d87d9a60f85cfe374f36899c3d3c1b028f3f5f3c3cd97",
-        "src/vina_bim_shop/generators/runner.py": "87079fe33206e5ec3fd6d5fb887044b2d8fd6cbed45d7e70b1b33b8038f81ac0"
+        "configs/generator/base.yaml": "564f1c531e0ea2a541014201daa64e2cc0de78470c8d354600dc69770cbe450a",
+        "src/vina_bim_shop/generators/runner.py": "3b1c31b37558db25cb8e603409b10477a5c0620c3b37f756cc7165961d72f95c"
       },
       "notes": "Generator Row 14 evidence.",
       "points": 2,
@@ -361,7 +361,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 15 evidence.",
       "points": 2,
@@ -388,7 +388,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 16 evidence.",
       "points": 2,
@@ -415,7 +415,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 17 evidence.",
       "points": 2,
@@ -442,7 +442,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 18 evidence.",
       "points": 2,
@@ -469,7 +469,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 19 evidence.",
       "points": 2,
@@ -496,7 +496,7 @@
       ],
       "implementation_sha256": {
         "scripts/spark/run_optimization_experiments.py": "779306a0d913c4a3ca6bdc335627b937ecff49af065b4d156ae3941b2ead749a",
-        "src/vina_bim_shop/lakehouse/spark/runner.py": "9f4e548f694aca2dce2c15ae0c0d1532e633fc6286655bcee664f3eecde79f7c"
+        "src/vina_bim_shop/lakehouse/spark/runner.py": "7da155e7529926c8537a97389820b5654a899ba8f44de0eca17357d2638bff46"
       },
       "notes": "Spark optimization Row 20 evidence.",
       "points": 2,
@@ -525,7 +525,7 @@
       ],
       "implementation_sha256": {
         "configs/pipelines/flink_baseline_experiment.yaml": "f3400a517236f6dff433b6ae6cf56f69a31fba57deeb271b1dbc624a4da97bb6",
-        "src/vina_bim_shop/flink/baseline_experiment.py": "54d0308eb3ce0002ce285a9f48b0acc231c5564750414838df00b206fa2bc205"
+        "src/vina_bim_shop/flink/baseline_experiment.py": "771ff0fd04b23d580746b0f51ad8b2efdaea6998fa3f26d037703e7d54ca279a"
       },
       "notes": "Flink optimization Row 21 evidence.",
       "points": 2,
@@ -554,7 +554,7 @@
       ],
       "implementation_sha256": {
         "configs/pipelines/flink_baseline_experiment.yaml": "f3400a517236f6dff433b6ae6cf56f69a31fba57deeb271b1dbc624a4da97bb6",
-        "src/vina_bim_shop/flink/baseline_experiment.py": "54d0308eb3ce0002ce285a9f48b0acc231c5564750414838df00b206fa2bc205"
+        "src/vina_bim_shop/flink/baseline_experiment.py": "771ff0fd04b23d580746b0f51ad8b2efdaea6998fa3f26d037703e7d54ca279a"
       },
       "notes": "Flink optimization Row 22 evidence.",
       "points": 2,
@@ -583,7 +583,7 @@
       ],
       "implementation_sha256": {
         "configs/pipelines/flink_baseline_experiment.yaml": "f3400a517236f6dff433b6ae6cf56f69a31fba57deeb271b1dbc624a4da97bb6",
-        "src/vina_bim_shop/flink/baseline_experiment.py": "54d0308eb3ce0002ce285a9f48b0acc231c5564750414838df00b206fa2bc205"
+        "src/vina_bim_shop/flink/baseline_experiment.py": "771ff0fd04b23d580746b0f51ad8b2efdaea6998fa3f26d037703e7d54ca279a"
       },
       "notes": "Flink optimization Row 23 evidence.",
       "points": 2,
@@ -612,7 +612,7 @@
       ],
       "implementation_sha256": {
         "configs/pipelines/flink_baseline_experiment.yaml": "f3400a517236f6dff433b6ae6cf56f69a31fba57deeb271b1dbc624a4da97bb6",
-        "src/vina_bim_shop/flink/baseline_experiment.py": "54d0308eb3ce0002ce285a9f48b0acc231c5564750414838df00b206fa2bc205"
+        "src/vina_bim_shop/flink/baseline_experiment.py": "771ff0fd04b23d580746b0f51ad8b2efdaea6998fa3f26d037703e7d54ca279a"
       },
       "notes": "Flink optimization Row 24 evidence.",
       "points": 2,
@@ -641,7 +641,7 @@
       ],
       "implementation_sha256": {
         "configs/pipelines/flink_baseline_experiment.yaml": "f3400a517236f6dff433b6ae6cf56f69a31fba57deeb271b1dbc624a4da97bb6",
-        "src/vina_bim_shop/flink/baseline_experiment.py": "54d0308eb3ce0002ce285a9f48b0acc231c5564750414838df00b206fa2bc205"
+        "src/vina_bim_shop/flink/baseline_experiment.py": "771ff0fd04b23d580746b0f51ad8b2efdaea6998fa3f26d037703e7d54ca279a"
       },
       "notes": "Flink optimization Row 25 evidence.",
       "points": 2,
@@ -693,7 +693,7 @@
         "scripts/analytics/benchmark_duckdb_index.py"
       ],
       "implementation_sha256": {
-        "scripts/analytics/benchmark_duckdb_index.py": "8a83af647101677bdfa22ce246b25c8e20c75c8b3d6da1c635453f445ea4048b"
+        "scripts/analytics/benchmark_duckdb_index.py": "5688664dc35d40018f00ce4cb928fa2fc8a3ec89fc5f270caedcf3b2f34bb35f"
       },
       "notes": "Reproducible warehouse/index benchmark evidence.",
       "points": 2,
@@ -723,8 +723,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 28.",
       "points": 2,
@@ -754,8 +754,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 29.",
       "points": 2,
@@ -785,8 +785,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 30.",
       "points": 2,
@@ -816,8 +816,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 31.",
       "points": 2,
@@ -847,8 +847,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 32.",
       "points": 2,
@@ -878,8 +878,8 @@
         "infra/orchestration/airflow/dags/mini_coursework_pipeline.py"
       ],
       "implementation_sha256": {
-        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "d014a007e30b1fdd21f5bebb624894a7e026f506c5427a492e2319116137586f",
-        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "21fee5c67bdb2a8a9d9d67b2e88ff59711eb6087ecb503df65008d1fef7245e6"
+        "infra/orchestration/airflow/dags/mini_coursework_pipeline.py": "766540ecf1f036b48c0022ef928780913ba52dab2c44585874fca56872d5a60a",
+        "src/vina_bim_shop/orchestration/mini_coursework_pipeline.py": "0f0964376df8b94740369a8ecbd0c2850fe81641599409c4278238971cbd7ad9"
       },
       "notes": "Airflow coursework stage Row 33.",
       "points": 2,
@@ -907,8 +907,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP1 lineage UI proof.",
       "points": 2,
@@ -936,8 +936,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP1 contract UI proof.",
       "points": 2,
@@ -965,8 +965,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP2 lineage UI proof.",
       "points": 2,
@@ -994,8 +994,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP2 contract UI proof.",
       "points": 2,
@@ -1023,8 +1023,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP3 lineage UI proof.",
       "points": 2,
@@ -1052,8 +1052,8 @@
         "scripts/datahub/capture_evidence.py"
       ],
       "implementation_sha256": {
-        "scripts/datahub/capture_evidence.py": "cc60cf4180a5025e40ef60c6fd5cb4c2a441c23206564cb7bbb988bb1e583c32",
-        "src/vina_bim_shop/datahub_lineage/emitter.py": "30a664193aaf1b1e5352f62c40a69a8da978fc695859e55ec2d73497a40ca4b4"
+        "scripts/datahub/capture_evidence.py": "e829c3eafdb49ca1b1f3058f40c730c4afd806b00be4e48fa2207e87d4bee1c1",
+        "src/vina_bim_shop/datahub_lineage/emitter.py": "817e8768ca7734410ad9c80da4911e2234b3328a63db194aed02b744e8fea751"
       },
       "notes": "DP3 contract UI proof.",
       "points": 2,
@@ -1071,14 +1071,14 @@
         "evidence/02_schema_design/screenshots/schema_design.png"
       ],
       "evidence_sha256": {
-        "evidence/02_schema_design/run_manifest.json": "a52cc5fda6e1c4c51af6cfc7ca15e9e2c3fc16337a34336b58b0eff7bbc7f41e",
-        "evidence/02_schema_design/screenshots/schema_design.png": "5eed3a8e088f96e512bf16b9fbdb824a39aa34f6165ea7b8c7945f07312f07cf"
+        "evidence/02_schema_design/run_manifest.json": "8ebfb54d11d8e24d39d099a19017d6834e063157735b8ff01ae4a1e7b045617b",
+        "evidence/02_schema_design/screenshots/schema_design.png": "9673cc0444d28cc80d2ddb74d579f7a8c3c6827111955d27858670c3d6c87dc8"
       },
       "implementation_paths": [
         "architecture/diagrams/schema_design.puml"
       ],
       "implementation_sha256": {
-        "architecture/diagrams/schema_design.puml": "db3402bf5b15b35baeee775d7c82124c7ad54ba1c3173fcff11f604fc2312706"
+        "architecture/diagrams/schema_design.puml": "ba7c7aa76f5c7540800a2a9a7a797374f86238bef753228582ddd67acb660cce"
       },
       "notes": "Generated all-zone ERD proof.",
       "points": 2,
@@ -1127,8 +1127,8 @@
         "src/vina_bim_shop/lakehouse/spark/sql.py"
       ],
       "implementation_sha256": {
-        "infra/analytics/dbt/models/gold/_features.yml": "fc32dbdca75b747c6bf53fd5ffac842948723880ffb4eaa004a0fb361b4e3278",
-        "src/vina_bim_shop/lakehouse/spark/sql.py": "cad4af9e17cebf0a6127722d8ce35481dfc157f482c3475c87cd0e0d87de1f3a"
+        "infra/analytics/dbt/models/gold/_features.yml": "a85a8de2799069f8463a2d0d7c19c6e6e1147d5b2938866cb04ef397f78019c7",
+        "src/vina_bim_shop/lakehouse/spark/sql.py": "0439d5c2f443acc0afb4ef042a84e15e8bde5a83ae1c0d9374af5632fc6768a3"
       },
       "notes": "Exact feature created/event_timestamp contract.",
       "points": 1,
@@ -1145,13 +1145,13 @@
         "architecture/diagrams/erd/physical_gold_model.png"
       ],
       "evidence_sha256": {
-        "architecture/diagrams/erd/physical_gold_model.png": "d77df643ab7acb6482536ee61f2b3954c8fdfdb886a3bf79e1f9191f586eb3be"
+        "architecture/diagrams/erd/physical_gold_model.png": "4e4bb3e359b354884dfb1401aa995fb8addb1683330dfcce4814debc18d80130"
       },
       "implementation_paths": [
         "architecture/diagrams/erd/physical_gold_model.puml"
       ],
       "implementation_sha256": {
-        "architecture/diagrams/erd/physical_gold_model.puml": "7f63df11487dc3b78b9ee62ea79a36a5772aee23a57ede3a259f57b840a6f5a1"
+        "architecture/diagrams/erd/physical_gold_model.puml": "eeb17ad2ad5f83019b1904afa423c5316f28b7f925c18761c68c697ca753ed2b"
       },
       "notes": "Dimension/fact relationship proof.",
       "points": 2,
@@ -1168,7 +1168,7 @@
         "evidence/02_schema_design/run_manifest.json"
       ],
       "evidence_sha256": {
-        "evidence/02_schema_design/run_manifest.json": "a52cc5fda6e1c4c51af6cfc7ca15e9e2c3fc16337a34336b58b0eff7bbc7f41e"
+        "evidence/02_schema_design/run_manifest.json": "8ebfb54d11d8e24d39d099a19017d6834e063157735b8ff01ae4a1e7b045617b"
       },
       "implementation_paths": [
         "deliverables/02_schema_design.md"
@@ -1202,7 +1202,7 @@
         "deliverables/12_novel_ideas.md"
       ],
       "implementation_sha256": {
-        "deliverables/12_novel_ideas.md": "ad2b4f932dba8913d7acfd69e46caeef1e4cef10b6f86fb0d80a4d58bf967dd1",
+        "deliverables/12_novel_ideas.md": "dbba01e93355cf1f7194cf48c09cea0bdddbd314ef3dce36dee0ff82f0d6a17d",
         "scripts/qa/capture_novel_ideas.py": "c73c514ca156b5c2b253b855f1ad8d9e9ce5756a32c5dcf44342427c4e105c01"
       },
       "notes": "Novel Idea 1: DuckDB/dbt local analytics.",
@@ -1231,7 +1231,7 @@
         "deliverables/12_novel_ideas.md"
       ],
       "implementation_sha256": {
-        "deliverables/12_novel_ideas.md": "ad2b4f932dba8913d7acfd69e46caeef1e4cef10b6f86fb0d80a4d58bf967dd1",
+        "deliverables/12_novel_ideas.md": "dbba01e93355cf1f7194cf48c09cea0bdddbd314ef3dce36dee0ff82f0d6a17d",
         "scripts/qa/capture_novel_ideas.py": "c73c514ca156b5c2b253b855f1ad8d9e9ce5756a32c5dcf44342427c4e105c01"
       },
       "notes": "Novel Idea 2: Pinot realtime serving.",
@@ -1250,5 +1250,5 @@
     "Partial": 0,
     "Satisfied": 45
   },
-  "verified_at": "2026-08-04T10:52:30.249785+00:00"
+  "verified_at": "2026-12-26T09:05:21.603112+00:00"
 }
