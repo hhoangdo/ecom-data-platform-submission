@@ -22,8 +22,8 @@ def test_root_compose_declares_lakehouse_services_and_ports() -> None:
     for service_name in expected_services:
         assert {"lakehouse", "all"}.issubset(set(services[service_name]["profiles"]))
 
-    assert "9000:9000" in services["minio"]["ports"]
-    assert "9001:9001" in services["minio"]["ports"]
+    assert "127.0.0.1:9000:9000" in services["minio"]["ports"]
+    assert "127.0.0.1:9001:9001" in services["minio"]["ports"]
     assert "5433:5432" in services["lakehouse-postgres"]["ports"]
     assert "9083:9083" in services["hive-metastore"]["ports"]
     assert "8080:8080" in services["trino"]["ports"]

@@ -585,6 +585,14 @@ package "Gold Physical Tables - Constrained Snowflake + Serving" as Gold {
     is_current : BOOLEAN <<SCD2>>
   }
 
+  class "dim_product_price_history" as dim_product_price_history <<table>> {
+    product_id : VARCHAR
+    price : DECIMAL(18,2)
+    valid_from_ts : TIMESTAMP <<SCD2>>
+    valid_to_ts : TIMESTAMP <<SCD2>>
+    is_current : BOOLEAN <<SCD2>>
+  }
+
   class "dim_promotion" as dim_promotion <<table>> {
     promotion_key : BIGINT <<PK>>
     promotion_id : VARCHAR <<AK>> <<NK>>
@@ -892,6 +900,8 @@ raw_kafka_ops_events ..> stg_ops_events : logical view lineage
 stg_customers ..> dim_customer : dbt transform lineage
 stg_sellers ..> dim_seller : dbt transform lineage
 stg_products ..> dim_product : dbt transform lineage
+stg_products ..> dim_product_price_history : dbt transform lineage
+stg_catalog_events ..> dim_product_price_history : dbt transform lineage
 stg_product_category_map ..> dim_category : dbt transform lineage
 stg_product_category_map ..> bridge_product_category : dbt transform lineage
 stg_promotions ..> dim_promotion : dbt transform lineage

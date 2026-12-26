@@ -132,14 +132,14 @@ def test_all_zone_model_inventory_and_metadata_match_schema_design_source() -> N
     assert {zone: len(names) for zone, names in model_names.items()} == {
         "bronze": 16,
         "silver": 14,
-        "gold": 26,
+        "gold": 27,
     }
     metadata = evidence.validate_schema_design_model_coverage(repo_root)
     source_path = repo_root / "architecture" / "diagrams" / "schema_design.puml"
     assert metadata == {
         "schema_design_source": "architecture/diagrams/schema_design.puml",
         "schema_design_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
-        "schema_design_model_counts": {"bronze": 16, "silver": 14, "gold": 26},
+        "schema_design_model_counts": {"bronze": 16, "silver": 14, "gold": 27},
     }
 
 

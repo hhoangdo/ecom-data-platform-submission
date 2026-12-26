@@ -7,6 +7,7 @@ TableGroup dimensions [color: #D7EAF7, note: 'Core conformed dimensions. SCD2 be
   dim_customer
   dim_seller
   dim_product
+  dim_product_price_history
   dim_category
   dim_date
   dim_payment_method
@@ -109,6 +110,16 @@ Table dim_product [headercolor: #4F81BD] {
   is_current boolean
 
   Note: 'Natural key: product_id. SCD2 columns: valid_from_ts, valid_to_ts, is_current.'
+}
+
+Table dim_product_price_history [headercolor: #4F81BD] {
+  product_id varchar [ref: > dim_product.product_id]
+  price decimal
+  valid_from_ts timestamp
+  valid_to_ts timestamp
+  is_current boolean
+
+  Note: 'One row per product price period. SCD2 columns: valid_from_ts, valid_to_ts, is_current.'
 }
 
 Table dim_category [headercolor: #4F81BD] {
