@@ -1,0 +1,5 @@
+{"event": "chat", "trace_id": null, "request_id": "452ffc63-7146-4b0f-8d0e-7c9055c171e9", "status": 422, "reason": "validation_error"}
+{"event": "a2a", "trace_id": "18befcbe7249b92884356123fb8abfe2", "request_id": "221e7d39-a0f0-4218-87be-375c1f0d7dfe", "agent_session": "221e7d39-a0f0-4218-87be-375c1f0d7dfe-54fdd9b4", "destination": "coordinator-v1-primary"}
+{"event": "chat", "trace_id": "18befcbe7249b92884356123fb8abfe2", "request_id": "221e7d39-a0f0-4218-87be-375c1f0d7dfe", "status": 200, "route": "combined", "safety_action": "allow", "reason": null, "agent_task_id": "01a2b002-dc41-7ace-bd82-29b7f4a1f0da"}
+{"event": "a2a", "trace_id": "253f45170f01947ccba2db56f1e80c8d", "request_id": "414dfbae-3824-4081-9874-ada6e50272c8", "agent_session": "414dfbae-3824-4081-9874-ada6e50272c8-02df0905", "destination": "coordinator-v1-primary"}
+{"event": "chat", "trace_id": "253f45170f01947ccba2db56f1e80c8d", "request_id": "414dfbae-3824-4081-9874-ada6e50272c8", "status": 200, "route": "combined", "safety_action": "allow", "reason": null, "agent_task_id": "01a2b009-dc65-7e91-a4cc-068ebbe8d055"}

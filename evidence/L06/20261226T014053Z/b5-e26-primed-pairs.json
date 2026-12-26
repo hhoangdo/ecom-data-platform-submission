@@ -1,0 +1,235 @@
+{
+  "evidence_kind": "local_live",
+  "historical_reference_percent": -20,
+  "no_ready_worker": {
+    "median": 39.0,
+    "p95": 41.125,
+    "range": [
+      36.875,
+      41.125
+    ]
+  },
+  "note": "Rerun of K01 and K08 after two fixes: the category check, and priming the model before both arms.",
+  "one_ready_worker": {
+    "median": 41.44550000000163,
+    "p95": 42.25,
+    "range": [
+      40.64100000000326,
+      42.25
+    ]
+  },
+  "original_replicas": {
+    "edai2-coordinator": 1,
+    "edai2-drift": 1,
+    "edai2-retrieval": 1
+  },
+  "passed": true,
+  "phase": "agent-startup",
+  "samples": [
+    {
+      "arrived_at": "2026-12-26T06:00:17.792+00:00",
+      "attempts": [
+        {
+          "agent_task_id": "01a2b0ef-9336-72c9-beff-b9a2d2c518cd",
+          "errors": [],
+          "reply_seconds": 40.40600000000268,
+          "request_id": "cedf59fa-a0b5-4a18-b7ee-b11b8f36074a",
+          "sent_seconds": 1.0940000000045984,
+          "status": 200,
+          "workers_ready": 1
+        }
+      ],
+      "cost": null,
+      "first_valid_reply_seconds": 41.125,
+      "id": "K01",
+      "ready_workers_at_arrival": 0,
+      "worker_seconds": 123.375,
+      "workers": [
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:19Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:19Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:19Z"
+          },
+          "pod": "edai2-coordinator-deployment-66fff5c5d7-f5m69"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-retrieval-deployment-5dbb9b5d8c-s7pws"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-drift-deployment-59bd67f456-tjdsb"
+        }
+      ]
+    },
+    {
+      "arrived_at": "2026-12-26T06:02:41.969+00:00",
+      "attempts": [
+        {
+          "agent_task_id": "01a2b0f1-c357-73c5-ac13-754305765f92",
+          "errors": [],
+          "reply_seconds": 39.90600000000268,
+          "request_id": "9dad7b22-f08b-4c65-93b1-41d627a28715",
+          "sent_seconds": 0.0,
+          "status": 200,
+          "workers_ready": 1
+        }
+      ],
+      "cost": null,
+      "first_valid_reply_seconds": 40.64100000000326,
+      "id": "K01",
+      "ready_workers_at_arrival": 1,
+      "worker_seconds": 301.9230000000098,
+      "workers": [
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:19Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:19Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:19Z"
+          },
+          "pod": "edai2-coordinator-deployment-66fff5c5d7-f5m69"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-retrieval-deployment-5dbb9b5d8c-s7pws"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-drift-deployment-59bd67f456-tjdsb"
+        }
+      ]
+    },
+    {
+      "arrived_at": "2026-12-26T06:06:26.503+00:00",
+      "attempts": [
+        {
+          "agent_task_id": "01a2b0f5-306a-7dc3-942a-d947b7f5edf9",
+          "errors": [],
+          "reply_seconds": 41.53100000000268,
+          "request_id": "d4787a2e-e41e-4d7e-8792-366dfe33574f",
+          "sent_seconds": 0.0,
+          "status": 200,
+          "workers_ready": 1
+        }
+      ],
+      "cost": null,
+      "first_valid_reply_seconds": 42.25,
+      "id": "K08",
+      "ready_workers_at_arrival": 1,
+      "worker_seconds": 306.75,
+      "workers": [
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:19Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:19Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:19Z"
+          },
+          "pod": "edai2-coordinator-deployment-66fff5c5d7-f5m69"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-retrieval-deployment-5dbb9b5d8c-s7pws"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:00:20Z",
+            "Initialized": "2026-12-26T06:00:18Z",
+            "PodReadyToStartContainers": "2026-12-26T06:00:20Z",
+            "PodScheduled": "2026-12-26T06:00:18Z",
+            "Ready": "2026-12-26T06:00:20Z"
+          },
+          "pod": "edai2-drift-deployment-59bd67f456-tjdsb"
+        }
+      ]
+    },
+    {
+      "arrived_at": "2026-12-26T06:08:49.483+00:00",
+      "attempts": [
+        {
+          "agent_task_id": "01a2b0f7-616b-72cd-96e4-adf1724c8cde",
+          "errors": [],
+          "reply_seconds": 36.15600000000268,
+          "request_id": "7a4b63b5-898e-4105-8c58-d9a830059e17",
+          "sent_seconds": 1.1090000000040163,
+          "status": 200,
+          "workers_ready": 1
+        }
+      ],
+      "cost": null,
+      "first_valid_reply_seconds": 36.875,
+      "id": "K08",
+      "ready_workers_at_arrival": 0,
+      "worker_seconds": 110.625,
+      "workers": [
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:08:50Z",
+            "Initialized": "2026-12-26T06:08:49Z",
+            "PodReadyToStartContainers": "2026-12-26T06:08:50Z",
+            "PodScheduled": "2026-12-26T06:08:49Z",
+            "Ready": "2026-12-26T06:08:50Z"
+          },
+          "pod": "edai2-coordinator-deployment-66fff5c5d7-4fwtm"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:08:51Z",
+            "Initialized": "2026-12-26T06:08:50Z",
+            "PodReadyToStartContainers": "2026-12-26T06:08:51Z",
+            "PodScheduled": "2026-12-26T06:08:50Z",
+            "Ready": "2026-12-26T06:08:51Z"
+          },
+          "pod": "edai2-retrieval-deployment-5dbb9b5d8c-pdknx"
+        },
+        {
+          "conditions": {
+            "ContainersReady": "2026-12-26T06:08:51Z",
+            "Initialized": "2026-12-26T06:08:50Z",
+            "PodReadyToStartContainers": "2026-12-26T06:08:51Z",
+            "PodScheduled": "2026-12-26T06:08:50Z",
+            "Ready": "2026-12-26T06:08:51Z"
+          },
+          "pod": "edai2-drift-deployment-59bd67f456-k97ng"
+        }
+      ]
+    }
+  ],
+  "startup_change_percent": 6.3
+}

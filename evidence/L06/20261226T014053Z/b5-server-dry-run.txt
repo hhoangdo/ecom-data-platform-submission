@@ -1,0 +1,85 @@
+# Throwaway kind cluster. install_release.sh ran its base phase. Its API server then checked the whole bundle.
+2026-12-26T02:50:39Z
+namespace/edai2 serverside-applied
+namespace/kagent serverside-applied
+namespace/ate-system serverside-applied
+namespace/external-secrets serverside-applied
+namespace/cert-manager serverside-applied
+namespace/ingress-nginx serverside-applied
+namespace/keda serverside-applied
+limitrange/topic24-runtime-defaults serverside-applied
+limitrange/topic24-runtime-defaults serverside-applied
+limitrange/topic24-runtime-defaults serverside-applied
+limitrange/topic24-runtime-defaults serverside-applied
+limitrange/topic24-runtime-defaults serverside-applied
+customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io serverside-applied
+validatingadmissionpolicy.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io serverside-applied
+validatingadmissionpolicybinding.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io serverside-applied
+base exit 0
+cert-manager exit 0
+external-secrets exit 0
+keda exit 0
+agentgateway-crds exit 0
+substrate-crds exit 0
+kagent-crds exit 0
+customresourcedefinition.apiextensions.k8s.io/workerpools.ate.dev patched
+manifest agents.yaml exit 0
+manifest deploy-rights.yaml exit 0
+manifest external-secrets-entries.yaml exit 0
+manifest gateway.yaml exit 0
+manifest ingress.yaml exit 0
+Warning: spec.privateKey.rotationPolicy: In cert-manager >= v1.18.0, the default value changed from `Never` to `Always`.
+manifest limits.yaml exit 0
+manifest model.yaml exit 0
+manifest namespaces.yaml exit 0
+manifest observability.yaml exit 0
+manifest postgres-config.yaml exit 0
+manifest scaling.yaml exit 0
+chart ingress-nginx exit 0
+chart substrate exit 0
+chart kagent exit 0
+chart agentgateway exit 0
+chart agentregistry exit 1
+Error: INSTALLATION FAILED: error while running post render on files: failed to invoke post-renderer plugin "topic24-renderer": plugin "topic24-renderer" exited with error
+chart postgres exit 0
+chart valkey exit 0
+chart redpanda exit 0
+chart opensearch exit 0
+chart datahub exit 0
+level=INFO msg="warning: destination for datahub.global.sql.datasource.username is a table. Ignoring non-table value (root)"
+level=INFO msg="warning: destination for datahub.datahub-gms.global.sql.datasource.username is a table. Ignoring non-table value (datahub)"
+level=INFO msg="warning: destination for datahub.datahub-mce-consumer.global.sql.datasource.username is a table. Ignoring non-table value (datahub)"
+level=INFO msg="warning: destination for datahub.global.sql.datasource.username is a table. Ignoring non-table value (root)"
+level=INFO msg="warning: destination for datahub.sql.datasource.username is a table. Ignoring non-table value (root)"
+level=INFO msg="warning: destination for datahub.datahub-gms.global.sql.datasource.username is a table. Ignoring non-table value (datahub)"
+level=INFO msg="warning: destination for datahub.sql.datasource.username is a table. Ignoring non-table value (root)"
+level=INFO msg="warning: destination for datahub.sql.datasource.username is a table. Ignoring non-table value (root)"
+chart prometheus exit 0
+chart loki exit 0
+chart tempo exit 0
+level=WARN msg="this chart is deprecated"
+chart grafana exit 0
+level=WARN msg="this chart is deprecated"
+chart alloy exit 0
+chart airflow exit 0
+service edai2-coordinator.yaml exit 0
+service edai2-drift-agent.yaml exit 0
+service edai2-feast-offline-writer.yaml exit 0
+service edai2-feast-online-writer.yaml exit 0
+service edai2-retrieval-agent.yaml exit 0
+2026-12-26T02:55:35Z
+# agentregistry again, this time without Substrate's setting, which the test loop had passed to it by mistake. Checked by the main local cluster.
+serviceaccount/agentregistry serverside-applied (server dry run)
+configmap/agentregistry-config serverside-applied (server dry run)
+clusterrole.rbac.authorization.k8s.io/agentregistry-edai2 serverside-applied (server dry run)
+clusterrolebinding.rbac.authorization.k8s.io/agentregistry-edai2 serverside-applied (server dry run)
+service/agentregistry serverside-applied (server dry run)
+deployment.apps/agentregistry serverside-applied (server dry run)
+chart agentregistry exit 0

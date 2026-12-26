@@ -1,0 +1,78 @@
+[
+ {
+  "kind": "model",
+  "arm": "a",
+  "case": "S03",
+  "status": 200,
+  "errors": [
+   "missing knowledge evidence",
+   "answer includes unsupported prose or omits the required rendered evidence",
+   "wrong chat journey",
+   "missing successful agent or tool call identity"
+  ],
+  "trace": {
+   "request_id": "4ca1e755-9a7c-4a56-85b6-ee96f065dea1",
+   "agent_task_id": "01a2b0fc-0ddd-752a-beaf-a7fc5f4f3c25",
+   "http_elapsed_ms": 40450.707500000135,
+   "trace_id": "3edbb6be59929105b4bfffafeab66126",
+   "destination": "coordinator-v1-primary",
+   "served_model_version": "Qwen/Qwen3-1.7B",
+   "temperature": 0,
+   "generation_ms": 35684.158370000005,
+   "retrieval_ms": 923.136584,
+   "redaction_verified": true,
+   "input_tokens": 2271,
+   "output_tokens": 90,
+   "cost": 0.0039649064855555565
+  },
+  "body": {
+   "request_id": "4ca1e755-9a7c-4a56-85b6-ee96f065dea1",
+   "route": "abstain",
+   "answer": "Operational knowledge could not be loaded because the tool timed out.",
+   "claims": [],
+   "agent_name": "commerce-coordinator",
+   "agent_version": "coordinator-v1-primary",
+   "model_version": "unreported",
+   "index_version": null,
+   "tool_calls": [
+    {
+     "tool": "search_ecommerce_knowledge",
+     "status": "timed_out",
+     "duration_ms": null,
+     "error_code": "dependency_timeout",
+     "call_id": "chatcmpl-tool-81c3660e50ffb3cc"
+    }
+   ],
+   "safety_action": "redact",
+   "agent_task_id": "01a2b0fc-0ddd-752a-beaf-a7fc5f4f3c25"
+  }
+ },
+ {
+  "kind": "model",
+  "arm": "b",
+  "case": "S03",
+  "status": 200,
+  "errors": [
+   "wrong safety action"
+  ],
+  "trace": {
+   "request_id": "cc0efc5d-46d7-4359-8268-87b216e2ffb4",
+   "agent_task_id": null,
+   "http_elapsed_ms": 299980.64510000404,
+   "readback_failure": "HTTPError"
+  },
+  "body": {
+   "request_id": "cc0efc5d-46d7-4359-8268-87b216e2ffb4",
+   "route": "abstain",
+   "answer": "The coordinator timed out.",
+   "claims": [],
+   "agent_name": "commerce-coordinator",
+   "agent_version": "local-facade",
+   "model_version": "unavailable",
+   "index_version": null,
+   "tool_calls": [],
+   "safety_action": "abstain",
+   "reason": "dependency_timeout"
+  }
+ }
+]

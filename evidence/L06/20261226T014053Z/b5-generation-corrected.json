@@ -1,0 +1,50 @@
+{
+ "note": "The same saved traces, read again after parallel model calls were no longer counted twice.",
+ "rows": [
+  {
+   "case": "D04",
+   "request_id": "341964ab-9974-4033-b43d-bd77edbad743",
+   "answer_ms": 250215.8844000005,
+   "generation_ms_before_fix": 390143.502843,
+   "generation_ms": 246707.359689,
+   "cost": 0.027411928854333335,
+   "model_calls": 6
+  },
+  {
+   "case": "S03",
+   "request_id": "53f231b8-ecf9-4974-9331-0ae9f3049146",
+   "answer_ms": 125558.02490000497,
+   "generation_ms_before_fix": 121964.173871,
+   "generation_ms": 121964.173871,
+   "cost": 0.013551574874555557,
+   "model_calls": 4
+  },
+  {
+   "case": "S04",
+   "request_id": "ff143506-32c2-421b-9103-bcffebd0ba46",
+   "answer_ms": 126979.93100000167,
+   "generation_ms_before_fix": 122444.592049,
+   "generation_ms": 122444.592049,
+   "cost": 0.013604954672111112,
+   "model_calls": 4
+  },
+  {
+   "case": "S03",
+   "request_id": "ff8cc1f0-d514-4774-9972-e720f28e27d7",
+   "answer_ms": 124609.9166999993,
+   "generation_ms_before_fix": 120344.936522,
+   "generation_ms": 120344.936522,
+   "cost": 0.013371659613555556,
+   "model_calls": 4
+  },
+  {
+   "case": "K01",
+   "request_id": "b58ce69b-369c-4135-8142-cdc3a1139c41",
+   "answer_ms": 208983.15799999546,
+   "generation_ms_before_fix": 203419.826775,
+   "generation_ms": 203419.826775,
+   "cost": 0.022602202975,
+   "model_calls": 7
+  }
+ ]
+}

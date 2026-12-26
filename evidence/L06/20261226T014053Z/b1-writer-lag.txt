@@ -1,0 +1,10 @@
+# HELP edai2_feature_updates_offline_lag Updates that the offline writer has not saved yet.
+# TYPE edai2_feature_updates_offline_lag gauge
+edai2_feature_updates_offline_lag{partition="0"} 0.0
+# HELP edai2_feature_updates_online_lag Updates that the online writer has not saved yet.
+# TYPE edai2_feature_updates_online_lag gauge
+# HELP edai2_feature_updates_offline_lag Updates that the offline writer has not saved yet.
+# TYPE edai2_feature_updates_offline_lag gauge
+# HELP edai2_feature_updates_online_lag Updates that the online writer has not saved yet.
+# TYPE edai2_feature_updates_online_lag gauge
+edai2_feature_updates_online_lag{partition="0"} 0.0

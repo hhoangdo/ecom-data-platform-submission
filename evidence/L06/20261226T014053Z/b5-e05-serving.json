@@ -1,0 +1,1385 @@
+{
+  "phase": "serving",
+  "sampling": {
+    "max_tokens": 128,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 20260715
+  },
+  "arms": {
+    "prefix-cache-off": {
+      "started_at": "2026-12-26T03:27:23.961+00:00",
+      "ended_at": "2026-12-26T04:16:46.085+00:00",
+      "wall_seconds": 2961.861345199999,
+      "cpu_seconds": 22459.049643000002,
+      "peak_memory_bytes": 7516192768,
+      "cache_hit_tokens": 0.0,
+      "cache_query_tokens": 0.0,
+      "output_tokens_per_second": 1.7328246918140267,
+      "facts_missing": 56,
+      "facts_expected": 73,
+      "cost": null,
+      "cost_per_100_replies": null,
+      "warm": {
+        "first_token_seconds": {
+          "median": 47.3755,
+          "p95": 48.659,
+          "range": [
+            46.822,
+            49.203
+          ]
+        },
+        "seconds": {
+          "median": 63.94,
+          "p95": 65.624,
+          "range": [
+            52.324,
+            66.362
+          ]
+        }
+      },
+      "cold": {
+        "first_token_seconds": {
+          "median": 47.55,
+          "p95": 47.893,
+          "range": [
+            47.182,
+            47.893
+          ]
+        },
+        "seconds": {
+          "median": 64.541,
+          "p95": 65.278,
+          "range": [
+            59.298,
+            65.278
+          ]
+        }
+      },
+      "requests": [
+        {
+          "id": "K01-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:30:32.700+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted **once**. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, delivery, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the following:\n\n- **Monitoring Date and Baseline Date**: This is",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.39,
+          "seconds": 64.307,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:31:37.026+00:00",
+          "text": "### **Customer Order Frequency Explanation**\n\n**What counts as customer order frequency?**\n\nCustomer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts **valid placed Gold orders** for each customer over **seven UTC calendar days**. Each order ID is counted **once**, and a placed order with a **failed payment** still counts if it meets the other eligibility rules.\n\nKey points:\n- **Valid placed orders** are those that meet the eligibility criteria (e.g., payment success, order status, etc.).\n- **Order IDs are counted once**, even if the same order is placed multiple times (e",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.404,
+          "seconds": 64.155,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:32:41.199+00:00",
+          "text": "The seven-day window for counting valid placed Gold orders includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nThus, the placed orders that count in the seven-day window are those placed on or after April 24 at 00:",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 46.822,
+          "seconds": 63.599,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:33:44.816+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after **April 24 at 00:00 UTC** and before **May 1 at 00:00 UTC**. The order must have been known before May 1 at 00:00 UTC, using its creation timestamp. \n\n### Key Points:\n- **Orders placed on or after April 24 at 00:00 UTC** are included in the window.\n- **Orders placed before May 1 at 00:00 UTC** are also included.\n",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.488,
+          "seconds": 64.443,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:34:49.277+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 47.057,
+          "seconds": 59.256,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K03-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:35:48.550+00:00",
+          "text": "The answer is: **Yes, an eligible placed order counts even if the payment failed.**\n\n### Explanation:\n- The feature `f_customer_order_frequency_7d` counts **valid placed Gold orders** for each customer over seven UTC calendar days.\n- A **placed order with a failed payment** still counts **if it meets the other eligibility rules**.\n- The definition explicitly states: *\"A placed order with a failed payment still counts when it meets the other eligibility rules.\"*\n\n### Key Points:\n- The feature is designed to count **valid orders** (i.e., orders that meet all eligibility criteria, including payment success).\n-",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.524,
+          "seconds": 64.537,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K04-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:36:53.104+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the fixed cohort. This means that even if a customer has no eligible orders, they are still part of the cohort and are counted as a customer in the fixed cohort.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 56,
+          "first_token_seconds": 47.04,
+          "seconds": 54.251,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K04-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:37:47.372+00:00",
+          "text": "The fixed cohort for the customer order frequency metric includes customers who were created before midnight at the end of the baseline day (April 10, 2026) and have valid placed Gold orders over seven UTC calendar days. A customer is excluded from the cohort if they have no eligible orders.\n\nFor the customer `CUS-BDG-00000004`, the analysis shows that they had two orders in their 90-day snapshot on April 24, 2026 at 23:59 UTC. This indicates that the customer was eligible for the metric and had valid orders.",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.32,
+          "seconds": 63.948,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K05-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:38:51.339+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:\n\n- **Placement timestamp**: April 30 at 00:00 UTC\n- **Creation timestamp**: April 24 at 23:59 UTC\n\nThese timestamps are used to determine the eligible orders for the April 30 comparison period, as specified in the problem statement.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 77,
+          "first_token_seconds": 46.831,
+          "seconds": 56.884,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K05-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:39:48.239+00:00",
+          "text": "To determine the UTC placement and creation timestamps that apply on **April 30, 2026**, we need to focus on the **window boundaries** and the **source coverage** as defined in the problem statement.\n\n---\n\n### **Key Details from the Problem:**\n\n1. **Window Boundaries:**\n   - **Eligible orders** must be placed **on or after April 24 at 00:00 UTC** and **before May 1 at 00:00 UTC**.\n   - An **eligible failed-payment order** at the **opening boundary** (April 24",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.158,
+          "seconds": 63.994,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K06-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:40:52.252+00:00",
+          "text": "The monitored population distribution is recorded in the **`agg_feature_health_daily`** table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. \n\nThe verified L02 bundle contains dates from April 10 through May 1, 2026, and its source coverage ends May 1 at 23:59 UTC. The data for the April 10 baseline is provided in the **`frequency-distributions.json`** file, which contains the distribution readback for the monitored population.\n\nThus, the dataset that",
+          "prompt_tokens": 1004,
+          "completion_tokens": 128,
+          "first_token_seconds": 46.973,
+          "seconds": 63.867,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K06-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:41:56.136+00:00",
+          "text": "The monitored population distribution is recorded in the `agg_feature_health_daily` table. This table contains the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status.\n\nFor the given example, the April 10 baseline had 11,966 customers and 8,064 zero-order customers. The April 30 comparison had the same cohort size and 7,490 zero-order customers. The PSI peaked at 0.120527 on April 30, indicating a warning. This suggests a significant change in the",
+          "prompt_tokens": 1012,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.172,
+          "seconds": 64.09,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K07-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:43:00.244+00:00",
+          "text": "The data contract that defines the customer snapshot is `feat_customer_unified`. This feature is used for individual snapshot exports and maps `customer_id` to `id`. \n\nThe future-payment label is defined in the training output, which is part of the feature contract. It lives in the training output and is used to track future-payment eligibility within the window ending May 1, 2026 at 23:59 UTC.",
+          "prompt_tokens": 1011,
+          "completion_tokens": 90,
+          "first_token_seconds": 47.26,
+          "seconds": 59.115,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K07-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:43:59.377+00:00",
+          "text": "The **customer snapshot** is defined by the `feat_customer_unified` feature. This feature maps `customer_id` to `id` and captures the customer's data at the cutoff time, which is **April 24, 2026 at 23:59 UTC**. It includes the `event_timestamp` and `created` fields, which are used to determine the eligibility of orders.\n\nThe **future-payment label** is defined in the **training output**. It is associated with the window that ends **May 1, 2026 at 23:59 UTC**.",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.78,
+          "seconds": 64.923,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K08-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:45:04.317+00:00",
+          "text": "When order frequency changes, you should consult the **runbook for the investigation**. Specifically, the **\"Customer order frequency investigation runbook\"** is the document that outlines the steps to confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. It also includes the process for comparing frequency buckets, mean, PSI, and drift status, as well as investigating changes in order eligibility and source completeness.\n\n### Summary:\n- **Runbook to consult**: **\"Customer order frequency investigation runbook\"**\n- **Purpose**: To investigate changes in order frequency, including the cause of the PSI warning (0.1",
+          "prompt_tokens": 1007,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.3,
+          "seconds": 64.431,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "K08-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:46:08.765+00:00",
+          "text": "When investigating changes in order frequency, the **runbook** that should be consulted is the **\"Customer order frequency investigation runbook\"**. This runbook provides a structured approach to analyzing the changes in the frequency of customer orders, including the evaluation of the PSI (Per-Sample Interquartile Range) and drift status.\n\n---\n\n### **Explanation of the Result for an Internal Analyst**\n\n#### **1. What the Runbook Recommends:**\n- The runbook recommends **consulting the \"Customer order frequency investigation runbook\"**.\n- This runbook guides the analyst through the following steps:\n  - Confirming the metric",
+          "prompt_tokens": 1015,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.289,
+          "seconds": 64.25,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "D01-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:47:13.034+00:00",
+          "text": "### Answer:\n\n**Order Frequency Change Between April 11 and April 30, 2026**\n\n**1. Metric Definition and Source Coverage:**\n- The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once.\n- The source coverage for the baseline and comparison is from **April 10, 2026** to **May 1, 2026**, with the cutoff at **April 24, 2026** at 23:59 UTC.\n- The",
+          "prompt_tokens": 1038,
+          "completion_tokens": 128,
+          "first_token_seconds": 48.471,
+          "seconds": 65.618,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D01-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:48:18.670+00:00",
+          "text": "### Analysis of Order Frequency Change Between April 11 and April 30, 2026\n\n#### 1. **Metric Definition and Source Coverage**\n- **Monitored Feature**: `f_customer_order_frequency_7d`  \n  - Counts valid Gold orders for each customer over 7 UTC calendar days.  \n  - Each order ID is counted once.  \n  - Failed payment orders are still counted if they meet other eligibility rules.  \n\n- **Source Coverage**:  \n  - The verified L02 bundle covers dates **April 10 through May 1, 2026**, with source coverage",
+          "prompt_tokens": 1046,
+          "completion_tokens": 128,
+          "first_token_seconds": 49.203,
+          "seconds": 66.362,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:49:25.050+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n### Key Points from the Data:\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days.\n   - Each order ID is counted once.\n   - A placed order with a failed payment still counts if it meets other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.484,
+          "seconds": 64.598,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:50:29.666+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n---\n\n### **Key Points from the Data**\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over 7 UTC calendar days.\n   - Each order ID is counted once.\n   - Orders with failed payments still count if they meet other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who were",
+          "prompt_tokens": 1025,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.821,
+          "seconds": 64.81,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "K01-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:51:34.493+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted **once**. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, delivery, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the following:\n\n- **Monitoring Date and Baseline Date**: This is",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 46.927,
+          "seconds": 63.932,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:52:38.443+00:00",
+          "text": "Customer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once. A placed order with a failed payment still counts if it meets other eligibility rules.\n\nTo determine the correct runbook to use, you should use the `agg_feature_health_daily` for the monitoring date and baseline date, and `feat_customer_unified` for individual snapshots. The April 30 comparison should be used for the analysis, as it shows the peak PSI of 0.120527 (warning), indicating a potential change",
+          "prompt_tokens": 1020,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.313,
+          "seconds": 64.321,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:53:42.794+00:00",
+          "text": "The seven-day window for counting valid placed Gold orders includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nThus, the placed orders that count in the seven-day window are those placed on or after April 24 at 00:",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.127,
+          "seconds": 64.064,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:54:46.876+00:00",
+          "text": "The seven-day window includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must have been known before May 1 at 00:00 UTC using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary or first known one millisecond after the closing boundary are excluded.",
+          "prompt_tokens": 1015,
+          "completion_tokens": 92,
+          "first_token_seconds": 47.491,
+          "seconds": 59.48,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:55:46.372+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 46.944,
+          "seconds": 58.879,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K03-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:56:45.270+00:00",
+          "text": "Yes, an eligible placed order counts even if the payment failed. The feature definition explicitly states that a placed order with a failed payment still counts when it meets the other eligibility rules.",
+          "prompt_tokens": 1015,
+          "completion_tokens": 37,
+          "first_token_seconds": 47.361,
+          "seconds": 52.324,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K04-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:57:37.613+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the fixed cohort. This means that even if a customer has no eligible orders, they are still part of the cohort and are counted as a customer in the fixed cohort.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 56,
+          "first_token_seconds": 47.425,
+          "seconds": 54.345,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K04-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T03:58:31.976+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the cohort. This is because the cohort is defined by the customer ID and the creation timestamp, and the eligibility criteria are based on the order placement and payment status, not on the number of orders. Therefore, a customer with zero eligible orders remains in the fixed cohort.",
+          "prompt_tokens": 1018,
+          "completion_tokens": 76,
+          "first_token_seconds": 47.511,
+          "seconds": 57.48,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K05-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T03:59:29.473+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:\n\n- **Placement timestamp**: April 30 at 00:00 UTC\n- **Creation timestamp**: April 24 at 23:59 UTC\n\nThese timestamps are used to determine the eligible orders for the April 30 comparison period, as specified in the problem statement.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 77,
+          "first_token_seconds": 47.395,
+          "seconds": 57.601,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K05-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:00:27.091+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:  \n- **Placement timestamp**: April 30 at 00:00 UTC  \n- **Creation timestamp**: April 24 at 23:59 UTC (the cutoff for the source coverage)",
+          "prompt_tokens": 1018,
+          "completion_tokens": 60,
+          "first_token_seconds": 47.813,
+          "seconds": 55.787,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K06-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:01:22.896+00:00",
+          "text": "The monitored population distribution is recorded in the **`agg_feature_health_daily`** table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. \n\nThe verified L02 bundle contains dates from April 10 through May 1, 2026, and its source coverage ends May 1 at 23:59 UTC. The data for the April 10 baseline is provided in the **`frequency-distributions.json`** file, which contains the distribution readback for the monitored population.\n\nThus, the dataset that",
+          "prompt_tokens": 1004,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.283,
+          "seconds": 64.139,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K06-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:02:27.053+00:00",
+          "text": "The monitored population distribution is recorded in the `agg_feature_health_daily` table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status.",
+          "prompt_tokens": 1013,
+          "completion_tokens": 46,
+          "first_token_seconds": 46.981,
+          "seconds": 52.944,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K07-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:03:20.014+00:00",
+          "text": "The data contract that defines the customer snapshot is `feat_customer_unified`. This feature is used for individual snapshot exports and maps `customer_id` to `id`. \n\nThe future-payment label is defined in the training output, which is part of the feature contract. It lives in the training output and is used to track future-payment eligibility within the window ending May 1, 2026 at 23:59 UTC.",
+          "prompt_tokens": 1011,
+          "completion_tokens": 90,
+          "first_token_seconds": 46.935,
+          "seconds": 58.999,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K07-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:04:19.030+00:00",
+          "text": "The **customer snapshot** is defined by the `feat_customer_unified` feature, which maps `customer_id` to `id`. The **future-payment label** is defined in the training output, specifically in the `future-payment` label field, which is part of the training output and not directly mapped to a feature in the verified bundle.",
+          "prompt_tokens": 1020,
+          "completion_tokens": 70,
+          "first_token_seconds": 47.519,
+          "seconds": 56.647,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K08-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:05:15.695+00:00",
+          "text": "When order frequency changes, you should consult the **runbook for the investigation**. Specifically, the **\"Customer order frequency investigation runbook\"** is the document that outlines the steps to confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. It also includes the process for comparing frequency buckets, mean, PSI, and drift status, as well as investigating changes in order eligibility and source completeness.\n\n### Summary:\n- **Runbook to consult**: **\"Customer order frequency investigation runbook\"**\n- **Purpose**: To investigate changes in order frequency, including the cause of the PSI warning (0.1",
+          "prompt_tokens": 1007,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.092,
+          "seconds": 63.891,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "K08-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:06:19.604+00:00",
+          "text": "When order frequency changes, you should consult the **distribution readback** and **execution review**. These provide the necessary data to analyze the frequency buckets, mean, PSI, and drift status, which are critical for understanding the changes in order eligibility and source completeness.",
+          "prompt_tokens": 1016,
+          "completion_tokens": 54,
+          "first_token_seconds": 47.496,
+          "seconds": 54.422,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "D01-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:07:14.044+00:00",
+          "text": "### Answer:\n\n**Order Frequency Change Between April 11 and April 30, 2026**\n\n**1. Metric Definition and Source Coverage:**\n- The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once.\n- The source coverage for the baseline and comparison is from **April 10, 2026** to **May 1, 2026**, with the cutoff at **April 24, 2026** at 23:59 UTC.\n- The",
+          "prompt_tokens": 1038,
+          "completion_tokens": 128,
+          "first_token_seconds": 48.659,
+          "seconds": 65.624,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D01-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:08:19.686+00:00",
+          "text": "The order frequency for customers changed between April 11 and April 30, 2026. The PSI value of 0.120527 (a warning) indicates a significant shift in the distribution of order frequencies. This suggests that the frequency of orders per customer increased or decreased in the cohort.\n\nFor customer CUS-BDG-00000004, there were two orders in its 90-day snapshot on April 24, 2026 at 23:59 UTC. This indicates that the customer had two orders in the baseline period, but",
+          "prompt_tokens": 1047,
+          "completion_tokens": 128,
+          "first_token_seconds": 49.075,
+          "seconds": 65.974,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:09:25.676+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n### Key Points from the Data:\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days.\n   - Each order ID is counted once.\n   - A placed order with a failed payment still counts if it meets other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 48.036,
+          "seconds": 65.018,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:10:30.711+00:00",
+          "text": "The order frequency for customers changed between April 20 and April 30, 2026. The PSI value of 0.120527 (a warning) indicates a significant change in the distribution of order frequencies. This suggests that the frequency of orders per customer increased during this period.",
+          "prompt_tokens": 1026,
+          "completion_tokens": 66,
+          "first_token_seconds": 47.867,
+          "seconds": 56.546,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "11,966"
+          ]
+        },
+        {
+          "id": "K01-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:11:27.279+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted **once**. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, delivery, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the following:\n\n- **Monitoring Date and Baseline Date**: This is",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.583,
+          "seconds": 65.278,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-1-1",
+          "phase": "cold",
+          "at": "2026-12-26T04:12:32.578+00:00",
+          "text": "### **Customer Order Frequency Explanation**\n\n**What counts as customer order frequency?**\n\nCustomer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts **valid placed Gold orders** for each customer over **seven UTC calendar days**. Each order ID is counted **once**, and a placed order with a **failed payment** still counts if it meets the other eligibility rules.\n\nKey points:\n- **Valid placed orders** are those that meet the eligibility criteria (e.g., payment success, order status, etc.).\n- **Order IDs are counted once**, even if the same order is placed multiple times (e",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.893,
+          "seconds": 64.936,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:13:37.536+00:00",
+          "text": "The seven-day window for counting valid placed Gold orders includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nThus, the placed orders that count in the seven-day window are those placed on or after April 24 at 00:",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.401,
+          "seconds": 64.444,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-1-1",
+          "phase": "cold",
+          "at": "2026-12-26T04:14:42.002+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after **April 24 at 00:00 UTC** and before **May 1 at 00:00 UTC**. The order must have been known before May 1 at 00:00 UTC, using its creation timestamp. \n\n### Key Points:\n- **Orders placed on or after April 24 at 00:00 UTC** are included in the window.\n- **Orders placed before May 1 at 00:00 UTC** are also included.\n",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.55,
+          "seconds": 64.541,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:15:46.564+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 47.182,
+          "seconds": 59.298,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        }
+      ]
+    },
+    "prefix-cache-on": {
+      "started_at": "2026-12-26T04:18:53.140+00:00",
+      "ended_at": "2026-12-26T04:38:48.639+00:00",
+      "wall_seconds": 1195.2934957000034,
+      "cpu_seconds": 9084.434631999999,
+      "peak_memory_bytes": 7516192768,
+      "cache_hit_tokens": 38016.0,
+      "cache_query_tokens": 48722.0,
+      "output_tokens_per_second": 4.363550954274463,
+      "facts_missing": 59,
+      "facts_expected": 73,
+      "cost": null,
+      "cost_per_100_replies": null,
+      "warm": {
+        "first_token_seconds": {
+          "median": 5.875,
+          "p95": 6.562,
+          "range": [
+            0.851,
+            7.189
+          ]
+        },
+        "seconds": {
+          "median": 22.195,
+          "p95": 23.319,
+          "range": [
+            9.398,
+            24.351
+          ]
+        }
+      },
+      "cold": {
+        "first_token_seconds": {
+          "median": 47.058,
+          "p95": 47.467,
+          "range": [
+            46.746,
+            47.467
+          ]
+        },
+        "seconds": {
+          "median": 64.165,
+          "p95": 64.581,
+          "range": [
+            59.198,
+            64.581
+          ]
+        }
+      },
+      "requests": [
+        {
+          "id": "K01-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:20:37.734+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted once. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, order type, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the distribution of the feature across the baseline and comparison dates, including metrics like",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.847,
+          "seconds": 22.656,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:21:00.407+00:00",
+          "text": "### **Customer Order Frequency Explanation**\n\n**What counts as customer order frequency?**\n\nCustomer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts **valid placed Gold orders** for each customer over **seven UTC calendar days**. Each order ID is counted **once**, and a placed order with a **failed payment** still counts if it meets the other eligibility rules.\n\nKey points:\n- **Valid placed orders** are those that meet the eligibility criteria (e.g., payment success, order status, etc.).\n- **Order IDs are counted once**, even if the same order is placed multiple times (e",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.253,
+          "seconds": 23.319,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:21:23.743+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The orders must have been known before May 1 at 00:00 UTC using their creation timestamp. \n\nAn eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nTherefore, the placed orders that count in the seven-day window are those placed on or after April 24",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.589,
+          "seconds": 22.562,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:21:46.321+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after **April 24 at 00:00 UTC** and before **May 1 at 00:00 UTC**. The order must have been known before May 1 at 00:00 UTC, using its creation timestamp. \n\n### Key Points:\n- **Orders placed on or after April 24 at 00:00 UTC** are included in the window.\n- **Orders placed before May 1 at 00:00 UTC** are also included.\n",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.027,
+          "seconds": 22.817,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:22:09.155+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 5.526,
+          "seconds": 17.69,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K03-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:22:26.861+00:00",
+          "text": "The answer is: **Yes, an eligible placed order counts even if the payment failed.**\n\n### Explanation:\n- The feature `f_customer_order_frequency_7d` counts **valid placed Gold orders** for each customer over seven UTC calendar days.\n- A **placed order with a failed payment** still counts **if it meets the other eligibility rules**.\n- The definition explicitly states: *\"A placed order with a failed payment still counts when it meets the other eligibility rules.\"*\n- This means that the payment failure does not disqualify the order from being counted in the frequency metric.\n\n### Context from the Data:\n- The customer",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.971,
+          "seconds": 22.941,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K04-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:22:49.819+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the fixed cohort. This means that even if a customer has no eligible orders, they are still part of the cohort and are counted as a customer in the fixed cohort.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 56,
+          "first_token_seconds": 5.729,
+          "seconds": 13.095,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K04-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:23:02.930+00:00",
+          "text": "The fixed cohort for the customer order frequency metric includes customers who were created before midnight at the end of the baseline day (April 10, 2026) and have valid placed Gold orders over seven UTC calendar days. A customer is excluded from the cohort if they have no eligible orders.\n\nFor the customer `CUS-BDG-00000004`, the analysis shows that they had two orders on April 24, 2026 at 23:59 UTC, which were counted as eligible orders. These orders were part of the 90-day snapshot and were valid at",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.185,
+          "seconds": 23.189,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K05-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:23:26.136+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:\n\n- **Placement timestamp**: April 30 at 00:00 UTC\n- **Creation timestamp**: April 24 at 23:59 UTC\n\nThese timestamps are used to determine the eligible orders for the April 30 comparison period, as specified in the problem statement.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 77,
+          "first_token_seconds": 5.689,
+          "seconds": 15.748,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K05-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:23:41.900+00:00",
+          "text": "To determine the UTC placement and creation timestamps that apply on **April 30, 2026**, we need to focus on the **window boundaries** and the **source coverage** as defined in the problem statement.\n\n---\n\n### **Key Details from the Problem:**\n\n- **Baseline date**: April 10, 2026\n- **Comparison date**: April 30, 2026\n- **Source coverage**: Ends **May 1 at 23:59 UTC**\n- **Order window**: Orders placed **on or after April 24 at 00:0",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.164,
+          "seconds": 23.231,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K06-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:24:05.153+00:00",
+          "text": "The monitored population distribution is recorded in the `agg_feature_health_daily` table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. \n\nThe verified L02 bundle contains dates April 10 through May 1, 2026, and its source coverage ends May 1 at 23:59 UTC. The `agg_feature_health_daily` table is used to record the distribution of the monitored feature over the specified period.\n\nThus, the dataset that records the monitored population distribution is the `agg_feature_health_daily` table",
+          "prompt_tokens": 1004,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.528,
+          "seconds": 22.414,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K06-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:24:27.584+00:00",
+          "text": "The monitored population distribution is recorded in the **`agg_feature_health_daily`** table. This table captures the distribution of the seven-day feature `f_customer_order_frequency_7d` for each monitoring date and baseline date. It includes the number of customers, the mean frequency, the PSI (Probability Score Index), and the drift status.\n\n### Explanation for an Internal Analyst:\n- **`agg_feature_health_daily`** is the table that records the monitored population distribution. It provides a daily summary of the feature's performance, including the number of customers and their order frequencies.\n- The **PSI** (Probability Score Index) is a",
+          "prompt_tokens": 1012,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.857,
+          "seconds": 22.793,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "customer count, the mean, PSI"
+          ]
+        },
+        {
+          "id": "K07-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:24:50.395+00:00",
+          "text": "The data contract that defines the customer snapshot is `feat_customer_unified`. This feature is used for individual snapshot exports and maps `customer_id` to `id`. \n\nThe future-payment label is defined in the training output, which is part of the feature contract. It lives in the training output and is used to track future-payment eligibility within the window ending May 1, 2026 at 23:59 UTC.",
+          "prompt_tokens": 1011,
+          "completion_tokens": 90,
+          "first_token_seconds": 5.831,
+          "seconds": 17.901,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K07-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:25:08.313+00:00",
+          "text": "The **customer snapshot** is defined by the `feat_customer_unified` feature, which maps `customer_id` to `id`. This feature is used to capture individual customer data at a specific cutoff time, which in this case is **April 24, 2026 at 23:59 UTC**.\n\nThe **future-payment label** is defined in the **training output**, which is part of the **L02 bundle**. The future-payment label is used to track whether a customer has placed an order that is eligible for future payments, and it is included in the training output as part of the",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.176,
+          "seconds": 23.092,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K08-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:25:31.421+00:00",
+          "text": "When order frequency changes, you should consult the **runbook for the investigation**. Specifically, the **\"Customer order frequency investigation runbook\"** is the document that outlines the steps to confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. It also includes the process for comparing frequency buckets, mean, PSI, and drift status, as well as investigating changes in order eligibility and source completeness.\n\n### Summary:\n- **Runbook to consult**: **\"Customer order frequency investigation runbook\"**\n- **Purpose**: To investigate changes in order frequency, including the cause of the PSI warning (0.1",
+          "prompt_tokens": 1007,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.695,
+          "seconds": 22.551,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "K08-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:25:53.989+00:00",
+          "text": "When investigating changes in order frequency, the **runbook** that should be consulted is the **\"Customer order frequency investigation runbook\"**. This runbook provides a structured approach to analyzing the changes in the frequency of customer orders, including the evaluation of the PSI (Perceived Shift Index) and the drift status.\n\n---\n\n### **Explanation of the Result for an Internal Analyst**\n\n#### **1. What the Runbook Recommends:**\n- The runbook recommends **consulting the \"Customer order frequency investigation runbook\"**.\n- This runbook guides the analyst through the following steps:\n  - Confirming the metric definition, source",
+          "prompt_tokens": 1015,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.086,
+          "seconds": 23.058,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "D01-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:26:17.063+00:00",
+          "text": "### Answer:\n\n**Order Frequency Change Between April 11 and April 30, 2026**\n\n**1. Metric Definition and Source Coverage:**\n- The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once.\n- The source coverage for the baseline and comparison is from **April 10, 2026** to **May 1, 2026**, with the cutoff at **April 24, 2026** at 23:59 UTC.\n- The",
+          "prompt_tokens": 1038,
+          "completion_tokens": 128,
+          "first_token_seconds": 7.189,
+          "seconds": 24.351,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D01-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:26:41.431+00:00",
+          "text": "### Analysis of Order Frequency Change Between April 11 and April 30, 2026\n\n#### 1. **Metric Definition and Source Coverage**\n- **Monitored Feature**: `f_customer_order_frequency_7d`  \n  - Counts valid Gold orders for each customer over 7 UTC calendar days.  \n  - Each order ID is counted once.  \n  - Failed payment orders are still counted if they meet other eligibility rules.  \n\n- **Source Coverage**:  \n  - The verified L02 bundle covers dates **April 10 through May 1, 2026**, with source coverage",
+          "prompt_tokens": 1046,
+          "completion_tokens": 128,
+          "first_token_seconds": 1.276,
+          "seconds": 18.28,
+          "cache_hit_tokens": 1024.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-1-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:26:59.726+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n### Key Points from the Data:\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days.\n   - Each order ID is counted once.\n   - A placed order with a failed payment still counts if it meets other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.158,
+          "seconds": 23.246,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-1-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:27:22.988+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n---\n\n### **Key Points from the Data**\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over 7 UTC calendar days.\n   - Each order ID is counted once.\n   - Orders with failed payments still count if they meet other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who were",
+          "prompt_tokens": 1025,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.562,
+          "seconds": 23.614,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "K01-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:27:46.620+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted once. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, order type, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the distribution of the feature across the baseline and comparison dates, including metrics like",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.814,
+          "seconds": 22.841,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:28:09.478+00:00",
+          "text": "Customer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once. A placed order with a failed payment still counts if it meets other eligibility rules.\n\nTo determine the correct runbook to use, you should use the `agg_feature_health_daily` for the monitoring date and baseline date, and `feat_customer_unified` for individual snapshots. The `agg_feature_health_daily` is used for the distribution of the feature across the cohort, while `feat_customer_unified` provides individual customer snapshots for context.\n\nThe April ",
+          "prompt_tokens": 1020,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.249,
+          "seconds": 23.263,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:28:32.757+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The orders must have been known before May 1 at 00:00 UTC using their creation timestamp. \n\nAn eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nTherefore, the placed orders that count in the seven-day window are those placed on or after April 24",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.66,
+          "seconds": 22.688,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:28:55.462+00:00",
+          "text": "The seven-day window includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must have been known before May 1 at 00:00 UTC using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary or first known one millisecond after the closing boundary are excluded.",
+          "prompt_tokens": 1015,
+          "completion_tokens": 92,
+          "first_token_seconds": 6.062,
+          "seconds": 18.124,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:29:13.602+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 5.666,
+          "seconds": 17.754,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K03-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:29:31.373+00:00",
+          "text": "Yes, an eligible placed order counts even if the payment failed. The feature definition explicitly states that a placed order with a failed payment still counts when it meets the other eligibility rules.",
+          "prompt_tokens": 1015,
+          "completion_tokens": 37,
+          "first_token_seconds": 6.127,
+          "seconds": 10.877,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        },
+        {
+          "id": "K04-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:29:42.267+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the fixed cohort. This means that even if a customer has no eligible orders, they are still part of the cohort and are counted as a customer in the fixed cohort.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 56,
+          "first_token_seconds": 5.838,
+          "seconds": 13.084,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K04-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:29:55.368+00:00",
+          "text": "The fixed cohort includes customers with zero eligible orders. When a customer places zero eligible orders, they remain in the fixed cohort.",
+          "prompt_tokens": 1018,
+          "completion_tokens": 26,
+          "first_token_seconds": 6.166,
+          "seconds": 9.398,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same customer cohort",
+            "Record a zero"
+          ]
+        },
+        {
+          "id": "K05-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:30:04.783+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:\n\n- **Placement timestamp**: April 30 at 00:00 UTC\n- **Creation timestamp**: April 24 at 23:59 UTC\n\nThese timestamps are used to determine the eligible orders for the April 30 comparison period, as specified in the problem statement.",
+          "prompt_tokens": 1009,
+          "completion_tokens": 77,
+          "first_token_seconds": 5.709,
+          "seconds": 15.724,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K05-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:30:20.525+00:00",
+          "text": "The UTC placement and creation timestamps that apply on April 30 are:  \n- **Placement timestamp**: April 30 at 00:00 UTC  \n- **Creation timestamp**: April 24 at 23:59 UTC (the cutoff for the source coverage)",
+          "prompt_tokens": 1018,
+          "completion_tokens": 60,
+          "first_token_seconds": 6.214,
+          "seconds": 14.278,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "April 24 at 00:00 UTC",
+            "before May 1 at 00:00 UTC"
+          ]
+        },
+        {
+          "id": "K06-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:30:34.819+00:00",
+          "text": "The monitored population distribution is recorded in the `agg_feature_health_daily` table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status. \n\nThe verified L02 bundle contains dates April 10 through May 1, 2026, and its source coverage ends May 1 at 23:59 UTC. The `agg_feature_health_daily` table is used to record the distribution of the monitored feature over the specified period.\n\nThus, the dataset that records the monitored population distribution is the `agg_feature_health_daily` table",
+          "prompt_tokens": 1004,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.546,
+          "seconds": 22.31,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K06-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:30:57.146+00:00",
+          "text": "The monitored population distribution is recorded in the `agg_feature_health_daily` table. This table identifies the monitoring date and baseline date, the seven-day feature, the customer count, the mean, PSI, and the drift status.",
+          "prompt_tokens": 1013,
+          "completion_tokens": 46,
+          "first_token_seconds": 5.893,
+          "seconds": 11.954,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K07-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:31:09.117+00:00",
+          "text": "The data contract that defines the customer snapshot is `feat_customer_unified`. This feature is used for individual snapshot exports and maps `customer_id` to `id`. \n\nThe future-payment label is defined in the training output, which is part of the feature contract. It lives in the training output and is used to track future-payment eligibility within the window ending May 1, 2026 at 23:59 UTC.",
+          "prompt_tokens": 1011,
+          "completion_tokens": 90,
+          "first_token_seconds": 5.754,
+          "seconds": 17.49,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K07-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:31:26.623+00:00",
+          "text": "The **customer snapshot** is defined by the `feat_customer_unified` feature, which maps `customer_id` to `id`. The **future-payment label** is defined in the training output, specifically in the `future-payment` label field, which is part of the training output and not directly mapped to a feature in the verified bundle.",
+          "prompt_tokens": 1020,
+          "completion_tokens": 70,
+          "first_token_seconds": 6.282,
+          "seconds": 15.691,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "future-payment label lives in the training output"
+          ]
+        },
+        {
+          "id": "K08-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:31:42.331+00:00",
+          "text": "When order frequency changes, you should consult the **runbook for the investigation**. Specifically, the **\"Customer order frequency investigation runbook\"** is the document that outlines the steps to confirm the metric definition, source coverage, and the UTC bounds of the baseline and comparison. It also includes the process for comparing frequency buckets, mean, PSI, and drift status, as well as investigating changes in order eligibility and source completeness.\n\n### Summary:\n- **Runbook to consult**: **\"Customer order frequency investigation runbook\"**\n- **Purpose**: To investigate changes in order frequency, including the cause of the PSI warning (0.1",
+          "prompt_tokens": 1007,
+          "completion_tokens": 128,
+          "first_token_seconds": 5.652,
+          "seconds": 22.08,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "K08-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:32:04.429+00:00",
+          "text": "When order frequency changes, you should consult the **distribution readback** and **execution review**. These provide the necessary data to analyze the frequency buckets, mean, PSI, and drift status, which are critical for understanding the changes in order eligibility and source completeness.",
+          "prompt_tokens": 1016,
+          "completion_tokens": 54,
+          "first_token_seconds": 6.009,
+          "seconds": 12.78,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "same fixed customer cohort",
+            "before drawing a conclusion about the cause"
+          ]
+        },
+        {
+          "id": "D01-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:32:17.226+00:00",
+          "text": "### Answer:\n\n**Order Frequency Change Between April 11 and April 30, 2026**\n\n**1. Metric Definition and Source Coverage:**\n- The metric `f_customer_order_frequency_7d` counts valid Gold orders for each customer over seven UTC calendar days, with each order ID counted once.\n- The source coverage includes orders placed on or after April 24, 2026, at 00:00 UTC and before May 1, 2026, at 00:00 UTC.\n- The baseline date is April 10, 2",
+          "prompt_tokens": 1038,
+          "completion_tokens": 128,
+          "first_token_seconds": 0.851,
+          "seconds": 17.574,
+          "cache_hit_tokens": 1024.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D01-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:32:34.817+00:00",
+          "text": "The order frequency for customers changed between April 11 and April 30, 2026. The PSI value of 0.120527 (a warning) indicates a significant shift in the distribution of order frequencies. This suggests that the frequency of orders per customer increased or decreased in the cohort.\n\nFor customer CUS-BDG-00000004, there were two orders in its 90-day snapshot on April 24 23:59 UTC, which is the cutoff date. This indicates that the customer had two orders on the cutoff date, which is",
+          "prompt_tokens": 1047,
+          "completion_tokens": 128,
+          "first_token_seconds": 1.329,
+          "seconds": 18.464,
+          "cache_hit_tokens": 1024.0,
+          "missing_facts": [
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-2-0",
+          "phase": "warm",
+          "at": "2026-12-26T04:32:53.298+00:00",
+          "text": "To determine whether order frequency changed between April 20 and April 30, 2026, we need to analyze the data provided and assess the changes in the customer order frequency metric.\n\n### Key Points from the Data:\n\n1. **Metric Definition**:\n   - The metric `f_customer_order_frequency_7d` counts valid placed Gold orders for each customer over seven UTC calendar days.\n   - Each order ID is counted once.\n   - A placed order with a failed payment still counts if it meets other eligibility rules.\n\n2. **Cohort Definition**:\n   - Customers with a non-null customer ID who",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "first_token_seconds": 6.187,
+          "seconds": 23.196,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "0.120527",
+            "11,966"
+          ]
+        },
+        {
+          "id": "D02-2-1",
+          "phase": "warm",
+          "at": "2026-12-26T04:33:16.511+00:00",
+          "text": "The order frequency for customers changed between April 20 and April 30, 2026. The PSI value of 0.120527 (a warning) indicates a significant change in the distribution of order frequencies. This suggests that the frequency of orders per customer increased or decreased during this period.",
+          "prompt_tokens": 1026,
+          "completion_tokens": 68,
+          "first_token_seconds": 6.598,
+          "seconds": 15.614,
+          "cache_hit_tokens": 896.0,
+          "missing_facts": [
+            "11,966"
+          ]
+        },
+        {
+          "id": "K01-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:33:32.145+00:00",
+          "text": "### **Answer:**\n\n**Customer Order Frequency** refers to the number of valid Gold orders placed by a customer over a 7-day period, where each order ID is counted **once**. A placed order with a failed payment still counts if it meets the other eligibility rules (e.g., the order was valid in terms of other criteria like payment status, delivery, etc.).\n\n---\n\n### **Runbook to Use:**\n\n**1. `agg_feature_health_daily`**  \nThis is the recommended runbook to use for monitoring the customer order frequency feature. It provides the following:\n\n- **Monitoring Date and Baseline Date**: This is",
+          "prompt_tokens": 1011,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.058,
+          "seconds": 64.165,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K01-1-1",
+          "phase": "cold",
+          "at": "2026-12-26T04:34:36.332+00:00",
+          "text": "### **Customer Order Frequency Explanation**\n\n**What counts as customer order frequency?**\n\nCustomer order frequency is defined by the feature `f_customer_order_frequency_7d`, which counts **valid placed Gold orders** for each customer over **seven UTC calendar days**. Each order ID is counted **once**, and a placed order with a **failed payment** still counts if it meets the other eligibility rules.\n\nKey points:\n- **Valid placed orders** are those that meet the eligibility criteria (e.g., payment success, order status, etc.).\n- **Order IDs are counted once**, even if the same order is placed multiple times (e",
+          "prompt_tokens": 1019,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.282,
+          "seconds": 64.581,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": []
+        },
+        {
+          "id": "K02-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:35:40.934+00:00",
+          "text": "The seven-day window for counting valid placed Gold orders includes orders placed on or after April 24 at 00:00 UTC and before May 1 at 00:00 UTC. The order must also have been known before May 1 at 00:00 UTC, using its creation timestamp. An eligible failed-payment order at the opening boundary counts, but an order placed at the closing boundary and an order first known one millisecond after the closing boundary are excluded.\n\nThus, the placed orders that count in the seven-day window are those placed on or after April 24 at 00:",
+          "prompt_tokens": 1006,
+          "completion_tokens": 128,
+          "first_token_seconds": 46.746,
+          "seconds": 63.77,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K02-1-1",
+          "phase": "cold",
+          "at": "2026-12-26T04:36:44.725+00:00",
+          "text": "The seven-day window for the `f_customer_order_frequency_7d` feature includes orders placed on or after **April 24 at 00:00 UTC** and before **May 1 at 00:00 UTC**. The order must have been known before May 1 at 00:00 UTC, using its creation timestamp. \n\n### Key Points:\n- **Orders placed on or after April 24 at 00:00 UTC** are included in the window.\n- **Orders placed before May 1 at 00:00 UTC** are also included.\n",
+          "prompt_tokens": 1014,
+          "completion_tokens": 128,
+          "first_token_seconds": 47.467,
+          "seconds": 64.492,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "seven UTC calendar days",
+            "each order ID once"
+          ]
+        },
+        {
+          "id": "K03-1-0",
+          "phase": "cold",
+          "at": "2026-12-26T04:37:49.239+00:00",
+          "text": "The question is whether an eligible placed order counts if the payment failed. According to the operational evidence provided:\n\n- A **placed order with a failed payment still counts** when it meets the other eligibility rules.\n- The definition of an eligible order includes orders that meet the other eligibility rules, regardless of payment status.\n\n### Conclusion:\nYes, an eligible placed order **does count** if the payment failed, as long as it meets the other eligibility rules.",
+          "prompt_tokens": 1006,
+          "completion_tokens": 91,
+          "first_token_seconds": 47.034,
+          "seconds": 59.198,
+          "cache_hit_tokens": 0.0,
+          "missing_facts": [
+            "A placed order with a failed payment still counts"
+          ]
+        }
+      ]
+    }
+  },
+  "historical_reference_percent": -5,
+  "warm_first_token_change_percent": -87.6,
+  "warm_total_change_percent": -65.3,
+  "cold_first_token_change_percent": -1.0,
+  "same_answers": false,
+  "passed": false,
+  "evidence_kind": "local_live"
+}

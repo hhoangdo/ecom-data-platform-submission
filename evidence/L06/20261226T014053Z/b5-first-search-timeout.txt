@@ -1,0 +1,17 @@
+# Retrieval deadline (0.7 s) and swapped memory, 2026-12-26T07:20:32Z
+## round 1
+swapped 207 MiB, in RAM 452 MiB
+warm search 200 0.142357s
+memory pushed out, limit lifted
+swapped 354 MiB, in RAM 98 MiB
+first search 503 1.184972s
+second search 200 0.683908s
+third search 200 0.177085s
+## round 2
+swapped 353 MiB, in RAM 242 MiB
+warm search 200 0.151159s
+memory pushed out, limit lifted
+swapped 391 MiB, in RAM 94 MiB
+first search 200 0.679059s
+second search 200 0.174524s
+third search 200 0.158191s

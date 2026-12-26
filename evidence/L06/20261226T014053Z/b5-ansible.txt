@@ -1,0 +1,35 @@
+Unable to find image 'python:3.12-slim' locally
+3.12-slim: Pulling from library/python
+7e491ac8ab84: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+00bfd61f23e6: Pulling fs layer
+a60f705b6f2b: Pulling fs layer
+7e491ac8ab84: Download complete
+00bfd61f23e6: Download complete
+a60f705b6f2b: Download complete
+95e67d9a68c4: Download complete
+c5129b17a259: Download complete
+1e126481ce9f: Download complete
+95e67d9a68c4: Pull complete
+a60f705b6f2b: Pull complete
+00bfd61f23e6: Pull complete
+7e491ac8ab84: Pull complete
+Digest: sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+Status: Downloaded newer image for python:3.12-slim
+[notice] To update, run: pip install --upgrade pip
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+ansible [core 2.19.2]
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+playbook: jenkins.yml
+syntax exit 0
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+WARNING  /usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+
+Passed: 0 failure(s), 0 warning(s) in 9 files processed of 9 encountered. Last profile that met the validation criteria was 'production'.

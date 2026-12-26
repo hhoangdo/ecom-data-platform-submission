@@ -1,0 +1,15 @@
+Local route test. 2026-12-26T02:31:18Z. Echo pods stand in for the services.
+chat / | no login: 401  | login: 200  | Authorization reached service: 0
+chat /v1/chat | no login: 401  | login: 200  | Authorization reached service: 0
+agents / | no login: 401  | login: 200  | Authorization reached service: 0
+agents /a2a/x | no login: 401  | login: 404  | Authorization reached service: 0
+registry / | no login: 401  | login: 200  | Authorization reached service: 0
+retrieval /v1/retrieval/search | no login: 401  | login: 200  | Authorization reached service: 0
+metrics / | no login: 302 https://metrics.127.0.0.1.sslip.io:18443/d/edai2-http | login: 302 https://metrics.127.0.0.1.sslip.io:18443/d/edai2-http | Authorization reached service: 0
+logs / | no login: 302 https://logs.127.0.0.1.sslip.io:18443/d/edai2-logs | login: 302 https://logs.127.0.0.1.sslip.io:18443/d/edai2-logs | Authorization reached service: 0
+traces / | no login: 302 https://traces.127.0.0.1.sslip.io:18443/d/edai2-traces | login: 302 https://traces.127.0.0.1.sslip.io:18443/d/edai2-traces | Authorization reached service: 0
+chat /metrics with login: 404 
+chat /readyz with login: 404 
+12 quick questions: 200 200 200 200 200 200 429 429 200 429 429 429 
+12 quick page loads: 200 200 200 200 200 200 200 200 200 200 200 200 
+14 quick questions, each with another X-Forwarded-For: 200_200_200_200_200_200_429_429_429_429_429_429_429_429_

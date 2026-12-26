@@ -1,0 +1,27 @@
+# Local kind cluster, KEDA 2.17.2, the shared rule for the coordinator pool. The metric value came from a test server, not from real questions.
+# 1. Without a pod selector the autoscaler refused the pool: ScalingActive=False, InvalidSelector, 'selector is required'.
+# 2. After infra/kagent/edai2/workerpool-scale-patch.json, value 3 moved the pool from 2 to 3 ready workers in about 20 seconds.
+LAST SEEN   TYPE      REASON                         OBJECT                                               MESSAGE
+2m12s       Warning   SelectorRequired               horizontalpodautoscaler/keda-hpa-edai2-coordinator   selector is required
+2m12s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/keda-hpa-edai2-coordinator   selector is required
+102s        Normal    SuccessfulRescale              horizontalpodautoscaler/keda-hpa-edai2-coordinator   New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: edai2-coordinator,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+NAME                                     SCALETARGETKIND               SCALETARGETNAME     MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED    TRIGGERS     AUTHENTICATIONS   AGE
+scaledobject.keda.sh/edai2-coordinator   ate.dev/v1alpha1.WorkerPool   edai2-coordinator   2     3     True    True     False      Unknown   prometheus                     2m57s
+
+NAME                                                             REFERENCE                      TARGETS     MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-edai2-coordinator   WorkerPool/edai2-coordinator   1/1 (avg)   2         3         3          2m57s
+
+NAME                                   DESIRED   REPLICAS   AGE
+workerpool.ate.dev/edai2-coordinator   3         4          11h
+workerpool.ate.dev/edai2-drift         1         1          11h
+workerpool.ate.dev/edai2-retrieval     1         1          11h
+# 3. Value 0. Scale down and the placement patch after it:
+2026-12-26T02:46:58Z
+NAME                                                             REFERENCE                      TARGETS     MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-edai2-coordinator   WorkerPool/edai2-coordinator   0/1 (avg)   2         3         3          8m24s
+
+NAME                                   DESIRED   REPLICAS   AGE
+workerpool.ate.dev/edai2-coordinator   2         2          11h
+workerpool.ate.dev/edai2-drift         1         1          11h
+workerpool.ate.dev/edai2-retrieval     1         1          11h
+[{"effect":"NoSchedule","key":"edai2.pool","operator":"Equal","value":"agents"}]

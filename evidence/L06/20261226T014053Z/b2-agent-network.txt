@@ -1,0 +1,8 @@
+Local kind check of infra/kagent/edai2/worker-networkpolicy.yaml. 000 means no connection.
+target                                              worker label   no label
+private gateway /mcp/drift (needs a key)            401            401
+kagent controller /health                           200            200
+Substrate router /                                  404            404
+kagent UI /                                         000            200
+https://1.1.1.1/                                    000            301
+Worker Deployments kept nodeSelector edai2.pool=agents after a scale to 2, a controller restart and a scale to 1.

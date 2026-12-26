@@ -1,0 +1,24 @@
+# The pinned PostgreSQL image runs our bootstrap script twice. Test container, random passwords.
+run 1
+topic24 postgres bootstrap: agentregistry role/database verified
+topic24 postgres bootstrap: kagent role/database verified
+topic24 postgres bootstrap: edai2_rag role/database verified
+topic24 postgres bootstrap: migration 001_extensions.sql applied
+topic24 postgres bootstrap: migration 002_knowledge_index.sql applied
+topic24 postgres bootstrap: migration 003_section03_features.sql applied
+topic24 postgres bootstrap: migration 004_streaming_features.sql applied
+topic24 postgres bootstrap: migration 005_operations_rag.sql applied
+exit 0
+run 2
+topic24 postgres bootstrap: agentregistry role/database verified
+topic24 postgres bootstrap: kagent role/database verified
+topic24 postgres bootstrap: edai2_rag role/database verified
+topic24 postgres bootstrap: migration 001_extensions.sql already applied
+topic24 postgres bootstrap: migration 002_knowledge_index.sql already applied
+topic24 postgres bootstrap: migration 003_section03_features.sql already applied
+topic24 postgres bootstrap: migration 004_streaming_features.sql already applied
+topic24 postgres bootstrap: migration 005_operations_rag.sql already applied
+exit 0
+PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.5.0, 64-bit
+plpgsql|1.0
+vector|0.8.7

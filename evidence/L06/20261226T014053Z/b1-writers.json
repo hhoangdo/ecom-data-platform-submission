@@ -1,0 +1,124 @@
+{
+ "customer": "l06-release-check-1798249729",
+ "after 1, 2": {
+  "online": [
+   2.0,
+   "second"
+  ],
+  "offline": [
+   [
+    7,
+    null,
+    null
+   ],
+   [
+    9,
+    1.0,
+    "first"
+   ],
+   [
+    11,
+    1.0,
+    "first"
+   ],
+   [
+    13,
+    2.0,
+    "second"
+   ]
+  ]
+ },
+ "after late 1": {
+  "online": [
+   2.0,
+   "second"
+  ],
+  "offline": [
+   [
+    7,
+    null,
+    null
+   ],
+   [
+    9,
+    1.0,
+    "first"
+   ],
+   [
+    11,
+    1.0,
+    "late"
+   ],
+   [
+    13,
+    2.0,
+    "second"
+   ]
+  ]
+ },
+ "after duplicate and two bad messages": {
+  "online": [
+   2.0,
+   "second"
+  ],
+  "offline": [
+   [
+    7,
+    null,
+    null
+   ],
+   [
+    9,
+    1.0,
+    "first"
+   ],
+   [
+    11,
+    1.0,
+    "late"
+   ],
+   [
+    13,
+    2.0,
+    "second"
+   ]
+  ],
+  "rows": 3
+ },
+ "checkpoints": [
+  [
+   "edai2-feast-offline-writer-v1",
+   "customer_feature_updates.v1",
+   "0",
+   "9"
+  ],
+  [
+   "edai2-feast-online-writer-v1",
+   "customer_feature_updates.v1",
+   "0",
+   "9"
+  ]
+ ],
+ "dead letters": [
+  [
+   "edai2-feast-offline-writer-v1",
+   8,
+   "invalid_customer_feature_update"
+  ],
+  [
+   "edai2-feast-offline-writer-v1",
+   9,
+   "invalid_customer_feature_update"
+  ],
+  [
+   "edai2-feast-online-writer-v1",
+   8,
+   "invalid_customer_feature_update"
+  ],
+  [
+   "edai2-feast-online-writer-v1",
+   9,
+   "invalid_customer_feature_update"
+  ]
+ ]
+}
