@@ -1,29 +1,43 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
-metadata:
-  name: kagent-model-route-key
+metadata: { name: kagent-model-route-key, namespace: edai2 }
 spec:
   refreshInterval: 1h
-  secretStoreRef: { name: edai2-vault, kind: ClusterSecretStore }
-  target: { name: kagent-model-route-key }
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: kagent-model-route-key
   data:
-    - secretKey: api-key
-      remoteRef: { key: edai2/kagent/gateway-keys, property: model-api-key }
-    - secretKey: Authorization
-      remoteRef: { key: edai2/kagent/gateway-keys, property: model-api-key }
+    - { secretKey: api-key, remoteRef: { key: edai2-kagent-gateway-keys, property: model-api-key } }
+    - { secretKey: Authorization, remoteRef: { key: edai2-kagent-gateway-keys, property: model-api-key } }
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
-metadata:
-  name: kagent-gateway-keys
+metadata: { name: kagent-model-route-key, namespace: kagent }
 spec:
   refreshInterval: 1h
-  secretStoreRef: { name: edai2-vault, kind: ClusterSecretStore }
-  target: { name: kagent-gateway-keys }
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: kagent-model-route-key
   data:
-    - secretKey: support-retrieval
-      remoteRef: { key: edai2/kagent/gateway-keys, property: support-authorization }
-    - secretKey: drift-detect
-      remoteRef: { key: edai2/kagent/gateway-keys, property: drift-authorization }
-    - secretKey: coordinator-to-specialist
-      remoteRef: { key: edai2/kagent/gateway-keys, property: coordinator-authorization }
+    - { secretKey: api-key, remoteRef: { key: edai2-kagent-gateway-keys, property: model-api-key } }
+    - { secretKey: Authorization, remoteRef: { key: edai2-kagent-gateway-keys, property: model-api-key } }
+---
+# The gateway reads a key only after the word Bearer.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: kagent-gateway-keys, namespace: edai2 }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: kagent-gateway-keys
+    template:
+      engineVersion: v2
+      data:
+        support-retrieval: 'Bearer {{ .support }}'
+        drift-detect: 'Bearer {{ .drift }}'
+        coordinator-to-specialist: 'Bearer {{ .coordinator }}'
+  data:
+    - { secretKey: support, remoteRef: { key: edai2-kagent-gateway-keys, property: support-authorization } }
+    - { secretKey: drift, remoteRef: { key: edai2-kagent-gateway-keys, property: drift-authorization } }
+    - { secretKey: coordinator, remoteRef: { key: edai2-kagent-gateway-keys, property: coordinator-authorization } }

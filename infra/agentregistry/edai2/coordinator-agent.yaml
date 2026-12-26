@@ -4,7 +4,7 @@ image: __LATE_BOUND_ACTOR_TEMPLATE_IMAGE__
 language: go
 framework: kagent
 modelProvider: llmd
-modelName: Qwen/Qwen2.5-1.5B-Instruct
+modelName: Qwen/Qwen3-1.7B
 description: Sandboxed coordinator for retrieval and drift specialists.
 mcpServers: []
 edai2:
@@ -17,7 +17,7 @@ edai2:
       route: coordinator-v1-primary
       modelConfig: default-model-config
       snapshot: agent-substrate/coordinator/v1-primary/
-      promptHash: __LATE_BOUND_HASH_PROMPT_V1_PRIMARY__
+      promptHash: __LATE_BOUND_HASH_PROMPT__
       resourceHash: __LATE_BOUND_HASH_RESOURCE_V1_PRIMARY__
       modelHash: __LATE_BOUND_HASH_MODEL_PRIMARY__
       toolHash: __LATE_BOUND_HASH_TOOL__
@@ -31,9 +31,9 @@ edai2:
       commitSha: __LATE_BOUND_COMMIT_SHA__
     v2-primary:
       route: coordinator-v2-primary
-      modelConfig: default-model-config
+      modelConfig: edai2-agent-experiment
       snapshot: agent-substrate/coordinator/v2-primary/
-      promptHash: __LATE_BOUND_HASH_PROMPT_V2_PRIMARY__
+      promptHash: __LATE_BOUND_HASH_PROMPT__
       resourceHash: __LATE_BOUND_HASH_RESOURCE_V2_PRIMARY__
       modelHash: __LATE_BOUND_HASH_MODEL_PRIMARY__
       toolHash: __LATE_BOUND_HASH_TOOL__
@@ -49,7 +49,7 @@ edai2:
       route: coordinator-v1-comparison
       modelConfig: edai2-comparison
       snapshot: agent-substrate/coordinator/v1-comparison/
-      promptHash: __LATE_BOUND_HASH_PROMPT_V1_COMPARISON__
+      promptHash: __LATE_BOUND_HASH_PROMPT__
       resourceHash: __LATE_BOUND_HASH_RESOURCE_V1_COMPARISON__
       modelHash: __LATE_BOUND_HASH_MODEL_COMPARISON__
       toolHash: __LATE_BOUND_HASH_TOOL__

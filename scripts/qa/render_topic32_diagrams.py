@@ -88,7 +88,7 @@ def _render_design_patterns(path: Path) -> None:
 
     _box(draw, 1140, 205, 400, 150, "Idempotent consumer", ["dedupe by event id", "at-least-once safe"], COLORS["reliability"], COLORS["reliability_line"])
     _box(draw, 1140, 380, 400, 150, "Immutable evidence", ["SHA-256 + generation", "manifest-linked captures"], COLORS["evidence"], COLORS["evidence_line"])
-    _box(draw, 1140, 555, 400, 150, "Zero-trust secrets", ["Vault + KMS auto-unseal", "Workload Identity"], COLORS["reliability"], COLORS["reliability_line"])
+    _box(draw, 1140, 555, 400, 150, "Zero-trust secrets", ["Google Secret Manager", "External Secrets + Workload Identity"], COLORS["reliability"], COLORS["reliability_line"])
     _box(draw, 1140, 730, 400, 150, "Observability", ["metrics / logs / traces", "Prometheus, Loki, Tempo"], COLORS["evidence"], COLORS["evidence_line"])
 
     _arrow(draw, (540, 280), (600, 280), "data")
@@ -131,7 +131,7 @@ def _render_whole_course(path: Path) -> None:
     _box(draw, 1215, 225, 300, 130, "Model serving", ["llmd primary / comparison", "pinned model revisions"], COLORS["serve"], COLORS["serve_line"])
     _box(draw, 875, 405, 300, 130, "Retrieval & RAG", ["canonical index", "citation integrity"], COLORS["serve"], COLORS["serve_line"])
     _box(draw, 1215, 405, 300, 130, "Evaluation & A/B", ["60-case gates", "isolated arms + decisions"], COLORS["serve"], COLORS["serve_line"])
-    _box(draw, 875, 585, 300, 130, "Observability", ["Prometheus / Loki / Tempo", "Langfuse traces"], COLORS["evidence"], COLORS["evidence_line"])
+    _box(draw, 875, 585, 300, 130, "Observability", ["Prometheus / Loki", "Tempo traces"], COLORS["evidence"], COLORS["evidence_line"])
     _box(draw, 1215, 585, 300, 130, "Evidence & CI/CD", ["Jenkins + manifests", "screenshots + SHA logs"], COLORS["evidence"], COLORS["evidence_line"])
 
     _arrow(draw, (380, 290), (420, 290), "data")

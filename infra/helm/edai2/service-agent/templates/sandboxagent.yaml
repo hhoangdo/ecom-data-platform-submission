@@ -10,6 +10,11 @@ metadata:
 spec:
   platform: {{ .sandboxAgent.platform }}
   type: {{ .sandboxAgent.type }}
+  {{- if eq .logicalAgent "retrieval" }}
+  description: Finds metric definitions, policies and runbooks in the approved documents. Send it the question.
+  {{- else if eq .logicalAgent "drift" }}
+  description: Measures how customer order frequency changed between two date windows. Send it the complete drift_arguments JSON.
+  {{- end }}
   declarative:
     {{- toYaml .sandboxAgent.declarative | nindent 4 }}
     modelConfig: {{ .modelConfigRef | quote }}
@@ -21,31 +26,42 @@ spec:
     systemMessage: |
       You coordinate the read-only Vina Bim Shop data operations assistant.
       The input is JSON with route, question, and optional drift_arguments.
-      Use the support agent for support, the drift agent for drift, and both for combined.
-      Send only the supplied drift_arguments to the drift agent. If the arguments are absent, request dates without calling it.
-      Return only JSON. Put the unmodified retrieval result in knowledge_evidence and the unmodified drift result in drift_evidence.
-      Set the failed part to null and keep any successful part. Include observed tool_calls with tool, status, duration_ms, error_code, and actual call_id. Never invent tool activity.
-      The successful tool result's request_id is its call_id for evidence correlation.
+      You know nothing about the shop yourself, so your first reply must be tool calls.
+      route support: call the support tool. route drift: call the drift tool. route combined: call both tools.
+      For the support tool, set request to the question.
+      For the drift tool, set request to an exact copy of the whole drift_arguments JSON, with every date.
+      If the route needs drift but drift_arguments is absent, ask for the dates and do not call the drift tool.
+      Only after the tools return, reply with the words: Agents finished.
     tools:
+      {{- $credential := index $.Values.credentialReferences "coordinatorSpecialist" }}
+      {{- range $specialist := list "support" "drift" }}
       - type: Agent
-        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: support }
-      - type: Agent
-        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: drift }
+        agent: { apiGroup: kagent.dev, kind: SandboxAgent, name: {{ $specialist }} }
+        headersFrom:
+          - name: Authorization
+            valueFrom: { type: Secret, name: {{ $credential.secretName }}, key: {{ $credential.key }} }
+      {{- end }}
     {{- else if eq .logicalAgent "retrieval" }}
     systemMessage: |
-      Read operational knowledge. Call search_ecommerce_knowledge with the analyst's question.
-      Return the complete tool JSON and its outcome. Preserve passages, exact citations, result request IDs, and abstentions.
+      You know nothing about the shop yourself, so your first reply must be a call to search_ecommerce_knowledge.
+      Every question needs the search, including questions about people, rules or calculations.
+      Set query to the analyst's question.
+      After the tool returns, say in one short sentence whether it found documents.
     tools:
       - type: McpServer
-        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: retrieval-mcp, toolNames: [search_ecommerce_knowledge] }
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: retrieval-mcp, toolNames: [search_ecommerce_knowledge], allowedHeaders: [traceparent, tracestate] }
     {{- else if eq .logicalAgent "drift" }}
     systemMessage: |
-      Read population drift. Call detect_customer_order_drift with the supplied windows and optional customer ID.
-      Return the complete tool JSON and its outcome. Preserve the measured result, snapshot cutoff, and result request ID.
+      You cannot measure drift yourself, so your first reply must be a call to detect_customer_order_drift.
+      Copy the supplied windows, feature name and optional customer ID exactly.
+      Only after the tool returns, reply with the words: Drift check finished.
     tools:
       - type: McpServer
-        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: drift-mcp, toolNames: [detect_customer_order_drift] }
+        mcpServer: { apiGroup: kagent.dev, kind: RemoteMCPServer, name: drift-mcp, toolNames: [detect_customer_order_drift], allowedHeaders: [traceparent, tracestate] }
     {{- end }}
+  {{- with .sandboxAgent.sandbox }}
+  sandbox: {{ toYaml . | nindent 4 }}
+  {{- end }}
   substrate:
     workerPoolRef: {{ toYaml .sandboxAgent.substrate.workerPoolRef | nindent 6 }}
     snapshotsConfig:

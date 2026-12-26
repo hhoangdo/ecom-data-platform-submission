@@ -119,14 +119,12 @@ def _validate_coordinator_variants(materialized: dict[str, Any]) -> None:
     v1_primary = variants["v1-primary"]
     v2_primary = variants["v2-primary"]
     comparison = variants["v1-comparison"]
-    if v1_primary["modelConfig"] != v2_primary["modelConfig"]:
-        raise ValueError("coordinator primary comparison changed ModelConfig")
+    if v1_primary["modelConfig"] == v2_primary["modelConfig"]:
+        raise ValueError("coordinator primary comparison did not change ModelConfig")
     if v1_primary["modelHash"] != v2_primary["modelHash"]:
         raise ValueError("coordinator primary comparison changed model hash")
-    if v1_primary["promptHash"] == v2_primary["promptHash"]:
-        raise ValueError("coordinator primary comparison did not change prompt")
-    if v1_primary["promptHash"] != comparison["promptHash"]:
-        raise ValueError("coordinator v1 comparison changed prompt")
+    if not (v1_primary["promptHash"] == v2_primary["promptHash"] == comparison["promptHash"]):
+        raise ValueError("coordinator comparison changed prompt")
     if v1_primary["modelConfig"] == comparison["modelConfig"]:
         raise ValueError("coordinator v1 comparison did not change ModelConfig")
     if v1_primary["modelHash"] == comparison["modelHash"]:
@@ -292,22 +290,15 @@ AGENT_JOBS = {
     "coordinator": "edai2-coordinator",
 }
 
-# Interim provenance: each hash token binds the nearest governing repo
-# artifact until Topic 13 authors discrete prompt files. The mapping must
-# keep v1 == v1-comparison prompt equality and v1 != v2 prompt inequality,
-# which hash_inventory over file bytes guarantees by construction.
+# Each hash token names the files that decide the value. The three coordinator
+# variants share one prompt, which is in the agent template.
 HASH_SOURCES: dict[str, list[str]] = {
     "__LATE_BOUND_HASH_MODEL_PRIMARY__": ["infra/kagent/edai2/model-configs.yaml"],
     "__LATE_BOUND_HASH_MODEL_COMPARISON__": [
         "infra/kagent/edai2/model-configs.yaml",
         "configs/llm/models.yaml",
     ],
-    "__LATE_BOUND_HASH_PROMPT_V1_PRIMARY__": ["configs/llm/routing.yaml"],
-    "__LATE_BOUND_HASH_PROMPT_V1_COMPARISON__": ["configs/llm/routing.yaml"],
-    "__LATE_BOUND_HASH_PROMPT_V2_PRIMARY__": [
-        "configs/llm/routing.yaml",
-        "infra/helm/edai2/workloads/coordinator.yaml",
-    ],
+    "__LATE_BOUND_HASH_PROMPT__": ["infra/helm/edai2/service-agent/templates/sandboxagent.yaml"],
     "__LATE_BOUND_HASH_RESOURCE_V1_PRIMARY__": ["infra/helm/edai2/workloads/coordinator.yaml"],
     "__LATE_BOUND_HASH_RESOURCE_V2_PRIMARY__": ["infra/helm/edai2/workloads/coordinator.yaml"],
     "__LATE_BOUND_HASH_RESOURCE_V1_COMPARISON__": ["infra/helm/edai2/workloads/coordinator.yaml"],
@@ -316,7 +307,7 @@ HASH_SOURCES: dict[str, list[str]] = {
         "src/vina_bim_shop/llm/mcp/drift.py",
     ],
     "__LATE_BOUND_HASH_SPECIALISTS__": ["configs/llm/routing.yaml"],
-    "__LATE_BOUND_HASH_INDEX__": ["infra/helm/edai2/workloads/rag-index.yaml"],
+    "__LATE_BOUND_HASH_INDEX__": ["infra/orchestration/airflow/dags/rag_index_pipeline.py"],
     "__LATE_BOUND_HASH_SAFETY__": ["src/vina_bim_shop/llm/safety.py"],
     "__LATE_BOUND_HASH_TIMEOUTS__": ["infra/helm/edai2/workloads/coordinator.yaml"],
 }

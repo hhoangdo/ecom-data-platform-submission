@@ -93,10 +93,11 @@ the rendered template ports instead.
 
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
 
 import yaml
+
+from edai2_charts import render_chart
 
 ROOT = Path(__file__).resolve().parents[2]
 RP_VALUES = ROOT / "infra/helm/edai2/values/redpanda.yaml"
@@ -104,11 +105,9 @@ DH_VALUES = ROOT / "infra/helm/edai2/values/datahub.yaml"
 CATALOG = ROOT / "infra/helm/edai2/releases.yaml"
 
 RP_RELEASE = "redpanda"
-RP_CHART = "redpanda/redpanda"
 RP_VERSION = "26.2.4"
 
 DH_RELEASE = "datahub"
-DH_CHART = "datahub/datahub"
 DH_VERSION = "1.1.6"
 
 KAFKA_PORT = 9093
@@ -119,16 +118,6 @@ def _load(path: Path) -> dict:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(loaded, dict), f"{path.name} must parse as a dict"
     return loaded
-
-
-def _render(release: str, chart: str, version: str, values: Path) -> str:
-    proc = subprocess.run(
-        ["helm", "template", release, chart, "--version", version,
-         "-n", "edai2", "-f", str(values), "--dry-run=client"],
-        capture_output=True, text=True, timeout=300,
-    )
-    assert proc.returncode == 0, f"helm template {release} failed: {proc.stderr[:2000]}"
-    return proc.stdout
 
 
 def _docs(manifest: str) -> list[dict]:
@@ -268,7 +257,7 @@ def test_values_carry_no_literals_no_new_pvc() -> None:
 
 
 def test_redpanda_render_exit_zero() -> None:
-    assert isinstance(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES), str)
+    assert isinstance(render_chart(RP_RELEASE), str)
 
 
 def _rp_configmap_redpanda_yaml(manifest: str) -> dict:
@@ -284,7 +273,7 @@ def _rp_configmap_redpanda_yaml(manifest: str) -> dict:
 
 
 def test_redpanda_render_kafka_plaintext() -> None:
-    cfg = _rp_configmap_redpanda_yaml(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES))
+    cfg = _rp_configmap_redpanda_yaml(render_chart(RP_RELEASE))
     redpanda_cfg = cfg.get("redpanda") or {}
     kafka_api = redpanda_cfg.get("kafka_api") or []
     internal = [e for e in kafka_api if isinstance(e, dict) and e.get("name") == "internal"]
@@ -311,7 +300,7 @@ def test_redpanda_render_kafka_plaintext() -> None:
 
 
 def test_redpanda_render_console_switches_to_plaintext() -> None:
-    manifest = _render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES)
+    manifest = render_chart(RP_RELEASE)
     cms = [d for d in _docs(manifest)
            if d.get("kind") == "ConfigMap"
            and str((d.get("metadata") or {}).get("name")) == "redpanda-console"]
@@ -339,7 +328,7 @@ def test_redpanda_render_console_switches_to_plaintext() -> None:
 
 
 def test_redpanda_render_service_keeps_kafka_9093_clusterip() -> None:
-    docs = _docs(_render(RP_RELEASE, RP_CHART, RP_VERSION, RP_VALUES))
+    docs = _docs(render_chart(RP_RELEASE))
     svc = next((d for d in docs
                 if d.get("kind") == "Service"
                 and str((d.get("metadata") or {}).get("name")) == "redpanda"), None)
@@ -356,7 +345,7 @@ def test_redpanda_render_service_keeps_kafka_9093_clusterip() -> None:
 
 
 def test_datahub_render_exit_zero() -> None:
-    assert isinstance(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES), str)
+    assert isinstance(render_chart(DH_RELEASE), str)
 
 
 def _env_by_name(container: dict) -> dict:
@@ -364,7 +353,7 @@ def _env_by_name(container: dict) -> dict:
 
 
 def test_datahub_render_job_and_gms_have_plaintext_bootstrap() -> None:
-    docs = _docs(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES))
+    docs = _docs(render_chart(DH_RELEASE))
     jobs = [d for d in docs if d.get("kind") == "Job"]
     assert jobs, "render must contain the system-update Job"
     gms = [d for d in docs
@@ -404,7 +393,7 @@ def test_datahub_render_job_and_gms_have_plaintext_bootstrap() -> None:
 
 
 def test_datahub_render_services_clusterip() -> None:
-    docs = _docs(_render(DH_RELEASE, DH_CHART, DH_VERSION, DH_VALUES))
+    docs = _docs(render_chart(DH_RELEASE))
     services = [d for d in docs if d.get("kind") == "Service"]
     assert services, "expected Services in datahub render"
     for svc in services:

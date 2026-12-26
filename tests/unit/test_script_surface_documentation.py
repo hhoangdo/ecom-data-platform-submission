@@ -66,7 +66,9 @@ def _tracked_scripts(repo_root: Path) -> list[str]:
         check=True,
     )
     script_suffixes = {".py", ".sh"}
-    return sorted(line for line in completed.stdout.splitlines() if Path(line).suffix in script_suffixes)
+    # Git lists a deleted script until the deletion is committed.
+    return sorted(line for line in completed.stdout.splitlines()
+                  if Path(line).suffix in script_suffixes and (repo_root / line).is_file())
 
 
 def test_scripts_readme_documents_every_tracked_script() -> None:

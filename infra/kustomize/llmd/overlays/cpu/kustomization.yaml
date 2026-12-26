@@ -2,12 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: edai2
 resources:
-  - patch-primary.yaml
-  - patch-comparison.yaml
-  - patch-router.yaml
+  - primary.yaml
+  - comparison.yaml
+  - services.yaml
   - model-networkpolicy.yaml
-patches:
-  - path: patch-model-cache-init.yaml
+# The service charts mount both ConfigMaps by name. Restart the pods after a change to either file.
 configMapGenerator:
   - name: llmd-model-cache-init-script
     files: [cache-init.py]

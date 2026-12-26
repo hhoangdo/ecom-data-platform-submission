@@ -33,16 +33,15 @@ from vina_bim_shop.topic22_private import (
 
 
 MANIFEST_FIELDS = ("path", "width", "height", "captured_at_utc", "url_or_source", "commit_or_revision", "visible_selectors", "linked_machine_evidence", "approved_plan_sha256", "sha256", "proves", "does_not_prove")
-PRIVATE_ENDPOINT_KEYS = ("agentregistry_ui", "grafana_ui", "airflow_web", "datahub_frontend", "vault_status")
+PRIVATE_ENDPOINT_KEYS = ("agentregistry_ui", "grafana_ui", "airflow_web", "datahub_frontend")
 PRIVATE_ENDPOINT_FIELDS = {"namespace", "service_name", "service_uid", "service_port", "target_port", "selector_sha256", "ready_endpoint_uids"}
 TOPIC24_FORBIDDEN_MARKERS = ("postgres", "valkey", "rustfs", "builtin-agents", "builtin-tools", "public-loadbalancer", "app-sandboxagents", "remotemcpserver")
 TOPIC24_RESOURCE_COLLECTIONS = ("pods", "deployments", "statefulsets", "daemonsets", "jobs", "cronjobs", "replicasets", "services", "endpointslices", "persistentvolumeclaims", "custom_resources", "nodes")
-TOPIC24_OWNED_NAMESPACES = tuple(sorted(("edai2", "kagent", "vault", "external-secrets", "cert-manager", "keda", "ingress-nginx")))
+TOPIC24_OWNED_NAMESPACES = tuple(sorted(("edai2", "kagent", "ate-system", "external-secrets", "cert-manager", "keda", "ingress-nginx")))
 STABLE_LABELS = ("service", "route", "agent", "tool", "model_version", "agent_config", "index_version", "status", "safety_action", "log_scope")
 ALERT_FIXTURES = {
     "EDAI2ApiToolFailureHigh": {"pending": {"failure_ratio": 0.06}, "firing": {"failure_ratio": 0.06, "for_seconds": 300}},
     "EDAI2RetrievalP95High": {"pending": {"p95_seconds": 0.76}, "firing": {"p95_seconds": 0.76, "for_seconds": 300}},
-    "EDAI2ActiveIndexStale": {"pending": {"age_seconds": 86401}, "firing": {"age_seconds": 86401, "for_seconds": 300}},
     "EDAI2MemoryHigh": {"pending": {"usage_ratio": 0.91}, "firing": {"usage_ratio": 0.91, "for_seconds": 300}},
     "EDAI2DiskHigh": {"pending": {"usage_ratio": 0.81}, "firing": {"usage_ratio": 0.81, "for_seconds": 300}},
 }
@@ -69,8 +68,6 @@ REQUIRED_VIEWS = {
     "grafana_ab.png": ["Grafana title", "dashboard EDAI2 A-B", "both arms", "sample counts", "quality/latency panels"],
     "loki_app_logs.png": ["Loki/Grafana Explore context", "log_scope=application", "service filter", "redacted structured log rows"],
     "tempo_trace.png": ["Tempo trace context", "trace ID", "root chat span", "gateway/coordinator/specialist/MCP dependency chain"],
-    "langfuse_trace.png": ["Langfuse title", "trace/session identity", "model version", "token/latency fields", "redacted input/output state"],
-    "vault_status.png": ["Vault title", "initialized state", "unsealed/healthy state", "authentication context without secret values"],
     "nginx_tls.png": ["HTTPS origin", "valid certificate/security indicator", "ingress host", "application title"],
     "chat_auth_rate_limit.png": ["Chat route context", "explicit authentication rejection 401", "rate-limit response 429 evidence"],
     "coverage_and_api_fixtures.png": ["Coverage report title", "total at least 91%", "API contract/fixture suite identity", "passing state"],
@@ -100,7 +97,6 @@ LIVE_VIEW_CHECKS = {
     "grafana_ab.png": ["EDAI2 A-B", "Agent arms", "Model arms", "Sample counts"],
     "loki_app_logs.png": ["Explore", "log_scope", "application"],
     "tempo_trace.png": ["Trace", "facade", "coordinator", "retrieval/drift API"],
-    "langfuse_trace.png": ["Trace", "llm-d", "tokens"],
     "nginx_tls.png": ["EDAI2 Retrieval", "edai2-retrieval-agent"],
     "chat_auth_rate_limit.png": ["Chat", "401", "429"],
     "jenkins_rag_index.png": ["edai2-rag-index", "SUCCESS", "4f36cb1d770586fb51bdc065ac9dce0d88b24420"],
@@ -126,7 +122,7 @@ TOPIC26_CAPTURES = {
 }
 UI_SETS = {"gateway-observability": (
     "grafana_http", "grafana_compute", "grafana_llm", "grafana_agents", "grafana_ab",
-    "loki_app_logs", "tempo_trace", "langfuse_trace", "nginx_tls", "chat_auth_rate_limit",
+    "loki_app_logs", "tempo_trace", "nginx_tls", "chat_auth_rate_limit",
 )}
 UI_SET_SPECS = {
     "grafana_http": ("grafana", "EDAI2 HTTP RPS/count/failure panels are visible.", "It does not prove alert transitions; telemetry fixtures do."),
@@ -136,7 +132,6 @@ UI_SET_SPECS = {
     "grafana_ab": ("grafana", "EDAI2 A-B assignment/arm dashboard is visible; final arm data lands with Topic 29.", "It does not prove the A/B decision."),
     "loki_app_logs": ("grafana", "Application log_scope rows are visible without merged system logs.", "It does not prove system log health."),
     "tempo_trace": ("grafana", "Branched Tempo trace with a single root is visible.", "It does not prove every hop latency."),
-    "langfuse_trace": ("langfuse", "Langfuse trace/session with redacted I/O is visible.", "It does not prove model quality."),
     "nginx_tls": ("retrieval", "HTTPS origin with a valid certificate indicator is visible.", "It does not prove rate limiting; the chat view does."),
     "chat_auth_rate_limit": ("chat", "401 rejection and 429 rate-limit evidence is visible.", "It does not prove accepted traffic shape."),
 }
@@ -152,10 +147,10 @@ REPORT_VIEWS = (
     "coverage_and_api_fixtures.png", "ep_bva.png", "mutation.png",
     "properties_crosshair.png", "locust_report.png",
 )
-LOCAL_RENDER_VIEWS = frozenset({"design_patterns.png", "whole_course_diagram.png", "vault_status.png"})
+LOCAL_RENDER_VIEWS = frozenset({"design_patterns.png", "whole_course_diagram.png"})
 TOPIC_SCREENSHOT_SETS = {    27: (
         "grafana_http.png", "grafana_compute.png", "grafana_llm.png", "grafana_agents.png",
-        "grafana_ab.png", "loki_app_logs.png", "tempo_trace.png", "langfuse_trace.png",
+        "grafana_ab.png", "loki_app_logs.png", "tempo_trace.png",
         "nginx_tls.png", "chat_auth_rate_limit.png", "jenkins_rag_index.png",
         "jenkins_retrieval_agent.png", "jenkins_drift_agent.png", "jenkins_coordinator.png",
         "jenkins_feast_offline.png", "jenkins_feast_online.png",
@@ -166,7 +161,6 @@ TOPIC_SCREENSHOT_SETS = {    27: (
         "coverage_and_api_fixtures.png", "ep_bva.png", "mutation.png",
         "properties_crosshair.png", "locust_report.png",
     ),
-    30: ("vault_status.png",),
 }
 _PNG = b"\x89PNG\r\n\x1a\n"
 _SECRET = re.compile(r"(?i)(password|token|secret|api[_-]?key|customer[_-]?id|bearer|authorization|[\w.+-]+@[\w.-]+\.[a-z]{2,})")
@@ -178,15 +172,53 @@ _SECRET_KEY = re.compile(r"(?i)(password|token|secret|api[_-]?key|customer[_-]?i
 _SECRET_VALUE = re.compile(r"(?i)(password|token|api[_-]?key|customer[_-]?id|bearer|authorization|^secret$)")
 _EMAIL_VALUE = re.compile(r"(?i)[\w.+-]+@[\w.-]+\.[a-z]{2,}")
 _APPROVED_SERVICE_ACCOUNT_EMAIL = r"[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com"
-_APPROVED_TERRAFORM_PRINCIPAL = re.compile(rf"(?:serviceAccount:)?(?:[a-z0-9-]+\.svc\.id\.goog\[edai2/edai2-[a-z-]+\]|{_APPROVED_SERVICE_ACCOUNT_EMAIL}|service-\d+@gs-project-accounts\.iam\.gserviceaccount\.com)", re.IGNORECASE)
+_ATELET_IDENTITY = "ate-system/atelet"
+_APPROVED_TERRAFORM_PRINCIPAL = re.compile(rf"(?:serviceAccount:)?(?:[a-z0-9-]+\.svc\.id\.goog\[(?:edai2/edai2-[a-z-]+|(?:edai2|ate-system)/atelet)\]|{_APPROVED_SERVICE_ACCOUNT_EMAIL}|service-\d+@gs-project-accounts\.iam\.gserviceaccount\.com)", re.IGNORECASE)
 _BAD_PAGE = re.compile(r"(?i)(loading|spinner|login|sign[ -]?in|error|generic|terminal)")
 _TERRAFORM_ALLOWED_TYPES = {
     "google_artifact_registry_repository", "google_billing_budget", "google_container_cluster",
     "google_container_node_pool", "google_kms_crypto_key", "google_kms_crypto_key_iam_member",
     "google_kms_key_ring", "google_service_account", "google_service_account_iam_member",
     "google_storage_bucket", "google_storage_bucket_iam_member",
-    "google_project_service",
+    "google_project_service", "google_artifact_registry_repository_iam_member",
+    "google_secret_manager_secret", "google_secret_manager_secret_iam_member",
+    "google_project_iam_member", "google_compute_address", "google_compute_disk",
+    "google_compute_firewall", "google_compute_instance", "google_compute_network",
+    "google_compute_router", "google_compute_router_nat", "google_compute_subnetwork",
 }
+# Each of these types may appear once, at this address only.
+_TERRAFORM_SINGLE_ADDRESSES = {
+    "google_project_iam_member": "google_project_iam_member.jenkins_cluster_viewer",
+    "google_compute_address": "google_compute_address.ingress",
+    "google_compute_disk": "module.jenkins_vm.google_compute_disk.data",
+    "google_compute_firewall": "module.jenkins_vm.google_compute_firewall.iap_ssh",
+    "google_compute_instance": "module.jenkins_vm.google_compute_instance.jenkins",
+    "google_compute_network": "module.jenkins_vm.google_compute_network.jenkins",
+    "google_compute_router": "module.jenkins_vm.google_compute_router.jenkins",
+    "google_compute_router_nat": "module.jenkins_vm.google_compute_router_nat.jenkins",
+    "google_compute_subnetwork": "module.jenkins_vm.google_compute_subnetwork.jenkins",
+}
+_TERRAFORM_SERVICES = frozenset({
+    "artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com",
+    "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
+    "container.googleapis.com", "iam.googleapis.com", "iap.googleapis.com", "monitoring.googleapis.com",
+    "secretmanager.googleapis.com", "serviceusage.googleapis.com", "storage.googleapis.com",
+})
+_TERRAFORM_REPOSITORIES = frozenset({
+    "edai2-rag-index", "edai2-retrieval-agent", "edai2-drift-agent", "edai2-coordinator",
+    "edai2-feast-offline-writer", "edai2-feast-online-writer",
+})
+_SECRET_ENTRIES = frozenset({
+    "edai2-platform-agentregistry", "edai2-platform-airflow", "edai2-platform-datahub",
+    "edai2-platform-grafana", "edai2-platform-kagent", "edai2-platform-opensearch",
+    "edai2-platform-postgres", "edai2-platform-postgres-app", "edai2-platform-redpanda",
+    "edai2-platform-valkey", "edai2-ingress-chat-basic-auth", "edai2-facade-gateway-entry",
+    "edai2-kagent-gateway-keys", "edai2-jenkins-controller",
+})
+# These accounts may read model-cache/ with their own identity.
+_MODEL_CACHE_READERS = ("edai2/airflow-worker", "edai2/edai2-coordinator", "edai2/edai2-drift-agent", "edai2/edai2-model", "edai2/edai2-retrieval-agent")
+_WRITABLE_PREFIXES = ("agent-substrate/", "airflow-logs/", "backups/")
+_BUCKET_LIFECYCLE = {"90": ["agent-substrate/", "airflow-logs/", "backups/"]}
 _TERRAFORM_ALLOWED_DATA_TYPES = {"google_project", "google_storage_project_service_account"}
 _TERRAFORM_GROUPS = {
     "gke": {"google_container_cluster"},
@@ -194,12 +226,15 @@ _TERRAFORM_GROUPS = {
     "artifact-registry": {"google_artifact_registry_repository"},
     "gcs": {"google_storage_bucket"},
     "kms": {"google_kms_key_ring", "google_kms_crypto_key", "google_kms_crypto_key_iam_member"},
-    "iam": {"google_service_account", "google_service_account_iam_member", "google_storage_bucket_iam_member"},
+    "iam": {"google_service_account", "google_service_account_iam_member", "google_storage_bucket_iam_member", "google_project_iam_member"},
+    "secret-manager": {"google_secret_manager_secret", "google_secret_manager_secret_iam_member"},
+    "jenkins-vm": {"google_compute_instance", "google_compute_disk"},
+    "network": {"google_compute_network", "google_compute_subnetwork", "google_compute_firewall", "google_compute_router", "google_compute_router_nat", "google_compute_address"},
     "budget": {"google_billing_budget"},
     "project-services": {"google_project_service"},
 }
 _FORBIDDEN_RESOURCE_GROUPS = {
-    "vm": {"google_compute_instance"}, "cloud-build": {"google_cloudbuild_trigger"},
+    "cloud-build": {"google_cloudbuild_trigger"},
     "load-balancer": {"google_compute_forwarding_rule", "google_compute_global_forwarding_rule"},
 }
 
@@ -225,60 +260,17 @@ def _has_secret(value: object) -> bool:
     return isinstance(value, str) and bool(_SECRET.search(value))
 
 
-_TOPIC23_FORBIDDEN_KEYS = ("root_token", "recovery_key", "unseal", "custodian", "attestation")
-
-
-def _topic23_forbidden_key(value: object) -> bool:
-    if isinstance(value, dict):
-        return any(_topic23_forbidden_key(key) or _topic23_forbidden_key(item) for key, item in value.items())
-    if isinstance(value, list):
-        return any(_topic23_forbidden_key(item) for item in value)
-    return isinstance(value, str) and any(token in value.lower() for token in _TOPIC23_FORBIDDEN_KEYS)
-
-
-def verify_vault_bootstrap(payload: dict) -> None:
-    """Fail-closed check of redacted Vault bootstrap evidence (no custodians)."""
-    if not isinstance(payload, dict):
-        raise ValueError("vault bootstrap evidence must be an object")
-    for key in ("initialized", "seal_type", "key_names", "policy_results", "root_revoked"):
-        if key not in payload:
-            raise ValueError(f"vault bootstrap evidence misses {key}")
-    if payload["initialized"] is not True or payload["root_revoked"] is not True:
-        raise ValueError("vault must be initialized with its initial root revoked")
-    if not isinstance(payload["key_names"], list) or not payload["key_names"]:
-        raise ValueError("key names must be nonempty")
-    if not isinstance(payload["policy_results"], dict) or not all(payload["policy_results"].values()):
-        raise ValueError("every policy probe must pass")
-    scrubbed = dict(payload)
-    admin_marker = scrubbed.pop("admin_token", None)
-    if admin_marker is not None and admin_marker != "gitignored-local-only":
-        raise ValueError("vault bootstrap evidence carries secret material")
-    admin_policy = scrubbed.pop("admin_policy_sha256", None)
-    if admin_policy is not None and not re.fullmatch(r"[0-9a-f]{64}", str(admin_policy)):
-        raise ValueError("vault bootstrap evidence carries secret material")
-    scrubbed["key_names"] = sorted(hashlib.sha256(str(name).encode("utf-8")).hexdigest()
-                                    for name in payload["key_names"])
-    if _topic23_forbidden_key(payload) or _has_secret(scrubbed):
-        raise ValueError("vault bootstrap evidence carries secret material")
-
-
 def verify_model_cache(payload: dict) -> None:
-    """Fail-closed check of immutable model-cache evidence."""
-    if not isinstance(payload, dict):
-        raise ValueError("model cache evidence must be an object")
-    objects = payload.get("objects")
-    if not isinstance(objects, list) or len(objects) != 3:
-        raise ValueError("exactly three cached model objects are required")
-    for item in objects:
-        if not isinstance(item, dict):
-            raise ValueError("cache object must be an object")
-        for key in ("name", "generation", "sha256", "bytes"):
-            if key not in item:
-                raise ValueError(f"cache object misses {key}")
-        if not re.fullmatch(r"[0-9a-f]{64}", str(item["sha256"])):
-            raise ValueError("cache object hash must be SHA-256")
-    if "manifest_sha256" not in payload or not re.fullmatch(r"[0-9a-f]{64}", str(payload["manifest_sha256"])):
-        raise ValueError("manifest hash must be SHA-256")
+    """Check that the uploaded archives are the ones in the checked-in manifest."""
+    if not isinstance(payload, dict) or set(payload) != {"gcs_uri", "objects", "manifest_sha256"}:
+        raise ValueError("model cache evidence is incomplete")
+    manifest = (_topic24_root() / "infra/kustomize/llmd/overlays/cpu/model-cache-manifest.json").read_bytes()
+    objects = payload["objects"]
+    if not isinstance(objects, list) or not all(isinstance(item, dict) and str(item.get("generation", "")).isdigit() for item in objects):
+        raise ValueError("every cached object needs its generation")
+    recorded = [{key: value for key, value in item.items() if key != "generation"} for item in objects]
+    if recorded != json.loads(manifest)["objects"] or payload["manifest_sha256"] != hashlib.sha256(manifest).hexdigest():
+        raise ValueError("cached objects do not match the pinned manifest")
     if _has_secret(payload):
         raise ValueError("model cache evidence carries secret material")
 
@@ -289,15 +281,51 @@ _TERRAFORM_PRINCIPAL_FIELDS = {
     "google_service_account_iam_member": {"member", "service_account_id"},
     "google_service_account": {"email", "member"},
     "google_storage_project_service_account": {"email_address"},
+    "google_artifact_registry_repository_iam_member": {"member"},
+    "google_project_iam_member": {"member"},
+    "google_secret_manager_secret_iam_member": {"member"},
+    "google_compute_firewall": {"target_service_accounts"},
+    "google_compute_instance": {"email"},
 }
+_EXTERNAL_SECRETS_PRINCIPAL = re.compile(r"principal://iam\.googleapis\.com/projects/\d+/locations/global/workloadIdentityPools/[a-z0-9-]+\.svc\.id\.goog/subject/ns/external-secrets/sa/external-secrets")
+_MODEL_READER_PRINCIPAL = re.compile(r"principal://iam\.googleapis\.com/projects/\d+/locations/global/workloadIdentityPools/[a-z0-9-]+\.svc\.id\.goog/subject/ns/([a-z0-9-]+)/sa/([a-z0-9-]+)")
+_JENKINS_EMAIL = re.compile(r"edai2-jenkins@[a-z0-9-]+\.iam\.gserviceaccount\.com")
+
+
+def _model_reader_account(member: object) -> str | None:
+    """Return namespace/name for an approved model-cache reader, or None."""
+    match = _MODEL_READER_PRINCIPAL.fullmatch(member) if isinstance(member, str) else None
+    account = "/".join(match.groups()) if match else None
+    return account if account in _MODEL_CACHE_READERS else None
+
+
+def _model_cache_condition(bucket: object) -> str:
+    return f"resource.name.startsWith('projects/_/buckets/{bucket}/objects/model-cache/')"
 
 
 def _approved_terraform_principal(resource_type: str | None, field: str, value: object) -> bool:
+    if resource_type == "google_compute_firewall" and isinstance(value, list):
+        return bool(value) and all(_approved_terraform_principal(resource_type, field, item) for item in value)
     if not isinstance(value, str) or resource_type not in _TERRAFORM_PRINCIPAL_FIELDS or field not in _TERRAFORM_PRINCIPAL_FIELDS[resource_type]:
         return False
     if resource_type == "google_service_account_iam_member" and field == "service_account_id":
         return bool(re.fullmatch(rf"projects/[a-z0-9-]+/serviceAccounts/{_APPROVED_SERVICE_ACCOUNT_EMAIL}", value, re.IGNORECASE))
+    if resource_type == "google_secret_manager_secret_iam_member" and _EXTERNAL_SECRETS_PRINCIPAL.fullmatch(value):
+        return True
+    if resource_type == "google_storage_bucket_iam_member" and _model_reader_account(value):
+        return True
     return bool(_APPROVED_TERRAFORM_PRINCIPAL.fullmatch(value))
+
+
+def _structural_secret_manager_field(resource_type: str | None, key: str, value: object, path: tuple[str, ...]) -> bool:
+    """Allow the Secret Manager entry name and module name. Neither one holds a secret value."""
+    if key == "secrets":
+        return bool(path) and path[-1] == "module_calls"
+    if key != "secret_id" or resource_type not in {"google_secret_manager_secret", "google_secret_manager_secret_iam_member"}:
+        return False
+    if isinstance(value, dict):
+        return set(value) == {"references"}
+    return value in _SECRET_ENTRIES if isinstance(value, str) else value is True and "after_unknown" in path
 
 
 def _has_unsafe_terraform_secret(value: object, *, resource_type: str | None = None, path: tuple[str, ...] = ()) -> bool:
@@ -308,7 +336,7 @@ def _has_unsafe_terraform_secret(value: object, *, resource_type: str | None = N
             key_text = str(key)
             child_path = (*path, key_text)
             structural_gke_field = nested_type == "google_container_cluster" and key_text in {"binary_authorization", "secret_manager_config"}
-            if _SECRET_KEY.search(key_text) and not structural_gke_field:
+            if _SECRET_KEY.search(key_text) and not structural_gke_field and not _structural_secret_manager_field(nested_type, key_text, item, path):
                 return True
             if nested_type in _TERRAFORM_PRINCIPAL_FIELDS and key in _TERRAFORM_PRINCIPAL_FIELDS[nested_type]:
                 if _approved_terraform_principal(nested_type, key, item):
@@ -318,6 +346,9 @@ def _has_unsafe_terraform_secret(value: object, *, resource_type: str | None = N
                 if isinstance(item, dict) and set(item) == {"references"} and not _has_unsafe_terraform_secret(item, resource_type=nested_type, path=child_path):
                     continue
                 if item is True and "after_unknown" in path:
+                    continue
+                # Terraform describes a list with one true or false mark per item.
+                if isinstance(item, list) and all(type(mark) is bool for mark in item):
                     continue
                 return True
             if _has_unsafe_terraform_secret(item, resource_type=nested_type, path=child_path):
@@ -329,17 +360,25 @@ def _has_unsafe_terraform_secret(value: object, *, resource_type: str | None = N
         return False
     if path and path[-1] == "gsa" and "workload_identity_bindings" in path and re.fullmatch(_APPROVED_SERVICE_ACCOUNT_EMAIL, value, re.IGNORECASE):
         return False
+    if path[-2:] in {("jenkins_service_account_email", "value"), ("jenkins_service_account_email", "after")} and _JENKINS_EMAIL.fullmatch(value):
+        return False
     return bool(_SECRET_VALUE.search(value) or _EMAIL_VALUE.search(value))
 
 
-def _has_sensitive_terraform_value(value: object) -> bool:
-    """Return true only when Terraform's recursive sensitivity metadata contains a true leaf."""
-    if value is True:
-        return True
-    if isinstance(value, dict):
-        return any(_has_sensitive_terraform_value(item) for item in value.values())
-    if isinstance(value, list):
-        return any(_has_sensitive_terraform_value(item) for item in value)
+def _has_sensitive_terraform_value(marks: object, planned: object = ...) -> bool:
+    """Return true when a sensitivity mark is true, unless the plan shows that field as null.
+
+    The provider marks some fields as sensitive even when they are unset.
+    A field missing from the plan is unknown, so its mark still counts.
+    """
+    if marks is True:
+        return planned is not None
+    if isinstance(marks, dict):
+        known = planned if isinstance(planned, dict) else {}
+        return any(_has_sensitive_terraform_value(item, known.get(key, ...)) for key, item in marks.items())
+    if isinstance(marks, list):
+        known_items = planned if isinstance(planned, list) and len(planned) == len(marks) else [...] * len(marks)
+        return any(_has_sensitive_terraform_value(item, value) for item, value in zip(marks, known_items))
     return False
 
 
@@ -422,24 +461,83 @@ def _service_account_fingerprint(value: object) -> str:
     return _principal_fingerprint(match.group(1) if match else value)
 
 
+def _terraform_jenkins_invariants(by_type: Callable[[str], list[dict[str, object]]], accounts: list[dict[str, object]]) -> str:
+    """Check the Jenkins VM, its network and every access it gets. Return the fingerprint of its identity."""
+    def single(kind: str) -> dict[str, object]:
+        items = by_type(kind)
+        if len(items) != 1 or not isinstance(items[0]["after"], dict):
+            raise ValueError(f"Terraform {kind} invariant is invalid")
+        return items[0]["after"]
+
+    def index(item: dict[str, object]) -> str:
+        return str(item["address"]).split("[")[-1].rstrip("]").strip("\"'")
+
+    if len(accounts) != 1 or accounts[0].get("account_id") != "edai2-jenkins":
+        raise ValueError("Terraform Jenkins identity invariant is invalid")
+    project_role = single("google_project_iam_member")
+    member = str(project_role.get("member"))
+    if (project_role.get("role") != "roles/container.clusterViewer" or project_role.get("condition")
+            or not _JENKINS_EMAIL.fullmatch(member.removeprefix("serviceAccount:"))):
+        raise ValueError("Terraform project role invariant is invalid")
+
+    vm = single("google_compute_instance")
+    metadata = vm.get("metadata")
+    if (vm.get("name") != "edai2-jenkins" or _one(vm.get("network_interface"), "Jenkins VM network").get("access_config")
+            or f"serviceAccount:{_one(vm.get('service_account'), 'Jenkins VM identity').get('email')}" != member
+            or not isinstance(metadata, dict) or metadata.get("enable-oslogin") != "TRUE"):
+        raise ValueError("Terraform Jenkins VM invariant is invalid")
+    firewall = single("google_compute_firewall")
+    allow = _one(firewall.get("allow"), "Jenkins firewall")
+    if (firewall.get("source_ranges") != ["35.235.240.0/20"] or allow.get("protocol") != "tcp" or allow.get("ports") != ["22"]
+            or firewall.get("target_service_accounts") != [member.removeprefix("serviceAccount:")]):
+        raise ValueError("Terraform Jenkins firewall invariant is invalid")
+    if single("google_compute_network").get("auto_create_subnetworks") is not False or single("google_compute_address").get("address_type") != "EXTERNAL":
+        raise ValueError("Terraform network invariant is invalid")
+    for kind in ("google_compute_subnetwork", "google_compute_router", "google_compute_router_nat", "google_compute_disk"):
+        single(kind)
+
+    writers = by_type("google_artifact_registry_repository_iam_member")
+    if sorted(index(item) for item in writers) != sorted(_TERRAFORM_REPOSITORIES) or any(
+            not isinstance(item["after"], dict) or item["after"].get("role") != "roles/artifactregistry.writer"
+            or item["after"].get("member") != member for item in writers):
+        raise ValueError("Terraform registry writer invariant is invalid")
+
+    entries = [item["after"].get("secret_id") for item in by_type("google_secret_manager_secret") if isinstance(item["after"], dict)]
+    if sorted(map(str, entries)) != sorted(_SECRET_ENTRIES):
+        raise ValueError("Terraform Secret Manager invariant is invalid")
+    cluster_readers: list[str] = []
+    jenkins_readers = 0
+    for item in by_type("google_secret_manager_secret_iam_member"):
+        after = item["after"]
+        if not isinstance(after, dict) or after.get("role") != "roles/secretmanager.secretAccessor":
+            raise ValueError("Terraform Secret Manager invariant is invalid")
+        reader = after.get("member")
+        if str(item["address"]).startswith("module.secrets.google_secret_manager_secret_iam_member.external_secrets["):
+            # The project number is unknown in a first plan.
+            if not (_EXTERNAL_SECRETS_PRINCIPAL.fullmatch(str(reader)) or (reader is None and item["after_unknown"].get("member") is True)):
+                raise ValueError("Terraform Secret Manager invariant is invalid")
+            cluster_readers.append(index(item))
+        elif item["address"] == "module.secrets.google_secret_manager_secret_iam_member.jenkins" and reader == member:
+            jenkins_readers += 1
+        else:
+            raise ValueError("Terraform Secret Manager invariant is invalid")
+    if sorted(cluster_readers) != sorted(_SECRET_ENTRIES) or jenkins_readers != 1:
+        raise ValueError("Terraform Secret Manager invariant is invalid")
+    return _principal_fingerprint(member.removeprefix("serviceAccount:"))
+
+
 def _terraform_invariants(resources: list[dict[str, object]], types: list[str], variables: object) -> tuple[dict[str, object], list[str]]:
     def by_type(kind: str) -> list[dict[str, object]]:
         return [item for item in resources if item["type"] == kind]
 
     services = by_type("google_project_service")
-    required_services = {
-        "artifactregistry.googleapis.com", "billingbudgets.googleapis.com", "cloudbilling.googleapis.com",
-        "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
-        "container.googleapis.com", "iam.googleapis.com", "monitoring.googleapis.com",
-        "serviceusage.googleapis.com", "storage.googleapis.com",
-    }
     service_names: set[str] = set()
     for item in services:
         after = item["after"]
         if not isinstance(after, dict) or not isinstance(after.get("service"), str) or after.get("disable_on_destroy") is not False or not isinstance(after.get("project"), str) or not after.get("project"):
             raise ValueError("Terraform project service invariant is invalid")
         service_names.add(after["service"])
-    if service_names != required_services or len(services) != len(required_services):
+    if service_names != _TERRAFORM_SERVICES or len(services) != len(_TERRAFORM_SERVICES):
         raise ValueError("Terraform project service invariant is invalid")
 
     cluster_items = by_type("google_container_cluster")
@@ -450,58 +548,81 @@ def _terraform_invariants(resources: list[dict[str, object]], types: list[str], 
         raise ValueError("Terraform cluster invariant is invalid")
 
     pool_facts: list[dict[str, object]] = []
-    expected_pools = {"platform": ("e2-highmem-4", False, 1), "spot": ("e2-standard-8", True, 2)}
+    expected_pools = {"tools": ("e2-highmem-4", None, 2), "agents": ("n2-standard-8", "Intel Ice Lake", 2)}
     for item in by_type("google_container_node_pool"):
         after = item["after"]
-        if not isinstance(after, dict) or after.get("name") not in expected_pools or after.get("location") != "us-central1-a" or after.get("node_count") != 0:
+        if not isinstance(after, dict) or after.get("name") not in expected_pools or after.get("location") != "us-central1-a" or after.get("initial_node_count") != 0 or after.get("node_count") is not None:
             raise ValueError("Terraform node pool invariant is invalid")
         name = str(after["name"])
         autoscaling, config = _one(after.get("autoscaling"), "node pool autoscaling"), _one(after.get("node_config"), "node pool config")
-        machine, spot, maximum = expected_pools[name]
-        if autoscaling.get("min_node_count") != 0 or autoscaling.get("max_node_count") != maximum or config.get("machine_type") != machine or config.get("spot", False) is not spot:
+        machine, cpu_platform, maximum = expected_pools[name]
+        if autoscaling.get("min_node_count") != 0 or autoscaling.get("max_node_count") != maximum or config.get("machine_type") != machine or config.get("min_cpu_platform") != cpu_platform or config.get("spot") or config.get("preemptible"):
             raise ValueError("Terraform node pool invariant is invalid")
-        pool_facts.append({"name": name, "machine_type": machine, "spot": spot, "min": 0, "max": maximum})
-    if set(item["name"] for item in pool_facts) != set(expected_pools):
+        pool_facts.append({"name": name, "machine_type": machine, "spot": False, "min": 0, "max": maximum})
+    if sorted(item["name"] for item in pool_facts) != sorted(expected_pools):
         raise ValueError("Terraform node pool invariant is invalid")
 
     buckets = by_type("google_storage_bucket")
     if len(buckets) != 1 or not isinstance(buckets[0]["after"], dict):
         raise ValueError("Terraform bucket invariant is invalid")
-    bucket = buckets[0]["after"]
+    bucket, bucket_unknown = buckets[0]["after"], buckets[0]["after_unknown"]
     encryption = _one(bucket.get("encryption"), "bucket CMEK")
-    cmek = isinstance(encryption.get("default_kms_key_name"), str) and "/cryptoKeys/" in str(encryption["default_kms_key_name"])
+    # A first plan does not know the key ID yet, but it does show that the bucket uses one.
+    cmek = "/cryptoKeys/" in str(encryption.get("default_kms_key_name")) or bucket_unknown.get("encryption") == [{"default_kms_key_name": True}]
     lifecycle: dict[str, list[str]] = {}
     for rule in bucket.get("lifecycle_rule", []):
         if not isinstance(rule, dict):
             raise ValueError("Terraform bucket lifecycle invariant is invalid")
         action, condition = _one(rule.get("action"), "bucket lifecycle action"), _one(rule.get("condition"), "bucket lifecycle condition")
         age, prefixes = condition.get("age"), condition.get("matches_prefix")
-        if action.get("type") != "Delete" or age not in (7, 90) or not isinstance(prefixes, list) or not all(isinstance(prefix, str) for prefix in prefixes):
+        if action.get("type") != "Delete" or age != 90 or not isinstance(prefixes, list) or not all(isinstance(prefix, str) for prefix in prefixes):
             raise ValueError("Terraform bucket lifecycle invariant is invalid")
         lifecycle[str(age)] = sorted(prefixes)
-    expected_lifecycle = {"7": ["agent-substrate/", "langfuse-events/"], "90": ["airflow-logs/", "backups/", "model-cache/"]}
-    if lifecycle != expected_lifecycle:
+    if lifecycle != _BUCKET_LIFECYCLE:
         raise ValueError("Terraform bucket lifecycle invariant is invalid")
 
-    prefix_iam = by_type("google_storage_bucket_iam_member")
+    bucket_access = by_type("google_storage_bucket_iam_member")
+    readers = [item for item in bucket_access if str(item["address"]).startswith("module.iam.google_storage_bucket_iam_member.model_cache[")]
+    reader_accounts: list[str] = []
+    for item in readers:
+        after = item["after"]
+        account = "edai2/" + str(item["address"]).split("[")[-1].rstrip("]").strip("\"'")
+        if (not isinstance(after, dict) or after.get("role") != "roles/storage.objectViewer"
+                or _one(after.get("condition"), "model cache condition").get("expression") != _model_cache_condition(after.get("bucket"))):
+            raise ValueError("Terraform model cache access invariant is invalid")
+        # The project number is unknown in a first plan.
+        if not (_model_reader_account(after.get("member")) == account or (after.get("member") is None and item["after_unknown"].get("member") is True)):
+            raise ValueError("Terraform model cache access invariant is invalid")
+        reader_accounts.append(account)
+    if sorted(reader_accounts) != list(_MODEL_CACHE_READERS):
+        raise ValueError("Terraform model cache access invariant is invalid")
+
+    prefix_iam = [item for item in bucket_access if item not in readers]
     prefix_fingerprints: list[str] = []
+    bound_prefixes: list[str] = []
     for item in prefix_iam:
         after = item["after"]
         if not isinstance(after, dict) or after.get("role") != "roles/storage.objectUser":
             raise ValueError("Terraform prefix IAM invariant is invalid")
         condition = _one(after.get("condition"), "prefix IAM condition")
         expression = condition.get("expression")
-        if not isinstance(expression, str) or not any(f"objects/{prefix}" in expression for prefixes in expected_lifecycle.values() for prefix in prefixes):
+        matched = [prefix for prefix in _WRITABLE_PREFIXES if isinstance(expression, str) and f"objects/{prefix}" in expression]
+        if len(matched) != 1:
             raise ValueError("Terraform prefix IAM invariant is invalid")
+        bound_prefixes.extend(matched)
         prefix_fingerprints.append(_principal_fingerprint(str(after.get("member", "")).removeprefix("serviceAccount:")))
-    if len(prefix_iam) != 5:
+    if sorted(bound_prefixes) != list(_WRITABLE_PREFIXES):
         raise ValueError("Terraform prefix IAM invariant is invalid")
 
     gsa_by_key: dict[str, str] = {}
     gsa_account_by_key: dict[str, str] = {}
+    jenkins_accounts: list[dict[str, object]] = []
     for item in by_type("google_service_account"):
         after_sa = item["after"]
         address_sa = str(item.get("address", ""))
+        if address_sa == "module.jenkins_vm.google_service_account.jenkins" and isinstance(after_sa, dict):
+            jenkins_accounts.append(after_sa)
+            continue
         if not isinstance(after_sa, dict):
             raise ValueError("Terraform workload identity invariant is invalid")
         key_sa = address_sa.split("[")[-1].rstrip("]\"'") if "[" in address_sa else ""
@@ -525,6 +646,16 @@ def _terraform_invariants(resources: list[dict[str, object]], types: list[str], 
     wi = by_type("google_service_account_iam_member")
     wi_fingerprints: set[str] = set()
     ksa_names: set[str] = set()
+    atelet_bindings = [item for item in wi if str(item.get("address", "")).endswith(".atelet_workload_identity")]
+    if len(atelet_bindings) != 1 or not isinstance(atelet_bindings[0]["after"], dict):
+        raise ValueError("Terraform atelet identity invariant is invalid")
+    atelet = atelet_bindings[0]["after"]
+    atelet_account = atelet.get("service_account_id")
+    if (atelet.get("role") != "roles/iam.workloadIdentityUser"
+            or not re.fullmatch(rf"serviceAccount:[^.]+\.svc\.id\.goog\[{_ATELET_IDENTITY}\]", str(atelet.get("member")))
+            or not ("/edai2-coordinator@" in str(atelet_account) or (atelet_account is None and atelet_bindings[0]["after_unknown"].get("service_account_id") is True))):
+        raise ValueError("Terraform atelet identity invariant is invalid")
+    wi = [item for item in wi if item is not atelet_bindings[0]]
     for item in wi:
         after = item["after"]
         unknown = item.get("after_unknown") if isinstance(item.get("after_unknown"), dict) else {}
@@ -557,6 +688,8 @@ def _terraform_invariants(resources: list[dict[str, object]], types: list[str], 
             raise ValueError("Terraform workload identity invariant is invalid")
     if ksa_names != {"edai2-retrieval-agent", "edai2-drift-agent", "edai2-coordinator", "edai2-worker"} or len(wi_fingerprints) != 4 or not set(prefix_fingerprints).issubset(wi_fingerprints):
         raise ValueError("Terraform workload identity invariant is invalid")
+
+    jenkins_fingerprint = _terraform_jenkins_invariants(by_type, jenkins_accounts)
 
     kms_members = by_type("google_kms_crypto_key_iam_member")
     if len(kms_members) != 1 or not isinstance(kms_members[0]["after"], dict) or kms_members[0]["after"].get("role") != "roles/cloudkms.cryptoKeyEncrypterDecrypter":
@@ -609,7 +742,8 @@ def _terraform_invariants(resources: list[dict[str, object]], types: list[str], 
             raise ValueError("Terraform budget invariant is invalid")
     invariants = {
         "zone": "us-central1-a", "cluster": "edai2", "node_pools": sorted(pool_facts, key=lambda item: str(item["name"])),
-        "cmek": cmek, "bucket_lifecycle": lifecycle, "prefix_iam_count": len(prefix_iam), "workload_identity_count": len(wi),
+        "cmek": cmek, "bucket_lifecycle": lifecycle, "prefix_iam_count": len(prefix_iam), "model_cache_readers": list(_MODEL_CACHE_READERS), "workload_identity_count": len(wi),
+        "credential_entry_count": len(_SECRET_ENTRIES), "project_role_bindings": ["roles/container.clusterViewer"],
         "budget": {"currency": "VND", "amount_vnd": int(amount["units"]), "trial_credit_vnd": trial_credit, "normalized_usd": 240, "thresholds": thresholds, "project_number_filter": True},
         "project_services": sorted(service_names), "data_reads": sorted(kind for kind in types if kind in _TERRAFORM_ALLOWED_DATA_TYPES), "prohibited_resources": 0,
     }
@@ -617,8 +751,8 @@ def _terraform_invariants(resources: list[dict[str, object]], types: list[str], 
         invariants["budget"] = {**invariants["budget"], "project_number_filter_unknown": True}
     if gcs_unknown:
         invariants["gcs_service_agent_unknown"] = True
-        return invariants, sorted(wi_fingerprints)
-    return invariants, sorted({*wi_fingerprints, gcs_fingerprint})
+        return invariants, sorted({*wi_fingerprints, jenkins_fingerprint})
+    return invariants, sorted({*wi_fingerprints, jenkins_fingerprint, gcs_fingerprint})
 
 
 def sanitize_terraform_payload(payload: object, *, required_resources: set[str], forbidden_resources: set[str] | None = None, plan_sha256: str | None = None, forecast_sha256: str | None = None, revision: str | None = None) -> dict[str, object]:
@@ -652,7 +786,7 @@ def sanitize_terraform_payload(payload: object, *, required_resources: set[str],
         forbidden_types = set().union(*(_FORBIDDEN_RESOURCE_GROUPS.get(group, set()) for group in (forbidden_resources or set())))
         if resource_type in forbidden_types:
             raise ValueError("forbidden Terraform resource")
-        if resource_type not in _TERRAFORM_ALLOWED_TYPES | _TERRAFORM_ALLOWED_DATA_TYPES:
+        if resource_type not in _TERRAFORM_ALLOWED_TYPES | _TERRAFORM_ALLOWED_DATA_TYPES or _TERRAFORM_SINGLE_ADDRESSES.get(resource_type, address) != address:
             raise ValueError("unexpected Terraform resource")
         if not all(isinstance(value, str) and value for value in (address, name)) or mode not in {"managed", "data"} or not isinstance(details, dict):
             raise ValueError("Terraform resource change is invalid")
@@ -660,7 +794,7 @@ def sanitize_terraform_payload(payload: object, *, required_resources: set[str],
             raise ValueError("unexpected Terraform data resource")
         if mode == "managed" and resource_type not in _TERRAFORM_ALLOWED_TYPES:
             raise ValueError("unexpected Terraform managed resource")
-        if _has_sensitive_terraform_value(details.get("after_sensitive")):
+        if _has_sensitive_terraform_value(details.get("after_sensitive"), details.get("after")):
             raise ValueError("Terraform plan contains sensitive values")
         actions = details.get("actions")
         if actions != (["read"] if mode == "data" else ["create"]):
@@ -754,8 +888,8 @@ def sanitize_private_terraform_plan(
     invoke = runner or (lambda command, env: subprocess.run(command, env=env, check=True, capture_output=True, text=True, encoding="utf-8").stdout)
     return sanitize_terraform_plan(
         plan, output, runner=lambda command: invoke([command[0], "-chdir=infra/terraform/edai2", *command[1:]], environment),
-        required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget", "project-services"},
-        forbidden_resources={"vm", "cloud-build", "load-balancer"}, forecast_path=forecast, revision=current_revision,
+        required_resources={"gke", "node-pools", "artifact-registry", "gcs", "kms", "iam", "budget", "project-services", "secret-manager", "jenkins-vm", "network"},
+        forbidden_resources={"cloud-build", "load-balancer"}, forecast_path=forecast, revision=current_revision,
     )
 
 
@@ -1059,10 +1193,8 @@ def _topic24_root() -> Path:
 def _topic24_source_hashes() -> dict[str, str]:
     root = _topic24_root()
     source_roots = ("infra/helm/edai2", "infra/agentgateway/edai2", "infra/kustomize/llmd",
-                    "infra/substrate", "infra/kagent/edai2", "infra/security/external-secrets",
-                    "infra/security/vault", "infra/postgres/edai2")
+                    "infra/kagent/edai2", "infra/security/external-secrets", "infra/postgres/edai2")
     paths = [root / "scripts/qa/capture_edai2_evidence.py", root / "configs/gke/platform_service_bindings.json",
-             root / "scripts/qa/record_topic24_build_completion.py",
              *sorted(path for source_root in source_roots for path in (root / source_root).rglob("*") if path.is_file())]
     if not all(path.is_file() for path in paths):
         raise ValueError("Topic 24 provenance sources are incomplete")
@@ -1125,7 +1257,7 @@ def verify_cache_runtime_provenance(payload: object, *, root: Path | None = None
     expected_script_hash = hashlib.sha256(init_path.read_bytes()).hexdigest()
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        expected_objects = [{key: item[key] for key in ("name", "generation", "bytes", "sha256", "revision")}
+        expected_objects = [{key: item[key] for key in ("name", "bytes", "sha256", "revision")}
                             for item in manifest["objects"] if item.get("name") == "primary"]
         if len(expected_objects) != 1:
             raise ValueError("pinned model cache manifest has no unique primary object")
@@ -1133,114 +1265,9 @@ def verify_cache_runtime_provenance(payload: object, *, root: Path | None = None
         raise ValueError("pinned model cache manifest is malformed") from error
     if (payload.get("schema_version") != 1 or payload.get("manifest_file_sha256") != expected_manifest_hash
             or payload.get("init_script_sha256") != expected_script_hash or payload.get("objects") != expected_objects):
-        raise ValueError("live model cache provenance does not match pinned generations and hashes")
+        raise ValueError("live model cache provenance does not match pinned revisions and hashes")
     return {"schema_version": 1, "manifest_file_sha256": expected_manifest_hash,
             "init_script_sha256": expected_script_hash, "objects": expected_objects}
-
-
-def verify_substrate_build_provenance(root: Path, live_resources: dict) -> dict[str, object]:
-    """Bind a live Substrate API image to the successful source-bundle build outputs."""
-    scratch = root / "tmp/edai2-gcp/topic24-finalize"
-    output = scratch / "remote-build-output"
-    required = [output / name for name in ("image-refs.txt", "remote-tool-versions.txt", "verified-inputs.sha256", "ko-build.log",
-                                           "image-platform-provenance.json", "job-completion.json")]
-    required.extend((scratch / "remote-build-provenance.json", scratch / "substrate-source-topic24-finalize.manifest.json",
-                     scratch / "substrate-source-topic24-finalize.tar.gz", scratch / "topic24-builder-job.yaml"))
-    if any(not path.is_file() for path in required) or not (output / "sbom").is_dir() or not list((output / "sbom").glob("*")):
-        raise ValueError("Substrate API build provenance outputs are missing")
-    try:
-        build = json.loads((scratch / "remote-build-provenance.json").read_text(encoding="utf-8"))
-        source_manifest = json.loads((scratch / "substrate-source-topic24-finalize.manifest.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise ValueError("Substrate API build provenance is malformed") from error
-    bundle_hash = hashlib.sha256((scratch / "substrate-source-topic24-finalize.tar.gz").read_bytes()).hexdigest()
-    manifest_hash = hashlib.sha256((scratch / "substrate-source-topic24-finalize.manifest.json").read_bytes()).hexdigest()
-    if (build.get("source_bundle_sha256") != bundle_hash or source_manifest.get("archive_sha256") != bundle_hash
-            or build.get("source_manifest_sha256") != manifest_hash):
-        raise ValueError("Substrate API build source bundle provenance is stale")
-    target = build.get("target", {})
-    repo = f"{target.get('region')}-docker.pkg.dev/{target.get('project_id')}/{target.get('artifact_registry_repository')}/{target.get('image_name')}"
-    tag = str(target.get("tag", ""))
-    if not tag or tag != f"topic24-{bundle_hash[:16]}":
-        raise ValueError("Substrate API source tag does not match the source bundle")
-    ref_lines = [line.strip() for line in required[0].read_text(encoding="utf-8").splitlines() if line.strip()]
-    if len(ref_lines) != 1 or not ref_lines[0].startswith((repo + "@sha256:", repo + ":" + tag + "@sha256:")):
-        raise ValueError("Substrate API build output does not identify the source-pinned image")
-    digest_match = re.search(r"@sha256:([0-9a-f]{64})$", ref_lines[0])
-    if not digest_match:
-        raise ValueError("Substrate API image digest is missing")
-    platform_digest = verify_registry_platform_provenance(required[4], ref_lines[0])
-    try:
-        completion = json.loads(required[5].read_text(encoding="utf-8"))
-        job = completion["job"]
-        builder = completion["builder"]
-        condition = completion["complete_condition"]
-        verified_archive = completion["verified_archive"]
-        started = datetime.fromisoformat(str(job["start_time"]).replace("Z", "+00:00"))
-        completed = datetime.fromisoformat(str(job["completion_time"]).replace("Z", "+00:00"))
-        transitioned = datetime.fromisoformat(str(condition["last_transition_time"]).replace("Z", "+00:00"))
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
-        raise ValueError("Substrate API builder completion read-back is malformed") from error
-    if not all(isinstance(value, dict) for value in (completion, job, builder, condition, verified_archive)):
-        raise ValueError("Substrate API builder completion read-back is malformed")
-    expected_completion_keys = {"schema_version", "job", "builder", "complete_condition", "source_bundle_sha256", "source_manifest_sha256", "image_ref", "platform_image_digest", "verified_archive", "verified_inputs_sha256"}
-    job_manifest_path = scratch / "topic24-builder-job.yaml"
-    try:
-        expected_job = yaml.safe_load(job_manifest_path.read_text(encoding="utf-8"))
-        expected_builder = expected_job["spec"]["template"]["spec"]["containers"][0]
-        expected_env = {item["name"]: item["value"] for item in expected_builder.get("env", []) if item.get("name") in {"BUILD_TAG", "SOURCE_BUNDLE_SHA256", "KO_DOCKER_REPO"}}
-        expected_command = expected_builder.get("command", []) + expected_builder.get("args", [])
-        expected_command_hash = hashlib.sha256(json.dumps(expected_command, separators=(",", ":")).encode()).hexdigest()
-    except (OSError, KeyError, TypeError, yaml.YAMLError) as error:
-        raise ValueError("pinned Substrate builder manifest is missing") from error
-    if (set(completion) != expected_completion_keys or completion.get("schema_version") != 1
-            or set(job) != {"name", "uid", "succeeded", "start_time", "completion_time"}
-            or job.get("name") != "topic24-substrate-api-build" or not isinstance(job.get("uid"), str) or not job["uid"]
-            or job.get("succeeded") != 1 or set(condition) != {"type", "status", "last_transition_time"}
-            or condition.get("type") != "Complete" or condition.get("status") != "True"
-            or completed <= started or transitioned < started or transitioned > completed or completion.get("source_bundle_sha256") != bundle_hash
-            or completion.get("source_manifest_sha256") != manifest_hash or completion.get("image_ref") != ref_lines[0]
-            or completion.get("platform_image_digest") != platform_digest
-            or set(builder) != {"image", "command_sha256", "source_bundle_sha256", "build_tag", "ko_docker_repo", "job_manifest_sha256"}
-            or builder.get("image") != expected_builder.get("image") or builder.get("command_sha256") != expected_command_hash
-            or builder.get("source_bundle_sha256") != bundle_hash or builder.get("build_tag") != tag
-            or builder.get("ko_docker_repo") != repo or builder.get("job_manifest_sha256") != hashlib.sha256(job_manifest_path.read_bytes()).hexdigest()
-            or expected_env != {"BUILD_TAG": tag, "SOURCE_BUNDLE_SHA256": bundle_hash, "KO_DOCKER_REPO": repo}
-            or set(verified_archive) != {"sha256", "source_manifest_sha256", "command_exit_code"}
-            or verified_archive.get("sha256") != bundle_hash or verified_archive.get("source_manifest_sha256") != manifest_hash
-            or verified_archive.get("command_exit_code") != 0
-            or completion.get("verified_inputs_sha256") != hashlib.sha256(required[2].read_bytes()).hexdigest()):
-        raise ValueError("Substrate API builder completion does not prove the source-pinned successful build")
-    inputs = required[2].read_text(encoding="utf-8")
-    if not re.search(rf"(?m)^{re.escape(bundle_hash)}\s+.*substrate-source-topic24-finalize\.tar\.gz$", inputs):
-        raise ValueError("Substrate API build did not verify the expected source bundle")
-    for key, filename in (("go", "go.tar.gz"), ("ko", "ko.tar.gz")):
-        expected_hash = build.get(key, {}).get("linux_amd64_archive_sha256")
-        if not isinstance(expected_hash, str) or not re.search(rf"(?m)^{re.escape(expected_hash)}\s+.*{re.escape(filename)}$", inputs):
-            raise ValueError("Substrate API build tool archive checksum is missing")
-    versions = required[1].read_text(encoding="utf-8")
-    if (f"BUILD_TAG={tag}" not in versions or f"KO_DOCKER_REPO={repo}" not in versions
-            or f"BASE_IMAGE={build.get('base_image', {}).get('reference')}" not in versions
-            or "go version go1.26.3 linux/amd64" not in versions or not re.search(r"ko version v?0\.19\.1", versions)):
-        raise ValueError("Substrate API builder tool provenance is incomplete")
-    images = []
-    for pod in live_resources.get("resources", {}).get("pods", []):
-        metadata, spec, status = pod.get("metadata", {}), pod.get("spec", {}), pod.get("status", {})
-        statuses = {item.get("name"): item.get("imageID", "") for item in status.get("containerStatuses", []) if isinstance(item, dict)}
-        for container in spec.get("containers", []):
-            image = container.get("image", "")
-            if image == ref_lines[0]:
-                runtime_digest = re.search(r"sha256:([0-9a-f]{64})$", statuses.get(container.get("name"), ""))
-                if runtime_digest and any(item.get("name") == container.get("name") and item.get("ready") is True
-                                          for item in status.get("containerStatuses", []) if isinstance(item, dict)):
-                    images.append((image, runtime_digest.group(1), str(metadata.get("uid", ""))))
-    if len(images) != 1 or images[0][1] != platform_digest.removeprefix("sha256:"):
-        raise ValueError("live Substrate API image is not the source-built digest")
-    return {"source_bundle_sha256": bundle_hash, "source_manifest_sha256": manifest_hash,
-            "image_ref": ref_lines[0], "runtime_pod_uid": images[0][2],
-            "platform_image_digest": platform_digest,
-            "builder_outputs_sha256": hashlib.sha256(_canonical_inventory({path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in required[:6]})).hexdigest(),
-            "sbom_sha256": _sha256_files(output / "sbom")}
 
 
 def verify_registry_platform_provenance(path: Path, expected_image_ref: str) -> str:
@@ -1277,15 +1304,7 @@ def verify_registry_platform_provenance(path: Path, expected_image_ref: str) -> 
             raise ValueError
         return child_digest
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError, base64.binascii.Error) as error:
-        raise ValueError("Substrate API registry platform digest provenance is invalid") from error
-
-
-def _sha256_files(root: Path) -> str:
-    files = sorted(path for path in root.rglob("*") if path.is_file())
-    if not files:
-        raise ValueError("Substrate API SBOM output is empty")
-    rows = [(path.relative_to(root).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest()) for path in files]
-    return hashlib.sha256(_canonical_inventory(rows)).hexdigest()
+        raise ValueError("registry platform digest provenance is invalid") from error
 
 
 def _topic24_has_secret_material(value: object) -> bool:
@@ -1408,16 +1427,11 @@ def topic24_workload_provenance(live_resources: dict, *, cache_marker: dict, roo
                 runtime = re.search(r"sha256:([0-9a-f]{64})$", image_id)
                 if pinned and (not runtime or runtime.group(1) != pinned.group(1)):
                     proof_root = (root or Path.cwd()) / "tmp/edai2-gcp/topic24-finalize"
-                    candidates = [proof_root / "image-platform-provenance" / (hashlib.sha256(image.encode()).hexdigest() + ".json"),
-                                  proof_root / "remote-build-output/image-platform-provenance.json"]
-                    resolved = None
-                    for candidate in candidates:
-                        if candidate.is_file():
-                            try:
-                                resolved = verify_registry_platform_provenance(candidate, image)
-                                break
-                            except ValueError:
-                                continue
+                    candidate = proof_root / "image-platform-provenance" / (hashlib.sha256(image.encode()).hexdigest() + ".json")
+                    try:
+                        resolved = verify_registry_platform_provenance(candidate, image)
+                    except ValueError:
+                        resolved = None
                     if not runtime or resolved != "sha256:" + runtime.group(1):
                         raise ValueError("live runtime image digest differs from its pinned registry provenance")
                 images.append({"namespace": str(metadata.get("namespace", live_resources.get("namespace", ""))),
@@ -1441,12 +1455,11 @@ def topic24_workload_provenance(live_resources: dict, *, cache_marker: dict, roo
         cache_pvcs.append({"namespace": metadata.get("namespace", live_resources.get("namespace", "")), "name": metadata.get("name"), "uid": metadata.get("uid"), "storage_class": spec.get("storageClassName"), "phase": status.get("phase")})
     root = root or _topic24_root()
     cache_provenance = verify_cache_runtime_provenance(cache_marker, root=root)
-    substrate_build = verify_substrate_build_provenance(root, live_resources)
     return {"images": sorted(images, key=lambda item: (item["pod_uid"], item["container_type"], item["container"])),
             "charts": [{"namespace": namespace, "release": release, "chart": chart} for namespace, release, chart in sorted(charts)],
             "chart_sources_sha256": hashlib.sha256(_canonical_inventory(_topic24_source_hashes())).hexdigest(),
             "cache_pvcs": sorted(cache_pvcs, key=lambda item: str(item["name"])),
-            "model_cache": cache_provenance, "substrate_api_build": substrate_build}
+            "model_cache": cache_provenance}
 
 
 def _topic24_kubectl_runner(kubeconfig: Path, context: str) -> Callable[[list[str]], dict]:
@@ -1550,10 +1563,12 @@ def verify_platform_exclusions(payload: dict, forbidden: list[str]) -> None:
             refs = [str(container.get("image", "")).lower() for container in containers if isinstance(container, dict)]
             words = " ".join([name, *refs])
             allowed_broker = release == "airflow" and ("broker" in words or "redis" in words)
-            allowed_feast_redis = release == "feast" and "redis" in words
+            # Substrate brings its own Valkey. It is allowed only in the Substrate namespace.
+            allowed_substrate_valkey = (metadata.get("namespace") == "ate-system" and "postgres" not in words and "rustfs" not in words
+                and re.fullmatch(r"(?:data-)?valkey-cluster(?:-[a-z0-9-]+)?", name))
             allowed_retained = _topic24_retained_store(metadata) or (kind == "endpointslice" and metadata.get("namespace") == "edai2"
                 and labels.get("kubernetes.io/service-name") in retained_services)
-            if any(marker in words for marker in ("postgres", "valkey", "rustfs")) and not (allowed_broker or allowed_feast_redis or allowed_retained):
+            if any(marker in words for marker in ("postgres", "valkey", "rustfs")) and not (allowed_broker or allowed_substrate_valkey or allowed_retained):
                 raise ValueError("platform resource inventory contains a forbidden bundled store")
 
 
@@ -1582,24 +1597,42 @@ def validate_trace_fixture(spans: list[dict[str, str | None]]) -> None:
         raise ValueError("trace parent chain is incomplete or has a new root")
 
 
+def _validate_log_scopes(alloy: str) -> None:
+    """Read the relabel rules. Every log starts as system, and one later rule marks our services as application."""
+    code = "\n".join(line for line in alloy.splitlines() if not line.lstrip().startswith("//"))
+    rules = [dict(re.findall(r"(?m)^\s*(\w+)\s*=\s*(.+?)\s*$", block)) for block in re.findall(r"rule\s*\{(.*?)\n\s*\}", code, re.DOTALL)]
+    scopes = [rule for rule in rules if rule.get("target_label") == '"log_scope"']
+    if ([rule.get("replacement") for rule in scopes] != ['"system"', '"application"'] or "source_labels" in scopes[0] or "regex" in scopes[0]
+            or "source_labels" not in scopes[1]):
+        raise ValueError("log scopes are not separated")
+    application = re.compile(scopes[1].get("regex", '""').strip('"'))
+    ours = ("coordinator;", "retrieval-agent;", "drift-agent;", "feast-offline-writer;", "feast-online-writer;", ";llmd-primary", ";llmd-comparison")
+    if not all(application.fullmatch(name) for name in ours) or any(application.fullmatch(name) for name in (";", "grafana;", ";other", "kagent;kagent")):
+        raise ValueError("log scopes are not separated")
+
+
 def validate_observability_contract(root: Path) -> None:
     """Check the local telemetry fixtures without contacting an observability backend."""
     expected_alerts = {
         "EDAI2ApiToolFailureHigh": {"pending": {"failure_ratio": 0.06}, "firing": {"failure_ratio": 0.06, "for_seconds": 300}},
         "EDAI2RetrievalP95High": {"pending": {"p95_seconds": 0.76}, "firing": {"p95_seconds": 0.76, "for_seconds": 300}},
-        "EDAI2ActiveIndexStale": {"pending": {"age_seconds": 86401}, "firing": {"age_seconds": 86401, "for_seconds": 300}},
         "EDAI2MemoryHigh": {"pending": {"usage_ratio": 0.91}, "firing": {"usage_ratio": 0.91, "for_seconds": 300}},
         "EDAI2DiskHigh": {"pending": {"usage_ratio": 0.81}, "firing": {"usage_ratio": 0.81, "for_seconds": 300}},
     }
     if STABLE_LABELS != ("service", "route", "agent", "tool", "model_version", "agent_config", "index_version", "status", "safety_action", "log_scope") or ALERT_FIXTURES != expected_alerts:
         raise ValueError("telemetry fixture contract is invalid")
     validate_trace_fixture(TRACE_FIXTURE)
-    dashboards = list((root / "infra/observability/grafana/dashboards").glob("*.json"))
-    if {path.stem for path in dashboards} != {"http", "compute", "agents", "llm", "ab"}:
+    prometheus = yaml.safe_load((root / "infra/helm/edai2/values/prometheus.yaml").read_text(encoding="utf-8"))
+    alerts = {rule.get("alert") for group in prometheus["serverFiles"]["alerting_rules.yml"]["groups"] for rule in group["rules"]}
+    if alerts != set(expected_alerts):
+        raise ValueError("alert rules do not match the telemetry fixtures")
+    observability = root / "infra/observability"
+    generators = yaml.safe_load((observability / "kustomization.yaml").read_text(encoding="utf-8"))["configMapGenerator"]
+    dashboards = [observability / name for item in generators if item["name"] == "edai2-grafana-dashboards" for name in item["files"]]
+    if ({f"{path.parent.name}/{path.stem}" for path in dashboards} != {"dashboards/http", "dashboards/compute", "dashboards/agents", "dashboards/llm", "dashboards/ab", "lookup/logs", "lookup/traces"}
+            or not all(path.is_file() for path in dashboards)):
         raise ValueError("dashboard contract is invalid")
-    alloy = (root / "infra/observability/alloy/config.alloy").read_text(encoding="utf-8")
-    if 'log_scope = "application"' not in alloy or 'log_scope = "system"' not in alloy:
-        raise ValueError("log scopes are not separated")
+    _validate_log_scopes((observability / "alloy/config.alloy").read_text(encoding="utf-8"))
     for dashboard in dashboards:
         payload = json.loads(dashboard.read_text(encoding="utf-8"))
         for panel in payload.get("panels", []):
@@ -1614,14 +1647,14 @@ def verify_jenkins_evidence(
     *,
     expected_commit: str,
     expected_jobs: int,
-    require_buildkit_serialization: bool,
+    require_digest_chain: bool,
     require_wave_order: bool,
 ) -> dict[str, object]:
     """Fail closed unless existing Jenkins records are immutable and wave-ordered.
 
-    BuildKit serialization is the build/push/deploy digest chain: the image tag
-    must pin the expected commit and remote, pod, and expected digests must be
-    identical, proving no rebuild relabeled the tag. Wave order is the exact
+    The digest chain covers build, push and deploy: the image tag must pin the
+    expected commit, and the remote, pod and expected digests must be identical.
+    This proves that no rebuild moved the tag. Wave order is the exact
     ordered partition of job workloads across waves.
     """
     if not isinstance(payload, dict):
@@ -1636,7 +1669,7 @@ def verify_jenkins_evidence(
     for job in jobs:
         if not isinstance(job, dict) or job.get("commit_sha") != expected_commit:
             raise ValueError("Jenkins evidence commit mismatch")
-        if require_buildkit_serialization:
+        if require_digest_chain:
             if job.get("digest_match") is not True:
                 raise ValueError("Jenkins evidence digest mismatch")
             remote = job.get("remote_digest")
@@ -1644,7 +1677,7 @@ def verify_jenkins_evidence(
             expected = job.get("expected_digest")
             image = job.get("image")
             if not (isinstance(remote, str) and remote == pod == expected):
-                raise ValueError("Jenkins evidence digest chain is not serialized")
+                raise ValueError("Jenkins evidence digest chain is broken")
             if not (isinstance(image, str) and image.endswith(":" + expected_commit)):
                 raise ValueError("Jenkins evidence image does not pin the commit")
     if require_wave_order:
@@ -2867,7 +2900,6 @@ def build_run_manifest(
     capacity_path = root_path / "gke" / "platform_capacity.json"
     preflight_path = root_path / "gke" / "gcp_preflight_topic31.json"
     jobs_path = root_path / "cicd" / "jobs.json"
-    vault_path = root_path / "security" / "vault_recovery.json"
     fingerprint_path = root_path / "gke" / "persistence_before.json"
     ledger_path = root_path / "gke" / "usage_ledger.json"
     backend_path = workspace_path / "tmp" / "edai2-gcp" / "terraform-data" / "topic22-backend-initialized-proof.json"
@@ -2951,7 +2983,7 @@ def build_run_manifest(
     audit = verify_screenshots_only(
         root=root_path, manifest=screenshots_manifest,
         section03_manifest=section03_manifest,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=None, strict_partial=True,
         allow_pending_producer_topic="32", workspace=workspace_path,
@@ -2973,14 +3005,6 @@ def build_run_manifest(
     if pending != sorted(PENDING_PRODUCER_IMAGES):
         screenshot_section["status"] = "Partial"
         screenshot_section["reason"] = f"pending-producer scope drifted: {pending}"
-    vault_payload, vault_meta = _run_manifest_json(vault_path, workspace_path)
-    if vault_payload is None:
-        vault_section: dict[str, object] = {
-            **vault_meta, "status": "Missing",
-            "reason": "recovery verification failed: vault seal type drifted from bootstrap (T30 record); no file written",
-        }
-    else:
-        vault_section = {**vault_meta, "status": "Present"}
     fp_payload, fp_meta = _run_manifest_json(fingerprint_path, workspace_path)
     if isinstance(fp_payload, dict) and isinstance(fp_payload.get("subsystems"), dict):
         subsystems = fp_payload["subsystems"]
@@ -3101,7 +3125,6 @@ def build_run_manifest(
         "backend_proof": backend_section,
         "jobs": jobs_section,
         "screenshot_audit": screenshot_section,
-        "vault": vault_section,
         "fingerprint": fingerprint_section,
         "completion_records": completions,
         "approved_exceptions": exceptions_section,
@@ -3473,12 +3496,23 @@ class GcloudRestTopic22InventoryAdapter:
                     raise ValueError("bucket lifecycle REST response is invalid")
                 rules[str(rule["condition"].get("age"))] = sorted(rule["condition"].get("matchesPrefix", []))
             prefix_iam = []
+            model_cache_readers: list[str] = []
             for binding in bucket_iam.get("bindings", []):
+                members = binding.get("members", []) if isinstance(binding, dict) else []
+                if isinstance(binding, dict) and (binding.get("role") == "roles/storage.objectViewer" or any(str(member).startswith("principal") for member in members)
+                        or {"allUsers", "allAuthenticatedUsers"} & set(map(str, members))):
+                    accounts = [_model_reader_account(member) for member in members]
+                    condition = binding.get("condition")
+                    if (binding.get("role") != "roles/storage.objectViewer" or None in accounts or not isinstance(condition, dict)
+                            or condition.get("expression") != _model_cache_condition(bucket_name)
+                            or any(f"/projects/{project_number}/" not in member or f"/{project}.svc.id.goog/" not in member for member in members)):
+                        raise ValueError("model cache IAM REST response is invalid")
+                    model_cache_readers.extend(map(str, accounts))
+                    continue
                 if not isinstance(binding, dict) or binding.get("role") != "roles/storage.objectUser" or not isinstance(binding.get("condition"), dict):
                     continue
                 expression = str(binding["condition"].get("expression", ""))
-                prefix = next((candidate for candidate in ("model-cache/", "agent-substrate/", "langfuse-events/", "airflow-logs/", "backups/") if f"objects/{candidate}" in expression), "")
-                members = binding.get("members", [])
+                prefix = next((candidate for candidate in _WRITABLE_PREFIXES if f"objects/{candidate}" in expression), "")
                 if not prefix or not isinstance(members, list) or len(members) != 1:
                     raise ValueError("prefix IAM REST response is invalid")
                 prefix_iam.append({"prefix": prefix, "gsa_sha256": hashlib.sha256(str(members[0]).removeprefix("serviceAccount:").encode()).hexdigest(), "role": binding["role"]})
@@ -3491,7 +3525,9 @@ class GcloudRestTopic22InventoryAdapter:
                     raise ValueError("workload identity output is invalid")
                 policy = rest("POST", f"https://iam.googleapis.com/v1/projects/-/serviceAccounts/{quote(gsa, safe='@.')}:getIamPolicy", {})
                 wi_members = [member for binding in policy.get("bindings", []) if isinstance(binding, dict) and binding.get("role") == "roles/iam.workloadIdentityUser" for member in binding.get("members", [])]
-                if wi_members != [ksa]:
+                # Substrate's atelet writes snapshots with the coordinator identity.
+                expected_members = [ksa, f"serviceAccount:{project}.svc.id.goog[{_ATELET_IDENTITY}]"] if workload == "coordinator" else [ksa]
+                if sorted(map(str, wi_members)) != sorted(expected_members):
                     raise ValueError("workload identity REST response is invalid")
                 workload_identity.append({"workload": workload, "ksa": ksa.removesuffix("]").rsplit("/", 1)[-1], "ksa_member_sha256": hashlib.sha256(ksa.encode()).hexdigest(), "gsa_sha256": hashlib.sha256(gsa.encode()).hexdigest(), "prefixes": prefixes})
             kms_bindings = [binding for binding in kms_iam.get("bindings", []) if isinstance(binding, dict) and binding.get("role") == "roles/cloudkms.cryptoKeyEncrypterDecrypter"]
@@ -3519,6 +3555,7 @@ class GcloudRestTopic22InventoryAdapter:
                 "bucket": {"name_sha256": hashlib.sha256(bucket_name.encode()).hexdigest(), "location": bucket.get("location"), "cmek_sha256": hashlib.sha256(str(bucket.get("encryption", {}).get("defaultKmsKeyName", "")).encode()).hexdigest(), "lifecycle": rules, "uniform_access": bucket.get("iamConfiguration", {}).get("uniformBucketLevelAccess", {}).get("enabled") is True},
                 "kms": {"key_sha256": hashlib.sha256(str(kms.get("name", "")).encode()).hexdigest(), "rotation_seconds": int(str(kms.get("rotationPeriod", "0s")).removesuffix("s")), "gcs_service_agent_sha256": hashlib.sha256(authoritative_agent.encode()).hexdigest(), "gcs_role": kms_bindings[0]["role"]},
                 "workload_identity": sorted(workload_identity, key=lambda item: str(item["workload"])), "prefix_iam": sorted(prefix_iam, key=lambda item: str(item["prefix"])),
+                "model_cache_readers": sorted(model_cache_readers),
                 "budget": {"currency": amount.get("currencyCode"), "amount_vnd": int(amount.get("units", 0)), "trial_credit_vnd": int(operator["trial_credit_vnd"]), "normalized_usd": 240, "thresholds": sorted(rule.get("thresholdPercent") for rule in budget.get("thresholdRules", []) if isinstance(rule, dict)), "project_number_sha256": hashlib.sha256(project_number.encode()).hexdigest(), "project_number_filter_matches": True, "notification_channel_sha256": hashlib.sha256(str(operator["budget_notification_target"]).encode()).hexdigest(), "notification_channel_matches": True},
                 "backend": {"bucket_sha256": hashlib.sha256(backend_values["bucket"].encode()).hexdigest(), "prefix_sha256": hashlib.sha256(backend_values["prefix"].encode()).hexdigest(), "remote_state_present": [item.get("name") for item in backend_items] == [f"{backend_values['prefix']}/default.tfstate"]},
                 "forwarding_rules": forwarding_rules,
@@ -3538,7 +3575,7 @@ def sanitize_apply_inventory(payload: object, *, revision: str | None = None) ->
     """Validate exact typed live facts and emit only sanitized readback evidence."""
     if not isinstance(payload, dict):
         raise ValueError("apply inventory is unsafe")
-    required_foundation = {"project_alias_sha256", "project_number_sha256", "cluster", "node_pools", "registries", "bucket", "kms", "workload_identity", "prefix_iam", "budget", "backend", "forwarding_rules"}
+    required_foundation = {"project_alias_sha256", "project_number_sha256", "cluster", "node_pools", "registries", "bucket", "kms", "workload_identity", "prefix_iam", "model_cache_readers", "budget", "backend", "forwarding_rules"}
     if set(payload) != required_foundation:
         raise ValueError("foundation inventory is incomplete")
     revision = payload.get("revision") if revision is None else revision
@@ -3550,16 +3587,14 @@ def sanitize_apply_inventory(payload: object, *, revision: str | None = None) ->
     if not isinstance(cluster, dict) or set(cluster) != {"name", "zone", "workload_pool_sha256"} or cluster.get("name") != "edai2" or cluster.get("zone") != "us-central1-a":
         raise ValueError("cluster inventory is invalid")
     workload_pool = _digest(cluster.get("workload_pool_sha256"), "workload pool")
-    expected_pools = [{"name": "platform", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 1, "current": 0}, {"name": "spot", "machine_type": "e2-standard-8", "spot": True, "min": 0, "max": 2, "current": 0}]
+    expected_pools = [{"name": "agents", "machine_type": "n2-standard-8", "spot": False, "min": 0, "max": 2, "current": 0}, {"name": "tools", "machine_type": "e2-highmem-4", "spot": False, "min": 0, "max": 2, "current": 0}]
     if payload.get("node_pools") != expected_pools or any(set(item) != {"name", "machine_type", "spot", "min", "max", "current"} for item in payload["node_pools"]):
         raise ValueError("node pool inventory is invalid")
-    expected_registries = {"edai2-rag-index", "edai2-retrieval-agent", "edai2-drift-agent", "edai2-coordinator", "edai2-feast-offline-writer", "edai2-feast-online-writer"}
     registries = payload.get("registries")
-    if not isinstance(registries, list) or len(registries) != len(expected_registries) or any(not isinstance(item, dict) or set(item) != {"name", "format", "location"} for item in registries) or {item["name"] for item in registries} != expected_registries or any(item["format"] != "DOCKER" or item["location"] != "us-central1" for item in registries):
+    if not isinstance(registries, list) or len(registries) != len(_TERRAFORM_REPOSITORIES) or any(not isinstance(item, dict) or set(item) != {"name", "format", "location"} for item in registries) or {item["name"] for item in registries} != _TERRAFORM_REPOSITORIES or any(item["format"] != "DOCKER" or item["location"] != "us-central1" for item in registries):
         raise ValueError("registry inventory is invalid")
     bucket = payload.get("bucket")
-    lifecycle = {"7": ["agent-substrate/", "langfuse-events/"], "90": ["airflow-logs/", "backups/", "model-cache/"]}
-    if not isinstance(bucket, dict) or set(bucket) != {"name_sha256", "location", "cmek_sha256", "lifecycle", "uniform_access"} or bucket.get("location") != "US-CENTRAL1" or bucket.get("uniform_access") is not True or bucket.get("lifecycle") != lifecycle:
+    if not isinstance(bucket, dict) or set(bucket) != {"name_sha256", "location", "cmek_sha256", "lifecycle", "uniform_access"} or bucket.get("location") != "US-CENTRAL1" or bucket.get("uniform_access") is not True or bucket.get("lifecycle") != _BUCKET_LIFECYCLE:
         raise ValueError("bucket inventory is invalid")
     bucket_name, cmek = _digest(bucket.get("name_sha256"), "bucket"), _digest(bucket.get("cmek_sha256"), "CMEK")
     kms = payload.get("kms")
@@ -3567,7 +3602,7 @@ def sanitize_apply_inventory(payload: object, *, revision: str | None = None) ->
         raise ValueError("KMS inventory is invalid")
     _digest(kms.get("gcs_service_agent_sha256"), "GCS service agent")
     wi = payload.get("workload_identity")
-    expected_ksas = {"retrieval": ("edai2-retrieval-agent", ["model-cache/"]), "drift": ("edai2-drift-agent", ["langfuse-events/"]), "coordinator": ("edai2-coordinator", ["agent-substrate/", "backups/"]), "workers": ("edai2-worker", ["airflow-logs/"])}
+    expected_ksas = {"retrieval": ("edai2-retrieval-agent", []), "drift": ("edai2-drift-agent", []), "coordinator": ("edai2-coordinator", ["agent-substrate/", "backups/"]), "workers": ("edai2-worker", ["airflow-logs/"])}
     if not isinstance(wi, list) or len(wi) != 4:
         raise ValueError("workload identity inventory is invalid")
     gsa_by_workload: dict[str, str] = {}
@@ -3581,13 +3616,15 @@ def sanitize_apply_inventory(payload: object, *, revision: str | None = None) ->
         gsa_by_workload[str(workload)] = _digest(binding.get("gsa_sha256"), "GSA")
     prefix_iam = payload.get("prefix_iam")
     expected_prefix_gsa = {prefix: gsa_by_workload[workload] for workload, (_ksa, prefixes) in expected_ksas.items() for prefix in prefixes}
-    if not isinstance(prefix_iam, list) or len(prefix_iam) != 5:
+    if not isinstance(prefix_iam, list) or len(prefix_iam) != len(expected_prefix_gsa):
         raise ValueError("prefix IAM inventory is invalid")
     for entry in prefix_iam:
         if not isinstance(entry, dict) or set(entry) != {"prefix", "gsa_sha256", "role"} or entry.get("role") != "roles/storage.objectUser" or expected_prefix_gsa.get(entry.get("prefix")) != entry.get("gsa_sha256"):
             raise ValueError("prefix IAM inventory is invalid")
     if {entry["prefix"] for entry in prefix_iam} != set(expected_prefix_gsa):
         raise ValueError("prefix IAM inventory is invalid")
+    if payload.get("model_cache_readers") != list(_MODEL_CACHE_READERS):
+        raise ValueError("model cache access inventory is invalid")
     budget = payload.get("budget")
     if not isinstance(budget, dict) or set(budget) != {"currency", "amount_vnd", "trial_credit_vnd", "normalized_usd", "thresholds", "project_number_sha256", "project_number_filter_matches", "notification_channel_sha256", "notification_channel_matches"} or budget.get("currency") != "VND" or budget.get("amount_vnd") != math.floor(budget.get("trial_credit_vnd", 0) * 240 / 300) or budget.get("normalized_usd") != 240 or budget.get("thresholds") != [0.5, 0.75, 0.9, 1.0] or budget.get("project_number_sha256") != project_number or budget.get("project_number_filter_matches") is not True or budget.get("notification_channel_matches") is not True:
         raise ValueError("budget inventory is invalid")
@@ -3610,6 +3647,7 @@ def sanitize_apply_inventory(payload: object, *, revision: str | None = None) ->
         "bucket": dict(bucket), "kms": dict(kms),
         "workload_identity": sorted(wi, key=lambda item: str(item["workload"])),
         "prefix_iam": sorted(prefix_iam, key=lambda item: str(item["prefix"])),
+        "model_cache_readers": list(_MODEL_CACHE_READERS),
         "budget": dict(budget), "backend": dict(backend), "forwarding_rule_count": 0,
     }
 
@@ -3632,21 +3670,32 @@ def validate_sanitized_apply_evidence(payload: object) -> dict[str, object]:
     expected_keys = {
         "schema_version", "result", "revision", "zone", "project_alias_sha256",
         "project_number_sha256", "cluster", "node_pools", "registries", "bucket", "kms",
-        "workload_identity", "prefix_iam", "budget", "backend", "forwarding_rule_count",
+        "workload_identity", "prefix_iam", "model_cache_readers", "budget", "backend", "forwarding_rule_count",
     }
     if set(base) != expected_keys or base.get("schema_version") != 2 or base.get("result") != "successful" or base.get("forwarding_rule_count") != 0:
         raise ValueError("sanitized apply evidence schema is invalid")
-    raw = {key: base[key] for key in ("project_alias_sha256", "project_number_sha256", "cluster", "node_pools", "registries", "bucket", "kms", "workload_identity", "prefix_iam", "budget", "backend")}
+    raw = {key: base[key] for key in ("project_alias_sha256", "project_number_sha256", "cluster", "node_pools", "registries", "bucket", "kms", "workload_identity", "prefix_iam", "model_cache_readers", "budget", "backend")}
     raw["forwarding_rules"] = []
     if sanitize_apply_inventory(raw, revision=str(base["revision"])) != base:
         raise ValueError("sanitized apply evidence facts are invalid")
     return payload
 
 
+def _authorization_has_secret(payload: dict[str, object]) -> bool:
+    """Scan the record. The approved type and service names contain the word "secret", so check those by name."""
+    types, invariants = payload.get("resource_types"), payload.get("invariants")
+    if not isinstance(types, list) or not isinstance(invariants, dict):
+        return True
+    services = invariants.get("project_services", [])
+    if not set(types) <= _TERRAFORM_ALLOWED_TYPES | _TERRAFORM_ALLOWED_DATA_TYPES or not set(services) <= _TERRAFORM_SERVICES:
+        return True
+    return _has_secret({**payload, "resource_types": [], "invariants": {**invariants, "project_services": []}})
+
+
 def _authorization_bindings(path: Path, revision: str, *, operator: dict[str, object] | None = None, workspace: Path | None = None) -> dict[str, str]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     expected = {"schema_version", "result", "managed_resource_count", "data_read_count", "resource_types", "invariants", "principal_fingerprints", "plan_sha256", "forecast_sha256", "revision"}
-    if not isinstance(payload, dict) or set(payload) != expected or payload.get("schema_version") != 2 or payload.get("result") != "approved-for-operator-review" or payload.get("revision") != revision or _has_secret(payload):
+    if not isinstance(payload, dict) or set(payload) != expected or payload.get("schema_version") != 2 or payload.get("result") != "approved-for-operator-review" or payload.get("revision") != revision or _authorization_has_secret(payload):
         raise ValueError("Terraform authorization evidence is invalid")
     bindings = {
         "plan_sha256": _digest(payload.get("plan_sha256"), "approved plan"),
@@ -3784,7 +3833,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--loopback-only", action="store_true")
     parser.add_argument("--tunnel-ttl")
     parser.add_argument("--local-port", type=int)
-    parser.add_argument("--verify-vault-bootstrap")
     parser.add_argument("--verify-model-cache")
     parser.add_argument("--private-endpoint-keys")
     parser.add_argument("--require-private-endpoint-fields")
@@ -3802,7 +3850,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--verify-jenkins-evidence")
     parser.add_argument("--expected-commit")
     parser.add_argument("--expected-jobs", type=int)
-    parser.add_argument("--require-buildkit-serialization", action="store_true")
+    parser.add_argument("--require-digest-chain", action="store_true")
     parser.add_argument("--require-wave-order", action="store_true")
     parser.add_argument("--verify-screenshot-topic", type=int)
     parser.add_argument("--expected-count", type=int)
@@ -3885,7 +3933,7 @@ def main() -> int:
         or args.capture_report is not None or args.capture_agent_chats is not None
         or args.capture_ui_set is not None or args.capture_jenkins_six_pages is not None
         or args.verify_screenshot_topic is not None or args.verify_jenkins_evidence is not None
-        or args.verify_vault_bootstrap is not None or args.verify_model_cache is not None
+        or args.verify_model_cache is not None
         or args.platform_inventory is not None or args.verify_private_endpoint_inventory is not None
         or args.verify_platform_exclusions is not None or args.private_endpoint_keys is not None
         or args.require_private_endpoint_fields is not None or args.expected_keys is not None
@@ -4117,26 +4165,23 @@ def main() -> int:
         try:
             result = verify_jenkins_evidence(
                 payload, expected_commit=args.expected_commit, expected_jobs=args.expected_jobs,
-                require_buildkit_serialization=args.require_buildkit_serialization,
+                require_digest_chain=args.require_digest_chain,
                 require_wave_order=args.require_wave_order,
             )
         except ValueError as error:
             parser.error(str(error))
         print(json.dumps({"verified": Path(args.verify_jenkins_evidence).name, **{k: v for k, v in result.items() if k != "commit_sha"}}, sort_keys=True))
         return 0
-    if args.verify_vault_bootstrap or args.verify_model_cache:
-        if not args.strict or (args.verify_vault_bootstrap and args.verify_model_cache):
-            parser.error("verify exactly one Topic 23 evidence file with --strict")
-        target = args.verify_vault_bootstrap or args.verify_model_cache
+    if args.verify_model_cache:
+        if not args.strict:
+            parser.error("model cache verification requires --strict")
+        target = args.verify_model_cache
         try:
             payload = json.loads(Path(target).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             parser.error(str(error))
         try:
-            if args.verify_vault_bootstrap:
-                verify_vault_bootstrap(payload)
-            else:
-                verify_model_cache(payload)
+            verify_model_cache(payload)
         except ValueError as error:
             parser.error(str(error))
         print(json.dumps({"verified": Path(target).name}, sort_keys=True))

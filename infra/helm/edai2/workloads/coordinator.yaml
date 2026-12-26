@@ -11,12 +11,12 @@ readinessProbe:
 livenessProbe:
   httpGet: { path: /healthz, port: http }
 resources:
-  requests: { cpu: 100m, memory: 256Mi }
-  limits: { cpu: 500m, memory: 512Mi }
+  requests: { cpu: 100m, memory: 512Mi }
+  limits: { cpu: "1", memory: 1Gi }
 autoscaling:
   enabled: true
-  minReplicaCount: 1
-  maxReplicaCount: 2
+  minReplicaCount: 2
+  maxReplicaCount: 3
   pollingInterval: 15
   cooldownPeriod: 60
   triggers:
@@ -45,7 +45,8 @@ experiments:
     salt: agent_exp_v1
     sessionsPerArm: 60
     arms: [coordinator-v1-primary, coordinator-v2-primary]
-    heldConstants: [modelConfig, specialists, tools, indexBinding, safetyCode, promptFields]
+    heldConstants: [prompt, model, specialists, tools, indexBinding, safetyCode]
+    onlyVariable: temperature
     promotionGates: [groundedness_or_citation_plus_2pp, safety_non_regression, tool_failures_not_rise, chat_p95_regression_lte_5pct]
   model:
     salt: model_exp_v1

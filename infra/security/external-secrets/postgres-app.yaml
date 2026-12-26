@@ -1,0 +1,18 @@
+# Everything the retrieval, drift and writer services need to reach PostgreSQL and Valkey.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: edai2-postgres-app, namespace: edai2 }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: edai2-postgres-app
+    template:
+      engineVersion: v2
+      data:
+        password: '{{ .password }}'
+        dsn: 'postgresql://edai2_rag:{{ .password | urlquery }}@postgres-postgresql.edai2.svc.cluster.local:5432/edai2_rag?sslmode=disable'
+        valkey-url: 'valkey-primary.edai2.svc.cluster.local:6379,password={{ .valkey }}'
+  data:
+    - { secretKey: password, remoteRef: { key: edai2-platform-postgres-app, property: password } }
+    - { secretKey: valkey, remoteRef: { key: edai2-platform-valkey, property: password } }

@@ -1,0 +1,10 @@
+{
+  "project_id": "example-project",
+  "region": "us-central1",
+  "zone": "us-central1-a",
+  "cluster_name": "edai2",
+  "bucket_name": "example-project-edai2",
+  "ingress_address": "8.8.8.8",
+  "jenkins_service_account_email": "edai2-jenkins@example-project.iam.gserviceaccount.com",
+  "certificate_issuer": "edai2-acme-staging"
+}

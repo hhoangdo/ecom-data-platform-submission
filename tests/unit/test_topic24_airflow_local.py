@@ -6,7 +6,7 @@ infra/helm/edai2/values/airflow.yaml:
 1. The chart bundles `docker.io/bitnami/postgresql:16.1.0-debian-11-r15`,
    which upstream REMOVED -> ImagePullBackOff. The platform already runs its
    own postgres (`postgres-postgresql.edai2`, release `postgres`) whose creds
-   are Vault-synced by ExternalSecret `postgres` -> k8s secret `postgres`
+   are synced by ExternalSecret `postgres` -> k8s secret `postgres`
    (keys `username`/`password`/`database`). The bundled subchart must be
    disabled (`postgresql.enabled=false`, real key, chart values line 2630)
    and Airflow pointed at the platform Service. The airflow chart 1.16.0 has
@@ -25,15 +25,15 @@ infra/helm/edai2/values/airflow.yaml:
    `logs-airflow-triggerer-0` at 100Gi each (271Gi live total vs the 80Gi
    ceiling). Fix: `workers.persistence.size=4Gi` +
    `triggerer.persistence.size=4Gi` (real keys; durable 4Gi log PVCs kept,
-   emptyDir rejected). Bound live total is 62Gi
-   (postgres 16 + redpanda 8 + opensearch 8 + valkey 4 + clickhouse 16 +
-   vault 10); airflow renders 4+4+1(redis)=9Gi -> 71Gi <= 80Gi.
+   emptyDir rejected). The other stores use 36Gi
+   (postgres 16 + redpanda 8 + opensearch 8 + valkey 4); airflow renders
+   4+4+1(redis)=9Gi -> 45Gi <= 80Gi.
 
 Runtime shape this suite pins (all asserted against `helm template`):
-- images: exactly {apache/airflow:2.10.5, redis:7.2-bookworm,
+- images: exactly {apache/airflow:2.10.5, redis:7.2-bookworm, the pinned python,
   quay.io/prometheus/statsd-exporter:v0.28.0}; zero `bitnami/postgresql`.
 - PVCs: `logs` 4Gi x2 + `redis-db` 1Gi; each <= 8Gi; rendered total (9Gi) +
-  bound (62Gi) <= 80Gi. Predicted runtime PVC names `logs-airflow-worker-0`
+  bound (36Gi) <= 80Gi. Predicted runtime PVC names `logs-airflow-worker-0`
   / `logs-airflow-triggerer-0` (claim + StatefulSet + ordinal 0) feed the
   leased-agent handoff (uninstall -> delete ONLY those two -> reinstall).
 - DB auth: every workload pod defines `AIRFLOW_DB_PASSWORD` from
@@ -50,19 +50,17 @@ from __future__ import annotations
 
 import base64
 import re
-import subprocess
 from pathlib import Path
 
 import yaml
+
+from edai2_charts import render_chart
 
 ROOT = Path(__file__).resolve().parents[2]
 VALUES_FILE = ROOT / "infra/helm/edai2/values/airflow.yaml"
 POSTGRES_ES_FILE = ROOT / "infra" / "security" / "external-secrets" / "postgres.yaml"
 
 RELEASE = "airflow"
-CHART = "airflow"
-REPO = "https://airflow.apache.org"
-VERSION = "1.16.0"
 
 # External DB wiring (must track values/airflow.yaml exactly).
 PLATFORM_HOST = "postgres-postgresql.edai2"
@@ -84,12 +82,14 @@ DISABLED_BUILTIN_CONN_ENVS = {
 GONE_BITNAMI_IMAGE = "docker.io/bitnami/postgresql:16.1.0-debian-11-r15"
 EXPECTED_IMAGES = {
     "apache/airflow:2.10.5",
+    # The init container that unpacks the model archives.
+    "python:3.14.8-slim-trixie@sha256:cfe2e24a75302a15934d37c2d86412893c0aa934dc3a97cbb439d04c01890ca9",
     "quay.io/prometheus/statsd-exporter:v0.28.0",
     "redis:7.2-bookworm",
 }
 
-# PVC budget: bound live total 62Gi + rendered airflow <= 80Gi ceiling.
-BOUND_PVC_GI = 62  # postgres 16 + redpanda 8 + opensearch 8 + valkey 4 + clickhouse 16 + vault 10
+# PVC budget: other platform stores 36Gi + rendered airflow <= 80Gi ceiling.
+BOUND_PVC_GI = 36  # postgres 16 + redpanda 8 + opensearch 8 + valkey 4
 PVC_CEILING_GI = 80
 EXPECTED_LOG_PVC_GI = 4
 EXPECTED_REDIS_PVC_GI = 1
@@ -106,20 +106,7 @@ def _load_values() -> dict:
 
 
 def _render() -> str:
-    proc = subprocess.run(
-        [
-            "helm", "template", RELEASE, f"{CHART}/{CHART}",
-            "--version", VERSION,
-            "-n", "edai2",
-            "-f", str(VALUES_FILE),
-            "--dry-run=client",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
-    assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
-    return proc.stdout
+    return render_chart(RELEASE)
 
 
 def _render_docs() -> list[dict]:

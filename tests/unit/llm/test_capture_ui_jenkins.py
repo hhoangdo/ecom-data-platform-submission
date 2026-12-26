@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 REVISION = "b" * 40
 UI_NAMES = [
     "grafana_http", "grafana_compute", "grafana_llm", "grafana_agents", "grafana_ab",
-    "loki_app_logs", "tempo_trace", "langfuse_trace", "nginx_tls", "chat_auth_rate_limit",
+    "loki_app_logs", "tempo_trace", "nginx_tls", "chat_auth_rate_limit",
 ]
 JENKINS_NAMES = [
     "jenkins_rag_index", "jenkins_retrieval_agent", "jenkins_drift_agent",
@@ -76,7 +76,7 @@ def _ui_urls() -> dict[str, str]:
     routes = {
         "grafana_http": "grafana", "grafana_compute": "grafana", "grafana_llm": "grafana",
         "grafana_agents": "grafana", "grafana_ab": "grafana", "loki_app_logs": "grafana",
-        "tempo_trace": "grafana", "langfuse_trace": "langfuse", "nginx_tls": "retrieval",
+        "tempo_trace": "grafana", "nginx_tls": "retrieval",
         "chat_auth_rate_limit": "chat",
     }
     return {name: f"https://{routes[name]}.example.test/view/{name}" for name in UI_NAMES}
@@ -91,7 +91,7 @@ def _body_for(capture, names: list[str]) -> str:
 
 
 def test_telemetry_writer_tolerates_metric_tokens_but_rejects_secrets(tmp_path: Path) -> None:
-    """LLM/Langfuse views name token metrics; real secret material must still fail."""
+    """LLM views name token metrics; real secret material must still fail."""
     capture = _load_script()
     import tempfile
 
@@ -117,8 +117,8 @@ def test_telemetry_writer_tolerates_metric_tokens_but_rejects_secrets(tmp_path: 
             )(Path(tmp) / "bad2.png")
 
 
-def test_capture_ui_set_records_ten_named_views() -> None:
-    """Ten contextual captures land with exact machine links, one per name."""
+def test_capture_ui_set_records_nine_named_views() -> None:
+    """Nine contextual captures land with exact machine links, one per name."""
     capture = _load_script()
     import tempfile
 
@@ -142,7 +142,7 @@ def test_capture_ui_set_records_ten_named_views() -> None:
         )
         assert [entry["path"] for entry in entries] == [name + ".png" for name in UI_NAMES]
         manifest_entries = json.loads(manifest.read_text(encoding="utf-8"))
-        assert len(manifest_entries) == 10
+        assert len(manifest_entries) == 9
 
 
 def test_capture_ui_set_rejects_unknown_or_missing_url() -> None:

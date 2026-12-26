@@ -41,8 +41,7 @@ def test_registry_chart_omits_namespace_but_adaptation_binds_edai2():
 
 
 def test_owned_chart_workloads_have_bounded_init_and_application_containers():
-    doc = {"kind": "Deployment", "metadata": {"name": "ate-controller", "namespace": "edai2",
-        "labels": {"app.kubernetes.io/instance": "substrate"}}, "spec": {"template": {"spec": {
+    doc = {"kind": "Deployment", "metadata": {"name": "ate-controller", "namespace": "ate-system"}, "spec": {"template": {"spec": {
         "containers": [{"name": "api"}], "initContainers": [{"name": "init"}]}}}}
     adapted = render([doc])[0]
     for item in adapted["spec"]["template"]["spec"]["containers"] + adapted["spec"]["template"]["spec"]["initContainers"]:
@@ -62,32 +61,21 @@ def test_chart_null_initcontainers_is_treated_as_empty():
     assert render([doc])[0]["spec"]["template"]["spec"]["containers"][0]["resources"]["requests"]["cpu"] == "10m"
 
 
-def test_substrate_password_adapter_is_on_original_pinned_chart_output():
-    doc = {"kind": "Deployment", "metadata": {"name": "ate-api-server-deployment", "namespace": "edai2"},
-           "spec": {"template": {"spec": {"containers": [{"name": "ate-api-server", "args": ["--redis-cluster-address=@env"]}]}}}}
-    pod = render([doc])[0]["spec"]["template"]["spec"]
-    api = pod["containers"][0]
-    assert "--redis-mode=@env" in api["args"]
-    assert "--redis-password-file=@env" in api["args"]
-    assert {"configMapRef": {"name": "substrate-api-env"}} in api["envFrom"]
-    assert pod["volumes"][0]["secret"] == {"secretName": "valkey", "items": [{"key": "password", "path": "password"}]}
-
-
 def test_legacy_chart_release_labels_and_null_resources_are_bounded():
-    doc = {"kind": "Deployment", "metadata": {"name": "feast-feature-server", "labels": {"release": "feast"}},
-           "spec": {"template": {"spec": {"containers": [{"name": "feature-server", "resources": None}]}}}}
+    doc = {"kind": "Deployment", "metadata": {"name": "prometheus-server", "labels": {"release": "prometheus"}},
+           "spec": {"template": {"spec": {"containers": [{"name": "server", "resources": None}]}}}}
     assert render([doc])[0]["spec"]["template"]["spec"]["containers"][0]["resources"]["requests"]["cpu"] == "10m"
 
 
 def test_same_render_substrate_ca_is_shared_without_private_key():
-    ca = {"kind": "ConfigMap", "metadata": {"name": "ateapi-ca", "namespace": "edai2"}, "data": {"ca.crt": "PUBLIC-CA"}}
+    ca = {"kind": "ConfigMap", "metadata": {"name": "ateapi-ca", "namespace": "ate-system"}, "data": {"ca.crt": "PUBLIC-CA"}}
     result = render([ca])
     assert result[-1] == {"apiVersion": "v1", "kind": "ConfigMap", "metadata": {
         "name": "kagent-ateapi-ca", "namespace": "kagent"}, "data": {"ca.crt": "PUBLIC-CA"}}
 
 
 def test_gke_oidc_discovery_uses_verified_public_system_roots():
-    doc = {"kind": "Deployment", "metadata": {"name": "ate-api-server-deployment", "namespace": "edai2"},
+    doc = {"kind": "Deployment", "metadata": {"name": "ate-api-server-deployment", "namespace": "ate-system"},
            "spec": {"template": {"spec": {"containers": [{"name": "ate-api-server", "args": [
             "--client-jwt-issuer=https://container.googleapis.com/v1/projects/example/locations/us-central1-a/clusters/edai2",
             "--client-jwt-ca-cert=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"]}]}}}}
@@ -98,5 +86,5 @@ def test_gke_oidc_discovery_uses_verified_public_system_roots():
 
 def test_kagent_provider_input_is_private_even_before_filtering():
     values = yaml.safe_load((Path(__file__).resolve().parents[2] / "infra/helm/edai2/values/kagent.yaml").read_text())
-    assert values["providers"]["openAI"]["model"] == "Qwen/Qwen2.5-1.5B-Instruct"
+    assert values["providers"]["openAI"]["model"] == "Qwen/Qwen3-1.7B"
     assert values["providers"]["openAI"]["config"]["baseUrl"] == "http://edai2-private-gateway.edai2.svc.cluster.local:8080/v1"

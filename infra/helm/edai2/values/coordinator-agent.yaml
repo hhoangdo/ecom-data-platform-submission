@@ -9,7 +9,7 @@ serviceAccount:
 proxy:
   url: http://edai2-private-gateway.edai2.svc.cluster.local:8080
 substrate:
-  # Topic 16's chart must require a non-empty Terraform-provided value at render time.
+  # The release sets this. The chart fails without it.
   bucketName: ""
 credentialReferences:
   model:
@@ -50,7 +50,7 @@ sandboxAgents:
         runtime: go
       substrate:
         workerPoolRef:
-          name: edai2-agents
+          name: edai2-coordinator
       sandbox:
         network:
           allowedDomains:
@@ -61,7 +61,7 @@ sandboxAgents:
   - resourceName: coordinator-v2-primary
     logicalAgent: coordinator
     runtimeVariant: v2-primary
-    modelConfigRef: default-model-config
+    modelConfigRef: edai2-agent-experiment
     snapshot:
       <<: *v1_primary_snapshot
       runtimeVariant: v2-primary
@@ -95,9 +95,8 @@ a2aTools:
   - name: drift-a2a
     route: coordinator-to-drift
     credential: coordinatorSpecialist
-image:
-  repository: us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-coordinator/edai2-coordinator
-  tag: 4f36cb1d770586fb51bdc065ac9dce0d88b24420
+# The release sets image.repository and image.tag.
+modelCache: [section03]
 env:
   - name: EDAI2_ENVIRONMENT
     value: gke
@@ -106,22 +105,10 @@ env:
   - name: EDAI2_COORDINATOR_A2A_KEY
     valueFrom:
       secretKeyRef: { name: facade-gateway-key, key: authorization }
+  # The model runs on CPU. A question that needs both agents took up to 253 seconds in the local test.
+  - name: EDAI2_CHAT_DEADLINE_SECONDS
+    value: "300"
   - name: EDAI2_SECTION03_MANIFEST
-    value: /data/section03/manifest.json
+    value: /models/section03/section03_manifest.json
   - name: EDAI2_OTEL_ENDPOINT
     value: http://tempo.edai2.svc.cluster.local:4318/v1/traces
-  - name: LANGFUSE_HOST
-    value: http://langfuse-web.edai2.svc.cluster.local:3000
-  - name: LANGFUSE_PUBLIC_KEY
-    valueFrom:
-      secretKeyRef: { name: langfuse-api, key: public-key }
-  - name: LANGFUSE_SECRET_KEY
-    valueFrom:
-      secretKeyRef: { name: langfuse-api, key: secret-key }
-extraVolumes:
-  - name: rate-limit-evidence
-    configMap: { name: chat-rate-limit-evidence, optional: true }
-extraVolumeMounts:
-  - name: rate-limit-evidence
-    mountPath: /evidence
-    readOnly: true

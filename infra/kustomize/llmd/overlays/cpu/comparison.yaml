@@ -1,0 +1,83 @@
+# This model starts only for the model experiment. Its size is 0 at all other times.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llmd-comparison
+  namespace: edai2
+spec:
+  replicas: 0
+  strategy: {type: Recreate}
+  selector: { matchLabels: { app: llmd-comparison } }
+  template:
+    metadata:
+      labels: { app: llmd-comparison }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      serviceAccountName: edai2-model
+      nodeSelector: { edai2.pool: agents }
+      tolerations: [{ key: edai2.pool, operator: Equal, value: agents, effect: NoSchedule }]
+      initContainers:
+        - name: cache-init
+          image: python:3.14.8-slim-trixie@sha256:cfe2e24a75302a15934d37c2d86412893c0aa934dc3a97cbb439d04c01890ca9
+          command: [python, /opt/edai2/cache-init.py, comparison]
+          env:
+            - name: MODEL_CACHE_BUCKET
+              valueFrom:
+                configMapKeyRef: { name: edai2-release-inputs, key: bucket_name }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi, ephemeral-storage: 8Gi }
+            limits: { cpu: "1", memory: 512Mi, ephemeral-storage: 8Gi }
+          volumeMounts:
+            - { name: model-cache, mountPath: /models }
+            - { name: model-cache-manifest, mountPath: /etc/edai2-model-cache, readOnly: true }
+            - { name: cache-init-script, mountPath: /opt/edai2, readOnly: true }
+      containers:
+        - name: model
+          image: ghcr.io/llm-d/llm-d-cpu:v0.7.0@sha256:f4abcce2b3a3c00521d220dfeabe7aeb5b800823451f8f49fc2b3f9cb5441584
+          command: [python3, -m, vllm.entrypoints.openai.api_server]
+          args:
+            - --model
+            - /models/comparison
+            - --served-model-name
+            - Qwen/Qwen2.5-1.5B-Instruct
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --dtype
+            - bfloat16
+            - --max-model-len
+            - "4096"
+            - --max-num-seqs
+            - "1"
+            - --enable-auto-tool-choice
+            - --tool-call-parser
+            - hermes
+            - --enable-prefix-caching
+          env:
+            - { name: HF_HUB_OFFLINE, value: "1" }
+            - { name: VLLM_CPU_KVCACHE_SPACE, value: "1" }
+            - { name: VLLM_CPU_OMP_THREADS_BIND, value: nobind }
+            - { name: OMP_NUM_THREADS, value: "4" }
+            - name: VLLM_API_KEY
+              valueFrom:
+                secretKeyRef: { name: kagent-model-route-key, key: api-key }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+            failureThreshold: 60
+          # The local run stayed inside 7 GiB.
+          resources: { requests: { cpu: "4", memory: 8Gi }, limits: { cpu: "6", memory: 8Gi } }
+          volumeMounts: [{ name: model-cache, mountPath: /models, readOnly: true }]
+      volumes:
+        - name: model-cache
+          emptyDir: { sizeLimit: 8Gi }
+        - name: model-cache-manifest
+          configMap: { name: llmd-model-cache-manifest }
+        - name: cache-init-script
+          configMap: { name: llmd-model-cache-init-script }

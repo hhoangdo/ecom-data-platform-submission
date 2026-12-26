@@ -1,0 +1,48 @@
+# Each agent gets one more worker while more questions wait for it. The model still answers one at a time.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: edai2-coordinator, namespace: edai2 }
+spec:
+  scaleTargetRef: { apiVersion: ate.dev/v1alpha1, kind: WorkerPool, name: edai2-coordinator }
+  minReplicaCount: 2
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+        query: 'sum(edai2_agent_active_requests{agent="coordinator"})'
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: edai2-retrieval, namespace: edai2 }
+spec:
+  scaleTargetRef: { apiVersion: ate.dev/v1alpha1, kind: WorkerPool, name: edai2-retrieval }
+  minReplicaCount: 2
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+        query: 'sum(edai2_agent_active_requests{agent="retrieval"})'
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: edai2-drift, namespace: edai2 }
+spec:
+  scaleTargetRef: { apiVersion: ate.dev/v1alpha1, kind: WorkerPool, name: edai2-drift }
+  minReplicaCount: 2
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server.edai2.svc.cluster.local
+        threshold: "1"
+        query: 'sum(edai2_agent_active_requests{agent="drift"})'

@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -69,17 +70,17 @@ def test_telemetry_contracts_match_observability_fixtures() -> None:
     assert [(span, parent) for span, parent in smoke.TRACE_CHAIN] == [
         (span["span"], span["parent"]) for span in capture.TRACE_FIXTURE
     ]
-    import json
-    import re
 
-    text = " ".join(
-        target.get("expr", "")
-        for name in ("http", "compute", "agents", "llm", "ab")
-        for panel in json.loads((ROOT / f"infra/observability/grafana/dashboards/{name}.json").read_text(encoding="utf-8"))["panels"]
-        for target in panel.get("targets", [])
-    )
-    names = set(re.findall(r"[a-z_][a-z0-9_]*(?:_total|_seconds|_bucket|_ratio|_score|_samples)", text))
-    assert names <= set(smoke.REQUIRED_TELEMETRY_METRICS), names - set(smoke.REQUIRED_TELEMETRY_METRICS)
+
+def test_required_metrics_and_alerts_are_the_ones_the_release_has() -> None:
+    smoke = _load_smoke()
+    values = yaml.safe_load((ROOT / "infra/helm/edai2/values/prometheus.yaml").read_text(encoding="utf-8"))
+    rules = {rule["alert"] for group in values["serverFiles"]["alerting_rules.yml"]["groups"] for rule in group["rules"]}
+    dashboards = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "infra/observability/grafana/dashboards").glob("*.json"))
+
+    assert set(smoke.ALERT_THRESHOLDS) == rules
+    # test_observability.py proves that every metric in a dashboard has a source.
+    assert [name for name in smoke.REQUIRED_TELEMETRY_METRICS if name not in dashboards] == []
 
 
 def test_verify_telemetry_rejects_missing_metric() -> None:

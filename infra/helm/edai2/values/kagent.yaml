@@ -1,12 +1,12 @@
 database:
   postgres:
-    urlFile: /vault/secrets/kagent-postgres-url
+    urlFile: /etc/edai2-database/url
     bundled: { enabled: false }
 providers:
   default: openAI
   openAI:
     provider: OpenAI
-    model: Qwen/Qwen2.5-1.5B-Instruct
+    model: Qwen/Qwen3-1.7B
     apiKeySecretRef: kagent-model-route-key
     apiKeySecretKey: api-key
     config:
@@ -27,6 +27,10 @@ cilium-manager-agent: { enabled: false }
 cilium-debug-agent: { enabled: false }
 oauth2-proxy: { enabled: false }
 controller:
+  # cr.kagent.dev does not have the Go agent image. This registry has the same digest.
+  agentImage: { registry: ghcr.io }
+  # Agents call the address on the agent card. It must be the gateway, or they skip its key check.
+  a2aBaseUrl: http://edai2-private-gateway.edai2.svc.cluster.local:8080
   env:
     - name: SSL_CERT_DIR
       value: /etc/edai2-ca
@@ -37,33 +41,30 @@ controller:
         items:
           - key: ca.crt
             path: ca.crt
+    - name: database
+      secret:
+        secretName: kagent-postgres
   volumeMounts:
     - name: ateapi-ca
       mountPath: /etc/edai2-ca
       readOnly: true
-  podAnnotations:
-    vault.hashicorp.com/agent-inject: "true"
-    vault.hashicorp.com/role: kagent
-    vault.hashicorp.com/agent-inject-secret-kagent-postgres-url: kv/data/edai2/kagent/database
-    vault.hashicorp.com/agent-inject-file-kagent-postgres-url: kagent-postgres-url
-    vault.hashicorp.com/agent-requests-cpu: 50m
-    vault.hashicorp.com/agent-requests-mem: 128Mi
-    vault.hashicorp.com/agent-limits-cpu: 500m
-    vault.hashicorp.com/agent-limits-mem: 256Mi
-    vault.hashicorp.com/agent-inject-template-kagent-postgres-url: |
-      {{- with secret "kv/data/edai2/kagent/database" -}}
-      {{ .Data.data.url }}
-      {{- end }}
+    - name: database
+      mountPath: /etc/edai2-database
+      readOnly: true
+  # Substrate 0.0.6 only works in the ate-system namespace.
   substrate:
     enabled: true
-    ateApiEndpoint: dns:///api.edai2.svc:443
-    atenetRouterURL: http://atenet-router.edai2.svc:80
-    ateApiTokenAudience: api.edai2.svc
-    ateApiServer: { namespace: edai2, serviceAccount: ate-api-server }
-    defaultWorkerPool: { namespace: kagent, name: edai2-agents }
-substrateWorkerPool:
-  create: true
-  name: edai2-agents
-  replicas: 1
-  ateomImage: ghcr.io/kagent-dev/substrate/ateom-gvisor:v0.0.6
+    ateApiEndpoint: dns:///api.ate-system.svc:443
+    atenetRouterURL: http://atenet-router.ate-system.svc:80
+    ateApiTokenAudience: api.ate-system.svc
+    ateApiServer: { namespace: ate-system, serviceAccount: ate-api-server }
+    defaultWorkerPool: { namespace: edai2, name: edai2-coordinator }
+# infra/kagent/edai2/worker-pools.yaml owns the pools.
+substrateWorkerPool: { create: false }
 proxy: { url: http://edai2-private-gateway.edai2.svc.cluster.local:8080 }
+# Agents pass the request ID to their tools only while tracing is on.
+otel:
+  tracing:
+    enabled: true
+    exporter:
+      otlp: { endpoint: http://tempo.edai2.svc.cluster.local:4317, protocol: grpc, insecure: true }

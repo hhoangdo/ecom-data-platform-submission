@@ -1,0 +1,26 @@
+# The database setup reads the password. The kagent controller reads the address.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: kagent-postgres, namespace: edai2 }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: kagent-postgres
+  data:
+    - { secretKey: password, remoteRef: { key: edai2-platform-kagent, property: password } }
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: kagent-postgres, namespace: kagent }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { name: edai2-secret-manager, kind: ClusterSecretStore }
+  target:
+    name: kagent-postgres
+    template:
+      engineVersion: v2
+      data:
+        url: 'postgresql://kagent:{{ .password | urlquery }}@postgres-postgresql.edai2.svc.cluster.local:5432/kagent?sslmode=disable'
+  data:
+    - { secretKey: password, remoteRef: { key: edai2-platform-kagent, property: password } }

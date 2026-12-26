@@ -4,7 +4,7 @@ image: __LATE_BOUND_ACTOR_TEMPLATE_IMAGE__
 language: go
 framework: kagent
 modelProvider: llmd
-modelName: Qwen/Qwen2.5-1.5B-Instruct
+modelName: Qwen/Qwen3-1.7B
 description: Drift-only sandboxed commerce feature-health agent.
 mcpServers:
   - drift-mcp

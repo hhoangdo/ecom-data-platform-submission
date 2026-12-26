@@ -1,38 +1,186 @@
-- apiVersion: networking.k8s.io/v1
-  kind: Ingress
-  metadata:
-    name: edai2-chat
-    namespace: edai2
-    labels:
-      edai2.route-set: runtime-rendered
-      edai2.lease-owner: runtime-rendered
-    annotations:
-      nginx.ingress.kubernetes.io/auth-type: basic
-      nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
-      nginx.ingress.kubernetes.io/limit-rps: "1"
-      nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
-  spec:
-    ingressClassName: nginx
-    tls: [{hosts: ["chat.temporary.invalid"], secretName: edai2-chat-tls}]
-    rules:
-      - host: "chat.temporary.invalid"
-        http:
-          paths:
-            - {path: /v1/chat, pathType: Prefix, backend: {service: {name: coordinator, port: {number: 8080}}}}
-- apiVersion: networking.k8s.io/v1
-  kind: Ingress
-  metadata:
-    name: edai2-retrieval
-    namespace: edai2
-    labels:
-      edai2.route-set: runtime-rendered
-      edai2.lease-owner: runtime-rendered
-  spec:
-    ingressClassName: nginx
-    tls: [{hosts: ["retrieval.temporary.invalid"], secretName: edai2-retrieval-tls}]
-    rules:
-      - host: "retrieval.temporary.invalid"
-        http:
-          paths:
-            - {path: /, pathType: Exact, backend: {service: {name: retrieval-agent, port: {number: 8080}}}}
-            - {path: /v1/retrieval/search, pathType: Exact, backend: {service: {name: retrieval-agent, port: {number: 8080}}}}
+# scripts/llm/render_release.py replaces __INGRESS_IP__ and __ISSUER__.
+# One certificate covers the seven names, so a trial uses one request of the weekly limit.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: edai2-public, namespace: edai2 }
+spec:
+  secretName: edai2-public-tls
+  issuerRef: { name: __ISSUER__, kind: ClusterIssuer }
+  dnsNames:
+    - chat.__INGRESS_IP__.sslip.io
+    - agents.__INGRESS_IP__.sslip.io
+    - registry.__INGRESS_IP__.sslip.io
+    - metrics.__INGRESS_IP__.sslip.io
+    - logs.__INGRESS_IP__.sslip.io
+    - traces.__INGRESS_IP__.sslip.io
+    - retrieval.__INGRESS_IP__.sslip.io
+---
+# The page asks for the login but does not use up the question limit.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-chat-page
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["chat.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "chat.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Exact, backend: { service: { name: coordinator, port: { number: 8080 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-chat
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+    nginx.ingress.kubernetes.io/limit-rps: "1"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["chat.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "chat.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /v1/chat, pathType: Exact, backend: { service: { name: coordinator, port: { number: 8080 } } } }
+---
+# The kagent page runs in another namespace.
+apiVersion: v1
+kind: Service
+metadata: { name: kagent-ui, namespace: edai2 }
+spec: { type: ExternalName, externalName: kagent-ui.kagent.svc.cluster.local, ports: [{ port: 8080 }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-agents
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["agents.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "agents.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: kagent-ui, port: { number: 8080 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-agents-chat
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+    nginx.ingress.kubernetes.io/limit-rps: "1"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["agents.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "agents.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /a2a/, pathType: Prefix, backend: { service: { name: kagent-ui, port: { number: 8080 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-registry
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["registry.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "registry.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: agentregistry, port: { number: 12121 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-retrieval
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: chat-basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Vina Bim Shop"
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["retrieval.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "retrieval.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /v1/retrieval/search, pathType: Exact, backend: { service: { name: retrieval-agent, port: { number: 8080 } } } }
+---
+# Grafana has its own login, so these three names have no second one.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-metrics
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/app-root: /d/edai2-http
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["metrics.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "metrics.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: grafana, port: { number: 80 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-logs
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/app-root: /d/edai2-logs
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["logs.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "logs.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: grafana, port: { number: 80 } } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: edai2-traces
+  namespace: edai2
+  annotations:
+    nginx.ingress.kubernetes.io/app-root: /d/edai2-traces
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: ["traces.__INGRESS_IP__.sslip.io"], secretName: edai2-public-tls }]
+  rules:
+    - host: "traces.__INGRESS_IP__.sslip.io"
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: grafana, port: { number: 80 } } } }

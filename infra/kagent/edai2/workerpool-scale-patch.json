@@ -1,0 +1,4 @@
+[
+  {"op": "add", "path": "/spec/versions/0/schema/openAPIV3Schema/properties/spec/properties/selector", "value": {"type": "string", "description": "Labels of this pool's pods. The autoscaler needs them."}},
+  {"op": "add", "path": "/spec/versions/0/subresources/scale/labelSelectorPath", "value": ".spec.selector"}
+]

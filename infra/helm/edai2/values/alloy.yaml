@@ -1,1 +1,15 @@
+# grafana/alloy 1.13.1. Apply infra/observability first for the config.
+# It reads logs through the Kubernetes API, so one pod covers every node. The chart creates the RBAC.
 service: { type: ClusterIP }
+controller: { type: deployment, replicas: 1 }
+crds: { create: false }
+alloy:
+  configMap: { create: false, name: edai2-alloy-config, key: config.alloy }
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+# The chart default also reads every Secret in the cluster. Log collection needs pods only.
+# The chart renders invalid YAML when either list is empty.
+rbac:
+  rules: [{ apiGroups: [""], resources: [pods], verbs: [get, list, watch] }]
+  clusterRules: [{ apiGroups: [""], resources: [pods/log], verbs: [get, list, watch] }]

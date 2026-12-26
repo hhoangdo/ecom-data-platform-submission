@@ -23,7 +23,7 @@ for _i in 1 2 3 4 5; do
   _repo_dir="$(CDPATH= cd -- "$_repo_dir/.." && pwd)"
 done
 
-_py="$REPO_PYTHON_BIN:-"
+_py="${REPO_PYTHON_BIN:-}"
 if [ -z "$_py" ]; then
   if [ -x "$_repo_dir/.venv/bin/python" ]; then
     _py="$_repo_dir/.venv/bin/python"

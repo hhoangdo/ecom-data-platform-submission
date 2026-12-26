@@ -1,12 +1,12 @@
 namespace: edai2
 image:
-  repository: registry.invalid/edai2/service-agent
+  repository: ""
   tag: ""
   pullPolicy: IfNotPresent
 env: []
-extraVolumes: []
-extraVolumeMounts: []
-extraInitContainers: []
+nodeSelector: { edai2.pool: tools }
+# Names of archives that cache-init.py unpacks into /models before the service starts.
+modelCache: []
 workload:
   name: service-agent
   command: []

@@ -58,7 +58,7 @@ def test_every_agent_has_the_locked_substrate_runtime_and_snapshot_contract() ->
         assert sandbox["platform"] == "substrate"
         assert sandbox["type"] == "Declarative"
         assert sandbox["declarative"]["runtime"] == "go"
-        assert sandbox["substrate"]["workerPoolRef"]["name"] == "edai2-agents"
+        assert sandbox["substrate"]["workerPoolRef"]["name"] == f"edai2-{agent['logicalAgent']}"
         assert agent["snapshot"]["prefix"] == "agent-substrate"
         assert agent["snapshot"]["logicalAgent"] == agent["logicalAgent"]
         assert agent["snapshot"]["runtimeVariant"] == agent["runtimeVariant"]
@@ -71,7 +71,7 @@ def test_every_agent_has_the_locked_substrate_runtime_and_snapshot_contract() ->
         ("support", "v1-primary", "default-model-config"),
         ("drift", "v1-primary", "default-model-config"),
         ("coordinator-v1-primary", "v1-primary", "default-model-config"),
-        ("coordinator-v2-primary", "v2-primary", "default-model-config"),
+        ("coordinator-v2-primary", "v2-primary", "edai2-agent-experiment"),
         ("coordinator-v1-comparison", "v1-comparison", "edai2-comparison"),
     }
 

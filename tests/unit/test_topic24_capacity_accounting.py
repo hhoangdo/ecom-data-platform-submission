@@ -1,6 +1,4 @@
 import pytest
-from pathlib import Path
-import yaml
 
 from scripts.gke.topic24_capacity import pod_requests, workload_totals
 import scripts.gke.topic24_capacity as capacity
@@ -42,26 +40,11 @@ def test_null_initcontainers_matches_kubernetes_empty_list():
     assert pod_requests({"containers": [container("100m", "128Mi")], "initContainers": None}) == (0.1, 0.125)
 
 
-def test_vault_remains_one_bounded_server_with_bounded_injector():
-    values = yaml.safe_load((Path(__file__).resolve().parents[2] / "infra/helm/edai2/values/vault.yaml").read_text())
-    assert values["server"]["ha"]["replicas"] == 1
-    assert values["server"]["resources"]["requests"]["cpu"] == "100m"
-    assert values["injector"]["resources"]["requests"]["memory"] == "128Mi"
-
-
 def test_helm_test_hook_pods_are_not_steady_platform_runtime():
     pod = {"kind": "Pod", "metadata": {"name": "hook", "annotations": {"helm.sh/hook": "test"}},
            "spec": {"containers": [container("50m", "128Mi")]}}
     assert workload_totals([pod], eligible_nodes=2, peak=False)["cpu"] == 0
     assert workload_totals([pod], eligible_nodes=2, peak=True)["cpu"] == 0.05
-
-
-def test_vault_injection_requests_are_in_the_effective_pod_projection():
-    doc = {"kind": "Deployment", "metadata": {"name": "kagent-controller"}, "spec": {"replicas": 1,
-        "template": {"metadata": {"annotations": {"vault.hashicorp.com/agent-inject": "true",
-        "vault.hashicorp.com/agent-requests-cpu": "50m", "vault.hashicorp.com/agent-requests-mem": "128Mi"}},
-        "spec": {"containers": [container("100m", "128Mi")]}}}}
-    assert workload_totals([doc], eligible_nodes=2, peak=False)["cpu"] == pytest.approx(0.15)
 
 
 def test_generated_workerpool_uses_admission_defaults_and_maximum_scale():
@@ -75,7 +58,7 @@ def test_generated_workerpool_uses_admission_defaults_and_maximum_scale():
     assert workload_totals(projected, eligible_nodes=2, peak=False)["cpu"] == pytest.approx(0.2)
 
 
-def test_null_template_annotations_have_no_injection():
+def test_null_template_annotations_are_accepted():
     doc = {"kind": "Deployment", "metadata": {"name": "fixture"}, "spec": {"replicas": 1,
         "template": {"metadata": {"annotations": None}, "spec": {"containers": [container("100m", "128Mi")]}}}}
     assert workload_totals([doc], eligible_nodes=2, peak=False)["cpu"] == 0.1

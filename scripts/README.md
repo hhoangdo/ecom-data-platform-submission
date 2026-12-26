@@ -66,6 +66,7 @@ Run `make help` at any time to print the full catalog.
 | `scripts/llm/publish_agents.py` | Agent Registry publication command exercised by the registry contract tests. |
 | `scripts/llm/run_evaluation.py` | Local evaluation command verified by the Topic 15 quality suite. |
 | `scripts/llm/smoke_drift.py` | Drift-agent smoke command for the EDAI2 service contract. |
+| `scripts/llm/render_release.py` | Renders one release into a folder and checks it before any install. |
 | `scripts/llm/smoke_release.py` | Release smoke command for the Topic 19 workload evidence contract. |
 | `scripts/lakehouse/capture_bronze_evidence.py` | Bronze landing evidence command referenced by deliverables and unit tests. |
 | `scripts/lakehouse/capture_evidence.py` | Lakehouse evidence command referenced by the lakehouse deliverable. |
@@ -114,8 +115,31 @@ official run commands.
 | Script | Risk to resolve before moving or normalizing |
 | --- | --- |
 | `scripts/flink/cleanroom_verify.py` | Referenced by Flink and Pinot deliverables and tests, but performs clean-room reset, Docker service removal, volume removal, and image/build-cache pruning. |
+| `scripts/gke/capture_persistence_fingerprint.py` | Compares stored data before and after the nodes stop. |
+| `scripts/gke/prefetch_models.py` | Uploads the packed model archives to the release bucket and checks them. |
+| `scripts/gke/teardown.py` | Scales both node pools to zero, stops the Jenkins VM, and records the result. |
+| `scripts/gke/topic24_capacity.py` | Adds up what each workload asks for. The capacity tests use it. |
+| `scripts/gke/topic24_postrender.py` | Adapts the Substrate and Agent Registry charts during the install. |
+| `scripts/kind/run_l06_local.ps1` | Runs the local agent runtime in kind, one phase at a time. |
+| `scripts/kind/verify_l06_local.py` | Checks the local agent runtime with one real question. |
+| `scripts/llm/agent_snapshots.py` | Gives each agent a new snapshot after its settings change. |
+| `scripts/llm/check_release_inputs.py` | Checks the file that tells the L05 test runners how to reach a release. |
+| `scripts/llm/live_benchmarks.py` | Runs the live prefix cache and worker start-up tests, then restores the release. |
+| `scripts/llm/trace_readback.py` | Serves what one chat question really used, read from its trace. The A/B tests need it. |
+| `scripts/llm/check_model_runtime.py` | Checks that one model server picks the right tool for six fixed questions. |
+| `scripts/llm/check_release.py` | Checks one deployed release and restores the version before it when the check fails. |
+| `scripts/llm/live_runner.py` | Runs commands against one named cluster for the live scripts. |
+| `scripts/llm/operational_evaluation.py` | Checks API answers against the fixed L05 cases. |
+| `scripts/llm/operational_experiments.py` | Runs the L05 A/B experiments and reads their traces. |
+| `scripts/llm/pack_models.py` | Packs the pinned models into the archives that the cluster downloads. |
+| `scripts/qa/check_ui_manifest_links.py` | Checks that the files named in the UI evidence list exist. |
+| `scripts/qa/check_ui_manifest_secrets.py` | Searches the UI evidence list for secret values. |
+| `scripts/qa/render_topic32_diagrams.py` | Renders the two producer diagrams from their sources. |
+| `scripts/qa/seal_evidence_bundle.py` | Records the hash of each file in an evidence bundle. |
+| `scripts/qa/verify_evidence_bundle.py` | Checks an evidence bundle against its recorded hashes. |
 | `scripts/gke/check_budget.py` | GKE external preflight and budget gate; it needs explicit cloud credentials and targets before use. |
-| `scripts/gke/configure_evidence_ingress.py` | Temporary GKE evidence-ingress renderer/applicator; it needs an explicit context, lease, and human review. |
+| `scripts/gke/fill_secrets.py` | Gives each empty Secret Manager entry a random first value without showing it. |
+| `scripts/gke/install_release.sh` | Installs one phase of a rendered release on the named cluster. |
 | `scripts/kind/preflight_edai2_lean.py` | Dedicated Kind smoke-cluster preflight; it validates the bounded local cluster before creation. |
 | `scripts/qa/reset_all.py` | Referenced by README as the local reset command, but intentionally stops services, removes Docker volumes, and can clean gitignored local data. |
 

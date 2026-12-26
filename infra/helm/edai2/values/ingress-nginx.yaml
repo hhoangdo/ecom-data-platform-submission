@@ -1,10 +1,11 @@
-chartVersion: "4.15.1"
+# ingress-nginx/ingress-nginx 4.15.1. The release adds controller.service.loadBalancerIP.
 controller:
   replicaCount: 1
-  service: { type: ClusterIP }
-  config:
-    limit-req-status-code: "429"
-    use-forwarded-headers: "true"
-    compute-full-forwarded-for: "true"
-enabled: false
-existingSecret: chat-basic-auth
+  nodeSelector: { edai2.pool: tools }
+  # Local keeps the real client address. The question limit counts by address.
+  service: { type: LoadBalancer, externalTrafficPolicy: Local }
+  config: { limit-req-status-code: "429" }
+  # The public login stops here. Services behind it must not read it as their own key.
+  proxySetHeaders: { Authorization: "" }
+  admissionWebhooks:
+    patch: { nodeSelector: { edai2.pool: tools } }

@@ -28,38 +28,32 @@ Fix contract (TDD RED first):
   the literal out of git).
 - Secret/key choice follows the in-repo remap convention (postgres:
   `auth.secretKeys.adminPasswordKey=password` on secret `postgres`;
-  clickhouse: `auth.existingSecretKey=password` on secret `clickhouse`;
   valkey: `auth.existingSecretPasswordKey=password` on secret `valkey`):
   secret name == component (`opensearch`), key `password`.
-- Sync (DEFECT 2): `infra/security/external-secrets/opensearch.yaml`
-  (ExternalSecret) syncs Vault `kv/edai2/platform/opensearch`
-  (keys `username`, `password` — clickhouse platform-store convention; the
-  chart strictly needs only `password` today) -> target secret `opensearch`.
-  `scripts/gke/configure_vault.py` KEY_MATRIX carries the same path so the
-  bootstrap populates it, and the cross-file test below pins values
-  secretKeyRef == manifest target/secretKey.
+- `infra/security/external-secrets/opensearch.yaml` copies the Google Secret
+  Manager entry `edai2-platform-opensearch` (keys `username`, `password`) to the
+  secret `opensearch`. The cross-file test below pins values secretKeyRef ==
+  manifest target/secretKey.
 """
 
 from __future__ import annotations
 
-import importlib.util
 import re
-import subprocess
 from pathlib import Path
 
 import yaml
 
+from edai2_charts import render_chart
+
 ROOT = Path(__file__).resolve().parents[2]
 VALUES_FILE = ROOT / "infra/helm/edai2/values/opensearch.yaml"
 MANIFEST_FILE = ROOT / "infra" / "security" / "external-secrets" / "opensearch.yaml"
-CONFIGURE_VAULT_FILE = ROOT / "scripts" / "gke" / "configure_vault.py"
 
 SECRET_NAME = "opensearch"
 SECRET_KEY = "password"
 ENV_NAME = "OPENSEARCH_INITIAL_ADMIN_PASSWORD"
 
-KV_PATH = "kv/edai2/platform/opensearch"
-REMOTE_KEY = "edai2/platform/opensearch"
+REMOTE_KEY = "edai2-platform-opensearch"
 EXPECTED_KEYS = ["username", "password"]
 
 
@@ -118,21 +112,7 @@ def test_opensearch_values_contains_no_literal_password() -> None:
 
 
 def test_opensearch_template_renders_admin_password_from_secret() -> None:
-    proc = subprocess.run(
-        [
-            "helm", "template", "opensearch", "opensearch",
-            "--repo", "https://opensearch-project.github.io/helm-charts",
-            "--version", "2.38.0",
-            "-n", "edai2",
-            "-f", str(VALUES_FILE),
-            "--dry-run=client",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    assert proc.returncode == 0, f"helm template failed: {proc.stderr[:2000]}"
-    docs = [d for d in yaml.safe_load_all(proc.stdout) if isinstance(d, dict)]
+    docs = [d for d in yaml.safe_load_all(render_chart("opensearch")) if isinstance(d, dict)]
     sts = [d for d in docs if d.get("kind") == "StatefulSet"]
     assert sts, "rendered manifests must contain a StatefulSet"
     found = False
@@ -151,17 +131,7 @@ def test_opensearch_template_renders_admin_password_from_secret() -> None:
     assert found, f"{ENV_NAME} with secretKeyRef not rendered in StatefulSet containers"
 
 
-# --- DEFECT 2: nothing syncs the `opensearch` secret (KEY_MATRIX + ExternalSecret) ---
-
-
-def _load_key_matrix() -> dict:
-    spec = importlib.util.spec_from_file_location("configure_vault", CONFIGURE_VAULT_FILE)
-    assert spec and spec.loader, "missing scripts/gke/configure_vault.py"
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    matrix = module.KEY_MATRIX
-    assert isinstance(matrix, dict), "KEY_MATRIX must be a dict"
-    return matrix
+# --- ExternalSecret for the `opensearch` secret ---
 
 
 def _load_manifest() -> dict:
@@ -171,14 +141,6 @@ def _load_manifest() -> dict:
     return docs[0]
 
 
-def test_opensearch_key_matrix_entry() -> None:
-    matrix = _load_key_matrix()
-    assert KV_PATH in matrix, f"KEY_MATRIX missing {KV_PATH!r}"
-    assert list(matrix[KV_PATH]) == EXPECTED_KEYS, (
-        f"KEY_MATRIX[{KV_PATH!r}] must be exactly {EXPECTED_KEYS}"
-    )
-
-
 def test_opensearch_externalsecret_manifest() -> None:
     manifest = _load_manifest()
     assert manifest.get("apiVersion") == "external-secrets.io/v1"
@@ -186,7 +148,7 @@ def test_opensearch_externalsecret_manifest() -> None:
     spec = manifest.get("spec") or {}
     assert spec.get("refreshInterval") == "1h", "refreshInterval must match siblings (1h)"
     store = spec.get("secretStoreRef") or {}
-    assert store.get("name") == "edai2-vault", "secretStoreRef.name must be edai2-vault"
+    assert store.get("name") == "edai2-secret-manager", "secretStoreRef.name must be edai2-secret-manager"
     assert store.get("kind") == "ClusterSecretStore", "secretStoreRef.kind must be ClusterSecretStore"
     assert (spec.get("target") or {}).get("name") == SECRET_NAME, (
         f"target.name must be {SECRET_NAME!r}"
@@ -230,7 +192,3 @@ def test_opensearch_sync_carries_no_literal_credential() -> None:
         assert set((entry.get("remoteRef") or {})) <= {"key", "property"}, (
             f"remoteRef must be key/property refs only, got: {entry}"
         )
-    matrix = _load_key_matrix()
-    keys = matrix.get(KV_PATH)
-    assert isinstance(keys, list) and keys, f"KEY_MATRIX[{KV_PATH!r}] must list key names"
-    assert all(isinstance(k, str) for k in keys), "KEY_MATRIX carries key names only, never values"

@@ -1,0 +1,32 @@
+# One worker pool per agent. Apply workerpool-scale-patch.json first. It adds the selector field, which the autoscaler needs.
+# kagent looks for a named pool in the agent's own namespace.
+apiVersion: ate.dev/v1alpha1
+kind: WorkerPool
+metadata: { name: edai2-coordinator, namespace: edai2 }
+spec: { replicas: 1, ateomImage: "ghcr.io/kagent-dev/substrate/ateom-gvisor:v0.0.6", selector: "ate.dev/worker-pool=edai2-coordinator" }
+---
+apiVersion: ate.dev/v1alpha1
+kind: WorkerPool
+metadata: { name: edai2-retrieval, namespace: edai2 }
+spec: { replicas: 1, ateomImage: "ghcr.io/kagent-dev/substrate/ateom-gvisor:v0.0.6", selector: "ate.dev/worker-pool=edai2-retrieval" }
+---
+apiVersion: ate.dev/v1alpha1
+kind: WorkerPool
+metadata: { name: edai2-drift, namespace: edai2 }
+spec: { replicas: 1, ateomImage: "ghcr.io/kagent-dev/substrate/ateom-gvisor:v0.0.6", selector: "ate.dev/worker-pool=edai2-drift" }
+---
+# Substrate resolves each agent's settings and keys from these Secrets. It can read no other one.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: ate-api-env-sources, namespace: edai2 }
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [support, drift, coordinator-v1-primary, coordinator-v2-primary, coordinator-v1-comparison, kagent-model-route-key, kagent-gateway-keys]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: ate-api-env-sources, namespace: edai2 }
+subjects: [{ kind: ServiceAccount, name: ate-api-server, namespace: ate-system }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: ate-api-env-sources }

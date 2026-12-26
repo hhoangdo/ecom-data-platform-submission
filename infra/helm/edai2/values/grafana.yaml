@@ -1,14 +1,45 @@
-# grafana/grafana 10.5.15 (repo: https://grafana.github.io/helm-charts).
-# Key rationale vs chart schema (`helm show values grafana/grafana --version 10.5.15`):
-# - admin.existingSecret: real key (was top-level `existingSecret`, which does not exist;
-#   without it the chart generates a random admin password). Wires ExternalSecret `grafana`.
-#   ExternalSecret keys (admin-user/admin-password) match the chart defaults
-#   (admin.userKey/admin.passwordKey), so no key remapping is needed.
-# - service.type=ClusterIP: real top-level key, unchanged (default ClusterIP).
-# Compact: replicas defaults to 1; persistence disabled by default (no PVC).
+# grafana/grafana 10.5.15. Service: grafana, port 80. Apply infra/observability first for the dashboards.
+# The data source addresses are Service names in the same namespace.
 service: { type: ClusterIP }
-admin: { existingSecret: grafana }
+admin: { existingSecret: grafana, userKey: admin-user, passwordKey: admin-password }
+testFramework: { enabled: false }
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { cpu: 500m, memory: 512Mi }
 grafana.ini:
-  auth.anonymous:
-    enabled: true
-    org_role: Viewer
+  auth.anonymous: { enabled: false }
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus
+        type: prometheus
+        url: http://prometheus-server
+        isDefault: true
+        jsonData: { timeInterval: 15s }
+      - name: Loki
+        uid: loki
+        type: loki
+        url: http://loki:3100
+        jsonData:
+          derivedFields:
+            - name: Trace
+              matcherRegex: '"trace_id": ?"(\w+)"'
+              datasourceUid: tempo
+              # Grafana replaces $NAME with environment values, so $$ keeps the dollar sign.
+              url: $${__value.raw}
+      - name: Tempo
+        uid: tempo
+        type: tempo
+        url: http://tempo:3200
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: edai2
+        type: file
+        folder: EDAI2
+        disableDeletion: true
+        options: { path: /var/lib/grafana/dashboards/edai2 }
+dashboardsConfigMaps: { edai2: edai2-grafana-dashboards }

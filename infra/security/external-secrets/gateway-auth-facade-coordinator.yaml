@@ -8,7 +8,7 @@ metadata:
 spec:
   refreshInterval: 1h
   secretStoreRef:
-    name: edai2-vault
+    name: edai2-secret-manager
     kind: ClusterSecretStore
   target:
     name: gateway-auth-facade-coordinator
@@ -24,5 +24,5 @@ spec:
   data:
     - secretKey: gatewayKey
       remoteRef:
-        key: edai2/facade/gateway-entry
+        key: edai2-facade-gateway-entry
         property: authorization

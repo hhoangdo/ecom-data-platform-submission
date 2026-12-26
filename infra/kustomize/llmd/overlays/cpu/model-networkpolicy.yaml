@@ -1,12 +1,12 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: llmd-primary-gateway-only
+  name: llmd-gateway-only
   namespace: edai2
 spec:
   podSelector:
-    matchLabels:
-      app: llmd-primary
+    matchExpressions:
+      - { key: app, operator: In, values: [llmd-primary, llmd-comparison] }
   policyTypes:
     - Ingress
   ingress:
@@ -14,6 +14,11 @@ spec:
         - podSelector:
             matchLabels:
               edai2.private-gateway: "true"
+        # Prometheus reads /metrics. The model routes still need the API key.
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/component: server
       ports:
         - protocol: TCP
           port: 8000

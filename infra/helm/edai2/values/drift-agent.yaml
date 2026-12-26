@@ -9,7 +9,7 @@ serviceAccount:
 proxy:
   url: http://edai2-private-gateway.edai2.svc.cluster.local:8080
 substrate:
-  # Topic 16's chart must require a non-empty Terraform-provided value at render time.
+  # The release sets this. The chart fails without it.
   bucketName: ""
 credentialReferences:
   model:
@@ -49,7 +49,7 @@ sandboxAgents:
         runtime: go
       substrate:
         workerPoolRef:
-          name: edai2-agents
+          name: edai2-drift
       sandbox:
         network:
           allowedDomains:
@@ -57,18 +57,25 @@ sandboxAgents:
             - api.ate-system.svc.cluster.local
             - atenet-router.ate-system.svc.cluster.local
             - edai2-private-gateway.edai2.svc.cluster.local
-image:
-  repository: us-central1-docker.pkg.dev/project-a7c45c4e-f589-4b40-b8b/edai2-drift-agent/edai2-drift-agent
-  tag: 4f36cb1d770586fb51bdc065ac9dce0d88b24420
+# The release sets image.repository and image.tag.
+modelCache: [section03]
 env:
   - name: EDAI2_ENVIRONMENT
     value: gke
   - name: EDAI2_POSTGRES_DSN
     valueFrom:
       secretKeyRef: { name: edai2-postgres-app, key: dsn }
-  - name: EDAI2_SECTION03_MANIFEST
-    value: /data/section03/manifest.json
+  - name: EDAI2_RAG_POSTGRES_HOST
+    value: postgres-postgresql.edai2.svc.cluster.local
+  - name: EDAI2_RAG_POSTGRES_PASSWORD
+    valueFrom:
+      secretKeyRef: { name: edai2-postgres-app, key: password }
+  - name: EDAI2_VALKEY_URL
+    valueFrom:
+      secretKeyRef: { name: edai2-postgres-app, key: valkey-url }
   - name: EDAI2_FEAST_REPO
     value: /app/infra/feast
+  - name: EDAI2_SECTION03_MANIFEST
+    value: /models/section03/section03_manifest.json
   - name: EDAI2_OTEL_ENDPOINT
     value: http://tempo.edai2.svc.cluster.local:4318/v1/traces

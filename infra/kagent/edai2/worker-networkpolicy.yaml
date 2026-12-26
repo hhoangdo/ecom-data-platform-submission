@@ -1,0 +1,22 @@
+# Agents may use DNS, the private gateway, the kagent controller, Substrate and the trace store. Nothing else.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: edai2-agent-workers, namespace: edai2 }
+spec:
+  podSelector:
+    matchExpressions: [{ key: ate.dev/worker-pool, operator: Exists }]
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ate-system } } }]
+  egress:
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } } }]
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ate-system } } }]
+    - to: [{ podSelector: { matchLabels: { edai2.private-gateway: "true" } } }]
+      ports: [{ protocol: TCP, port: 8080 }]
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kagent } }
+          podSelector: { matchLabels: { app.kubernetes.io/component: controller } }
+      ports: [{ protocol: TCP, port: 8083 }]
+    - to: [{ podSelector: { matchLabels: { app.kubernetes.io/name: tempo } } }]
+      ports: [{ protocol: TCP, port: 4317 }]

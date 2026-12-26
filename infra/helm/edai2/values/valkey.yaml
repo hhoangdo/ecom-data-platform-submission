@@ -10,6 +10,8 @@
 # - primary.persistence.size=4Gi: real key.
 # - primary.service.type=ClusterIP: real key (top-level `service.type` does not exist);
 #   explicit private-only (default ClusterIP).
+# Valkey 9.2.2. The chart's own default is a moving "latest" tag.
+image: { digest: "sha256:67111b663b484d6bc540890084215bc970ac0e7a9aa8f1c80cc6c26dd63df859" }
 auth: { existingSecret: valkey, existingSecretPasswordKey: password }
 architecture: standalone
 primary: { persistence: { size: 4Gi }, service: { type: ClusterIP } }

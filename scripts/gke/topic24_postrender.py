@@ -14,31 +14,28 @@ except ModuleNotFoundError:
     from topic24_capacity import _quantity
 
 REGISTRY_DATABASE_MARKER = "postgresql://topic24-secret-reference.invalid/agentregistry"
-SUBSTRATE_API_IMAGE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}$")
 GSA_EMAIL_PATTERN = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.iam\.gserviceaccount\.com$")
+SUBSTRATE_NAMESPACE = "ate-system"
+AGENTS_TOLERATION = {"key": "edai2.pool", "operator": "Equal", "value": "agents", "effect": "NoSchedule"}
 OWNED_RELEASES = {"substrate", "kagent", "agentgateway", "agentregistry", "postgres", "valkey",
-                  "redpanda", "opensearch", "clickhouse", "airflow", "feast", "datahub", "prometheus",
-                  "loki", "tempo", "grafana", "alloy", "langfuse", "jenkins", "vault",
+                  "redpanda", "opensearch", "airflow", "datahub", "prometheus",
+                  "loki", "tempo", "grafana", "alloy",
                   "external-secrets", "cert-manager", "ingress-nginx", "keda"}
 
 
-def render(documents: list[dict], *, substrate_api_image: str | None = None,
-           atelet_wi_annotation: str | None = None) -> list[dict]:
-    if substrate_api_image is not None and not SUBSTRATE_API_IMAGE_PATTERN.fullmatch(substrate_api_image):
-        raise ValueError("substrate_api_image must be an image reference pinned by a sha256 digest")
+def render(documents: list[dict], *, atelet_wi_annotation: str | None = None) -> list[dict]:
     if atelet_wi_annotation is not None and not GSA_EMAIL_PATTERN.fullmatch(atelet_wi_annotation):
         raise ValueError("atelet WI annotation must be a Google service-account email")
     result = [copy.deepcopy(document) for document in documents if not (
         document.get("kind") == "ModelConfig" and document.get("metadata", {}).get("namespace") == "kagent"
         and document.get("metadata", {}).get("name") == "default-model-config")]
-    substrate_api_containers = 0
     atelet_service_accounts = 0
     for document in result:
         metadata = document.get("metadata", {})
         labels = metadata.get("labels", {})
         release = labels.get("app.kubernetes.io/instance", labels.get("release"))
-        substrate_component = metadata.get("namespace") == "edai2" and metadata.get("name") in {
-            "ate-api-server", "ate-api-server-deployment", "ate-controller", "atelet", "dns", "atenet-router"}
+        # The Substrate chart sets no release labels, so its own namespace identifies it.
+        substrate_component = metadata.get("namespace") == SUBSTRATE_NAMESPACE
         if (release in OWNED_RELEASES or substrate_component) and document.get("kind") in ("Deployment", "StatefulSet", "DaemonSet", "Job", "Pod"):
             pod = document["spec"] if document["kind"] == "Pod" else document["spec"]["template"]["spec"]
             for container in (pod.get("containers") or []) + (pod.get("initContainers") or []):
@@ -50,22 +47,17 @@ def render(documents: list[dict], *, substrate_api_image: str | None = None,
                     if key not in limits:
                         # Existing reservations must never be capped below their request.
                         limits[key] = requests[key] if _quantity(requests[key], memory=key == "memory") > _quantity(ceiling, memory=key == "memory") else ceiling
-            if substrate_component and metadata.get("name") in ("ate-api-server", "ate-api-server-deployment"):
+            if substrate_component and document["kind"] == "DaemonSet":
+                # atelet runs the agent workers, so it belongs only on their nodes.
+                pod["nodeSelector"] = {**(pod.get("nodeSelector") or {}), "edai2.pool": "agents"}
+                pod["tolerations"] = [*(pod.get("tolerations") or []), dict(AGENTS_TOLERATION)]
+            if substrate_component and metadata.get("name") == "ate-api-server-deployment":
                 api = next(c for c in pod["containers"] if c["name"] == "ate-api-server")
-                if substrate_api_image is not None:
-                    api["image"] = substrate_api_image
-                    substrate_api_containers += 1
-                args = api.setdefault("args", [])
-                if any(a.startswith(("--redis-mode", "--redis-password-file")) for a in args):
-                    raise ValueError("Pinned Substrate chart already declares the password adapter")
-                args.extend(["--redis-mode=@env", "--redis-password-file=@env"])
+                args = api.get("args", [])
                 if any(a.startswith("--client-jwt-issuer=https://container.googleapis.com/") for a in args):
                     # GKE's public OIDC endpoint has public TLS roots, not the cluster API CA.
                     args[:] = ["--client-jwt-ca-cert=" if a.startswith("--client-jwt-ca-cert=") else a for a in args]
-                api.setdefault("envFrom", []).append({"configMapRef": {"name": "substrate-api-env"}})
-                api.setdefault("volumeMounts", []).append({"name": "redis-password", "mountPath": "/run/valkey-auth", "readOnly": True})
-                pod.setdefault("volumes", []).append({"name": "redis-password", "secret": {"secretName": "valkey", "items": [{"key": "password", "path": "password"}]}})
-        if (document.get("kind") == "ServiceAccount" and metadata.get("namespace") == "edai2"
+        if (document.get("kind") == "ServiceAccount" and metadata.get("namespace") == SUBSTRATE_NAMESPACE
                 and metadata.get("name") == "atelet" and atelet_wi_annotation is not None):
             annotations = metadata.setdefault("annotations", {})
             annotations["iam.gke.io/gcp-service-account"] = atelet_wi_annotation
@@ -85,16 +77,14 @@ def render(documents: list[dict], *, substrate_api_image: str | None = None,
     if REGISTRY_DATABASE_MARKER in json.dumps(result):
         raise ValueError("Unconsumed Registry database marker; refusing installation")
     for document in list(result):
-        if document.get("kind") == "ConfigMap" and document.get("metadata", {}).get("name") == "ateapi-ca" and document.get("metadata", {}).get("namespace") == "edai2":
+        if document.get("kind") == "ConfigMap" and document.get("metadata", {}).get("name") == "ateapi-ca" and document.get("metadata", {}).get("namespace") == SUBSTRATE_NAMESPACE:
             ca = document.get("data", {}).get("ca.crt")
             if not ca:
                 raise ValueError("Substrate CA is missing")
             result.append({"apiVersion": "v1", "kind": "ConfigMap", "metadata": {
                 "name": "kagent-ateapi-ca", "namespace": "kagent"}, "data": {"ca.crt": ca}})
-    if substrate_api_image is not None and substrate_api_containers != 1:
-        raise ValueError(f"expected one ate-api-server container for substrate_api_image, found {substrate_api_containers}")
     if atelet_wi_annotation is not None and atelet_service_accounts != 1:
-        raise ValueError(f"expected one existing edai2/atelet ServiceAccount for WI annotation, found {atelet_service_accounts}")
+        raise ValueError(f"expected one existing {SUBSTRATE_NAMESPACE}/atelet ServiceAccount for WI annotation, found {atelet_service_accounts}")
     return result
 
 
@@ -103,7 +93,6 @@ if __name__ == "__main__":
         documents = [document for document in yaml.safe_load_all(sys.stdin) if document]
         yaml.safe_dump_all(render(
             documents,
-            substrate_api_image=os.environ.get("EDAI2_SUBSTRATE_API_IMAGE") or None,
             atelet_wi_annotation=os.environ.get("EDAI2_ATELET_WI_ANNOTATION") or None,
         ), sys.stdout, sort_keys=False)
     except (ValueError, KeyError, StopIteration):

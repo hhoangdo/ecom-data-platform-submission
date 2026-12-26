@@ -24,9 +24,7 @@ DRIFT_HASHES = {
     "__LATE_BOUND_HASH_RESOURCE__": "4" * 64,
 }
 COORDINATOR_HASHES = {
-    "__LATE_BOUND_HASH_PROMPT_V1_PRIMARY__": "5" * 64,
-    "__LATE_BOUND_HASH_PROMPT_V2_PRIMARY__": "6" * 64,
-    "__LATE_BOUND_HASH_PROMPT_V1_COMPARISON__": "5" * 64,
+    "__LATE_BOUND_HASH_PROMPT__": "5" * 64,
     "__LATE_BOUND_HASH_RESOURCE_V1_PRIMARY__": "7" * 64,
     "__LATE_BOUND_HASH_RESOURCE_V2_PRIMARY__": "8" * 64,
     "__LATE_BOUND_HASH_RESOURCE_V1_COMPARISON__": "9" * 64,
@@ -152,9 +150,10 @@ def test_coordinator_variants_materialize_all_runtime_metadata_and_hold_constant
     v1 = variants["v1-primary"]
     v2 = variants["v2-primary"]
     comparison = variants["v1-comparison"]
-    assert v1["modelConfig"] == v2["modelConfig"] == "default-model-config"
+    # The agent experiment changes only the temperature, which is in the ModelConfig.
+    assert (v1["modelConfig"], v2["modelConfig"]) == ("default-model-config", "edai2-agent-experiment")
     assert v1["modelHash"] == v2["modelHash"]
-    assert v1["promptHash"] != v2["promptHash"]
+    assert v1["promptHash"] == v2["promptHash"]
     assert v1["toolHash"] == v1["heldConstantHashes"]["tools"]
     assert v1["heldConstantHashes"] == v2["heldConstantHashes"]
     assert v1["promptHash"] == comparison["promptHash"]

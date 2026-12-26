@@ -10,3 +10,11 @@ spec:
     - matches:
         - path: { type: PathPrefix, value: /v1 }
       backendRefs: [{ name: llmd-router, port: 8000 }]
+    # The model experiment uses this path. The comparison server also expects /v1.
+    - matches:
+        - path: { type: PathPrefix, value: /comparison/v1 }
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path: { type: ReplacePrefixMatch, replacePrefixMatch: /v1 }
+      backendRefs: [{ name: llmd-comparison, port: 8000 }]

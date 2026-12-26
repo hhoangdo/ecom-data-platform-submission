@@ -98,11 +98,11 @@ def test_screenshot_topic_rejects_missing_owned_entry() -> None:
             )
 
 
-def test_topic_27_owns_exactly_sixteen_named_screenshots() -> None:
-    """Topic 27 owns ten gateway/telemetry views plus six Jenkins pages, no more."""
+def test_topic_27_owns_exactly_fifteen_named_screenshots() -> None:
+    """Topic 27 owns nine gateway/telemetry views plus six Jenkins pages, no more."""
     capture = _load_script()
     owned = set(capture.TOPIC_SCREENSHOT_SETS[27])
-    assert len(owned) == 16
+    assert len(owned) == 15
     assert {name for name in owned if name.startswith("jenkins_")} == {
         "jenkins_rag_index.png", "jenkins_retrieval_agent.png", "jenkins_drift_agent.png",
         "jenkins_coordinator.png", "jenkins_feast_offline.png", "jenkins_feast_online.png",
@@ -121,7 +121,7 @@ def test_verify_screenshots_only_flags_parse() -> None:
     capture = _load_script()
     args = capture.build_parser().parse_args([
         "--verify-screenshots-only",
-        "--expected-edai2-count", "32",
+        "--expected-edai2-count", "30",
         "--expected-extra", "gcp_billing_spend.png",
         "--ui-dimensions", "1600x1000",
         "--section03-dimensions", "1600x900",
@@ -131,7 +131,7 @@ def test_verify_screenshots_only_flags_parse() -> None:
         "--strict-partial",
     ])
     assert args.verify_screenshots_only is True
-    assert args.expected_edai2_count == 32
+    assert args.expected_edai2_count == 30
     assert args.ui_dimensions == "1600x1000"
     assert args.section03_dimensions == "1600x900"
     assert args.strict_partial is True
@@ -148,14 +148,14 @@ def test_verify_screenshots_only_is_read_only(tmp_path: Path) -> None:
     audit_path = tmp_path / "audit.json"
     first = capture.verify_screenshots_only(
         root=root, manifest=root / "ui_manifest.json", section03_manifest=None,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=audit_path, strict_partial=True,
         allow_pending_producer_topic=None, workspace=root,
     )
     second = capture.verify_screenshots_only(
         root=root, manifest=root / "ui_manifest.json", section03_manifest=None,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=tmp_path / "audit2.json", strict_partial=True,
         allow_pending_producer_topic=None, workspace=root,
@@ -175,14 +175,14 @@ def test_strict_partial_scopes_pending_to_topic32_only(tmp_path: Path) -> None:
     (root / "ui_manifest.json").write_text("[]\n", encoding="utf-8")
     strict = capture.verify_screenshots_only(
         root=root, manifest=root / "ui_manifest.json", section03_manifest=None,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=None, strict_partial=True,
         allow_pending_producer_topic=None, workspace=root,
     )
     lax = capture.verify_screenshots_only(
         root=root, manifest=root / "ui_manifest.json", section03_manifest=None,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=None, strict_partial=False,
         allow_pending_producer_topic=None, workspace=root,
@@ -221,7 +221,7 @@ def test_verify_screenshots_only_section03_hash_link(tmp_path: Path) -> None:
     result = capture.verify_screenshots_only(
         root=shots, manifest=shots / "ui_manifest.json",
         section03_manifest=manifest,
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=None, strict_partial=True,
         allow_pending_producer_topic=None, workspace=tmp_path,
@@ -261,7 +261,7 @@ def test_run_manifest_strict_partial_cli_exit_zero_and_valid_json(tmp_path: Path
     for key in (
         "mode", "strict_partial", "allow_pending_producer_topic", "root",
         "revision", "cost", "capacity", "ttl", "backend_proof", "jobs",
-        "screenshot_audit", "vault", "fingerprint", "completion_records",
+        "screenshot_audit", "fingerprint", "completion_records",
         "visual_qa", "summary",
     ):
         assert key in payload, key
@@ -328,7 +328,7 @@ def test_run_manifest_read_only_inputs(tmp_path: Path) -> None:
         root=ROOT / "evidence/04_2_llm_design",
         manifest=ROOT / "evidence/04_2_llm_design/screenshots/ui_manifest.json",
         section03_manifest=ROOT / "evidence/03_data_generator_improvement/section03_manifest.json",
-        expected_edai2_count=32, expected_extra=["gcp_billing_spend.png"],
+        expected_edai2_count=30, expected_extra=["gcp_billing_spend.png"],
         ui_dimensions=(1600, 1000), section03_dimensions=(1600, 900),
         output=audit_tmp, strict_partial=True,
         allow_pending_producer_topic="32", workspace=ROOT,
@@ -345,8 +345,6 @@ def test_run_manifest_read_only_inputs(tmp_path: Path) -> None:
         assert p.stat().st_mtime_ns == before[str(p)], p
     assert out.is_file() and audit_tmp.is_file()
     payload = json.loads(out.read_text(encoding="utf-8"))
-    assert payload["vault"]["status"] == "Present"
-    assert payload["vault"]["sha256"] == "036a495352a1a3ec2c14b5bb1ed8d0052f95af336f9dc19aec60334a2942566b"
     assert payload["fingerprint"]["deferred_count"] == 7
     assert payload["jobs"]["digest_match_count"] == 6
     assert payload["visual_qa"]["status"] == "pass"

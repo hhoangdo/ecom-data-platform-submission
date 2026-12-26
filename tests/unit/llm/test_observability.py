@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -20,23 +22,116 @@ def _load_script(relative: str):
     return module
 
 
-def test_labels_alert_alloy_trace_enforce_the_locked_telemetry_contract() -> None:
-    """A missing label, alert threshold, scope split, or trace hop is a rubric defect."""
-    alerts = yaml.safe_load((ROOT / "infra/observability/prometheus/alerts.yaml").read_text(encoding="utf-8"))
-    rules = alerts["spec"]["groups"][0]["rules"]
-    assert {rule["alert"] for rule in rules} == {
-        "EDAI2ApiToolFailureHigh", "EDAI2RetrievalP95High", "EDAI2ActiveIndexStale",
-        "EDAI2MemoryHigh", "EDAI2DiskHigh",
+OBSERVABILITY = ROOT / "infra/observability"
+VALUES = ROOT / "infra/helm/edai2/values"
+SERVICES = ("coordinator", "retrieval-agent", "drift-agent", "feast-offline-writer", "feast-online-writer")
+# Metrics that our code does not register. Each one was seen on the pinned model build or in a cluster scrape.
+EXTERNAL_METRICS = {
+    "vllm:prompt_tokens_total", "vllm:generation_tokens_total",
+    "vllm:prefix_cache_hits_total", "vllm:prefix_cache_queries_total",
+    "vllm:time_to_first_token_seconds_bucket", "vllm:e2e_request_latency_seconds_bucket",
+    "container_cpu_usage_seconds_total", "container_memory_working_set_bytes",
+    "container_network_receive_bytes_total", "container_network_transmit_bytes_total",
+    "container_fs_usage_bytes", "container_fs_limit_bytes",
+    "kube_pod_container_resource_limits",
+    "kubelet_volume_stats_used_bytes", "kubelet_volume_stats_capacity_bytes",
+}
+
+
+def _values(name: str) -> dict:
+    return yaml.safe_load((VALUES / f"{name}.yaml").read_text(encoding="utf-8"))
+
+
+def _dashboards() -> dict[str, dict]:
+    return {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in (OBSERVABILITY / "grafana/dashboards").glob("*.json")}
+
+
+def _lookup_pages() -> dict[str, dict]:
+    return {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in (OBSERVABILITY / "grafana/lookup").glob("*.json")}
+
+
+def _alert_rules() -> list[dict]:
+    return [rule for group in _values("prometheus")["serverFiles"]["alerting_rules.yml"]["groups"] for rule in group["rules"]]
+
+
+def _metric_names(query: str) -> set[str]:
+    """Return the metric names in one PromQL query."""
+
+    query = re.sub(r'"[^"]*"|\{[^}]*\}|\[[^]]*\]', " ", query)
+    query = re.sub(r"\b(by|without|on|ignoring|group_left|group_right)\s*\([^)]*\)", " ", query)
+    words = re.findall(r"[a-zA-Z_:][a-zA-Z0-9_:]*(?!\w|:|\s*\()", query)
+    return set(words) - {"by", "without", "and", "or", "unless", "bool", "offset"}
+
+
+def test_every_query_uses_a_metric_that_has_a_source() -> None:
+    """A query for a metric that nobody emits shows an empty panel, or an alert that never fires."""
+    from prometheus_client import REGISTRY
+
+    import vina_bim_shop.llm.api.chat
+    import vina_bim_shop.llm.api.drift
+    import vina_bim_shop.llm.api.retrieval
+    import vina_bim_shop.llm.streaming.consumer  # noqa: F401
+
+    ours = {name for name in REGISTRY._names_to_collectors if name.startswith("edai2_")}
+    queries = [rule["expr"] for rule in _alert_rules()] + [
+        target["expr"]
+        for dashboard in _dashboards().values() for panel in dashboard["panels"] for target in panel.get("targets", [])
+        if target["datasource"]["type"] == "prometheus"
+    ]
+    names = set().union(*map(_metric_names, queries))
+    assert names <= ours | EXTERNAL_METRICS, names - ours - EXTERNAL_METRICS
+    assert EXTERNAL_METRICS <= names, "remove external metrics that no query uses"
+
+
+def test_metric_names_are_read_from_a_query() -> None:
+    query = 'histogram_quantile(0.95, sum by (le, pod) (rate(a:b_bucket{x="c"}[5m]))) / on (pod) max(d) > 0.75'
+    assert _metric_names(query) == {"a:b_bucket", "d"}
+
+
+def test_alerts_load_from_the_prometheus_chart() -> None:
+    """The chart has no Prometheus Operator, so a PrometheusRule object would do nothing."""
+    rules = {rule["alert"]: rule for rule in _alert_rules()}
+    assert {name: rule["expr"].split()[-2:] for name, rule in rules.items()} == {
+        "EDAI2ApiToolFailureHigh": [">", "0.05"], "EDAI2RetrievalP95High": [">", "0.75"],
+        "EDAI2MemoryHigh": [">", "0.90"], "EDAI2DiskHigh": [">", "0.80"],
     }
-    expressions = "\n".join(rule["expr"] for rule in rules)
-    for expected in ("> 0.05", "> 0.75", "> 86400", "> 0.90", "> 0.80"):
-        assert expected in expressions
-    alloy = (ROOT / "infra/observability/alloy/config.alloy").read_text(encoding="utf-8")
-    assert 'log_scope = "application"' in alloy
-    assert 'log_scope = "system"' in alloy
-    assert "facade -> coordinator" in alloy
-    assert "coordinator -> specialist -> retrieval/drift API -> Feast/PostgreSQL" in alloy
-    assert "customer_id" not in alloy and "message" not in alloy
+    assert all(rule["for"] == "5m" for rule in rules.values())
+    assert not (OBSERVABILITY / "prometheus/alerts.yaml").exists()
+
+
+def test_prometheus_keeps_seven_days_on_a_disk() -> None:
+    server = _values("prometheus")["server"]
+    assert server["retention"] == "7d" and server["persistentVolume"]["enabled"] is True
+    # KEDA and the dashboards use rate(...[1m]), which needs at least two samples in one minute.
+    assert server["global"]["scrape_interval"] == "15s"
+
+
+def test_alloy_discovers_pods_and_gives_every_log_one_scope() -> None:
+    alloy = (OBSERVABILITY / "alloy/config.alloy").read_text(encoding="utf-8")
+    assert 'discovery.kubernetes "pods"' in alloy and "otelcol" not in alloy
+    application = re.compile(re.search(r'regex\s*=\s*"([^"]*llmd[^"]*)"', alloy).group(1))
+    # Alloy joins the two source labels with ";". Our charts set the first, the model manifests the second.
+    for labels in (*(f"{name};" for name in SERVICES), ";llmd-primary", ";llmd-comparison"):
+        assert application.fullmatch(labels), labels
+    for labels in (";", "grafana;", "drift-agent-section03-import;", "kagent;kagent"):
+        assert not application.fullmatch(labels), labels
+
+
+def test_grafana_needs_a_login_and_finds_its_data_and_dashboards() -> None:
+    grafana = _values("grafana")
+    assert grafana["grafana.ini"]["auth.anonymous"]["enabled"] is False
+    assert grafana["admin"] == {"existingSecret": "grafana", "userKey": "admin-user", "passwordKey": "admin-password"}
+    sources = {source["uid"]: source for source in grafana["datasources"]["datasources.yaml"]["datasources"]}
+    assert set(sources) == {"prometheus", "loki", "tempo"}
+    link = sources["loki"]["jsonData"]["derivedFields"][0]
+    assert link["datasourceUid"] == "tempo"
+    line = json.dumps({"event": "chat", "trace_id": "0af7651916cd43dd8448eb211c80319c"})
+    assert re.search(link["matcherRegex"], line).group(1) == "0af7651916cd43dd8448eb211c80319c"
+
+    maps = {item["name"]: item["files"] for item in yaml.safe_load((OBSERVABILITY / "kustomization.yaml").read_text(encoding="utf-8"))["configMapGenerator"]}
+    assert {Path(name).stem for name in maps[grafana["dashboardsConfigMaps"]["edai2"]]} == set(_dashboards()) | {"logs", "traces"}
+    assert _values("alloy")["alloy"]["configMap"] == {"create": False, "name": "edai2-alloy-config", "key": "config.alloy"}
+    assert maps["edai2-alloy-config"] == ["alloy/config.alloy"]
 
 
 def test_stable_labels_alert_fixtures_and_structured_trace_are_exact() -> None:
@@ -45,7 +140,7 @@ def test_stable_labels_alert_fixtures_and_structured_trace_are_exact() -> None:
     assert capture.STABLE_LABELS == ("service", "route", "agent", "tool", "model_version", "agent_config", "index_version", "status", "safety_action", "log_scope")
     with pytest.raises(ValueError, match="label"):
         capture.validate_labels({"service": "api", "customer_id": "42"})
-    assert set(capture.ALERT_FIXTURES) == {"EDAI2ApiToolFailureHigh", "EDAI2RetrievalP95High", "EDAI2ActiveIndexStale", "EDAI2MemoryHigh", "EDAI2DiskHigh"}
+    assert set(capture.ALERT_FIXTURES) == {"EDAI2ApiToolFailureHigh", "EDAI2RetrievalP95High", "EDAI2MemoryHigh", "EDAI2DiskHigh"}
     assert all(set(states) == {"pending", "firing"} for states in capture.ALERT_FIXTURES.values())
     capture.validate_trace_fixture(capture.TRACE_FIXTURE)
     bad = [dict(span) for span in capture.TRACE_FIXTURE]
@@ -60,171 +155,78 @@ def test_observability_contract_validates_all_fixture_values_and_scope_separatio
     capture.validate_observability_contract(ROOT)
 
 
+@pytest.mark.parametrize("file,old,new,match", [
+    ("infra/observability/alloy/config.alloy", 'replacement   = "application"', 'replacement   = "system"', "log scopes"),
+    ("infra/observability/alloy/config.alloy", 'replacement  = "system"', 'replacement  = "application"', "log scopes"),
+    ("infra/observability/alloy/config.alloy", "llmd-.+", ".*", "log scopes"),
+    ("infra/observability/kustomization.yaml", "      - grafana/lookup/logs.json\n", "", "dashboard"),
+    ("infra/observability/kustomization.yaml", "grafana/dashboards/ab.json", "grafana/dashboards/missing.json", "dashboard"),
+    ("infra/helm/edai2/values/prometheus.yaml", "alert: EDAI2DiskHigh", "alert: Other", "alert"),
+])
+def test_observability_contract_reads_the_settings_and_not_the_comments(tmp_path: Path, file: str, old: str, new: str, match: str) -> None:
+    capture = _load_script("scripts/qa/capture_edai2_evidence.py")
+    shutil.copytree(OBSERVABILITY, tmp_path / "infra/observability")
+    (tmp_path / "infra/helm/edai2/values").mkdir(parents=True)
+    shutil.copy(VALUES / "prometheus.yaml", tmp_path / "infra/helm/edai2/values")
+    capture.validate_observability_contract(tmp_path)
+    path = tmp_path / file
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    with pytest.raises(ValueError, match=match):
+        capture.validate_observability_contract(tmp_path)
+
+
 def test_dashboards_keep_log_scopes_separate_and_cover_required_panels() -> None:
     """A merged log selector or omitted rubric metric would hide the required signal."""
-    dashboards = {
-        path.stem: json.loads(path.read_text(encoding="utf-8"))
-        for path in (ROOT / "infra/observability/grafana/dashboards").glob("*.json")
-    }
-    assert set(dashboards) == {"http", "compute", "agents", "llm", "ab"}
+    dashboards = _dashboards()
+    assert {name: item["uid"] for name, item in dashboards.items()} == {name: f"edai2-{name}" for name in ("http", "compute", "agents", "llm", "ab")}
     titles = {name: {panel["title"] for panel in item["panels"]} for name, item in dashboards.items()}
     assert {"RPS", "Request count", "Failures"} <= titles["http"]
     assert {"CPU", "RAM", "Disk", "Network"} <= titles["compute"]
-    assert {"Agent calls", "MCP calls", "Tool failures"} <= titles["agents"]
-    assert {"Input tokens", "Output tokens", "Total tokens", "Generation RTT", "TTFT", "Safety/PII"} <= titles["llm"]
-    assert {"Agent arms", "Model arms", "Sample counts", "Quality/latency"} <= titles["ab"]
+    assert {"Agent calls", "Tool calls", "MCP calls", "Tool failures", "Agent failures", "Active requests", "Application logs"} <= titles["agents"]
+    assert {"Input tokens", "Output tokens", "Total tokens", "Generation RTT", "TTFT", "Prefix-cache hit ratio", "Safety/PII"} <= titles["llm"]
+    assert {"Agent arms", "Model arms", "Sample counts", "Model latency"} <= titles["ab"]
     log_queries = [target["expr"] for dashboard in dashboards.values() for panel in dashboard["panels"] for target in panel.get("targets", []) if "log_scope" in target.get("expr", "")]
     assert log_queries and all("log_scope=~" not in query for query in log_queries)
 
 
-def test_ingress_contract_is_temporary_one_replica_and_rate_limited() -> None:
-    """A second controller, public default, or wrong rejection code invalidates rate evidence."""
-    ingress = yaml.safe_load((ROOT / "infra/ingress/edai2/ingresses.yaml").read_text(encoding="utf-8"))
-    docs = [item for item in ingress if item]
-    chat = next(item for item in docs if item["metadata"]["name"] == "edai2-chat")
-    annotations = chat["metadata"]["annotations"]
-    assert annotations["nginx.ingress.kubernetes.io/limit-rps"] == "1"
-    assert annotations["nginx.ingress.kubernetes.io/limit-burst-multiplier"] == "5"
-    assert "limit-rate-after" not in "\n".join(annotations)
-    values = yaml.safe_load((ROOT / "infra/helm/edai2/values/ingress-nginx.yaml").read_text(encoding="utf-8"))
+def test_the_logs_and_traces_pages_find_one_request() -> None:
+    """The logs and traces web addresses open these two fixed uids."""
+    from vina_bim_shop.llm.observability import REQUEST_ID_ATTRIBUTE
+
+    pages = _lookup_pages()
+    assert {name: page["uid"] for name, page in pages.items()} == {"logs": "edai2-logs", "traces": "edai2-traces"}
+    targets = {}
+    for name, page in pages.items():
+        assert [(item["name"], item["type"]) for item in page["templating"]["list"]] == [("request_id", "textbox")]
+        [panel] = page["panels"]
+        [targets[name]] = panel["targets"]
+    assert targets["logs"]["datasource"] == {"type": "loki", "uid": "loki"}
+    assert targets["logs"]["expr"] == '{log_scope="application"} |= "${request_id}"'
+    assert targets["traces"]["datasource"] == {"type": "tempo", "uid": "tempo"} and targets["traces"]["queryType"] == "traceql"
+    assert targets["traces"]["query"] == f'{{ span.{REQUEST_ID_ATTRIBUTE} =~ ".*${{request_id}}.*" }}'
+
+
+def test_every_panel_has_a_place_a_data_source_a_unit_and_a_legend() -> None:
+    for name, dashboard in _dashboards().items():
+        used: set[tuple[int, int]] = set()
+        for panel in dashboard["panels"]:
+            where = f"{name}: {panel['title']}"
+            grid = panel["gridPos"]
+            cells = {(x, y) for x in range(grid["x"], grid["x"] + grid["w"]) for y in range(grid["y"], grid["y"] + grid["h"])}
+            assert not cells & used and max(x for x, _ in cells) < 24, where
+            used |= cells
+            for target in panel.get("targets", []):
+                assert target["datasource"]["uid"] == target["datasource"]["type"], where
+                if target["datasource"]["type"] == "prometheus":
+                    assert target["legendFormat"] and panel["fieldConfig"]["defaults"]["unit"], where
+
+
+def test_ingress_controller_is_pinned_runs_once_and_answers_429() -> None:
+    """test_l06_ingress_and_airflow.py checks the routes, the logins and the limits."""
+    controller = yaml.safe_load((VALUES / "ingress-nginx.yaml").read_text(encoding="utf-8"))["controller"]
     catalog = yaml.safe_load((ROOT / "infra/helm/edai2/releases.yaml").read_text(encoding="utf-8"))
-    assert values["chartVersion"] == catalog["versions"]["ingress_nginx_chart"] == "4.15.1"
-    assert values["controller"]["replicaCount"] == 1
-    assert values["controller"]["config"]["limit-req-status-code"] == "429"
-    assert values["enabled"] is False
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    assert script.render_contract(ROOT)["controller_replicas"] == 1
-
-
-def test_ingress_render_only_accepts_dedicated_edai2_gke_context(tmp_path: Path) -> None:
-    """Render-only checks must run against the dedicated kubeconfig, not a fake context."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig = tmp_path / "config.yaml"
-    kubeconfig.write_text("contexts:\n- name: edai2-gke\n", encoding="utf-8")
-    script.validate_target(kubeconfig, "edai2-gke", render_only=True)
-
-
-def test_ingress_live_accepts_edai2_gke_or_gke_cluster_context(tmp_path: Path) -> None:
-    """Live ingress must accept the authorized dedicated context, matching live_runner."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig = tmp_path / "gke.yaml"
-    kubeconfig.write_text("contexts:\n- name: edai2-gke\n- name: gke_project_zone_cluster\n- name: corporate\n", encoding="utf-8")
-    script.validate_target(kubeconfig, "edai2-gke", render_only=False)
-    script.validate_target(kubeconfig, "gke_project_zone_cluster", render_only=False)
-    with pytest.raises(ValueError, match="explicit GKE"):
-        script.validate_target(kubeconfig, "corporate", render_only=False)
-
-
-def test_ingress_render_only_rejects_an_unapproved_context(tmp_path: Path) -> None:
-    """Falling back to a default Kubernetes context would target the wrong cluster."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig = tmp_path / "config.yaml"
-    kubeconfig.write_text("contexts:\n- name: corporate\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="render-only"):
-        script.validate_target(kubeconfig, "corporate", render_only=True)
-
-
-def test_ingress_enable_disable_contract_uses_only_explicit_targeted_runner(tmp_path: Path) -> None:
-    """Missing route authorization must fail before a runner can apply or delete anything."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig = tmp_path / "gke.yaml"
-    kubeconfig.write_text("contexts:\n- name: gke_expected\n", encoding="utf-8")
-    commands: list[list[str]] = []
-    state = {"present": True}
-    def runner(command: list[str]) -> dict[str, object]:
-        commands.append(command)
-        if "clusterissuer" in command:
-            return {"metadata": {"name": "edai2-acme-staging"}, "status": {"conditions": [{"type": "Ready", "status": "True"}]}}
-        if "delete" in command:
-            state["present"] = False
-        if "ingress" in command and "get" in command:
-            if not state["present"]:
-                return {"items": []}
-            return {"items": [
-                {"metadata": {"name": "edai2-retrieval", "labels": {"edai2.route-set": "topic27", "edai2.lease-owner": "owner"}}, "spec": {"rules": [{"host": "retrieval.203.0.113.7.sslip.io"}]}},
-                {"metadata": {"name": "edai2-chat", "labels": {"edai2.route-set": "topic27", "edai2.lease-owner": "owner"}}, "spec": {"rules": [{"host": "chat.203.0.113.7.sslip.io"}]}},
-            ]}
-        if "deployment" in command:
-            return {"spec": {"replicas": 1}, "data": {"limit-req-status-code": "429"}}
-        return {}
-    with pytest.raises(ValueError, match="route set"):
-        script.execute_contract(ROOT, mode="enable", kubeconfig=kubeconfig, context="gke_expected", strict=True, route_set="", routes="", ingress_ip="203.0.113.7", hosts="", issuer="acme-staging", lease_owner="owner", ttl="1h", output=tmp_path / "routes.yaml", runner=runner)
-    assert commands == []
-    result = script.execute_contract(ROOT, mode="enable", kubeconfig=kubeconfig, context="gke_expected", strict=True, route_set="topic27", routes="retrieval,chat", ingress_ip="203.0.113.7", hosts="retrieval=retrieval.203.0.113.7.sslip.io,chat=chat.203.0.113.7.sslip.io", issuer="acme-staging", lease_owner="owner", ttl="1h", output=tmp_path / "routes.yaml", runner=runner)
-    assert result["mode"] == "enable" and commands[0][:5] == ["kubectl", "--kubeconfig", str(kubeconfig), "--context", "gke_expected"]
-    script.execute_contract(ROOT, mode="disable", kubeconfig=kubeconfig, context="gke_expected", strict=True, route_set="topic27", routes="retrieval,chat", ingress_ip="203.0.113.7", hosts="retrieval=retrieval.203.0.113.7.sslip.io,chat=chat.203.0.113.7.sslip.io", issuer="acme-staging", lease_owner="owner", ttl="1h", output=tmp_path / "routes.yaml", runner=runner)
-    assert any("delete" in command for command in commands)
-
-
-def test_ingress_renders_only_selected_labeled_objects_and_verifies_exact_readback(tmp_path: Path) -> None:
-    """Applying an unresolved host or an unowned selector can alter unrelated ingress routes."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig = tmp_path / "gke.yaml"
-    kubeconfig.write_text("contexts:\n- name: gke_expected\n", encoding="utf-8")
-    output = tmp_path / "owned.yaml"
-    commands: list[list[str]] = []
-    def runner(command: list[str]) -> dict[str, object]:
-        commands.append(command)
-        if "clusterissuer" in command:
-            return {"metadata": {"name": "edai2-acme-staging"}, "status": {"conditions": [{"type": "Ready", "status": "True"}]}}
-        if "ingress" in command:
-            return {"items": [
-                {"metadata": {"name": "edai2-chat", "labels": {"edai2.route-set": "topic27", "edai2.lease-owner": "owner"}}, "spec": {"rules": [{"host": "chat.203.0.113.7.sslip.io"}]}},
-                {"metadata": {"name": "edai2-retrieval", "labels": {"edai2.route-set": "topic27", "edai2.lease-owner": "owner"}}, "spec": {"rules": [{"host": "retrieval.203.0.113.7.sslip.io"}]}},
-            ]}
-        return {"spec": {"replicas": 1}, "data": {"limit-req-status-code": "429"}}
-    result = script.execute_contract(ROOT, mode="enable", kubeconfig=kubeconfig, context="gke_expected", strict=True,
-        route_set="topic27", routes="chat,retrieval", ingress_ip="203.0.113.7",
-        hosts="chat=chat.203.0.113.7.sslip.io,retrieval=retrieval.203.0.113.7.sslip.io", issuer="acme-staging",
-        lease_owner="owner", ttl="1h", output=output, runner=runner)
-    rendered = output.read_text(encoding="utf-8")
-    assert result["hosts"] == ["chat.203.0.113.7.sslip.io", "retrieval.203.0.113.7.sslip.io"]
-    assert "${" not in rendered and "edai2.route-set: topic27" in rendered and "cert-manager.io/cluster-issuer: acme-staging" in rendered
-    assert commands[0][-2:] == ["-f", str(output.with_name("owned.issuer.yaml"))]
-    assert commands[2][-2:] == ["-f", str(output)]
-    assert all(command[:5] == ["kubectl", "--kubeconfig", str(kubeconfig), "--context", "gke_expected"] for command in commands)
-    with pytest.raises(ValueError, match="hosts"):
-        script.execute_contract(ROOT, mode="enable", kubeconfig=kubeconfig, context="gke_expected", strict=True,
-            route_set="topic27", routes="chat,retrieval", ingress_ip="203.0.113.7", hosts="chat=bad.example.test",
-            issuer="acme-staging", lease_owner="owner", ttl="1h", output=tmp_path / "bad.yaml", runner=lambda _: pytest.fail("runner used"))
-
-
-def test_ingress_applies_only_selected_ready_issuer_before_owned_routes(tmp_path: Path) -> None:
-    """Route apply before a selected Ready issuer can publish a route with the wrong certificate contract."""
-    script = _load_script("scripts/gke/configure_evidence_ingress.py")
-    kubeconfig, output = tmp_path / "gke.yaml", tmp_path / "routes.yaml"
-    kubeconfig.write_text("contexts:\n- name: gke_expected\n", encoding="utf-8")
-    commands: list[list[str]] = []
-    present = True
-    def runner(command: list[str]) -> dict[str, object]:
-        nonlocal present
-        commands.append(command)
-        if "delete" in command:
-            present = False
-        if "clusterissuer" in command:
-            return {"metadata": {"name": "edai2-acme-staging"}, "status": {"conditions": [{"type": "Ready", "status": "True"}]}}
-        if "ingress" in command:
-            if not present:
-                return {"items": []}
-            return {"items": [{"metadata": {"name": "edai2-chat", "labels": {"edai2.route-set": "topic27", "edai2.lease-owner": "owner"}}, "spec": {"rules": [{"host": "chat.203.0.113.7.sslip.io"}]}}]}
-        if "deployment" in command:
-            return {"spec": {"replicas": 1}, "data": {"limit-req-status-code": "429"}}
-        return {}
-    script.execute_contract(ROOT, mode="enable", kubeconfig=kubeconfig, context="gke_expected", strict=True,
-        route_set="topic27", routes="chat", ingress_ip="203.0.113.7", hosts="chat=chat.203.0.113.7.sslip.io",
-        issuer="acme-staging", lease_owner="owner", ttl="1h", output=output, runner=runner)
-    assert commands[0][-2:] == ["-f", str(output.with_name("routes.issuer.yaml"))]
-    assert commands[1][-5:] == ["get", "clusterissuer", "edai2-acme-staging", "-o", "json"]
-    assert commands[2][-2:] == ["-f", str(output)]
-    assert "edai2-acme-production" not in output.with_name("routes.issuer.yaml").read_text(encoding="utf-8")
-    before = len(commands)
-    script.execute_contract(ROOT, mode="disable", kubeconfig=kubeconfig, context="gke_expected", strict=True,
-        route_set="topic27", routes="chat", ingress_ip="203.0.113.7", hosts="chat=chat.203.0.113.7.sslip.io",
-        issuer="acme-staging", lease_owner="owner", ttl="1h", output=output, runner=runner)
-    assert all("clusterissuer" not in command for command in commands[before:])
-    invalid_output = tmp_path / "invalid.yaml"
-    with pytest.raises(ValueError, match="unsupported"):
-        script.execute_contract(ROOT, mode="bad", kubeconfig=kubeconfig, context="gke_expected", strict=True,
-            route_set="topic27", routes="chat", ingress_ip="203.0.113.7", hosts="chat=chat.203.0.113.7.sslip.io",
-            issuer="acme-staging", lease_owner="owner", ttl="1h", output=invalid_output, runner=lambda _: pytest.fail("runner used"))
-    assert not invalid_output.exists()
+    assert catalog["versions"]["ingress_nginx_chart"] == "4.15.1"
+    assert controller["replicaCount"] == 1
+    assert controller["config"]["limit-req-status-code"] == "429"

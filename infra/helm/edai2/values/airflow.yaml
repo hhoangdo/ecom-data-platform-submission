@@ -1,9 +1,5 @@
-service: { type: ClusterIP }
-existingSecret: airflow
-retentionDays: 7
-gcsPrefix: airflow-logs/
-resources: { requests: { cpu: 250m, memory: 512Mi } }
-# EDAI2 Topic 24 LOCAL airflow fix (no lease): external postgres + small log PVCs.
+# airflow/airflow 1.16.0. The release sets images.airflow.repository and images.airflow.digest.
+# Install it the first time without --wait, because the database job runs only after the install.
 # Key rationale vs chart schema (`helm show values airflow/airflow --version 1.16.0`):
 # - postgresql.enabled=false: real key (default true). Disables the bundled
 #   bitnami/postgresql subchart whose image 16.1.0-debian-11-r15 was removed
@@ -29,9 +25,61 @@ resources: { requests: { cpu: 250m, memory: 512Mi } }
 #   the default CeleryExecutor, 1Gi, self-contained).
 postgresql: { enabled: false }
 enableBuiltInSecretEnvVars: { AIRFLOW__CORE__SQL_ALCHEMY_CONN: false, AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: false, AIRFLOW_CONN_AIRFLOW_DB: false }
-secret: [{ envName: AIRFLOW_DB_PASSWORD, secretName: postgres, secretKey: password }]
+fernetKeySecretName: airflow
+webserverSecretKeySecretName: airflow
+# Tasks run on the Celery worker, so Airflow needs no rights in Kubernetes.
+rbac: { create: false }
+allowPodLaunching: false
+nodeSelector: { edai2.pool: tools }
+secret:
+  - { envName: AIRFLOW_DB_PASSWORD, secretName: postgres, secretKey: password }
+  - { envName: EDAI2_POSTGRES_DSN, secretName: edai2-postgres-app, secretKey: dsn }
+  - { envName: EDAI2_RAG_POSTGRES_PASSWORD, secretName: edai2-postgres-app, secretKey: password }
+  - { envName: EDAI2_VALKEY_URL, secretName: edai2-postgres-app, secretKey: valkey-url }
+env:
+  - { name: EDAI2_RAG_POSTGRES_HOST, value: postgres-postgresql.edai2.svc.cluster.local }
+  - { name: EDAI2_FEAST_REPO, value: /opt/vina-bim-shop/infra/feast }
+  - { name: EDAI2_SECTION03_MANIFEST, value: /models/section03/section03_manifest.json }
+  - { name: EDAI2_EMBEDDING_MODEL_PATH, value: /models/embedding/snapshot }
+  - { name: EDAI2_EMBEDDING_SHA256_MANIFEST, value: /models/embedding/model-sha256.json }
+  - { name: EDAI2_DATAHUB_GMS_URL, value: "http://datahub-datahub-gms.edai2.svc.cluster.local:8080" }
 extraEnv: |
   - name: AIRFLOW__DATABASE__SQL_ALCHEMY_CONN
     value: postgresql://postgres:$(AIRFLOW_DB_PASSWORD)@postgres-postgresql.edai2:5432/postgres?sslmode=disable
-workers: { persistence: { size: 4Gi } }
-triggerer: { persistence: { size: 4Gi } }
+webserver:
+  allowPodLogReading: false
+  resources: { requests: { cpu: 100m, memory: 1Gi }, limits: { cpu: "1", memory: 2Gi } }
+createUserJob:
+  env:
+    - name: AIRFLOW_ADMIN_PASSWORD
+      valueFrom: { secretKeyRef: { name: airflow, key: admin-password } }
+  args:
+    - bash
+    - -c
+    - exec airflow users create -r Admin -u admin -e admin@example.com -f admin -l user -p "$AIRFLOW_ADMIN_PASSWORD"
+scheduler:
+  resources: { requests: { cpu: 100m, memory: 512Mi }, limits: { cpu: "1", memory: 2Gi } }
+triggerer:
+  persistence: { size: 4Gi }
+  resources: { requests: { cpu: 50m, memory: 256Mi }, limits: { cpu: 500m, memory: 1Gi } }
+workers:
+  persistence: { size: 4Gi }
+  # The embedding model runs in this pod.
+  resources: { requests: { cpu: 250m, memory: 1Gi }, limits: { cpu: "2", memory: 4Gi } }
+  extraInitContainers:
+    - name: cache-init
+      image: python:3.14.8-slim-trixie@sha256:cfe2e24a75302a15934d37c2d86412893c0aa934dc3a97cbb439d04c01890ca9
+      command: [python, /opt/edai2/cache-init.py, embedding, section03]
+      env:
+        - name: MODEL_CACHE_BUCKET
+          valueFrom: { configMapKeyRef: { name: edai2-release-inputs, key: bucket_name } }
+      volumeMounts:
+        - { name: model-cache, mountPath: /models }
+        - { name: model-cache-manifest, mountPath: /etc/edai2-model-cache, readOnly: true }
+        - { name: cache-init-script, mountPath: /opt/edai2, readOnly: true }
+  extraVolumes:
+    - { name: model-cache, emptyDir: { sizeLimit: 1Gi } }
+    - { name: model-cache-manifest, configMap: { name: llmd-model-cache-manifest } }
+    - { name: cache-init-script, configMap: { name: llmd-model-cache-init-script } }
+  extraVolumeMounts:
+    - { name: model-cache, mountPath: /models, readOnly: true }

@@ -37,27 +37,18 @@ Method: `helm template loki grafana/loki -n edai2
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 
 import yaml
+
+from edai2_charts import render_chart
 
 ROOT = Path(__file__).resolve().parents[2]
 VALUES_FILE = ROOT / "infra/helm/edai2/values/loki.yaml"
 
 
 def _render_loki() -> str:
-    cmd = [
-        "helm", "template", "loki", "loki",
-        "--repo", "https://grafana.github.io/helm-charts",
-        "--version", "7.3.0",
-        "-n", "edai2",
-        "-f", str(VALUES_FILE),
-        "--dry-run=client",
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-    assert proc.returncode == 0, f"helm template loki failed: {proc.stderr[:2000]}"
-    return proc.stdout
+    return render_chart("loki")
 
 
 def _split_docs(manifest: str) -> list[dict]:
@@ -183,3 +174,14 @@ def test_loki_single_replica_clusterip_no_large_pvc() -> None:
                 elif text.endswith("Mi"):
                     total += float(text[:-2]) / 1024.0
     assert total <= 1.0, f"loki rendered PVC must be <=1Gi (0 preferred), got {total}Gi"
+
+
+def test_loki_deletes_logs_after_seven_days_and_runs_no_extra_pods() -> None:
+    """Loki keeps logs forever unless the compactor owns retention."""
+    docs = _split_docs(_render_loki())
+    config = yaml.safe_load(next(d for d in docs if d["kind"] == "ConfigMap" and "config.yaml" in d["data"])["data"]["config.yaml"])
+    assert config["limits_config"]["retention_period"] == "168h"
+    assert config["compactor"]["retention_enabled"] is True
+    assert config["compactor"]["delete_request_store"] == "filesystem"
+    workloads = [d["metadata"]["name"] for d in docs if d["kind"] in ("Deployment", "StatefulSet", "DaemonSet")]
+    assert workloads == ["loki"]

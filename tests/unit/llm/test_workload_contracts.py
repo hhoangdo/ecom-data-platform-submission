@@ -23,7 +23,6 @@ WORKLOAD_NAMES = {
     "retrieval.yaml",
     "drift.yaml",
     "coordinator.yaml",
-    "rag-index.yaml",
     "feast-offline-writer.yaml",
     "feast-online-writer.yaml",
 }
@@ -33,7 +32,7 @@ def _load(name: str) -> dict[str, object]:
     return yaml.safe_load((WORKLOADS / name).read_text(encoding="utf-8"))
 
 
-def test_six_workload_values_exist_with_only_render_time_sentinel_tags() -> None:
+def test_five_workload_values_exist_with_only_render_time_sentinel_tags() -> None:
     assert {path.name for path in WORKLOADS.glob("*.yaml")} == WORKLOAD_NAMES
     for name in WORKLOAD_NAMES:
         value = _load(name)
@@ -46,8 +45,8 @@ def test_api_workloads_have_bounded_prometheus_keda_and_health_probes() -> None:
         value = _load(name)
         autoscaling = value["autoscaling"]
         assert autoscaling["enabled"] is True
-        assert autoscaling["minReplicaCount"] == 1
-        assert autoscaling["maxReplicaCount"] == 2
+        assert autoscaling["minReplicaCount"] == 2
+        assert autoscaling["maxReplicaCount"] == 3
         assert autoscaling["pollingInterval"] == 15
         assert autoscaling["cooldownPeriod"] == 60
         assert autoscaling["triggers"][0]["type"] == "prometheus"
@@ -65,13 +64,8 @@ def test_single_activation_owner_is_drift() -> None:
     assert matches == ["drift.yaml"]
 
 
-def test_index_and_experiment_contracts_are_static_and_separate() -> None:
-    rag_index = _load("rag-index.yaml")
+def test_experiment_contracts_are_static() -> None:
     coordinator = _load("coordinator.yaml")
-    assert rag_index["index"]["ciBootstrapTemplate"] == "ci-bootstrap-${GIT_COMMIT}"
-    assert rag_index["index"]["canonicalOwner"] == "airflow-rag-pipeline"
-    assert rag_index["index"]["canonicalPromotionForbidden"] is True
-
     factorial = coordinator["inferenceFactorial"]
     assert factorial["order"] == [
         "cache_off+load_aware",
@@ -132,16 +126,9 @@ def test_streaming_topics_migration_and_bootstrap_modes_are_declared() -> None:
 
 
 def test_ci_layering_and_static_cli_contracts_are_present() -> None:
-    expected_calls = {
-        "Jenkinsfile.rag-index": "infra/helm/edai2/workloads/rag-index.yaml",
-        "Jenkinsfile.retrieval-agent": "infra/helm/edai2/workloads/retrieval.yaml",
-        "Jenkinsfile.drift-agent": "infra/helm/edai2/workloads/drift.yaml",
-        "Jenkinsfile.coordinator": "infra/helm/edai2/workloads/coordinator.yaml",
-        "Jenkinsfile.feast-offline-writer": "infra/helm/edai2/workloads/feast-offline-writer.yaml",
-        "Jenkinsfile.feast-online-writer": "infra/helm/edai2/workloads/feast-online-writer.yaml",
-    }
-    for name, workload_values in expected_calls.items():
-        assert workload_values in (ROOT / "ci/jenkins" / name).read_text(encoding="utf-8")
+    # tests/unit/llm/test_jenkins_release.py runs the release script and checks its values files.
+    release = (ROOT / "ci/jenkins/scripts/release.sh").read_text(encoding="utf-8")
+    assert all(f"$helm/workloads/{name}.yaml" in release for name in ("retrieval", "drift", "coordinator"))
 
     benchmark = ROOT / "scripts/llm/benchmark_inference.py"
     smoke = ROOT / "scripts/llm/smoke_release.py"

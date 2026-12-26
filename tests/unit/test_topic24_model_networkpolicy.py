@@ -21,17 +21,21 @@ def _rendered_documents() -> list[dict]:
     return [item for item in yaml.safe_load_all(result.stdout) if item]
 
 
-def test_primary_model_ingress_is_gateway_only() -> None:
+def test_model_ingress_allows_only_the_gateway_and_prometheus() -> None:
     rendered = _rendered_documents()
     policies = [item for item in rendered if item.get("kind") == "NetworkPolicy"]
     assert len(policies) == 1
     policy = policies[0]
-    assert policy["metadata"]["name"] == "llmd-primary-gateway-only"
+    assert policy["metadata"]["name"] == "llmd-gateway-only"
     assert policy["metadata"]["namespace"] == "edai2"
-    assert policy["spec"]["podSelector"] == {"matchLabels": {"app": "llmd-primary"}}
+    assert policy["spec"]["podSelector"] == {"matchExpressions": [
+        {"key": "app", "operator": "In", "values": ["llmd-primary", "llmd-comparison"]}]}
     assert policy["spec"]["policyTypes"] == ["Ingress"]
     assert policy["spec"]["ingress"] == [{
-        "from": [{"podSelector": {"matchLabels": {"edai2.private-gateway": "true"}}}],
+        "from": [
+            {"podSelector": {"matchLabels": {"edai2.private-gateway": "true"}}},
+            {"podSelector": {"matchLabels": {"app.kubernetes.io/name": "prometheus", "app.kubernetes.io/component": "server"}}},
+        ],
         "ports": [{"protocol": "TCP", "port": 8000}],
     }]
     assert "egress" not in policy["spec"]

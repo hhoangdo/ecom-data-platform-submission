@@ -8,39 +8,34 @@ versions:
   llmd: "v0.7"
   ingress_nginx_chart: "4.15.1"
 charts:
-  - { name: vault, version: "0.34.1", repo: "https://helm.releases.hashicorp.com" }
-  - { name: airflow, version: "1.16.0", repo: "https://airflow.apache.org" }
-  - { name: feast, version: "0.45.0", repo: "https://feast-helm-charts.storage.googleapis.com" }
-  - { name: ingress-nginx, version: "4.15.1", repo: "https://kubernetes.github.io/ingress-nginx" }
-  - { name: external-secrets, version: "0.20.2", repo: "https://charts.external-secrets.io" }
-  - { name: keda, version: "2.17.2", repo: "https://kedacore.github.io/charts" }
-  - { name: cert-manager, version: "1.18.2", repo: "https://charts.jetstack.io" }
+  - { name: airflow, version: "1.16.0", repo: "https://airflow.apache.org", package_sha256: "45f7bc33fffb3f80113ea41051c49956cddf67b6b0dd47e97219459fed0a83f1" }
+  - { name: ingress-nginx, version: "4.15.1", repo: "https://kubernetes.github.io/ingress-nginx", package_sha256: "3eff0bd18151d6e6b1c441463410571443dda1ac78292cb189346628de784f0c" }
+  - { name: external-secrets, version: "0.20.2", repo: "https://charts.external-secrets.io", package_sha256: "f8e0b2f4f22fab223f79567df4786ae1873d5f45b993c9f94419650462d937be" }
+  - { name: keda, version: "2.17.2", repo: "https://kedacore.github.io/charts", package_sha256: "668abc60b4e7cfa28134f8be727a376d8ab90a5dc9fda72ecf5fc7e86a8dffa0" }
+  - { name: cert-manager, version: "1.18.2", repo: "https://charts.jetstack.io", package_sha256: "daddf7af7b1f0eaaa10edd790aefa0bd8c2b07830febf659460d843217f5b3c5" }
   # Topic 24 local chart-pin engineering 2026-10-08 (no lease, client-side only).
   # Each pin is the newest patch in its stable minor at pin time AND template-proves
   # clean with its values file:
   #   helm template <name> <chart> -n edai2 -f infra/helm/edai2/values/<name>.yaml --version <v>
   # (no --set overrides; file as-is). All render ClusterIP-only, single-replica.
-  - { name: postgres, version: "18.12.4", repo: "https://charts.bitnami.com/bitnami" }
-  - { name: valkey, version: "6.3.4", repo: "https://charts.bitnami.com/bitnami" }
-  - { name: redpanda, version: "26.2.4", repo: "https://charts.redpanda.com" }
-  - { name: opensearch, version: "2.38.0", repo: "https://opensearch-project.github.io/helm-charts" }
-  - { name: clickhouse, version: "9.4.4", repo: "https://charts.bitnami.com/bitnami" }
-  - { name: datahub, version: "1.1.6", repo: "https://helm.datahubproject.io" }
-  - { name: prometheus, version: "29.36.1", repo: "https://prometheus-community.github.io/helm-charts" }
-  - { name: loki, version: "7.3.0", repo: "https://grafana.github.io/helm-charts" }
-  - { name: tempo, version: "1.24.4", repo: "https://grafana.github.io/helm-charts" }
-  - { name: grafana, version: "10.5.15", repo: "https://grafana.github.io/helm-charts" }
-  - { name: alloy, version: "1.13.1", repo: "https://grafana.github.io/helm-charts" }
-  - { name: langfuse, version: "2.1.4", repo: "https://langfuse.github.io/langfuse-k8s" }
-  - { name: jenkins, version: "5.9.68", repo: "https://charts.jenkins.io" }
+  - { name: postgres, version: "18.12.4", repo: "https://charts.bitnami.com/bitnami", package_sha256: "cdea1be659dd2c9b573adaee286b426911bcc4ddd4d7e0111df65309e38669fb" }
+  - { name: valkey, version: "6.3.4", repo: "https://charts.bitnami.com/bitnami", package_sha256: "54030063c8d1a18eff0b08393d4395e2c98a7e6af6fc4f8228bd705a078a5143" }
+  - { name: redpanda, version: "26.2.4", repo: "https://charts.redpanda.com", package_sha256: "b97369925d40f49f4e8b2709a988fa9f0f84601a5d0fae77ab0fecde8fb88be4" }
+  - { name: opensearch, version: "2.38.0", repo: "https://opensearch-project.github.io/helm-charts", package_sha256: "b914c141765a8f83aad2c14de3b428ee2cb5d1483cb0ebdf56fde9fa97c1950d" }
+  - { name: datahub, version: "1.1.6", repo: "https://helm.datahubproject.io", package_sha256: "e88e1cd44d83394d55e949981bc6f4a9d3e76579bcecc21bb45e012049b1ba9c" }
+  - { name: prometheus, version: "29.36.1", repo: "https://prometheus-community.github.io/helm-charts", package_sha256: "8492d3a0e99f99a12bb389f1c83f3636e3fc5d68f995a09e815044773246217e" }
+  - { name: loki, version: "7.3.0", repo: "https://grafana.github.io/helm-charts", package_sha256: "04a339f712d770a1f599f05fc0a5a3cde18e43914e49ae6a49f7171be86bcc09" }
+  - { name: tempo, version: "1.24.4", repo: "https://grafana.github.io/helm-charts", package_sha256: "f1f6e318d5bca3b5097cb676077796cdf8135beb2c1f71c4d14614ccf9b0081b" }
+  - { name: grafana, version: "10.5.15", repo: "https://grafana.github.io/helm-charts", package_sha256: "c08c87969270402e7d5227edb8385af67cc32ee34817bff89773ad02303b5d79" }
+  - { name: alloy, version: "1.13.1", repo: "https://grafana.github.io/helm-charts", package_sha256: "6c2b7df23e39438bb11f1e1fcf19eb9eb7c8bfeab7d49b7c975b6212abd0f99a" }
 oci_charts:
-  - { name: agentgateway, version: "v1.3.1", repo: "oci://cr.agentgateway.dev/charts/agentgateway", artifact_digest: "sha256:14958daeb59df2958dbfec204126860f6afe809b5146d2f04733125ef462ed2e" }
-  - { name: agentgateway-crds, version: "v1.3.1", repo: "oci://cr.agentgateway.dev/charts/agentgateway-crds", artifact_digest: "sha256:65586179d1f784030b82c148852df935dce22468b90072c195dd0664a78a8bff" }
-  - { name: substrate, version: "0.0.6", repo: "oci://ghcr.io/kagent-dev/substrate/helm/substrate", artifact_digest: "sha256:6a77620b8b946270d6720db7006fb78b48eb24dd1235ab9a208ef2834f5b5796" }
-  - { name: substrate-crds, version: "0.0.6", repo: "oci://ghcr.io/kagent-dev/substrate/helm/substrate-crds", artifact_digest: "sha256:08288f647f08398e36830fc16f2c38a46793c5a23db1c2ddd209f2b5b8072949" }
-  - { name: kagent, version: "0.9.9", repo: "oci://ghcr.io/kagent-dev/kagent/helm/kagent", artifact_digest: "sha256:be08504485a73dc67d2ef8a52063e472f756089d720d2451b9ee52651e485bbc" }
-  - { name: kagent-crds, version: "0.9.9", repo: "oci://ghcr.io/kagent-dev/kagent/helm/kagent-crds", artifact_digest: "sha256:2ad63e1be9680f9597909fe13fccd827a150ee773818939a39c60102af76a9e4" }
-  - { name: agentregistry, version: "0.3.3", repo: "oci://ghcr.io/agentregistry-dev/agentregistry/charts/agentregistry", artifact_digest: "sha256:8196ce4566f9817ecec461f0737d2c6efc675ebf7c654ef72ac81200fc8c414a" }
+  - { name: agentgateway, version: "v1.3.1", repo: "oci://cr.agentgateway.dev/charts/agentgateway", artifact_digest: "sha256:14958daeb59df2958dbfec204126860f6afe809b5146d2f04733125ef462ed2e", package_sha256: "4b27576722ed373c7d677f2252061a03fd2b550b761023d7642677f8bc2b65fc" }
+  - { name: agentgateway-crds, version: "v1.3.1", repo: "oci://cr.agentgateway.dev/charts/agentgateway-crds", artifact_digest: "sha256:65586179d1f784030b82c148852df935dce22468b90072c195dd0664a78a8bff", package_sha256: "4d66be934dac6d9ba1e7cf663fce33a0c8417fdc3613c145eb83b581a8fd1bf0" }
+  - { name: substrate, version: "0.0.6", repo: "oci://ghcr.io/kagent-dev/substrate/helm/substrate", artifact_digest: "sha256:6a77620b8b946270d6720db7006fb78b48eb24dd1235ab9a208ef2834f5b5796", package_sha256: "1822c92dcd929cf76873325808363de0806294e75579c27ef589803091d97bb6" }
+  - { name: substrate-crds, version: "0.0.6", repo: "oci://ghcr.io/kagent-dev/substrate/helm/substrate-crds", artifact_digest: "sha256:08288f647f08398e36830fc16f2c38a46793c5a23db1c2ddd209f2b5b8072949", package_sha256: "5e51bd54f5eb25a890c0901d3c9460e91f9d7ef1a8cb6dd10d4c1a97e7712fcb" }
+  - { name: kagent, version: "0.9.9", repo: "oci://ghcr.io/kagent-dev/kagent/helm/kagent", artifact_digest: "sha256:be08504485a73dc67d2ef8a52063e472f756089d720d2451b9ee52651e485bbc", package_sha256: "e8391a029e9b8ccc5e4a7c98f596a56ae5f4a9817e45f1f21442c472e4152ff6" }
+  - { name: kagent-crds, version: "0.9.9", repo: "oci://ghcr.io/kagent-dev/kagent/helm/kagent-crds", artifact_digest: "sha256:2ad63e1be9680f9597909fe13fccd827a150ee773818939a39c60102af76a9e4", package_sha256: "8401c555b6d9e8ec85e3fbb24c03d47d2e9f2950440abd3e290268d25bc3c561" }
+  - { name: agentregistry, version: "0.3.3", repo: "oci://ghcr.io/agentregistry-dev/agentregistry/charts/agentregistry", artifact_digest: "sha256:8196ce4566f9817ecec461f0737d2c6efc675ebf7c654ef72ac81200fc8c414a", package_sha256: "194e899622d5ca19e0ffcd20c76fb5c10b7ab126234bf26a4376adc6f893b512" }
 pins:
   models: configs/llm/models.yaml
   llmd_source: https://github.com/llm-d/llm-d/releases/tag/v0.7.0

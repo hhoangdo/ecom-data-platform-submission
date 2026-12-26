@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-import copy
 
 
 def _quantity(value: object, *, memory: bool) -> float:
@@ -64,16 +63,7 @@ def workload_totals(documents: list[dict], *, eligible_nodes: int, peak: bool) -
                 count += math.ceil(count * float(surge[:-1]) / 100) if isinstance(surge, str) and surge.endswith("%") else int(surge)
         if not count:
             continue
-        pod = copy.deepcopy(spec if kind == "Pod" else spec["template"]["spec"])
-        annotations = (doc.get("metadata", {}) if kind == "Pod" else spec["template"].get("metadata", {})).get("annotations") or {}
-        if annotations.get("vault.hashicorp.com/agent-inject") == "true" and not any(
-                c.get("name") == "vault-agent" for c in pod.get("containers", [])):
-            cpu_request, memory_request = (annotations.get("vault.hashicorp.com/agent-requests-" + suffix)
-                                           for suffix in ("cpu", "mem"))
-            if not cpu_request or not memory_request:
-                raise ValueError("Unbounded projected Vault Agent injection")
-            pod["containers"].append({"name": "vault-agent", "resources": {"requests": {
-                "cpu": cpu_request, "memory": memory_request}}})
+        pod = spec if kind == "Pod" else spec["template"]["spec"]
         cpu, memory = pod_requests(pod)
         total["cpu"] += cpu * count
         total["memory_gib"] += memory * count

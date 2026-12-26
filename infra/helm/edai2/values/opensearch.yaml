@@ -14,12 +14,12 @@
 # - extraEnvs OPENSEARCH_INITIAL_ADMIN_PASSWORD valueFrom secretKeyRef
 #   opensearch/password: real key (chart renders extraEnvs verbatim into container
 #   env:, statefulset.yaml 435-437). Secret name == component + key `password`
-#   follows the postgres/clickhouse/valkey remap convention; ExternalSecret
-#   `infra/security/external-secrets/opensearch.yaml` syncs Vault
-#   kv/edai2/platform/opensearch (keys username/password) -> target secret
+#   follows the postgres/valkey remap convention; ExternalSecret
+#   `infra/security/external-secrets/opensearch.yaml` syncs the
+#   Secret Manager entry edai2-platform-opensearch (keys username/password) -> target secret
 #   `opensearch`. No literal. RETAINED HARMLESSLY in this fallback (unenforced
 #   while the plugin is disabled) because Topics 27/31 need it at re-hardening
-#   -- do NOT delete the Vault secret or ExternalSecret.
+#   -- do NOT delete the entry or ExternalSecret.
 # - extraEnvs DISABLE_INSTALL_DEMO_CONFIG value "true": real key (same extraEnvs
 #   verbatim mechanism, values.yaml 105-111). Entrypoint
 #   `opensearch-docker-entrypoint-2.x.sh` setupSecurityPlugin SKIPS
@@ -58,7 +58,7 @@
 #   RESIDUAL RISK (plain): OPEN search tier (no auth, plaintext HTTP) inside
 #   the private pod network ONLY until Topics 27/31 re-harden with TLS + auth
 #   (public/HTTPS owned by 27/31); ClusterIP-only retained, no public ingress;
-#   Vault `opensearch` secret retained but UNENFORCED; old 8Gi PVC carries
+#   `opensearch` secret retained but UNENFORCED; old 8Gi PVC carries
 #   secured-era system indices (unreadable/incompatible) -- fresh volume
 #   MANDATORY at leased install (UID-matched DELETE + fresh install).
 service: { type: ClusterIP }

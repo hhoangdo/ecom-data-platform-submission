@@ -11,12 +11,12 @@ readinessProbe:
 livenessProbe:
   httpGet: { path: /healthz, port: http }
 resources:
-  requests: { cpu: 100m, memory: 256Mi }
-  limits: { cpu: 500m, memory: 512Mi }
+  requests: { cpu: 100m, memory: 512Mi }
+  limits: { cpu: "1", memory: 1Gi }
 autoscaling:
   enabled: true
-  minReplicaCount: 1
-  maxReplicaCount: 2
+  minReplicaCount: 2
+  maxReplicaCount: 3
   pollingInterval: 15
   cooldownPeriod: 60
   triggers:
@@ -27,10 +27,6 @@ autoscaling:
         threshold: "1"
         query: sum(rate(edai2_drift_requests_total[1m]))
 section03Activation:
-  owner: drift-jenkins-helm-release
   verifier: scripts/feast/load_section03.py
-  requiredMode: "--strict --activate"
-  manifestPath: /data/section03/manifest.json
-  adapterFactory: vina_bim_shop.llm.adapters.feast_postgres:FeastPostgresAdapter
-  sameHash: noop
-  failure: restore-prior-active-version-and-remain-unready
+  manifestPath: /models/section03/section03_manifest.json
+  adapterFactory: vina_bim_shop.llm.adapters.section03_activation:create_adapter

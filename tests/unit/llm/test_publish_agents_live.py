@@ -143,19 +143,12 @@ def test_template_token_coverage_over_real_templates() -> None:
     assert module.unmapped_template_tokens(TEMPLATES) == []
 
 
-def test_real_mapping_keeps_variant_prompt_relations() -> None:
+def test_the_coordinator_prompt_hash_follows_the_agent_template() -> None:
     module = _publisher()
 
-    def digest(token: str) -> str:
-        return module.hash_inventory(token, ROOT)
-
-    assert (
-        digest("__LATE_BOUND_HASH_PROMPT_V1_PRIMARY__")
-        == digest("__LATE_BOUND_HASH_PROMPT_V1_COMPARISON__")
-    )
-    assert digest("__LATE_BOUND_HASH_PROMPT_V1_PRIMARY__") != digest(
-        "__LATE_BOUND_HASH_PROMPT_V2_PRIMARY__"
-    )
+    assert module.HASH_SOURCES["__LATE_BOUND_HASH_PROMPT__"] == [
+        "infra/helm/edai2/service-agent/templates/sandboxagent.yaml"]
+    assert module.unmapped_template_tokens(ROOT / "infra/agentregistry/edai2") == []
 
 
 def test_resolve_actor_image_requires_exactly_one_match(tmp_path: Path) -> None:

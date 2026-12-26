@@ -1,13 +1,16 @@
 namespace: edai2
 image:
-  repository: registry.invalid/edai2/worker
+  repository: ""
   tag: ""
   pullPolicy: IfNotPresent
 workload:
   name: worker
   command: []
+env: []
+metricsPort: 8080
+nodeSelector: { edai2.pool: tools }
+# The account has the name of the workload.
 serviceAccount:
-  name: edai2-worker
   annotations: {}
 autoscaling:
   enabled: false

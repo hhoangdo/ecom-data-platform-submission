@@ -8,6 +8,8 @@
 # - primary.service.type=ClusterIP: real key (top-level `service.type` does not exist in
 #   this chart); explicit private-only (default is already ClusterIP).
 # Compact: architecture defaults to standalone, primary.replicaCount defaults to 1.
+# PostgreSQL 18.7.0. The chart's own default is a moving "latest" tag.
+image: { digest: "sha256:ba3a722cc92ac9117df59b3253734667e805fab90b01f4df50368f7964d44567" }
 auth: { existingSecret: postgres, secretKeys: { adminPasswordKey: password } }
 primary:
   persistence: { size: 16Gi }
@@ -23,6 +25,22 @@ primary:
         secretName: agentregistry
         defaultMode: 288 # 0440; readable by the chart's postgres group
         items: [{ key: api-token, path: api-token }]
+    - name: topic24-kagent-password
+      secret:
+        secretName: kagent-postgres
+        defaultMode: 288
+        items: [{ key: password, path: password }]
+    - name: topic24-edai2-app-password
+      secret:
+        secretName: edai2-postgres-app
+        defaultMode: 288
+        items: [{ key: password, path: password }]
+    - name: topic24-migrations
+      configMap:
+        name: edai2-rag-migrations
   extraVolumeMounts:
     - { name: topic24-bootstrap-script, mountPath: /run/topic24/bootstrap, readOnly: true }
     - { name: topic24-registry-api-token, mountPath: /run/topic24/registry, readOnly: true }
+    - { name: topic24-kagent-password, mountPath: /run/topic24/kagent, readOnly: true }
+    - { name: topic24-edai2-app-password, mountPath: /run/topic24/edai2-app, readOnly: true }
+    - { name: topic24-migrations, mountPath: /run/topic24/migrations, readOnly: true }

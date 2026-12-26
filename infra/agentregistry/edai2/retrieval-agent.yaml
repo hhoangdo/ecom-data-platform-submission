@@ -4,7 +4,7 @@ image: __LATE_BOUND_ACTOR_TEMPLATE_IMAGE__
 language: go
 framework: kagent
 modelProvider: llmd
-modelName: Qwen/Qwen2.5-1.5B-Instruct
+modelName: Qwen/Qwen3-1.7B
 description: Retrieval-only sandboxed commerce knowledge agent.
 mcpServers:
   - retrieval-mcp

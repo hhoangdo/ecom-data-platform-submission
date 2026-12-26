@@ -7,8 +7,8 @@ deploymentStrategy:
   type: RollingUpdate
   rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
 resources:
-  requests: { cpu: 100m, memory: 256Mi }
-  limits: { cpu: 500m, memory: 512Mi }
+  requests: { cpu: 100m, memory: 512Mi }
+  limits: { cpu: 500m, memory: 1Gi }
 autoscaling:
   enabled: true
   minReplicaCount: 1
@@ -26,3 +26,19 @@ streaming:
   topic: customer_feature_updates.v1
   consumerGroup: edai2-feast-offline-writer-v1
   destination: offline
+env:
+  - name: EDAI2_KAFKA_BOOTSTRAP_SERVERS
+    value: redpanda.edai2.svc.cluster.local:9093
+  - name: EDAI2_POSTGRES_DSN
+    valueFrom:
+      secretKeyRef: { name: edai2-postgres-app, key: dsn }
+  - name: EDAI2_RAG_POSTGRES_HOST
+    value: postgres-postgresql.edai2.svc.cluster.local
+  - name: EDAI2_RAG_POSTGRES_PASSWORD
+    valueFrom:
+      secretKeyRef: { name: edai2-postgres-app, key: password }
+  - name: EDAI2_VALKEY_URL
+    valueFrom:
+      secretKeyRef: { name: edai2-postgres-app, key: valkey-url }
+  - name: EDAI2_FEAST_REPO
+    value: /app/infra/feast

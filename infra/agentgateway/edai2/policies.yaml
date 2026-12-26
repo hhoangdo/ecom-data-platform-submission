@@ -89,6 +89,16 @@ spec:
       policy:
         matchExpressions:
           - "apiKey.route == 'coordinator-specialist'"
+    # kagent creates the specialist session ID once, so a restored agent snapshot reuses it for
+    # every question. Give each question its own session, named after the coordinator's session.
+    transformation:
+      request:
+        body: >-
+          request.method == 'POST'
+          ? string(request.body).replace(
+          json(request.body).params.message.contextId,
+          request.headers['x-kagent-parent-context-id'] + (request.path.contains('/drift') ? '-drift' : '-support'))
+          : string(request.body)
 ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayPolicy

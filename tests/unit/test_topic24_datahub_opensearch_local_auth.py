@@ -83,12 +83,12 @@ SCHEMA SOURCES (pinned, metadata/template reads only):
   ELASTICSEARCH_INSECURE). Values UNCHANGED in this fallback: secretRefs
   render but are unenforced against the no-auth backend (harmless wiring).
 - Secret cross-assert: infra/security/external-secrets/opensearch.yaml target
-  `opensearch`, data keys {username, password} from Vault
+  `opensearch`, data keys {username, password} from Secret Manager
   `edai2/platform/opensearch` -- RETAINED unenforced for 27/31 re-hardening.
 
 RESIDUAL RISKS (stated plainly): OPEN search tier (no auth, plaintext HTTP)
 inside the private pod network ONLY until Topics 27/31 re-harden with TLS +
-auth; NO public ingress (ClusterIP-only retained); Vault `opensearch` secret
+auth; NO public ingress (ClusterIP-only retained); the stored `opensearch` secret
 retained but UNENFORCED (needed at re-hardening -- do NOT delete); redpanda
 SASL-off unchanged; old 8Gi PVC carries secured-era system indices that are
 unreadable/incompatible -- fresh volume MANDATORY at leased install (see
@@ -98,10 +98,11 @@ leased-agent block in task).
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 
 import yaml
+
+from edai2_charts import render_chart
 
 ROOT = Path(__file__).resolve().parents[2]
 OS_VALUES = ROOT / "infra/helm/edai2/values/opensearch.yaml"
@@ -109,13 +110,8 @@ DH_VALUES = ROOT / "infra/helm/edai2/values/datahub.yaml"
 OS_ES_MANIFEST = ROOT / "infra/security/external-secrets/opensearch.yaml"
 
 OS_RELEASE = "opensearch"
-OS_CHART = "opensearch"  # bare name + --repo (repo convention, cf. test_topic24_opensearch_password.py)
-OS_REPO = "https://opensearch-project.github.io/helm-charts"
-OS_VERSION = "2.38.0"
 
 DH_RELEASE = "datahub"
-DH_CHART = "datahub/datahub"  # alias form via registered repo (cf. test_topic24_feast_datahub_local.py)
-DH_VERSION = "1.1.6"
 
 ES_HOST = "opensearch-cluster-master.edai2"
 ES_PORT = "9200"
@@ -151,25 +147,11 @@ def _load(path: Path) -> dict:
 
 
 def _render_os() -> str:
-    proc = subprocess.run(
-        ["helm", "template", OS_RELEASE, OS_CHART, "--repo", OS_REPO,
-         "--version", OS_VERSION, "-n", "edai2", "-f", str(OS_VALUES),
-         "--dry-run=client"],
-        capture_output=True, text=True, timeout=300,
-    )
-    assert proc.returncode == 0, f"helm template {OS_RELEASE} failed: {proc.stderr[:2000]}"
-    return proc.stdout
+    return render_chart(OS_RELEASE)
 
 
 def _render_dh() -> str:
-    proc = subprocess.run(
-        ["helm", "template", DH_RELEASE, DH_CHART,
-         "--version", DH_VERSION, "-n", "edai2", "-f", str(DH_VALUES),
-         "--dry-run=client"],
-        capture_output=True, text=True, timeout=300,
-    )
-    assert proc.returncode == 0, f"helm template {DH_RELEASE} failed: {proc.stderr[:2000]}"
-    return proc.stdout
+    return render_chart(DH_RELEASE)
 
 
 def _docs(manifest: str) -> list[dict]:
@@ -361,7 +343,7 @@ def test_opensearch_extraenvs_has_demo_disable_and_admin_retained() -> None:
     435-437) SKIPS the demo installer so NO Quit can fire. The
     OPENSEARCH_INITIAL_ADMIN_PASSWORD secretKeyRef is RETAINED harmlessly
     (unenforced while the plugin is disabled) because Topics 27/31 need it
-    at re-hardening -- do NOT delete the Vault secret or ExternalSecret.
+    at re-hardening -- do NOT delete the stored secret or ExternalSecret.
     """
     values = _load(OS_VALUES)
     extra = values.get("extraEnvs") or []

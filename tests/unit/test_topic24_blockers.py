@@ -62,10 +62,10 @@ def test_selector_sha256_pins_canonical_form() -> None:
     assert len(module.selector_sha256({"app": "grafana"})) == 64
 
 
-def test_load_service_bindings_requires_exact_five_keys(tmp_path: Path) -> None:
+def test_load_service_bindings_requires_exact_four_keys(tmp_path: Path) -> None:
     module = _load("capture_edai2_evidence", "scripts/qa/capture_edai2_evidence.py")
     bindings = tmp_path / "bindings.json"
-    bindings.write_text(json.dumps({"schema_version": 1, "bindings": {k: {"namespace": "edai2", "service": "svc-" + k} for k in ("agentregistry_ui", "grafana_ui", "airflow_web", "datahub_frontend", "vault_status")}}), encoding="utf-8")
+    bindings.write_text(json.dumps({"schema_version": 1, "bindings": {k: {"namespace": "edai2", "service": "svc-" + k} for k in ("agentregistry_ui", "grafana_ui", "airflow_web", "datahub_frontend")}}), encoding="utf-8")
     loaded = module.load_service_bindings(bindings)
     assert set(loaded) == set(module.PRIVATE_ENDPOINT_KEYS)
     bindings.write_text(json.dumps({"schema_version": 1, "bindings": {}}), encoding="utf-8")

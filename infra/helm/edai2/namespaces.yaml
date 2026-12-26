@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata: { name: edai2 }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: kagent }
+---
+# Substrate 0.0.6 only works in this namespace. Its programs look for each other here.
+apiVersion: v1
+kind: Namespace
+metadata: { name: ate-system }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: external-secrets }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: cert-manager }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: ingress-nginx }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: keda }

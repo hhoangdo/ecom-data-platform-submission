@@ -27,13 +27,49 @@ spec:
         runAsUser: 10001
         runAsGroup: 10001
         fsGroup: 10001
-      {{- with .Values.extraInitContainers }}
+      nodeSelector:
+        {{- toYaml .Values.nodeSelector | nindent 8 }}
+      {{- if .Values.modelCache }}
       initContainers:
-        {{- toYaml . | nindent 8 }}
+        - name: cache-init
+          image: python:3.14.8-slim-trixie@sha256:cfe2e24a75302a15934d37c2d86412893c0aa934dc3a97cbb439d04c01890ca9
+          command: {{ concat (list "python" "/opt/edai2/cache-init.py") .Values.modelCache | toJson }}
+          env:
+            - name: MODEL_CACHE_BUCKET
+              valueFrom:
+                configMapKeyRef: { name: edai2-release-inputs, key: bucket_name }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts:
+            - { name: model-cache, mountPath: /models }
+            - { name: model-cache-manifest, mountPath: /etc/edai2-model-cache, readOnly: true }
+            - { name: cache-init-script, mountPath: /opt/edai2, readOnly: true }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+        {{- with .Values.section03Activation }}
+        # The same bundle changes nothing. A failed load keeps the earlier bundle, and this copy never starts.
+        - name: section03-activation
+          image: {{ include "service-agent.image" $ | quote }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          command: {{ list "python" .verifier "--manifest" .manifestPath "--strict" "--activate" "--adapter-factory" .adapterFactory | toJson }}
+          env:
+            {{- toYaml $.Values.env | nindent 12 }}
+          resources:
+            {{- toYaml $.Values.resources | nindent 12 }}
+          volumeMounts:
+            - { name: model-cache, mountPath: /models }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+        {{- end }}
       {{- end }}
       containers:
         - name: service
-          image: "{{ required "image.repository is required" .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          image: {{ include "service-agent.image" . | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           {{- with .Values.env }}
           env:
@@ -57,15 +93,20 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
-          {{- with .Values.extraVolumeMounts }}
+          {{- if .Values.modelCache }}
           volumeMounts:
-            {{- toYaml . | nindent 12 }}
+            - { name: model-cache, mountPath: /models }
           {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
-      {{- with .Values.extraVolumes }}
+      {{- if .Values.modelCache }}
       volumes:
-        {{- toYaml . | nindent 8 }}
+        - name: model-cache
+          emptyDir: { sizeLimit: 1Gi }
+        - name: model-cache-manifest
+          configMap: { name: llmd-model-cache-manifest }
+        - name: cache-init-script
+          configMap: { name: llmd-model-cache-init-script }
       {{- end }}
