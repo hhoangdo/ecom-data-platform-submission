@@ -134,6 +134,20 @@ def test_startup_times_the_first_valid_reply_and_restores_the_pools() -> None:
     assert actions[-2:] == ["annotate scaledobject/a autoscaling.keda.sh/paused-", "annotate scaledobject/b autoscaling.keda.sh/paused-"]
 
 
+def test_startup_primes_the_model_for_both_arms() -> None:
+    """The model keeps a prompt cache. Without this, the cold arm would also pay for an uncached prompt."""
+    cluster, asked = Cluster(), []
+
+    def ask(case: dict) -> tuple[int, list[str], dict]:
+        asked.append(len([action for _, action in cluster.log if action.startswith("scale") and action.endswith("=0")]))
+        return cluster.ask(case)
+
+    report = live.agent_startup({"pairs": [{"id": "K01", "message": "one"}], "prearrival_seconds": 60}, STARTUP, ask=ask,
+                                run=cluster.run, sleep=cluster.sleep, clock=lambda: cluster.now)
+    assert report["samples"][0]["ready_workers_at_arrival"] == 0
+    assert asked[0] == 0 and asked[1] == 2  # One question before the two pools go to zero, then the measured one.
+
+
 def test_startup_restores_the_pools_after_a_failure() -> None:
     cluster = Cluster()
 

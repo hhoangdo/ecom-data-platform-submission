@@ -203,10 +203,12 @@ def agent_startup(recipe: dict, settings: dict, *, ask: Callable[[dict], tuple[i
             sleep(2)
 
     def sample(case: dict, workers: int) -> dict:
-        scale(workers)
-        wait(gone if workers == 0 else lambda: ready() >= 1)
-        if workers:
-            ask(case)  # Prime the ready worker. This reply is not measured.
+        scale(1)
+        wait(lambda: ready() >= 1)
+        ask(case)  # Not measured. It gives both arms the same model prompt cache, and primes the ready worker.
+        if workers == 0:
+            scale(0)
+            wait(gone)
         sleep(recipe["prearrival_seconds"])
         arrival, at, attempts, reply = clock(), _now(), [], None
         if workers == 0:
