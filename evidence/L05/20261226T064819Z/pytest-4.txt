@@ -1,0 +1,170 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.0.3, pluggy-1.6.0 -- <repo>\.venv\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.12.5', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.0.3', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.14.2', 'Faker': '40.15.0', 'hypothesis': '6.165.2', 'locust': '2.46.3', 'asyncio': '1.4.0', 'cov': '7.1.0', 'json-report': '1.5.0', 'metadata': '3.1.1', 'typeguard': '4.6.0'}}
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.14.2, Faker-40.15.0, hypothesis-6.165.2, locust-2.46.3, asyncio-1.4.0, cov-7.1.0, json-report-1.5.0, metadata-3.1.1, typeguard-4.6.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 102 items / 3 deselected / 99 selected
+
+tests/contract/llm/test_api_contracts.py::test_keyed_retrieval_validates_keys_and_distinguishes_missing_rows PASSED [  1%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[customer-TimeoutError-503-dependency_timeout] PASSED [  2%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[customer-OSError-503-dependency_failure] PASSED [  3%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[chunk-index-409-index_unavailable] PASSED [  4%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[chunk-citation-409-citation_integrity] PASSED [  5%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[chunk-TimeoutError-503-dependency_timeout] PASSED [  6%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[chunk-OSError-503-dependency_failure] PASSED [  7%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[search-index-409-index_unavailable] PASSED [  8%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[search-citation-409-citation_integrity] PASSED [  9%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_failure_partitions_are_typed_and_sanitized[search-OSError-503-dependency_failure] PASSED [ 10%]
+tests/contract/llm/test_api_contracts.py::test_drift_dependency_errors_and_invalid_arguments_are_distinct[timeout-503-dependency_timeout] PASSED [ 11%]
+tests/contract/llm/test_api_contracts.py::test_drift_dependency_errors_and_invalid_arguments_are_distinct[failure-503-dependency_failure] PASSED [ 12%]
+tests/contract/llm/test_api_contracts.py::test_drift_dependency_errors_and_invalid_arguments_are_distinct[bad_window-422-validation_error] PASSED [ 13%]
+tests/contract/llm/test_api_contracts.py::test_known_keyed_row_and_chunk_share_the_retained_identity PASSED [ 14%]
+tests/contract/llm/test_api_contracts.py::test_l05_citation_fault_keeps_verified_drift_in_fixture PASSED [ 15%]
+tests/contract/llm/test_api_contracts.py::test_liveness_completes_while_a_customer_lookup_waits PASSED [ 16%]
+tests/contract/llm/test_api_contracts.py::test_every_fastapi_service_exposes_the_stable_routes PASSED [ 17%]
+tests/contract/llm/test_api_contracts.py::test_validation_errors_use_the_typed_api_error_envelope PASSED [ 18%]
+tests/contract/llm/test_api_contracts.py::test_valid_contract_requests_return_typed_local_abstentions PASSED [ 19%]
+tests/contract/llm/test_api_contracts.py::test_retrieval_openapi_declares_typed_success_and_error_contracts PASSED [ 20%]
+tests/contract/llm/test_api_contracts.py::test_health_readiness_and_metrics_are_local_and_machine_readable PASSED [ 21%]
+tests/contract/llm/test_api_contracts.py::test_chat_openapi_and_context_too_large_error_are_byte_faithful PASSED [ 22%]
+tests/contract/llm/test_api_contracts.py::test_chat_maps_context_too_large_to_the_typed_422_envelope PASSED [ 23%]
+tests/contract/llm/test_mcp_contracts.py::test_streamable_http_mount_initializes_and_exposes_resolvable_schema[app0-search_ecommerce_knowledge-arguments0] PASSED [ 24%]
+tests/contract/llm/test_mcp_contracts.py::test_streamable_http_mount_initializes_and_exposes_resolvable_schema[app1-detect_customer_order_drift-arguments1] PASSED [ 25%]
+tests/contract/llm/test_mcp_contracts.py::test_only_the_two_named_mcp_tools_are_declared PASSED [ 26%]
+tests/contract/llm/test_mcp_contracts.py::test_mcp_input_and_output_schemas_byte_match_openapi_components PASSED [ 27%]
+tests/contract/llm/test_mcp_contracts.py::test_retrieval_mcp_registers_only_its_named_tool PASSED [ 28%]
+tests/contract/llm/test_mcp_contracts.py::test_retrieval_mcp_uses_the_same_unavailable_service_boundary PASSED [ 29%]
+tests/contract/llm/test_mcp_contracts.py::test_drift_mcp_uses_the_same_unavailable_service_boundary PASSED [ 30%]
+tests/contract/llm/test_section03_contract.py::test_canonical_section03_consumer_contract_is_strict_and_read_only PASSED [ 31%]
+tests/contract/llm/test_section03_contract.py::test_study_mode_passes_through_strict_when_tree_matches_pins PASSED [ 32%]
+tests/contract/llm/test_section03_contract.py::test_study_mode_carves_out_only_stale_runtime_manifests PASSED [ 33%]
+tests/property/llm/test_idempotency.py::test_nearest_rank_p95_is_deterministic PASSED [ 34%]
+tests/property/llm/test_idempotency.py::test_redaction_is_idempotent PASSED [ 35%]
+tests/integration/llm/test_airflow_datahub.py::test_pipeline_uses_exact_stage_order_and_compensates_read_back_failure PASSED [ 36%]
+tests/integration/llm/test_airflow_datahub.py::test_airflow_stage_callable_executes_real_pre_promotion_handoff PASSED [ 37%]
+tests/integration/llm/test_airflow_datahub.py::test_checked_in_dag_callable_uses_durable_stage_handoff PASSED [ 38%]
+tests/integration/llm/test_airflow_datahub.py::test_datahub_adapter_requires_candidate_active_edges_and_read_back_hash PASSED [ 39%]
+tests/integration/llm/test_airflow_datahub.py::test_paused_manual_dag_and_declared_lineage_contracts_exist PASSED [ 40%]
+tests/integration/llm/test_airflow_datahub.py::test_feast_declared_relation_matches_the_postgres_feature_schema PASSED [ 41%]
+tests/integration/llm/test_feast_pgvector.py::test_candidate_replay_keeps_keys_digests_and_active_pointer PASSED [ 42%]
+tests/integration/llm/test_feast_pgvector.py::test_migrations_own_pgvector_immutable_candidates_and_exact_scan PASSED [ 43%]
+tests/integration/llm/test_feast_pgvector.py::test_candidate_write_is_transactional_idempotent_and_rejects_bad_vectors PASSED [ 44%]
+tests/integration/llm/test_feast_pgvector.py::test_candidate_write_rejects_a_duplicate_document_version_with_new_content PASSED [ 45%]
+tests/integration/llm/test_feast_pgvector.py::test_candidate_write_rejects_matching_source_with_changed_immutable_content PASSED [ 46%]
+tests/integration/llm/test_feast_pgvector.py::test_candidate_complete_requires_every_declared_member_embedding PASSED [ 47%]
+tests/integration/llm/test_feast_pgvector.py::test_get_verified_chunk_requires_active_candidate_membership_and_exact_hash PASSED [ 48%]
+tests/integration/llm/test_feast_pgvector.py::test_get_verified_chunk_returns_none_without_an_active_exact_match[missing-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc] PASSED [ 49%]
+tests/integration/llm/test_feast_pgvector.py::test_get_verified_chunk_returns_none_without_an_active_exact_match[inactive-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc] PASSED [ 50%]
+tests/integration/llm/test_feast_pgvector.py::test_get_verified_chunk_returns_none_without_an_active_exact_match[hash-mismatched-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff] PASSED [ 51%]
+tests/integration/llm/test_feast_pgvector.py::test_exact_query_filters_before_rank_and_keeps_chunk_id_ties_stable PASSED [ 52%]
+tests/integration/llm/test_feast_pgvector.py::test_compare_and_swap_rejects_a_stale_alias PASSED [ 53%]
+tests/integration/llm/test_gke_agents.py::test_platform_contract_files_are_present_and_pinned PASSED [ 54%]
+tests/integration/llm/test_gke_agents.py::test_gateway_matrix_scopes_five_strict_keys_and_denies_the_other_twenty_pairs PASSED [ 55%]
+tests/integration/llm/test_gke_agents.py::test_gateway_keys_are_projected_as_route_metadata_json PASSED [ 56%]
+tests/integration/llm/test_gke_agents.py::test_topic16_values_render_five_logical_agent_resources PASSED [ 57%]
+tests/integration/llm/test_gke_agents.py::test_live_gke_target_rejects_missing_wrong_and_default_contexts PASSED [ 58%]
+tests/integration/llm/test_gke_agents.py::test_render_only_kubeconfig_uses_an_explicit_non_live_context PASSED [ 59%]
+tests/integration/llm/test_section03_ingestion.py::test_verify_only_returns_hash_bound_bundle_without_activation PASSED [ 60%]
+tests/integration/llm/test_section03_ingestion.py::test_verify_only_reads_manifest_nested_under_a_run_directory PASSED [ 61%]
+tests/integration/llm/test_section03_ingestion.py::test_verify_only_rejects_wrong_ordered_label_columns PASSED [ 62%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_accepts_the_real_canonical_manifest PASSED [ 63%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_names_the_tampered_artifact_or_expectation[<lambda>-hash.*labels] PASSED [ 64%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_names_the_tampered_artifact_or_expectation[<lambda>-metadata.*labels0] PASSED [ 65%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_names_the_tampered_artifact_or_expectation[<lambda>-metadata.*labels1] PASSED [ 66%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_names_the_tampered_artifact_or_expectation[<lambda>-section] PASSED [ 67%]
+tests/integration/llm/test_section03_ingestion.py::test_strict_verifier_names_a_missing_referenced_artifact PASSED [ 68%]
+tests/integration/llm/test_section03_ingestion.py::test_postgres_adapter_stages_all_health_columns_and_reads_injected_fingerprints PASSED [ 69%]
+tests/integration/llm/test_section03_ingestion.py::test_postgres_adapter_rejects_incomplete_or_mismatched_immutable_staging[training] PASSED [ 70%]
+tests/integration/llm/test_section03_ingestion.py::test_postgres_adapter_rejects_incomplete_or_mismatched_immutable_staging[health] PASSED [ 71%]
+tests/integration/llm/test_section03_ingestion.py::test_postgres_adapter_rejects_incomplete_or_mismatched_immutable_staging[metadata] PASSED [ 72%]
+tests/integration/llm/test_section03_ingestion.py::test_postgres_adapter_activation_fingerprint_requires_explicit_readback_hooks PASSED [ 73%]
+tests/integration/llm/test_section03_ingestion.py::test_unchanged_injected_registry_and_online_readbacks_fail_activation_post_check PASSED [ 74%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_cli_emits_structured_verify_and_fake_activation_evidence PASSED [ 75%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_cli_fails_closed_for_missing_or_invalid_activation_factory PASSED [ 76%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_cli_requires_gcs_prefix_for_upload PASSED [ 77%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_cli_rejects_upload_and_verify_modes_together PASSED [ 78%]
+tests/integration/llm/test_section03_ingestion.py::test_section03_migration_preserves_exact_columns_constraints_and_btree_indexes PASSED [ 79%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_rejects_wrong_manifest_identity_with_a_named_expectation[section-wrong-section-section] PASSED [ 80%]
+tests/integration/llm/test_section03_ingestion.py::test_loader_rejects_wrong_manifest_identity_with_a_named_expectation[schema_version-999-schema] PASSED [ 81%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_success_reports_all_post_action_fingerprints PASSED [ 82%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_full_fingerprint_match_is_a_noop PASSED [ 83%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_staging_readback_mismatch_surfaces_pre_switch_state_without_compensation PASSED [ 84%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_repairs_active_only_fingerprint_mismatch PASSED [ 85%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_repairs_feast_only_fingerprint_mismatch PASSED [ 86%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_repairs_valkey_only_fingerprint_mismatch PASSED [ 87%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_feast_failure_restores_all_prior_fingerprints PASSED [ 88%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_valkey_failure_restores_all_prior_fingerprints PASSED [ 89%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_post_readback_mismatch_restores_all_prior_fingerprints PASSED [ 90%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_rollback_failure_surfaces_original_and_compensation_errors PASSED [ 91%]
+tests/integration/llm/test_section03_ingestion.py::test_activation_rollback_readback_mismatch_preserves_original_and_failed_compensation_state PASSED [ 92%]
+tests/integration/llm/test_streaming_writers.py::test_valid_event_is_acknowledged_before_each_independent_checkpoint PASSED [ 93%]
+tests/integration/llm/test_streaming_writers.py::test_duplicate_event_has_no_second_destination_effect PASSED [ 94%]
+tests/integration/llm/test_streaming_writers.py::test_invalid_event_creates_one_redacted_deterministic_dlq_per_group PASSED [ 95%]
+tests/integration/llm/test_streaming_writers.py::test_checkpoint_does_not_advance_when_destination_acknowledgement_fails[fail_destination] PASSED [ 96%]
+tests/integration/llm/test_streaming_writers.py::test_checkpoint_does_not_advance_when_destination_acknowledgement_fails[fail_dlq] PASSED [ 97%]
+tests/load/llm/test_locust_contract.py::test_load_distinguishes_valid_answer_from_successful_abstention PASSED [ 98%]
+tests/load/llm/test_locust_contract.py::test_typed_timeout_fixture_is_separate_from_load PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47
+  <repo>\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <repo>\evidence\L05\20261226T064819Z\pytest-4.xml -
+============================ Hypothesis Statistics ============================
+tests/property/llm/test_idempotency.py::test_nearest_rank_p95_is_deterministic:
+
+  - during generate phase (1.96 seconds):
+    - Typical runtimes: ~ 4-21 ms, of which ~ 0-9 ms in data generation
+    - 30 passing, 0 failing, and 5 invalid test cases
+
+  - Stopped because settings.max_examples=30
+
+
+tests/property/llm/test_idempotency.py::test_redaction_is_idempotent:
+
+  - during generate phase (0.40 seconds):
+    - Typical runtimes: ~ 2-9 ms, of which ~ 0-6 ms in data generation
+    - 30 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=30
+
+
+tests/integration/llm/test_feast_pgvector.py::test_candidate_replay_keeps_keys_digests_and_active_pointer:
+
+  - during generate phase (0.73 seconds):
+    - Typical runtimes: ~ 70-145 ms, of which ~ 0-8 ms in data generation
+    - 5 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+============================= slowest 3 durations =============================
+13.72s call     tests/contract/llm/test_api_contracts.py::test_known_keyed_row_and_chunk_share_the_retained_identity
+5.08s call     tests/integration/llm/test_section03_ingestion.py::test_loader_cli_emits_structured_verify_and_fake_activation_evidence
+4.83s call     tests/load/llm/test_locust_contract.py::test_load_distinguishes_valid_answer_from_successful_abstention
+========== 99 passed, 3 deselected, 2 warnings in 125.24s (0:02:05) ===========
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/rag_index_pipeline.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/operations_rag_runtime.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/datahub_lineage/emitter.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/datahub_lineage/rag.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/orchestration/specs.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/kafka/bootstrap.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/kafka/topics.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+<repo>\.venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module src/vina_bim_shop/topic22_private.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.4/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")

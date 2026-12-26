@@ -1,0 +1,8 @@
+ M CONTEXT.md
+ M tmp/edai2-plan/execution-v2/README.md
+ M tmp/edai2-plan/execution-v2/local/L04-drift-agents-chat.md
+ M tmp/edai2-plan/execution-v2/local/L06-release-preparation.md
+?? docs/l06-release-evidence.md
+?? evidence/L03/20261226T064126Z/
+?? evidence/L05/20261226T064819Z/
+?? evidence/L06/20261226T014053Z/

@@ -1,0 +1,91 @@
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+..........F.....F....................................................... [ 47%]
+........................................................................ [ 63%]
+........................................................................ [ 79%]
+........................................................................ [ 95%]
+....................                                                     [100%]
+================================== FAILURES ===================================
+_______ test_physical_gold_model_puml_documents_all_layers_and_purposes _______
+
+    def test_physical_gold_model_puml_documents_all_layers_and_purposes() -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        diagram = repo_root / "architecture" / "diagrams" / "erd" / "physical_gold_model.puml"
+    
+        content = diagram.read_text(encoding="utf-8")
+    
+        assert "skinparam backgroundColor white" in content
+        for marker in ["<<PK>>", "<<FK>>", "<<AK>>", "<<NK>>", "<<SCD2>>"]:
+            assert marker in content
+    
+        dbt_model_names = [
+            path.stem
+            for path in (repo_root / "infra" / "analytics" / "dbt" / "models").rglob("*.sql")
+            if path.stem != ".gitkeep"
+        ]
+        for model_name in dbt_model_names:
+>           assert model_name in content
+E           AssertionError: assert 'dim_product_price_history' in '\ufeff@startuml\ntitle Vina Bim Shop Physical Data Model - Bronze, Silver, And Gold\n\nskinparam backgroundColor whit...eature_health_daily ||--o{ feature_drift_alerts : monitoring_date->alert_date; feature_name->feature_name\n\n@enduml\n'
+
+tests\unit\test_section02_schema_design.py:22: AssertionError
+_________ test_schema_design_puml_shows_storage_and_serving_contracts _________
+
+    def test_schema_design_puml_shows_storage_and_serving_contracts() -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        content = (repo_root / "architecture" / "diagrams" / "schema_design.puml").read_text(encoding="utf-8")
+    
+        required_labels = [
+            "raw_kafka_commerce_events",
+            "raw_bad_events",
+            "stg_orders",
+            "dim_category",
+            "fact_payment_attempt",
+            "fact_inventory_snapshot",
+            "obt_order_performance",
+            "agg_hourly_reconciled_kpi",
+            "feat_customer_unified",
+            "pinot_realtime_commerce_metrics_1m",
+            "DuckDB executive mart",
+        ]
+        for label in required_labels:
+            assert label in content
+    
+        model_names_by_zone = {
+            zone: {
+                path.stem
+                for path in (repo_root / "infra" / "analytics" / "dbt" / "models" / zone).glob("*.sql")
+            }
+            for zone in ("bronze", "silver", "gold")
+        }
+        for model_names in model_names_by_zone.values():
+            for model_name in model_names:
+>               assert model_name in content
+E               AssertionError: assert 'dim_product_price_history' in '@startuml\ntitle Vina Bim Shop Schema Design — Runnable Stack\n\nskinparam componentStyle rectangle\nskinparam shadow...and created.\nSee docker-compose.yml profiles: ingestion, lakehouse, batch, streaming, serving.\nend note\n\n@enduml\n'
+
+tests\unit\test_section02_schema_design.py:247: AssertionError
+============================== warnings summary ===============================
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  <repo>\src\vina_bim_shop\generators\labels.py:245: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_total_orders_90d"] = features.pop("orders").fillna(0).astype("int64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  <repo>\src\vina_bim_shop\generators\labels.py:246: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_distinct_categories_90d"] = features.pop("categories").fillna(0).astype("int64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  <repo>\src\vina_bim_shop\generators\labels.py:277: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    features["f_customer_paid_revenue_90d"] = features.pop("revenue").fillna(0.0).astype("float64")
+
+tests/unit/test_section03_drift.py::test_point_in_time_stream_features_use_latest_cutoff_safe_hour_per_customer
+  <repo>\src\vina_bim_shop\generators\labels.py:278: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+    paid_orders = features.pop("paid_orders").fillna(0).astype("int64")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 3 durations =============================
+51.25s call     tests/unit/test_section03_drift.py::test_enabled_generation_changes_only_timestamp_derived_offline_fields
+44.47s call     tests/unit/test_section03_drift.py::test_disabled_generation_matches_legacy_frames_and_writer_bytes
+28.96s call     tests/unit/test_section03_drift.py::test_enabled_stream_quality_choices_follow_source_lineage
+=========================== short test summary info ===========================
+FAILED tests/unit/test_section02_schema_design.py::test_physical_gold_model_puml_documents_all_layers_and_purposes
+FAILED tests/unit/test_section02_schema_design.py::test_schema_design_puml_shows_storage_and_serving_contracts
+2 failed, 450 passed, 4 warnings in 270.93s (0:04:30)

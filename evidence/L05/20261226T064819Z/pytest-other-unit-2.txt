@@ -1,0 +1,59 @@
+..............................................................F......... [ 30%]
+...............................F........................................ [ 60%]
+........................................................................ [ 90%]
+........................                                                 [100%]
+================================== FAILURES ===================================
+___________ test_root_compose_declares_lakehouse_services_and_ports ___________
+
+    def test_root_compose_declares_lakehouse_services_and_ports() -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        compose = load_compose_model(repo_root)
+    
+        services = compose["services"]
+        expected_services = {
+            "minio",
+            "minio-init",
+            "lakehouse-postgres",
+            "hive-metastore-init",
+            "hive-metastore",
+            "trino",
+            "trino-worker",
+        }
+        assert expected_services.issubset(services)
+    
+        for service_name in expected_services:
+            assert {"lakehouse", "all"}.issubset(set(services[service_name]["profiles"]))
+    
+>       assert "9000:9000" in services["minio"]["ports"]
+E       AssertionError: assert '9000:9000' in ['127.0.0.1:9000:9000', '127.0.0.1:9001:9001']
+
+tests\unit\test_lakehouse_compose_profile.py:25: AssertionError
+____ test_all_zone_model_inventory_and_metadata_match_schema_design_source ____
+
+    def test_all_zone_model_inventory_and_metadata_match_schema_design_source() -> None:
+        evidence = load_evidence_module()
+        repo_root = Path(__file__).resolve().parents[2]
+    
+        model_names = evidence.all_zone_model_names(repo_root)
+    
+>       assert {zone: len(names) for zone, names in model_names.items()} == {
+            "bronze": 16,
+            "silver": 14,
+            "gold": 26,
+        }
+E       AssertionError: assert {'bronze': 16... 'silver': 14} == {'bronze': 16... 'silver': 14}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'gold': 27} != {'gold': 26}
+E         Use -v to get more diff
+
+tests\unit\test_section02_evidence_generation.py:132: AssertionError
+============================= slowest 3 durations =============================
+42.91s call     tests/unit/test_kafka_publish_mode.py::test_run_generation_publish_kafka_calls_publisher_and_keeps_jsonl
+37.71s call     tests/unit/test_kafka_publish_mode.py::test_run_generation_does_not_publish_by_default
+22.62s call     tests/unit/test_topic24_helm_images.py::test_no_unexpected_latest_images_in_pinned_renders
+=========================== short test summary info ===========================
+FAILED tests/unit/test_lakehouse_compose_profile.py::test_root_compose_declares_lakehouse_services_and_ports
+FAILED tests/unit/test_section02_evidence_generation.py::test_all_zone_model_inventory_and_metadata_match_schema_design_source
+2 failed, 238 passed in 141.57s (0:02:21)

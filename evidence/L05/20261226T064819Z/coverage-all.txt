@@ -1,0 +1,41 @@
+Name                                                     Stmts   Miss Branch BrPart   Cover   Missing
+-----------------------------------------------------------------------------------------------------
+src\vina_bim_shop\llm\__init__.py                            7      0      0      0 100.00%
+src\vina_bim_shop\llm\adapters\__init__.py                   5      0      0      0 100.00%
+src\vina_bim_shop\llm\adapters\datahub.py                   51      2     12      2  93.65%   121, 126
+src\vina_bim_shop\llm\adapters\direct.py                    87     16     16      6  76.70%   50, 52, 54, 64-71, 82, 119, 164-165, 172
+src\vina_bim_shop\llm\adapters\feast_online.py              68      2     12      0  97.50%   73, 105
+src\vina_bim_shop\llm\adapters\feast_postgres.py           250     12     76      3  94.79%   87-94, 103->exit, 445-465, 791
+src\vina_bim_shop\llm\adapters\feature_updates.py           61      1      8      1  97.10%   100
+src\vina_bim_shop\llm\adapters\kagent.py                   164      1     38      1  99.01%   142
+src\vina_bim_shop\llm\adapters\llmd.py                      12      0      2      0 100.00%
+src\vina_bim_shop\llm\adapters\operations_rag.py           206      0     44      0 100.00%
+src\vina_bim_shop\llm\adapters\section03_activation.py      73      0     14      1  98.85%   40->42
+src\vina_bim_shop\llm\api\__init__.py                        0      0      0      0 100.00%
+src\vina_bim_shop\llm\api\chat.py                           98      1      8      1  98.11%   150
+src\vina_bim_shop\llm\api\chat_page.py                       9      0      0      0 100.00%
+src\vina_bim_shop\llm\api\common.py                         35      0      0      0 100.00%
+src\vina_bim_shop\llm\api\drift.py                         112      1      8      1  98.33%   160
+src\vina_bim_shop\llm\api\retrieval.py                     171      2     22      0  98.96%   104-105
+src\vina_bim_shop\llm\contracts.py                         232      2      8      2  98.33%   110, 137
+src\vina_bim_shop\llm\coordinator.py                       176      0     74      0 100.00%
+src\vina_bim_shop\llm\drift.py                             157      1     48      2  98.54%   161, 240->exit
+src\vina_bim_shop\llm\evaluation.py                        121      5     48      5  94.08%   155, 162, 164, 166, 168
+src\vina_bim_shop\llm\indexing.py                          364     24    152     24  90.31%   80->exit, 90->exit, 92->exit, 94->exit, 98->exit, 100->exit, 102->exit, 110->exit, 118->exit, 125->exit, 133->exit, 148, 169, 192-196, 236, 238, 307, 317, 432, 453, 538, 545, 548-549, 554, 563, 628, 785-786, 820, 862-864
+src\vina_bim_shop\llm\inference.py                          97      4     20      3  94.02%   127, 153, 156, 170
+src\vina_bim_shop\llm\mcp\__init__.py                       24      0      2      0 100.00%
+src\vina_bim_shop\llm\mcp\drift.py                          29      0      0      0 100.00%
+src\vina_bim_shop\llm\mcp\retrieval.py                      32      0      2      0 100.00%
+src\vina_bim_shop\llm\observability.py                      53      5      4      1  89.47%   88-92
+src\vina_bim_shop\llm\ports.py                              21      0     22     11  74.42%   24->exit, 26->exit, 32->exit, 41->exit, 48->exit, 55->exit, 62->exit, 66->exit, 72->exit, 82->exit, 95->exit
+src\vina_bim_shop\llm\retrieval.py                         148      5     54      8  93.56%   44->exit, 46->exit, 48->exit, 118, 124, 131, 230, 252
+src\vina_bim_shop\llm\routing.py                            47      0     14      1  98.36%   49->exit
+src\vina_bim_shop\llm\safety.py                             54      3     26      3  92.50%   87, 92, 98
+src\vina_bim_shop\llm\section03_ingestion.py               165      6     60     13  91.56%   44->exit, 46->exit, 48->exit, 50->exit, 52->exit, 54->exit, 56->exit, 144, 146, 148, 230, 263, 265
+src\vina_bim_shop\llm\streaming\__init__.py                  3      0      0      0 100.00%
+src\vina_bim_shop\llm\streaming\consumer.py                 85     29     18      2  66.02%   63->79, 65, 85-112, 116-125
+src\vina_bim_shop\llm\streaming\offline_writer.py           66      0     18      3  96.43%   35->exit, 37->exit, 39->exit
+src\vina_bim_shop\llm\streaming\online_writer.py             6      0      0      0 100.00%
+src\vina_bim_shop\llm\telemetry.py                          89      1     28      1  98.29%   16
+-----------------------------------------------------------------------------------------------------
+TOTAL                                                     3378    123    858     95  94.62%

@@ -1,0 +1,10 @@
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 73%]
+........................................................................ [ 98%]
+.....                                                                    [100%]
+============================= slowest 3 durations =============================
+45.01s call     tests/unit/test_kafka_json_schemas.py::test_json_schemas_validate_generated_source_topic_events
+40.43s call     tests/unit/test_kafka_json_schemas.py::test_dead_letter_schema_validates_current_dlq_shape
+12.69s setup    tests/unit/test_section03_manifest_verifier.py::test_candidate_manifest_verifier_accepts_runtime_pending
+293 passed in 191.22s (0:03:11)
