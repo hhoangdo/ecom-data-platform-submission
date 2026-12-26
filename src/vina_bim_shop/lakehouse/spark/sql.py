@@ -1,3 +1,5 @@
+"""Spark SQL that builds the Gold dimensions, facts, serving tables, and ML feature tables."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,6 +10,8 @@ from vina_bim_shop.lakehouse.spark.constants import DP3_GOLD_TABLES
 
 @dataclass(frozen=True)
 class Section03SqlParameters:
+    """Hold the time boundaries and PSI drift limits used by the feature queries, and reject invalid values."""
+
     drift_start_ts: str
     feature_cutoff_ts: str
     label_end_ts: str
@@ -33,11 +37,13 @@ class Section03SqlParameters:
 
     @classmethod
     def from_generator_config(cls, config: object) -> "Section03SqlParameters":
+        """Derive the time boundaries and PSI limits from the generator config."""
         from vina_bim_shop.generators.drift import resolve_drift_window
 
         window = resolve_drift_window(config)
 
         def utc_iso(value: object) -> str:
+            """Format a timestamp as ISO text ending in Z, assuming a value without an offset is already UTC."""
             rendered = value.isoformat()  # type: ignore[union-attr]
             if rendered.endswith("+00:00"):
                 return rendered[:-6] + "Z"
@@ -58,6 +64,7 @@ def _sql_string(value: str) -> str:
 
 
 def category_cost_rate_sql(expression: str) -> str:
+    """Return a SQL CASE that gives the estimated cost rate of a category, with 0.65 for unknown ones."""
     return f"""case
   when {expression} = 'FMCG' then 0.72
   when {expression} = 'ELHA' then 0.82

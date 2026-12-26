@@ -1,3 +1,5 @@
+"""Reset the local Kafka topics and, on request, the saved Kafka evidence."""
+
 from __future__ import annotations
 
 import shutil
@@ -19,6 +21,10 @@ def cleanup_kafka(
     evidence_root: str | Path = "evidence/03_kafka_ingestion",
     clean_evidence: bool = False,
 ) -> None:
+    """Delete every configured topic, then create them again. All messages in them are lost.
+
+    The evidence folder is removed only when `clean_evidence` is true.
+    """
     for topic in all_topic_names():
         runner(
             [

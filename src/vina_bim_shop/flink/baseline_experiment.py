@@ -1,3 +1,5 @@
+"""Run baseline and optimized Flink jobs on the same replay, isolated from the main jobs, and compare them."""
+
 from __future__ import annotations
 
 import base64
@@ -27,6 +29,8 @@ _CANONICAL_CONSUMER_GROUPS = {
 
 @dataclass(frozen=True)
 class FlinkExperimentProfile:
+    """Hold the topics, consumer groups, storage prefixes, and tuning of one experiment variant."""
+
     variant: str
     job_name: str
     consumer_group_suffix: str
@@ -51,6 +55,7 @@ def load_experiment_profile(
     experiment_config_path: str | Path = DEFAULT_EXPERIMENT_CONFIG_PATH,
     streaming_config: StreamingConfig | None = None,
 ) -> FlinkExperimentProfile:
+    """Load one variant, raising ValueError if it is unknown or would share names with the main jobs."""
     config = streaming_config or load_streaming_config()
     raw = yaml.safe_load(Path(experiment_config_path).read_text(encoding="utf-8"))
     variants = dict(raw.get("variants", {})) if isinstance(raw, dict) else {}
@@ -104,6 +109,7 @@ def _validate_profile(profile: FlinkExperimentProfile, canonical: StreamingConfi
 
 
 def profile_streaming_config(profile: FlinkExperimentProfile) -> StreamingConfig:
+    """Convert the profile to the config type that the shared pipelines accept."""
     return StreamingConfig(
         source_topics=dict(profile.source_topics),
         derived_topics=dict(profile.derived_topics),
@@ -127,6 +133,7 @@ def compose_variant_job(
     add_commerce_pipeline_fn: Callable[[Any, StreamingConfig, RuntimeSettings, str], None],
     add_ops_pipeline_fn: Callable[[Any, StreamingConfig, RuntimeSettings, dict[str, str]], None],
 ) -> Any:
+    """Wire the commerce and ops pipelines into one Flink job, run it, and return the execution result."""
     config = profile_streaming_config(profile)
     runtime = load_runtime_settings(config)
     env = environment_factory()
@@ -153,6 +160,7 @@ def compose_variant_job(
 
 
 def run_experiment_job(variant: str) -> Any:
+    """Run the named variant on the real PyFlink environment and return the execution result."""
     from pyflink.datastream import StreamExecutionEnvironment
 
     from vina_bim_shop.flink.commerce_job import add_commerce_pipeline
@@ -170,6 +178,7 @@ def run_experiment_job(variant: str) -> Any:
 
 
 def compare_runs(baseline: dict[str, Any], optimized: dict[str, Any]) -> dict[str, Any]:
+    """Confirm that both runs used the same replay and got equal on-time totals, or raise ValueError."""
     baseline_hash = str(baseline.get("replay_sha256", ""))
     optimized_hash = str(optimized.get("replay_sha256", ""))
     if not baseline_hash or baseline_hash != optimized_hash:
@@ -193,6 +202,7 @@ def compare_runs(baseline: dict[str, Any], optimized: dict[str, Any]) -> dict[st
 
 
 def write_replay_fixture(path: str | Path) -> dict[str, Any]:
+    """Write the smoke events to a repeatable JSONL file and return its counts, event IDs, and SHA-256."""
     replay_path = Path(path)
     replay_path.parent.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, str]] = []

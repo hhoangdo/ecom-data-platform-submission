@@ -1,3 +1,5 @@
+"""Check that the generator, dbt on DuckDB, and Spark through Trino produce the same Gold data."""
+
 from __future__ import annotations
 
 import csv
@@ -139,9 +141,11 @@ def compare_keyed_rows(
     actual_rows: Iterable[dict[str, Any]],
     key_columns: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
+    """Match two row sets by key and count missing, extra, duplicate, and differing rows."""
     keys = key_columns or KEYED_COMPARISON_KEYS[table_name]
 
     def keyed(rows: Iterable[dict[str, Any]]) -> tuple[dict[tuple[Any, ...], dict[str, Any]], int]:
+        """Index rows by normalized key, keeping the last row per key, and count the duplicates."""
         values: dict[tuple[Any, ...], dict[str, Any]] = {}
         duplicate_count = 0
         for row in rows:
@@ -259,6 +263,7 @@ def run_parity_checks(
     dbt_command: list[str] | None = None,
     spark_command: list[str] | None = None,
 ) -> dict[str, Any]:
+    """Compare row counts, money totals, and keyed rows, save both reports, then raise RuntimeError on a mismatch."""
     comparisons: list[dict[str, Any]] = []
     keyed_comparisons: dict[str, list[dict[str, Any]]] = {
         "generator_vs_dbt": [],

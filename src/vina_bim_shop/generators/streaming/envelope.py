@@ -1,3 +1,5 @@
+"""Shared Kafka event envelope and JSON conversion helpers."""
+
 from __future__ import annotations
 
 import json
@@ -115,28 +117,35 @@ def envelope(
     correlation_ids: dict[str, Any],
     payload: dict[str, Any],
 ) -> dict[str, Any]:
+    """Return one event with the topic's configured schema version and JSON-friendly values."""
     return _envelope(config, topic, event_type, event_id, event_timestamp, created_ts, correlation_ids, payload)
 
 
 def topic_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Return the events as a frame sorted by time, type, and ID."""
     return _topic_frame(rows)
 
 
 def topic_schema_version(config: GeneratorConfig, topic: str) -> int:
+    """Return the schema version configured for the topic."""
     return _topic_schema_version(config, topic)
 
 
 def event_id(topic: str, event_type: str, sequence: int, timestamp: Any) -> str:
+    """Return a KEVT ID made of the shortened topic and event type, the date, and the sequence number."""
     return _event_id(topic, event_type, sequence, timestamp)
 
 
 def payload_dict(raw_payload: Any) -> dict[str, Any]:
+    """Return the payload as a dict; missing gives {}, and invalid JSON is kept under `raw_payload`."""
     return _payload_dict(raw_payload)
 
 
 def json_value(value: Any) -> Any:
+    """Convert pandas and NumPy scalars to plain Python values, and missing values to None."""
     return _json_value(value)
 
 
 def iso(value: Any) -> str:
+    """Return an ISO 8601 string; a missing timestamp becomes the current UTC time."""
     return _iso(value)

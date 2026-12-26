@@ -46,6 +46,8 @@ class OnlineUpdates:
         store.apply(feature_update_objects())
 
     def write(self, event: dict[str, object]) -> None:
+        """Write one update to the online store. Its event time is also used as its creation time."""
+
         import pandas as pd
 
         row = {**event, "event_timestamp": datetime.fromisoformat(str(event["event_timestamp"])),
@@ -95,6 +97,8 @@ class FeatureUpdateStore:
         return confirmed is None
 
     async def acknowledge_destination(self, destination: str, event: dict[str, object]) -> None:
+        """Save the event in its destination, then record it as confirmed so a replay can skip it."""
+
         if destination == "online":
             if self._online is None:
                 raise RuntimeError("the online writer needs a Feast store")
@@ -112,6 +116,8 @@ class FeatureUpdateStore:
             )
 
     async def advance_checkpoint(self, consumer_group: str, topic: str, partition: int, offset: int) -> None:
+        """Save the last handled offset of a partition. An older offset never replaces a newer one."""
+
         self._connection.execute(
             "INSERT INTO edai2_consumer_checkpoints (consumer_group, source_topic, source_partition, source_offset) "
             "VALUES (%s, %s, %s, %s) ON CONFLICT (consumer_group, source_topic, source_partition) DO UPDATE "
@@ -121,6 +127,8 @@ class FeatureUpdateStore:
         )
 
     async def publish_dlq(self, envelope: dict[str, object]) -> None:
+        """Send the envelope to the dead-letter publisher. An unconfirmed delivery raises an error."""
+
         self._dead_letters(envelope)
 
 

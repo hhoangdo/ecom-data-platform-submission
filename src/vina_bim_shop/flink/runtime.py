@@ -28,6 +28,8 @@ class RuntimeSettings:
 
 @dataclass(frozen=True)
 class ContainerRuntimeLimit:
+    """Hold how long the Flink containers may run before they are stopped automatically."""
+
     max_runtime_minutes: int
     grace_seconds: int
     disable_auto_stop: bool
@@ -53,6 +55,7 @@ def load_runtime_settings(config: StreamingConfig) -> RuntimeSettings:
 
 
 def load_container_runtime_limit() -> ContainerRuntimeLimit:
+    """Read the auto-stop limits from the environment, defaulting to 45 minutes plus 30 seconds of grace."""
     return ContainerRuntimeLimit(
         max_runtime_minutes=int(os.getenv("VBS_FLINK_MAX_RUNTIME_MINUTES", "45")),
         grace_seconds=int(os.getenv("VBS_FLINK_MAX_RUNTIME_GRACE_SECONDS", "30")),
@@ -61,10 +64,12 @@ def load_container_runtime_limit() -> ContainerRuntimeLimit:
 
 
 def add_required_jars(env: Any) -> None:
+    """Do nothing: the Flink image already contains the Kafka connector and S3 plugin JARs."""
     _ = env
 
 
 def configure_checkpointing(env: Any, *, checkpoint_uri: str) -> None:
+    """Take exactly-once checkpoints every 30 seconds and keep them when the job is cancelled."""
     from pyflink.datastream import FileSystemCheckpointStorage
     from pyflink.datastream.checkpoint_config import ExternalizedCheckpointCleanup
     from pyflink.datastream.checkpointing_mode import CheckpointingMode
@@ -80,6 +85,7 @@ def configure_checkpointing(env: Any, *, checkpoint_uri: str) -> None:
 
 
 def kafka_source(*, env: Any, topic: str, bootstrap_servers: str, group_id: str, watermark_strategy: Any) -> Any:
+    """Create a stream of raw text values from one topic, always starting at the earliest offset."""
     from pyflink.common.serialization import SimpleStringSchema
     from pyflink.datastream.connectors.kafka import KafkaOffsetsInitializer, KafkaSource
 
@@ -96,6 +102,7 @@ def kafka_source(*, env: Any, topic: str, bootstrap_servers: str, group_id: str,
 
 
 def kafka_sink(*, topic: str, bootstrap_servers: str) -> Any:
+    """Create a producer that writes text values to one topic."""
     from pyflink.common.serialization import SimpleStringSchema
     from pyflink.datastream.connectors.kafka import FlinkKafkaProducer
 
@@ -107,23 +114,29 @@ def kafka_sink(*, topic: str, bootstrap_servers: str) -> Any:
 
 
 def event_timestamp_assigner(*, out_of_orderness_seconds: int = 5) -> Any:
+    """Create a watermark strategy that uses event_timestamp and tolerates slightly out-of-order events."""
     from pyflink.common import Duration, WatermarkStrategy
     from pyflink.common.watermark_strategy import TimestampAssigner
 
     class EventTimestampAssigner(TimestampAssigner):
+        """Give Flink the business event time instead of the Kafka record time."""
+
         def extract_timestamp(self, value: str | dict[str, Any], record_timestamp: int) -> int:
+            """Return the record's event_timestamp in milliseconds, ignoring the Kafka timestamp."""
             return event_timestamp_millis(value)
 
     return WatermarkStrategy.for_bounded_out_of_orderness(Duration.of_seconds(out_of_orderness_seconds)).with_timestamp_assigner(EventTimestampAssigner())
 
 
 def event_timestamp_millis(value: str | dict[str, Any]) -> int:
+    """Return event_timestamp in milliseconds from a dict or JSON text, treating times without a zone as UTC."""
     event = _coerce_event_record(value)
     event_ts = normalize_ts(str(event["event_timestamp"]))
     return int(datetime.fromisoformat(event_ts).timestamp() * 1000)
 
 
 def jsonl_file_sink(*, bucket: str, prefix: str, topic: str) -> Any:
+    """Create an S3 file sink for one topic that starts a new file at 1 MB, 60 seconds, or 30 idle seconds."""
     from pyflink.common.serialization import Encoder
     from pyflink.datastream.connectors.file_system import FileSink, OutputFileConfig, RollingPolicy
 
@@ -143,6 +156,7 @@ def jsonl_file_sink(*, bucket: str, prefix: str, topic: str) -> Any:
 
 
 def normalize_ts(value: str) -> str:
+    """Convert an ISO timestamp to UTC ISO text, treating a value without a zone as UTC."""
     normalized = value.replace("Z", "+00:00")
     parsed = datetime.fromisoformat(normalized)
     if parsed.tzinfo is None:

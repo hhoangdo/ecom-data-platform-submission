@@ -16,6 +16,7 @@ from .paths import _utc_now, _write_json, build_run_root
 
 
 def run_pinot_bootstrap(*, run_id: str) -> dict[str, Any]:
+    """Apply the Pinot schemas and tables, run the example queries, then save and return a manifest."""
     run_root = build_run_root("pinot_bootstrap", run_id)
     manifest = apply_assets(
         controller_url="http://pinot-controller:9000",

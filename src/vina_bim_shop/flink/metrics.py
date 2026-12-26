@@ -1,3 +1,5 @@
+"""Calculate the commerce metrics of one time window from its raw events."""
+
 from __future__ import annotations
 
 from collections.abc import Iterable
@@ -17,6 +19,7 @@ DIMENSION_FIELDS = (
 
 
 def dedupe_events(events: Iterable[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Keep the first event for each event_id and return the kept events with the number dropped."""
     deduped: dict[str, dict[str, Any]] = {}
     duplicate_count = 0
     for event in events:
@@ -37,6 +40,10 @@ def build_metric_snapshot(
     allowed_lateness_seconds: int = 300,
     correction_version: int = 0,
 ) -> dict[str, Any]:
+    """Calculate one window's order, revenue, failure, and late-event metrics after removing duplicates.
+
+    Dimensions come from the first event, so all events must share the same ones.
+    """
     deduped_events, duplicate_count = dedupe_events(events)
     dimension_seed = _dimension_values(deduped_events[0]) if deduped_events else _empty_dimensions()
     metric_key = _metric_key(window_start_ts, dimension_seed)

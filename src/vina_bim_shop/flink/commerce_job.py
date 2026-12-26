@@ -1,3 +1,5 @@
+"""Flink job that turns commerce events into windowed metrics, corrections, and payment failure alerts."""
+
 from __future__ import annotations
 
 import json
@@ -20,6 +22,11 @@ from vina_bim_shop.flink.runtime import (
 
 
 class CommerceWindowProcessor:
+    """Turn each window result into a metric, a correction, or an alert for the matching topic.
+
+    Correction versions are kept in memory, not in Flink state, so a job restart forgets them.
+    """
+
     def __init__(
         self,
         *,
@@ -37,6 +44,10 @@ class CommerceWindowProcessor:
         self._allowed_lateness_seconds = allowed_lateness_seconds
 
     def process(self, key: str, context: Any, elements: Any):
+        """Emit a metric the first time a window fires and a correction on later firings.
+
+        Also emits an alert when the payment failure count or rate reaches its limit.
+        """
         rows = list(elements)
         window = context.window()
         window_start = datetime.fromtimestamp(window.start / 1000, tz=timezone.utc).isoformat()
@@ -84,6 +95,10 @@ class CommerceWindowProcessor:
 
 
 def add_commerce_pipeline(*, env: Any, config: Any, runtime: Any, group_id: str) -> None:
+    """Connect the commerce topic to windowed metrics and send results to Kafka.
+
+    Corrections and alerts are also written to object storage as JSONL.
+    """
     from pyflink.common import Types, WatermarkStrategy
     from pyflink.datastream.functions import ProcessWindowFunction
     from pyflink.datastream.window import Time, TumblingEventTimeWindows
@@ -108,6 +123,7 @@ def add_commerce_pipeline(*, env: Any, config: Any, runtime: Any, group_id: str)
 
     class _WindowBridge(ProcessWindowFunction):
         def process(self, key: str, context: Any, elements: Any):
+            """Pass the window's events to the commerce processor and emit its results."""
             yield from processor.process(key, context, elements)
 
     outputs = (
@@ -154,6 +170,7 @@ def add_commerce_pipeline(*, env: Any, config: Any, runtime: Any, group_id: str)
 
 
 def run() -> None:
+    """Start the main commerce metrics job with checkpointing and a parallelism of 1."""
     config = load_streaming_config()
     runtime = load_runtime_settings(config)
 

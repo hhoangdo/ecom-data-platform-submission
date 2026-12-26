@@ -59,6 +59,8 @@ class KagentHttpTransport:
         self._timeout_seconds = timeout_seconds
 
     async def is_ready(self) -> bool:
+        """Return True when the promoted coordinator serves a named agent card. Connection errors are raised."""
+
         async with httpx.AsyncClient(transport=self._http_transport, timeout=3.0) as client:
             url = f"{self._url}/coordinator-v1-primary/.well-known/agent-card.json"
             response = await client.get(url, headers=self._headers)
@@ -260,6 +262,8 @@ class KagentCoordinatorAdapter:
         runtime_variant: Literal["v1-primary", "v2-primary", "v1-comparison"],
         route_hint: ChatRoute,
     ) -> ChatResponse:
+        """Call the agent for this variant and retry one failed connection. Both attempts share one deadline."""
+
         if runtime_variant not in self.destinations:
             raise ValueError("unallowlisted_coordinator_destination")
         if self._transport is None:

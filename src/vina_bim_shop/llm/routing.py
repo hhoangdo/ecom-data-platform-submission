@@ -46,7 +46,10 @@ def requested_customer(message: str) -> str | None:
 class RouteStrategy(Protocol):
     """Classify a message without reaching a model, MCP server, or database."""
 
-    def route(self, message: str) -> ChatRoute: ...
+    def route(self, message: str) -> ChatRoute:
+        """Return the route for a message, or `abstain` when no specialist can help."""
+
+        ...
 
 
 class KeywordRouteStrategy:

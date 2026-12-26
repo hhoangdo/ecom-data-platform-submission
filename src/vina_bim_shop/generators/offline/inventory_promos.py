@@ -1,3 +1,5 @@
+"""Generate inventory snapshots and promotions."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -94,6 +96,7 @@ def generate_inventory_snapshots(
     start_ts: pd.Timestamp,
     end_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return stock for every product every seven days, plus the final day."""
     return _generate_inventory_snapshots(config, rng, products, start_ts, end_ts)
 
 
@@ -105,6 +108,7 @@ def generate_promotions(
     end_ts: pd.Timestamp,
     cutoff_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return promotions; funding_detail is null for those starting before cutoff_ts."""
     return _generate_promotions(config, rng, sellers, start_ts, end_ts, cutoff_ts)
 
 

@@ -1,7 +1,7 @@
 """Streaming event generation.
 
 The legacy module exposed a single ``generate_streaming_events`` entry point
-backed by 22 private helpers.  The helpers now live in dedicated submodules
+backed by private helpers.  The helpers now live in dedicated submodules
 grouped by responsibility.  This file remains as a thin public surface and a
 backwards-compatible re-export of every symbol that used to be defined here.
 """
@@ -47,6 +47,7 @@ from vina_bim_shop.generators.streaming.topic_fulfillment import _fulfillment_to
 
 @dataclass
 class StreamingGeneration:
+    """Event frames by topic, plus the data-quality issues injected into the session events."""
     topic_events: dict[str, pd.DataFrame]
     issue_records: list[dict[str, Any]]
 
@@ -87,6 +88,7 @@ def generate_streaming_events(
     config: GeneratorConfig,
     offline_datasets: dict[str, pd.DataFrame],
 ) -> StreamingGeneration:
+    """Build four topics from the offline tables, with late, duplicate, and missing-device events added."""
     rng = np.random.default_rng(config.random_seed + 100_000)
     orders = offline_datasets["orders"].copy()
     order_items = offline_datasets["order_items"].drop_duplicates("order_item_id")

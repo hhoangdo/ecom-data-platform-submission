@@ -1,3 +1,5 @@
+"""Fixed malformed records that exercise the quarantine paths."""
+
 from __future__ import annotations
 
 import json
@@ -5,6 +7,7 @@ from typing import Any
 
 
 def build_dead_letter_events(config: Any) -> Any:
+    """Return four fixed dead-letter events, one per error reason, stamped the day after the end date."""
     import pandas as pd
 
     ingest_ts = (pd.Timestamp(config.end_date) + pd.Timedelta(days=1, minutes=5)).isoformat()
@@ -85,6 +88,7 @@ def build_dead_letter_events(config: Any) -> Any:
 
 
 def build_bad_snapshots(config: Any) -> Any:
+    """Return four fixed broken snapshot records, one per error reason, stamped the day after the end date."""
     import pandas as pd
 
     ingest_ts = (pd.Timestamp(config.end_date) + pd.Timedelta(days=1, minutes=10)).isoformat()

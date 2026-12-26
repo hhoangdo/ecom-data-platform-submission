@@ -1,3 +1,5 @@
+"""Build purchase labels, point-in-time customer features, and their training join."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -95,6 +97,10 @@ def build_purchase_labels(
     *,
     window: DriftWindow,
 ) -> pd.DataFrame:
+    """Label each customer 1 if a payment succeeds after the feature cutoff and by the label end, else 0.
+
+    Customers created after the cutoff are left out.
+    """
     cutoff = _utc(window.feature_cutoff_ts, name="feature_cutoff_ts")
     label_end = _utc(window.label_end_ts, name="label_end_ts")
     cohort = _eligible_customers(customers, cutoff)
@@ -135,6 +141,10 @@ def _mapping(value: Any, *, column: str) -> dict[str, Any]:
 def normalize_commerce_events_for_features(
     topic_events: Mapping[str, pd.DataFrame],
 ) -> pd.DataFrame:
+    """Flatten commerce events to one row per event_id, keeping the most recently created copy.
+
+    Raise ValueError when tied copies of an event disagree.
+    """
     if "commerce_events" not in topic_events or topic_events["commerce_events"].empty:
         return pd.DataFrame(columns=list(NORMALIZED_EVENT_COLUMNS))
     raw = topic_events["commerce_events"].copy()
@@ -151,6 +161,7 @@ def normalize_commerce_events_for_features(
     payloads = raw["payload"].map(lambda value: _mapping(value, column="payload"))
 
     def coalesce(correlation: dict[str, Any], payload: dict[str, Any], key: str) -> Any:
+        """Return the key from the correlation IDs, or from the payload when it is missing or null there."""
         value = correlation.get(key)
         return value if value is not None else payload.get(key)
 
@@ -210,6 +221,10 @@ def build_point_in_time_customer_features(
     *,
     window: DriftWindow,
 ) -> pd.DataFrame:
+    """Return 90-day order and 60-minute stream features, using only rows created by the cutoff.
+
+    Stream counts cover only each customer's latest clock hour inside those 60 minutes.
+    """
     cutoff = _utc(window.feature_cutoff_ts, name="feature_cutoff_ts")
     cohort = _eligible_customers(customers, cutoff)
     features = cohort[["customer_id"]].rename(columns={"customer_id": "id"})
@@ -325,6 +340,7 @@ def build_feature_label_join(
     labels: pd.DataFrame,
     features: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Join labels to features one to one; raise ValueError if a label has no feature row."""
     if tuple(labels.columns) != LABEL_COLUMNS:
         raise ValueError("labels must have exact id,label schema")
     if labels["id"].isna().any() or labels["id"].duplicated().any():

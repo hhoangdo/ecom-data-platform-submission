@@ -21,6 +21,10 @@ from .quality_helpers import _render_docs, _validate_pandas_dataframe, _window_p
 
 
 def run_reconciliation_report(*, run_id: str, start_ts: str, end_ts: str) -> dict[str, Any]:
+    """Save the Pinot and Trino results for one window; raise when Pinot has no rows for it.
+
+    A difference between the Pinot and Trino numbers does not fail the run.
+    """
     run_root = build_run_root("reconciliation_report", run_id)
     window = BatchWindow.from_args(start_ts=start_ts, end_ts=end_ts, mode="hourly")
     window_payload = _window_payload(window)

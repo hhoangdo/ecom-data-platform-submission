@@ -31,6 +31,8 @@ def tool_span(tracer: Tracer, tool: str) -> Iterator[Span]:
 
 
 def private_transport(service: str) -> TransportSecuritySettings:
+    """Accept only requests addressed to localhost, this service or the private gateway."""
+
     hosts = ["127.0.0.1", "localhost", "[::1]", service,
              f"{service}.edai2.svc.cluster.local", "edai2-private-gateway.edai2.svc.cluster.local"]
     return TransportSecuritySettings(allowed_hosts=[value for host in hosts for value in (host, f"{host}:*")])

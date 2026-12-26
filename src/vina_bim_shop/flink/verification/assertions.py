@@ -1,3 +1,5 @@
+"""Decide whether the clean-room Flink and Pinot results are correct."""
+
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -14,6 +16,7 @@ def build_pre_publish_state(
     curated_listings: dict[str, str],
     running_jobs: list[str],
 ) -> dict[str, Any]:
+    """List everything that is not empty or still running before the replay; is_clean is true if nothing is."""
     failures: list[str] = []
     for topic in DERIVED_TOPICS:
         if int(topic_counts.get(topic, 0)) != 0:
@@ -45,6 +48,7 @@ def evaluate_adr04_assertions(
     checkpoint_listing: str,
     curated_listings: dict[str, str],
 ) -> dict[str, Any]:
+    """Check the row counts, the single late correction, checkpoints, and files; raise ValueError on the first fault."""
     for topic, expected_count in EXPECTED_ADR04_COUNTS.items():
         actual_count = int(topic_counts.get(topic, 0))
         if actual_count != expected_count:
@@ -103,6 +107,7 @@ def evaluate_pinot_gate(
     broker_health: dict[str, Any],
     row_counts: dict[str, int],
 ) -> dict[str, Any]:
+    """Raise ValueError unless the Pinot controller and broker are healthy and all three tables have rows."""
     if not _health_is_good(controller_health):
         raise ValueError("Pinot controller health is not GOOD.")
     if not _health_is_good(broker_health):

@@ -24,6 +24,8 @@ METRICS_PORT = 8080
 
 @dataclass(frozen=True)
 class WriterSpec:
+    """The writer class and the lag metric for one destination."""
+
     contract: type[_FeatureWriter]
     lag: Gauge
 
@@ -113,6 +115,8 @@ def _serve(destination: str) -> None:
 
 
 def main(destination: str) -> int:
+    """Print the writer settings. With --serve, then consume updates until the process is stopped."""
+
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="Print the writer's settings without connecting.")

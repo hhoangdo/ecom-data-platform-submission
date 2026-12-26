@@ -1,3 +1,5 @@
+"""Spark batch job that merges Bronze data into Silver and rebuilds the Gold Iceberg tables."""
+
 from __future__ import annotations
 
 import argparse
@@ -40,6 +42,7 @@ from vina_bim_shop.lakehouse.spark.window import BatchWindow
 
 
 def parse_args() -> argparse.Namespace:
+    """Read the batch window, stage, generator config, and layout options from the command line."""
     parser = argparse.ArgumentParser(description="Run the Spark batch Iceberg job.")
     parser.add_argument("--start-ts", required=True)
     parser.add_argument("--end-ts", required=True)
@@ -88,6 +91,7 @@ def _load_section03_parameters(
 
 
 def build_spark_session() -> SparkSession:
+    """Start a Spark session wired to the Hive-backed Iceberg catalog, MinIO storage, and event logs."""
     spark = SparkSession.builder.appName("vina-bim-shop-batch")
     runtime_configuration = {
         "spark.sql.extensions": "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions",
@@ -821,6 +825,10 @@ def run_job(
     generator_scale: str = "medium",
     section03_manifest: str | Path | None = None,
 ) -> dict[str, Any]:
+    """Build the tables for one batch window and return their row counts.
+
+    Only the full stage runs the data checks and writes the job manifest; core and features stop after the counts.
+    """
     window = BatchWindow.from_args(start_ts=start_ts, end_ts=end_ts, mode=mode)
     section03_parameters, derived_window = _load_section03_parameters(
         generator_config=generator_config,
@@ -931,6 +939,7 @@ def run_job(
 
 
 def main() -> None:
+    """Run the batch job with the command-line options."""
     args = parse_args()
     run_job(
         start_ts=args.start_ts,

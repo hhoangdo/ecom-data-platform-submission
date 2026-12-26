@@ -1,3 +1,5 @@
+"""Compact approved Iceberg tables and measure files, content, and query time around the rewrite."""
+
 from __future__ import annotations
 
 import hashlib
@@ -41,6 +43,7 @@ from iceberg.gold.fact_order_item
 
 
 def validate_tables(table_names: Iterable[str]) -> tuple[str, ...]:
+    """Return the tables as a tuple, or raise ValueError if empty, duplicated, or not on the allowlist."""
     tables = tuple(table_names)
     if not tables:
         raise ValueError("At least one approved Iceberg table is required.")
@@ -58,6 +61,7 @@ def rewrite_data_files_sql(
     target_file_size_bytes: int = DEFAULT_TARGET_FILE_SIZE_BYTES,
     min_input_files: int = DEFAULT_MIN_INPUT_FILES,
 ) -> str:
+    """Build the Iceberg compaction CALL for one approved table, rejecting unsafe size or file limits."""
     validate_tables([table_name])
     if target_file_size_bytes <= 0:
         raise ValueError("target_file_size_bytes must be positive.")
@@ -83,6 +87,10 @@ def _aggregate_hash(spark: Any, table_name: str) -> str:
 
 
 def collect_file_stats(spark: Any, table_name: str) -> dict[str, object]:
+    """Return data file sizes, the row count, and an order-independent content hash for one table.
+
+    The hash collects one digest per row on the driver, so it suits small tables only.
+    """
     validate_tables([table_name])
     metadata_row = spark.sql(
         f"""
@@ -117,6 +125,7 @@ def rewrite_data_files(
     min_input_files: int = DEFAULT_MIN_INPUT_FILES,
     input_file_count: int | None = None,
 ) -> dict[str, object]:
+    """Compact one table, or report it as skipped when it has too few files or nothing eligible to rewrite."""
     validate_tables([table_name])
     if input_file_count is None:
         input_file_count = int(collect_file_stats(spark, table_name)["file_count"])
@@ -154,6 +163,7 @@ def rewrite_data_files(
 
 
 def compare_invariants(before: dict[str, object], after: dict[str, object]) -> dict[str, object]:
+    """Raise ValueError if compaction changed the row count or the content hash."""
     failures = [
         field_name
         for field_name in ("row_count", "aggregate_hash")
@@ -188,6 +198,10 @@ def benchmark_trino_queries(
     warmup_runs: int = DEFAULT_WARMUP_RUNS,
     measured_runs: int = DEFAULT_MEASURED_RUNS,
 ) -> dict[str, object]:
+    """Time a fixed query per table with two warmups and seven measured runs, and return the medians.
+
+    Raises ValueError for other run counts or if a query result changes between runs.
+    """
     if warmup_runs != DEFAULT_WARMUP_RUNS or measured_runs != DEFAULT_MEASURED_RUNS:
         raise ValueError("Storage benchmarks require exactly two warmups and seven measured runs.")
 

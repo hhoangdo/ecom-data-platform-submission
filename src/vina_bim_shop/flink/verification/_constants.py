@@ -1,3 +1,5 @@
+"""Service groups, output topics, and expected row counts for the clean-room verification."""
+
 from __future__ import annotations
 
 from pathlib import Path

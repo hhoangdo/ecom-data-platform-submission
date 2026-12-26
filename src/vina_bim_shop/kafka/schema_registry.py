@@ -1,3 +1,5 @@
+"""Register the JSON schemas of the source topics in Schema Registry."""
+
 from __future__ import annotations
 
 import json
@@ -27,6 +29,7 @@ def register_schema_subjects(
     evidence_root: str | Path,
     post: PostCallable = requests.post,
 ) -> dict[str, Any]:
+    """Register each source schema, save the responses as evidence and return them by subject."""
     schemas_path = Path(schemas_dir)
     responses: dict[str, Any] = {}
 

@@ -1,3 +1,5 @@
+"""Load the topics, window, lateness, and storage settings of the Flink jobs from YAML."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -12,6 +14,8 @@ DEFAULT_STREAMING_CONFIG_PATH = Path(__file__).resolve().parents[3] / "configs" 
 
 @dataclass(frozen=True)
 class StreamingConfig:
+    """Hold the topics, timing rules, alert limits, and storage locations shared by the Flink jobs."""
+
     source_topics: dict[str, str]
     derived_topics: dict[str, str]
     window_minutes: int
@@ -25,6 +29,7 @@ class StreamingConfig:
 
 
 def load_streaming_config(path: str | Path = DEFAULT_STREAMING_CONFIG_PATH) -> StreamingConfig:
+    """Read the YAML file and convert its values, raising ValueError if it is not a mapping."""
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError(f"Expected mapping in {path}")

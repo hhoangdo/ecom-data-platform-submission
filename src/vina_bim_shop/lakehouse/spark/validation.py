@@ -1,3 +1,5 @@
+"""Check Silver and Gold data quality with plain Spark SQL."""
+
 from __future__ import annotations
 
 import json
@@ -18,6 +20,7 @@ def _append_check(results: list[dict[str, Any]], *, name: str, success: bool, de
 
 
 def run_pyspark_validations(*, spark: SparkSession, evidence_root: str | Path) -> dict[str, Any]:
+    """Check keys, accepted values, relationships, and totals, save the report, then raise RuntimeError on failure."""
     results: list[dict[str, Any]] = []
 
     for table_name, column_name in [

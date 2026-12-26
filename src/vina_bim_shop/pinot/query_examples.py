@@ -1,3 +1,5 @@
+"""Run the example Pinot queries and set them beside the official Trino numbers for the same window."""
+
 from __future__ import annotations
 
 import json
@@ -16,6 +18,10 @@ DEFAULT_EVIDENCE_ROOT = Path("evidence/07_pinot_serving")
 
 
 def execute_pinot_query(name: str, query: str, *, broker_url: str = "http://localhost:8000") -> dict[str, Any]:
+    """Run one SQL query on the broker and return the response with its name and SQL.
+
+    Only HTTP errors raise; query errors inside the response are returned as they are.
+    """
     response = requests.post(
         f"{broker_url.rstrip('/')}/query/sql",
         json={"sql": query},
@@ -108,6 +114,10 @@ def run_query_examples(
     start_ts: str | None = None,
     end_ts: str | None = None,
 ) -> dict[str, Any]:
+    """Run the dashboard and comparison queries, save the results and a report, and return the manifest.
+
+    Without both timestamps, a fixed hour on 2026-05-01 is used. Differences do not raise.
+    """
     evidence_path = Path(evidence_root)
     query_output_path = evidence_path / "query_outputs"
     query_output_path.mkdir(parents=True, exist_ok=True)

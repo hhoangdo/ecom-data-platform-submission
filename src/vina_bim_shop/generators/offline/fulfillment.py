@@ -1,3 +1,5 @@
+"""Generate payments and shipments from orders."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -64,6 +66,7 @@ def _generate_shipments(
 
 
 def generate_payments(config: GeneratorConfig, rng: np.random.Generator, orders: pd.DataFrame) -> pd.DataFrame:
+    """Return one payment per order, and set `status` on the given orders frame in place."""
     return _generate_payments(config, rng, orders)
 
 
@@ -73,6 +76,7 @@ def generate_shipments(
     orders: pd.DataFrame,
     sellers: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return one shipment per order; unpaid orders are blocked and have no handoff or delivery time."""
     return _generate_shipments(config, rng, orders, sellers)
 
 

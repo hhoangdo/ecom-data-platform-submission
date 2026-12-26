@@ -1,3 +1,5 @@
+"""Collect Spark service status and the list of batch artifacts into one evidence manifest."""
+
 from __future__ import annotations
 
 import hashlib
@@ -87,6 +89,10 @@ def capture_evidence(
     get_json: Callable[[str], Any] = _get_json,
     section03_context: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """Save Spark status, versions, and a run manifest.
+
+    With a Section 03 context, also hash every artifact and raise ValueError if a file is missing or unexpected.
+    """
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
 

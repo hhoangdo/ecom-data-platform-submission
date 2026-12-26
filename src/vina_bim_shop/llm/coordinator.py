@@ -1,4 +1,4 @@
-"""Facade-only coordinator routing with grounded abstention on every failure."""
+"""Coordinator routing through the agent gateway. Failures become an abstention, except an over-long context."""
 
 from __future__ import annotations
 
@@ -42,9 +42,13 @@ class CommerceAgentCoordinator:
 
     @property
     def promoted_runtime(self) -> RuntimeVariant:
+        """Return the variant that answers every question when no experiment is running."""
+
         return PROMOTED_RUNTIME
 
     async def is_ready(self) -> bool:
+        """Return the agent's own readiness. A missing agent, a missing check or an error means False."""
+
         if self._agent is None:
             return False
         probe = getattr(self._agent, "is_ready", None)
@@ -245,9 +249,13 @@ class CommerceAgentCoordinator:
         )
 
     def assign_agent_experiment(self, session_id: UUID) -> Literal["v1-primary", "v2-primary"]:
+        """Send 10% of sessions to the v2 agent. A session always gets the same variant."""
+
         return "v2-primary" if stable_bucket("agent_exp_v1", session_id) >= 90 else "v1-primary"
 
     def assign_model_experiment(self, session_id: UUID) -> Literal["v1-primary", "v1-comparison"]:
+        """Send 10% of sessions to the comparison model. A session always gets the same variant."""
+
         return "v1-comparison" if stable_bucket("model_exp_v1", session_id) >= 90 else "v1-primary"
 
 

@@ -1,3 +1,5 @@
+"""Name Bronze objects in MinIO and upload the raw batch files to those keys."""
+
 from __future__ import annotations
 
 import os
@@ -6,18 +8,22 @@ from pathlib import Path
 
 
 def render_batch_snapshot_prefix(dataset: str, snapshot_date: str) -> str:
+    """Return the Bronze folder for one dataset and snapshot date, with a trailing slash."""
     return f"bronze/batch/{dataset}/snapshot_date={snapshot_date}/"
 
 
 def render_batch_snapshot_key(dataset: str, snapshot_date: str, filename: str) -> str:
+    """Return the full Bronze object key for one batch file, including the `bronze/` bucket."""
     return f"{render_batch_snapshot_prefix(dataset, snapshot_date)}{filename}"
 
 
 def render_event_prefix(topic: str, ingest_date: str) -> str:
+    """Return the Bronze folder for one Kafka topic and ingest date, with a trailing slash."""
     return f"bronze/events/{topic}/ingest_date={ingest_date}/"
 
 
 def render_event_key(topic: str, ingest_date: str, filename: str) -> str:
+    """Return the full Bronze object key for one event file, including the `bronze/` bucket."""
     return f"{render_event_prefix(topic, ingest_date)}{filename}"
 
 
@@ -27,6 +33,7 @@ def build_batch_snapshot_upload_commands(
     snapshot_date: str,
     minio_alias: str,
 ) -> list[list[str]]:
+    """Build one `mc cp` command per raw file, skipping the bad_snapshots and kafka_topics folders."""
     raw_path = Path(raw_root)
     commands: list[list[str]] = []
     ignored_datasets = {"bad_snapshots", "kafka_topics"}
@@ -51,6 +58,7 @@ def execute_batch_snapshot_uploads(
     runner=_run_command,
     use_docker_mc: bool = False,
 ) -> dict[str, object]:
+    """Upload every raw batch file, with local `mc` or the minio-init container, and return what was sent."""
     commands = build_batch_snapshot_upload_commands(
         raw_root=raw_root,
         snapshot_date=snapshot_date,

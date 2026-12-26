@@ -1,3 +1,5 @@
+"""Generate orders and order items, and add item totals to orders."""
+
 from __future__ import annotations
 
 import copy
@@ -193,6 +195,7 @@ def generate_orders(
     end_ts: pd.Timestamp,
     cutoff_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return orders with status `pending`, applying frequency drift to their times when it is enabled."""
     return _generate_orders(config, rng, customers, products, promotions, start_ts, end_ts, cutoff_ts)
 
 
@@ -203,10 +206,12 @@ def generate_order_items(
     products: pd.DataFrame,
     promotions: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return one to eight items per order, all from the order's category, with any promotion discount."""
     return _generate_order_items(config, rng, orders, products, promotions)
 
 
 def attach_order_totals(orders: pd.DataFrame, order_items: pd.DataFrame) -> pd.DataFrame:
+    """Return orders with item count and gross, discount, and net sums; orders without items get 0."""
     return _attach_order_totals(orders, order_items)
 
 

@@ -1,3 +1,5 @@
+"""Build the catalog_events topic from products, inventory, and promotions."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -147,6 +149,7 @@ def catalog_topic_events(
     inventory_snapshots: pd.DataFrame,
     promotions: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return product, price, inventory, and promotion events, always with some updates and low stock."""
     return _catalog_topic_events(config, products, inventory_snapshots, promotions)
 
 

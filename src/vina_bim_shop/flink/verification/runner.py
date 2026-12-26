@@ -1,3 +1,5 @@
+"""Run the clean-room verification phases and save their evidence."""
+
 from __future__ import annotations
 
 import json
@@ -47,6 +49,7 @@ from .cleanroom import cleanup_runtime_state, reset_cleanroom_state
 
 
 def create_run_root(base_evidence_root: str | Path = DEFAULT_BASE_EVIDENCE_ROOT) -> Path:
+    """Create and return an evidence folder named after the current UTC time."""
     base_path = Path(base_evidence_root)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_root = base_path / timestamp
@@ -59,6 +62,7 @@ def collect_preflight_manifest(
     run_root: Path,
     run_command: RunCommand,
 ) -> dict[str, Any]:
+    """Save the runtime limits, disk space, services, topics, and storage state found before the run."""
     runtime_limit = load_container_runtime_limit()
     manifest = {
         "captured_at": datetime.now(timezone.utc).isoformat(),
@@ -87,6 +91,10 @@ def run_cleanroom_verification(
     poll_timeout_seconds: int = 240,
     run_command: RunCommand = _run_command,
 ) -> dict[str, Any]:
+    """Run one phase, or all in order, and save and return a summary.
+
+    The all phase skips Pinot unless include_pinot is true.
+    """
     config_root = run_root or create_run_root(base_evidence_root)
     summary: dict[str, Any] = {
         "phase": phase,

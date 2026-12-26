@@ -1,3 +1,5 @@
+"""Flink job that turns ops, catalog, and fulfillment events into one alert stream."""
+
 from __future__ import annotations
 
 import json
@@ -16,6 +18,7 @@ from vina_bim_shop.flink.runtime import (
 
 
 def add_ops_pipeline(*, env, config, runtime, group_ids: dict[str, str]) -> None:
+    """Merge three source topics, keep the alert event types, and write alerts to Kafka and object storage."""
     from pyflink.common import Types, WatermarkStrategy
 
     sources = []
@@ -58,6 +61,7 @@ def add_ops_pipeline(*, env, config, runtime, group_ids: dict[str, str]) -> None
 
 
 def run() -> None:
+    """Start the main ops alerts job with checkpointing and a parallelism of 1."""
     config = load_streaming_config()
     runtime = load_runtime_settings(config)
 

@@ -25,6 +25,7 @@ from .subprocess_helpers import _get_json, _run_command
 
 
 def run_kafka_topic_bootstrap(*, run_id: str) -> dict[str, Any]:
+    """Create topics, register schemas and the Bronze sink, then save health files and return the manifest."""
     run_root = build_run_root("kafka_topic_bootstrap", run_id)
     bootstrap_topics(
         runner=lambda command: subprocess.run(command, check=True, cwd=str(REPO_ROOT)),

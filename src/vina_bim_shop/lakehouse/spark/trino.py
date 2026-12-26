@@ -1,3 +1,5 @@
+"""Query Trino over its HTTP API and run the Gold smoke queries."""
+
 from __future__ import annotations
 
 import json
@@ -16,6 +18,7 @@ def execute_trino_query(
     post=requests.post,
     get=requests.get,
 ) -> dict[str, Any]:
+    """Run one query, follow all result pages, and return rows and columns; raise RuntimeError on a Trino error."""
     headers = {"X-Trino-User": user}
     response = post(
         f"{trino_url.rstrip('/')}/v1/statement",
@@ -55,6 +58,7 @@ def run_gold_smoke_queries(
     trino_url: str = os.getenv("VBS_TRINO_URL", "http://localhost:8080"),
     user: str = os.getenv("VBS_TRINO_USER", "vina_analyst"),
 ) -> dict[str, Any]:
+    """Query the Gold table list, order count, paid revenue, and hourly KPIs, and save the results as JSON."""
     queries = {
         "gold_inventory": "show tables from iceberg.gold",
         "fact_order_count": "select count(*) as fact_order_count from iceberg.gold.fact_order",

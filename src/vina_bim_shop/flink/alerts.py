@@ -1,3 +1,5 @@
+"""Build the alert records that the Flink jobs publish."""
+
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -15,6 +17,7 @@ OPS_ALERT_TYPE_MAP = {
 
 
 def normalize_source_alert_event(event: dict[str, Any]) -> dict[str, Any]:
+    """Turn a source event into the shared alert format, using its event time as both window start and end."""
     event_type = str(event["event_type"])
     payload = dict(event.get("payload", {}))
     event_time = _normalize_ts(str(event["event_timestamp"]))
@@ -43,6 +46,10 @@ def build_payment_failure_alert(
     rate_threshold: float,
     emitted_ts: str,
 ) -> dict[str, Any]:
+    """Build a payment failure alert: high severity if both limits are met, medium if one is.
+
+    Raises ValueError when the snapshot meets neither limit.
+    """
     failure_count = int(snapshot["payment_failure_count"])
     order_count = int(snapshot["order_count"])
     failure_rate = (failure_count / order_count) if order_count else 0.0

@@ -31,6 +31,10 @@ def _save(path: Path, payload: object) -> None:
 
 
 def run_stage(stage: str, **context) -> dict:
+    """Run one stage from the previous stage's saved state and return the path of the new state file.
+
+    On an error, save a failure record with the error type and raise the error again.
+    """
     from .rag_index_pipeline import operations_run_config
 
     run = context["dag_run"]
@@ -187,6 +191,7 @@ async def _execute(stage: str, config, run_id: str, state: dict) -> dict:
     return {"index_version": index, "active_lineage": "verified"}
 
 async def readback(index: str, manifest: Path, effective_at: str | None, output: Path) -> dict:
+    """Check a stored index against Feast, run the search cases and save the result; raise if it is unknown."""
     bundle = verified_bundle(manifest)
     store = OperationsStore.from_environment()
     pipeline, files = operations_pipeline()

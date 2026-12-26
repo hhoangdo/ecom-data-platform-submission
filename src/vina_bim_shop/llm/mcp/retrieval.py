@@ -40,6 +40,8 @@ async def search_ecommerce_knowledge(
 RETRIEVAL_TOOL_INPUT_SCHEMA = retrieval_app.openapi()["components"]["schemas"]["SearchRequest"]
 RETRIEVAL_TOOL_OUTPUT_SCHEMA = retrieval_app.openapi()["components"]["schemas"]["SearchResponse"]
 def create_mcp() -> FastMCP:
+    """Build the search tool server. Its schema shows agents only the query, not the optional filters."""
+
     server = FastMCP("edai2-retrieval-mcp", stateless_http=True, json_response=True,
                      transport_security=private_transport("retrieval-agent"))
     server.add_tool(search_ecommerce_knowledge, name=RETRIEVAL_TOOL_NAME)

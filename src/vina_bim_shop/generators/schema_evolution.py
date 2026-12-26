@@ -1,3 +1,5 @@
+"""Helpers for fields that appear only after the schema-evolution cutoff."""
+
 from __future__ import annotations
 
 import json
@@ -10,6 +12,7 @@ from vina_bim_shop.generators.config import GeneratorConfig
 
 
 def category_attributes(rng: np.random.Generator, category: str, subcategory: str) -> str:
+    """Return random attributes as a JSON string; an unknown category gets the home and living fields."""
     if category == "FMCG":
         payload = {
             "pack_size": rng.choice(["single", "bundle_3", "family_pack"]),
@@ -39,6 +42,7 @@ def category_attributes(rng: np.random.Generator, category: str, subcategory: st
 
 
 def schema_evolution_cutoff(config: GeneratorConfig) -> pd.Timestamp:
+    """Return the cutoff counted back from 23:59 on the end date by the share of history after it."""
     end_ts: pd.Timestamp = pd.Timestamp(config.end_date).normalize() + pd.Timedelta(hours=23, minutes=59)
     return end_ts - pd.Timedelta(days=int(config.history_days * (1 - float(config.quality["schema_evolution_cutoff_ratio"]))))
 

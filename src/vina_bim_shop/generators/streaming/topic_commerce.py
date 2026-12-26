@@ -1,3 +1,5 @@
+"""Build the commerce_events topic from session events, orders, and payments."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -223,6 +225,10 @@ def commerce_topic_events(
     orders: pd.DataFrame,
     payments: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return session, cart, checkout, coupon, order, and payment events as one sorted frame.
+
+    Without a failed or coupon order, the first order still gets a cancel or coupon event.
+    """
     return _commerce_topic_events(config, rng, session_events, orders, payments)
 
 

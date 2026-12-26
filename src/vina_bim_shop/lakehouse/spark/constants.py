@@ -1,3 +1,5 @@
+"""List the Bronze inputs, Silver and Gold tables, partitioning, and accepted values of the Spark batch job."""
+
 from __future__ import annotations
 
 BRONZE_BATCH_DATASETS = (

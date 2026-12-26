@@ -1,3 +1,5 @@
+"""Create the Kafka topics from `topics.yaml`, through Docker Compose or through `rpk` on GKE."""
+
 from __future__ import annotations
 
 import subprocess

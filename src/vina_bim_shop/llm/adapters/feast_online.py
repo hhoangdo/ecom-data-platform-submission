@@ -87,6 +87,8 @@ class FeastOnline:
             self.store = FeatureStore(repo_path=str(repo))
 
     def publish(self, chunks: list[dict], customers: list[dict]) -> None:
+        """Register both views and write their rows online. Raise ValueError when either list is empty."""
+
         import pandas as pd
 
         chunk_entities, customer, chunk_view, customer_view, chunk_service, customer_service = feature_objects()
@@ -98,13 +100,19 @@ class FeastOnline:
             self.store.write_to_online_store(view, frame, transform_on_write=False)
 
     def chunks(self, index_version: str, chunk_ids: list[str]) -> dict[str, dict]:
+        """Return the online rows by chunk ID. IDs that the online store does not hold are left out."""
+
         keys = [{"index_version": index_version, "chunk_id": chunk_id} for chunk_id in chunk_ids]
         return {row["chunk_id"]: row for row in self._lookup(CHUNK_SERVICE, keys, "content_sha256")}
 
     def customers(self, customer_ids: list[str]) -> list[dict]:
+        """Return one online row per known customer. Unknown IDs are left out."""
+
         return self._lookup(CUSTOMER_SERVICE, [{"id": customer_id} for customer_id in customer_ids], "manifest_sha256")
 
     def customer(self, customer_id: str, manifest_sha256: str) -> dict | None:
+        """Return one online row, or None if unknown. Raise ValueError when it belongs to another manifest."""
+
         rows = self._lookup(CUSTOMER_SERVICE, [{"id": customer_id}], "manifest_sha256")
         if not rows:
             return None

@@ -1,3 +1,5 @@
+"""Publish saved Great Expectations results to DataHub as assertions and data contracts."""
+
 from __future__ import annotations
 
 import json
@@ -74,6 +76,10 @@ def emit_coursework_assertions_to_datahub(
     stage_root: Path | None = None,
     expected_run_id: str | None = None,
 ) -> dict[str, Any]:
+    """Send schemas and assertions for one run, by default the latest successful one, and return a status.
+
+    Contracts are sent and read back only when `expected_run_id` is given. Most errors return `failed`.
+    """
     if expected_run_id is None:
         run_root = _latest_successful_coursework_run()
     else:
@@ -153,6 +159,10 @@ def emit_coursework_assertions_to_datahub(
 
 
 def emit_gx_assertions_to_datahub(gms_url: str = "http://datahub-gms:8080") -> dict[str, Any]:
+    """Send an assertion for each result in the saved GX reports; return counts and errors by file.
+
+    An assertion that fails to send is skipped, so only the count shows the loss.
+    """
     emitter = DataHubLineageEmitter(gms_url)
     artifacts = _find_gx_quality_artifacts()
     results: dict[str, Any] = {"files_found": len(artifacts), "assertions_emitted": 0}

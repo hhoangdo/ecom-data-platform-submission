@@ -1,3 +1,5 @@
+"""Write the Section 01 evidence files: counts, quality metrics, samples, and reports."""
+
 from __future__ import annotations
 
 import json
@@ -20,6 +22,7 @@ def write_evidence(
     mode: str,
     topic_events: dict[str, pd.DataFrame] | None = None,
 ) -> dict[str, Path]:
+    """Write the Section 01 evidence files and 20-row samples; return the main file paths by name."""
     topic_events = topic_events or {}
     config.evidence_root.mkdir(parents=True, exist_ok=True)
     sample_root = config.evidence_root / "sample_rows"
@@ -340,13 +343,16 @@ def _rubric_evidence_report(
     }
 
     def observed(name: str) -> str:
+        """Return the measured metric or issue rate as Markdown, or a note when this mode did not produce it."""
         value = metric_values.get(name, issue_values.get(name))
         return "not generated for this mode" if value is None else f"`{value}`"
 
     def configured(value: Any) -> str:
+        """Wrap a configured value in Markdown code marks."""
         return f"`{value}`"
 
     def table_row(name: str, configured_value: Any, observed_value: str) -> str:
+        """Return one Markdown table row; the observed value must already be formatted."""
         return f"| {name} | {configured(configured_value)} | {observed_value} |"
 
     city_weight_lines = "; ".join(f"{city['city']}={city['weight']}" for city in city_weights)

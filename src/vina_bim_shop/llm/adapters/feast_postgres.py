@@ -659,7 +659,7 @@ class FeastPostgresAdapter:
                 await self._verify_staged(connection, verified, consumer)
 
     async def _verify_staged(self, connection: Any, verified: Any, consumer: dict[str, Any]) -> None:
-        """Refuse a same-hash candidate unless all immutable rows match the verified bundle."""
+        """Refuse a staged candidate when its metadata or row counts differ from the verified bundle."""
 
         metadata_rows = await _fetch_all(
             connection,

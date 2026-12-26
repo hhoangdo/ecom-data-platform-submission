@@ -46,6 +46,8 @@ for _status in ("200", "409", "422", "503"):
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
+    """Run one readiness check to warm up the first search, then serve MCP from this app while it runs."""
+
     from ..mcp.retrieval import create_mcp
 
     await get_retrieval_service().is_ready()
@@ -204,6 +206,8 @@ async def validation_error_handler(
 
 @app.get("/v1/retrieval/customers/{id}", response_model=CustomerSnapshot, tags=["retrieval"])
 async def lookup_customer(id: CustomerId) -> CustomerSnapshot | JSONResponse:
+    """Return one customer snapshot, 404 when the ID is unknown, or 503 when the store cannot answer."""
+
     try:
         result = await get_retrieval_service().lookup_customer(id)
     except TimeoutError:
@@ -219,6 +223,8 @@ async def lookup_customer(id: CustomerId) -> CustomerSnapshot | JSONResponse:
 async def lookup_chunk(
     index_version: Annotated[str, Path(pattern=r"^rag-[0-9a-f]{64}$")], chunk_id: Sha256,
 ) -> SearchMatch | JSONResponse:
+    """Return one active passage: 404 if not found, 409 if unverified, 503 if the store cannot answer."""
+
     try:
         result = await get_retrieval_service().lookup_chunk(index_version, chunk_id)
     except IndexUnavailableError:

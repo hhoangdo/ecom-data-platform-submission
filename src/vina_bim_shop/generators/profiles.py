@@ -1,3 +1,5 @@
+"""Shared reference values and random sampling helpers for the generators."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -45,6 +47,7 @@ def weighted_choice(
     weights: list[float],
     size: int,
 ) -> np.ndarray:
+    """Sample labels with replacement; the weights do not need to sum to 1."""
     weights_array = np.asarray(weights, dtype=float)
     weights_array = weights_array / weights_array.sum()
     return rng.choice(labels, size=size, p=weights_array)
@@ -58,6 +61,10 @@ def random_timestamps(
     *,
     evening_bias: bool = False,
 ) -> pd.Series:
+    """Sample timestamps by adding a random day and time of day to start_ts.
+
+    Results can pass end_ts by up to a day, because start_ts keeps its own time of day.
+    """
     days = rng.integers(0, max(1, (end_ts.normalize() - start_ts.normalize()).days + 1), size=size)
     if evening_bias:
         hourly_weights = np.array(
@@ -86,6 +93,7 @@ def random_timestamps(
 def time_bounds(
     config: GeneratorConfig,
 ) -> tuple[pd.Timestamp, pd.Timestamp, pd.Timestamp]:
+    """Return the history start, its end at 23:59 on the end date, and the schema-evolution cutoff."""
     end_ts: pd.Timestamp = pd.Timestamp(config.end_date).normalize() + pd.Timedelta(hours=23, minutes=59)
     start_ts: pd.Timestamp = end_ts - pd.Timedelta(days=config.history_days - 1)
     cutoff_ratio = float(config.quality["schema_evolution_cutoff_ratio"])

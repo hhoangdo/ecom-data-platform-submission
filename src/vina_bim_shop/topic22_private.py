@@ -106,6 +106,7 @@ def resource_manager_project_number(payload: object, expected_project_id: str) -
 def validate_billing_selectors(markers: object, pii: object) -> tuple[list[str], list[str]]:
     """Allow only bounded field-oriented CSS selectors; never arbitrary browser code."""
     def validate(values: object, allowed: set[str]) -> list[str]:
+        """Return the selectors unchanged when each one is well formed and allowed; raise otherwise."""
         if not isinstance(values, list) or not 1 <= len(values) <= 6 or len(values) != len(set(values)):
             raise ValueError("billing selector list is invalid")
         checked: list[str] = []
@@ -299,6 +300,7 @@ def validate_private_operator_path(path: Path, kind: str, workspace: Path) -> Pa
 
 
 def backend_values(path: Path) -> dict[str, str]:
+    """Read the bucket and prefix from a Terraform backend file; raise on any other or invalid setting."""
     values: dict[str, str] = {}
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
@@ -323,6 +325,7 @@ def _load_operator_inputs(
     validator = path_validator or (lambda candidate, kind: validate_private_operator_path(candidate, kind, workspace))
 
     def validate(candidate: Path, kind: str, *, directory: bool = False) -> Path:
+        """Resolve a private path and run the validator on it; raise if the validator returns another path."""
         resolved = _private_topic22_path(candidate, workspace, directory=directory)
         checked = Path(validator(resolved, f"{kind}_dir" if directory else kind)).resolve()
         if checked != resolved:
@@ -399,6 +402,7 @@ def load_monetary_inputs(
     validator = path_validator or (lambda candidate, kind: validate_private_operator_path(candidate, kind, workspace))
 
     def validate(candidate: Path, kind: str, *, directory: bool = False) -> Path:
+        """Resolve a private path and run the validator on it; raise if the validator returns another path."""
         resolved = _private_topic22_path(candidate, workspace, directory=directory)
         checked = Path(validator(resolved, f"{kind}_dir" if directory else kind)).resolve()
         if checked != resolved:
@@ -439,6 +443,7 @@ def load_bootstrap_inputs(
     validator = path_validator or (lambda candidate, kind: validate_private_operator_path(candidate, kind, workspace))
 
     def validate(candidate: Path, kind: str, *, directory: bool = False) -> Path:
+        """Resolve a private path and run the validator on it; raise if the validator returns another path."""
         resolved = _private_topic22_path(candidate, workspace, directory=directory)
         checked = Path(validator(resolved, f"{kind}_dir" if directory else kind)).resolve()
         if checked != resolved:

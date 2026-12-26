@@ -1,3 +1,4 @@
+import ast
 import importlib.util
 import json
 import sys
@@ -95,3 +96,21 @@ def test_coverage_writer_persists_only_a_complete_report(tmp_path: Path, monkeyp
     module.write_coverage_report(output, report)
 
     assert json.loads(output.read_text(encoding="utf-8")) == report
+
+
+def test_every_public_item_in_the_package_has_a_docstring() -> None:
+    package_root = _repo_root() / "src" / "vina_bim_shop"
+    kinds = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+    missing: list[str] = []
+    for path in sorted(package_root.rglob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        name = path.relative_to(package_root).as_posix()
+        if not ast.get_docstring(tree):
+            missing.append(name)
+        missing.extend(
+            f"{name}:{node.lineno} {node.name}"
+            for node in ast.walk(tree)
+            if isinstance(node, kinds) and not node.name.startswith("_") and not ast.get_docstring(node)
+        )
+
+    assert missing == []

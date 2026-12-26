@@ -41,19 +41,40 @@ class Section03ActivationReport:
 class Section03ActivationAdapter(Protocol):
     """The explicit, fakeable activation boundary for verified Section 03 data."""
 
-    async def fingerprint(self) -> tuple[str | None, str, str]: ...
+    async def fingerprint(self) -> tuple[str | None, str, str]:
+        """Return the active manifest hash, then the Feast and Valkey fingerprints."""
 
-    async def stage(self, verified: "VerifiedSection03") -> None: ...
+        ...
 
-    async def staged_section03_manifest_hash(self, manifest_sha256: str) -> str | None: ...
+    async def stage(self, verified: "VerifiedSection03") -> None:
+        """Store the bundle's rows without making them active."""
 
-    async def switch_active(self, manifest_sha256: str) -> str | None: ...
+        ...
 
-    async def restore_active(self, manifest_sha256: str | None) -> None: ...
+    async def staged_section03_manifest_hash(self, manifest_sha256: str) -> str | None:
+        """Return the hash when this bundle is staged, otherwise None."""
 
-    async def apply_feast(self, manifest_sha256: str | None) -> None: ...
+        ...
 
-    async def materialize_valkey(self, manifest_sha256: str | None) -> None: ...
+    async def switch_active(self, manifest_sha256: str) -> str | None:
+        """Make a staged bundle active and return the hash of the previous one, or None."""
+
+        ...
+
+    async def restore_active(self, manifest_sha256: str | None) -> None:
+        """Put the previous bundle back after a failed activation. None leaves no active bundle."""
+
+        ...
+
+    async def apply_feast(self, manifest_sha256: str | None) -> None:
+        """Make Feast name this bundle as active. None clears it."""
+
+        ...
+
+    async def materialize_valkey(self, manifest_sha256: str | None) -> None:
+        """Load the bundle's customer rows into Valkey. None clears the active marker."""
+
+        ...
 
 
 class Section03ActivationError(RuntimeError):

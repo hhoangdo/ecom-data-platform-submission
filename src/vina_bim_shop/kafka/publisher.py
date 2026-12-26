@@ -1,3 +1,5 @@
+"""Publish generated event tables to Kafka as JSON messages."""
+
 from __future__ import annotations
 
 import json
@@ -20,6 +22,10 @@ def publish_topic_events(
     bootstrap_servers: str,
     flush_timeout_seconds: float = 30.0,
 ) -> dict[str, int]:
+    """Send each row as a JSON message, keyed by event or DLQ ID, and return the counts by topic.
+
+    The counts are messages queued, not confirmed; delivery failures are not reported.
+    """
     from confluent_kafka import Producer
 
     producer = Producer({"bootstrap.servers": bootstrap_servers})

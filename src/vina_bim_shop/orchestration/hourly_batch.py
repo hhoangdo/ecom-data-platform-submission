@@ -1,19 +1,13 @@
 """``hourly_batch_lakehouse`` DAG runtime.
 
-Runs one logical hourly batch window:
+Runs one hourly batch window through the six stages of ``mini_coursework_pipeline``:
 
-1. Inventory the Bronze landing objects via ``mc ls --recursive`` and count
-   quarantine records.
-2. Validate the Bronze and Gold contracts with Great Expectations through
-   ``quality_helpers._validate_pandas_dataframe``.
-3. Run the Spark Bronze→Silver→Gold pipeline against the window
-   (``vina_bim_shop.lakehouse.spark.runner.run_batch_pipeline``).
-4. Query the resulting Gold tables through Trino and capture the
-   ``gold_table_count`` / ``fact_order_rows`` row counts.
-5. Render the static GX Data Docs site and write a per-run manifest.
+1. Load raw files into Bronze, then validate Bronze.
+2. Build Silver and Gold, then validate both.
+3. Compute the offline features, then validate them.
 
-The DAG blocks only when ``gold_report.blocks_dag and not gold_report.success``
-per the ``gate_outcome_for_layer("gold_trino", success=False)`` policy.
+It writes one run manifest that lists the artifact of every stage. A stage that
+raises stops the run.
 """
 from __future__ import annotations
 

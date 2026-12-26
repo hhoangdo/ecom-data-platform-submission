@@ -310,6 +310,10 @@ async def run_rag_index_pipeline(
 
 
 def operations_run_config(conf: Mapping[str, object]) -> OperationsRunConfig:
+    """Check the DAG run settings and return them typed; raise on a missing or invalid value.
+
+    Promotion also needs the expected index and the current active version, which may be null.
+    """
     fields = ("source_root", "section03_manifest", "section03_manifest_sha256", "handoff_root", "evidence_root")
     values = {}
     for name in fields:

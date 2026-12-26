@@ -1,3 +1,5 @@
+"""Register the Kafka Connect sink that writes source events to the Bronze bucket."""
+
 from __future__ import annotations
 
 import json
@@ -42,6 +44,7 @@ def register_bronze_sink(
     post: PostCallable = requests.post,
     put: PutCallable = requests.put,
 ) -> Any:
+    """Fill in the connector template and create the connector, or update its config when it already exists."""
     payload = json.loads(_resolve_template_path(template_path).read_text(encoding="utf-8"))
     payload["name"] = connector_name
 

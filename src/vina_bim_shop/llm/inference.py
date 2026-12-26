@@ -100,6 +100,8 @@ class ObservedInferenceClient:
         dropped_chunks: list[str] = []
 
         def render() -> tuple[dict[str, str], ...]:
+            """Join the messages that are still kept: system, history, passages, then the question."""
+
             return tuple(
                 [*system_messages]
                 + [message for group in retained_history for message in group.messages]

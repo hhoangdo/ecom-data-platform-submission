@@ -1,3 +1,5 @@
+"""Rebuild all Pinot evidence in one run: setup, example queries and cluster state."""
+
 from __future__ import annotations
 
 import json
@@ -55,6 +57,10 @@ def refresh_evidence(
     start_ts: str | None = None,
     end_ts: str | None = None,
 ) -> dict[str, Any]:
+    """Check that Pinot and Trino respond, then apply assets, run queries and capture evidence.
+
+    Raises before any change to Pinot when a service is down or Pinot is unhealthy.
+    """
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
 

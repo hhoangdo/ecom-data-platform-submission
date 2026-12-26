@@ -33,6 +33,8 @@ async def detect_customer_order_drift(
 DRIFT_TOOL_INPUT_SCHEMA = drift_app.openapi()["components"]["schemas"]["DriftDetectRequest"]
 DRIFT_TOOL_OUTPUT_SCHEMA = drift_app.openapi()["components"]["schemas"]["DriftDetectResponse"]
 def create_mcp() -> FastMCP:
+    """Build the drift tool server. Its schema marks `id` as required so small models do not omit it."""
+
     server = FastMCP("edai2-drift-mcp", stateless_http=True, json_response=True,
                      transport_security=private_transport("drift-agent"))
     server.add_tool(detect_customer_order_drift, name=DRIFT_TOOL_NAME)

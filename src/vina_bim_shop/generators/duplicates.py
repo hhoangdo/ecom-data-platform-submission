@@ -1,3 +1,5 @@
+"""Inject exact duplicates and summarise data-quality issues as records."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -6,6 +8,7 @@ from vina_bim_shop.generators.config import GeneratorConfig
 
 
 def issue_record(dataset: str, issue_type: str, affected_rows: int, observed_rate: float) -> dict[str, Any]:
+    """Return one issue-manifest row, with the observed rate rounded to five decimals."""
     return {
         "dataset": dataset,
         "issue_type": issue_type,
@@ -19,6 +22,7 @@ def inject_order_item_duplicates(
     rng: Any,
     order_items: Any,
 ) -> tuple[Any, list[dict[str, Any]]]:
+    """Append exact copies of random order items (at least one) and return them with an issue record."""
     import pandas as pd
 
     duplicate_rate = float(config.quality["offline_duplicate_rate"])
@@ -33,6 +37,7 @@ def inject_stream_duplicates(
     rng: Any,
     events: Any,
 ) -> tuple[Any, list[dict[str, Any]]]:
+    """Append exact copies of random events (at least one), event_id included, with an issue record."""
     import pandas as pd
 
     duplicate_rate = float(config.quality["stream_duplicate_rate"])
@@ -50,6 +55,7 @@ def inject_stream_duplicates(
 
 
 def quarantine_issue_records(dataset: str, records: Any) -> list[dict[str, Any]]:
+    """Return one issue row per error reason, with its share of the quarantined records."""
     total = max(1, len(records))
     return [
         {

@@ -1,3 +1,8 @@
+"""Re-export the clean-room verification helpers.
+
+Python imports the verification/ package of the same name instead of this file.
+"""
+
 from __future__ import annotations
 
 from typing import Any, Callable

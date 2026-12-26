@@ -36,6 +36,8 @@ CHUNK_FIELDS = (
 
 
 def verified_bundle(path: Path, expected_hash: str | None = None) -> VerifiedSection03:
+    """Verify a Section 03 bundle on disk. Raise ValueError when it is invalid or has an unexpected hash."""
+
     verified = Section03Loader(path).verify_only()
     if expected_hash is not None and verified.manifest_sha256 != expected_hash:
         raise ValueError("Section 03 manifest hash mismatch")
@@ -43,6 +45,8 @@ def verified_bundle(path: Path, expected_hash: str | None = None) -> VerifiedSec
 
 
 def verified_model(settings=None) -> tuple[Path, dict[str, str]]:
+    """Return the model folder and its file hashes. Raise ValueError when they differ from the recorded ones."""
+
     settings = os.environ if settings is None else settings
     path = Path(settings["EDAI2_EMBEDDING_MODEL_PATH"])
     receipt = json.loads(Path(settings["EDAI2_EMBEDDING_SHA256_MANIFEST"]).read_text(encoding="utf-8"))
@@ -60,10 +64,14 @@ def verified_model(settings=None) -> tuple[Path, dict[str, str]]:
 
 
 def embedding_config_sha256(files: dict[str, str]) -> str:
+    """Return one hash that changes when any embedding model file changes."""
+
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 
 
 def operations_pipeline() -> tuple[RagIndexPipeline, dict[str, str]]:
+    """Build the pipeline from the verified local model and return it with the model file hashes."""
+
     from transformers import AutoTokenizer
 
     model, files = verified_model()
@@ -81,6 +89,8 @@ def _instant(value) -> datetime:
 
 
 def match_from_row(row: dict, score: float) -> SearchMatch:
+    """Build a cited match from a PostgreSQL or Feast row. Times may be numbers, ISO text or datetimes."""
+
     citation = KnowledgeCitation(
         chunk_id=row["chunk_id"], index_version=row["index_version"], source_path=row["source_path"],
         document_id=row["document_id"], version=row["version"], category=row["category"],
@@ -102,6 +112,8 @@ class OperationsStore(FeastPostgresAdapter):
         self.embedding_config = embedding_config
 
     async def is_validated(self, index_version: str) -> bool:
+        """Return True for a validated index. A configured embedding hash must also match the index."""
+
         if self.embedding_config is None:
             return await super().is_validated(index_version)
         async with self._connection() as connection:
@@ -113,6 +125,8 @@ class OperationsStore(FeastPostgresAdapter):
 
     @classmethod
     def from_environment(cls) -> OperationsStore:
+        """Build a store from the PostgreSQL and Feast settings. A missing setting raises KeyError."""
+
         return cls(os.environ["EDAI2_POSTGRES_DSN"], os.environ["EDAI2_FEAST_REPO"])
 
     @asynccontextmanager
@@ -126,18 +140,26 @@ class OperationsStore(FeastPostgresAdapter):
             raise ConnectionError("The RAG PostgreSQL store is unavailable") from error
 
     async def lookup_customer(self, customer_id: str, manifest_sha256: str) -> CustomerSnapshot | None:
+        """Return the online snapshot, or None if unknown. Raise ValueError when it belongs to another manifest."""
+
         row = await asyncio.to_thread(lambda: FeastOnline(self.feast_repo).customer(customer_id, manifest_sha256))
         return None if row is None else CustomerSnapshot.model_validate(row)
 
     async def customer_lookup_ready(self) -> bool:
+        """Return True after a test read of the customer view. A failed read raises instead of returning False."""
+
         await asyncio.to_thread(lambda: FeastOnline(self.feast_repo).customer("l04-readiness-probe", "0" * 64))
         return True
 
     async def chunk_lookup_ready(self, index_version: str) -> bool:
+        """Return True after a test read of the chunk view. A failed read raises instead of returning False."""
+
         await asyncio.to_thread(lambda: FeastOnline(self.feast_repo).chunks(index_version, ["0" * 64]))
         return True
 
     async def candidate_rows(self, index_version: str) -> list[dict]:
+        """Return every stored row of one index, ordered by chunk ID."""
+
         async with self._connection() as connection:
             return await _fetch_all(connection, """
                 SELECT * FROM edai2_rag_candidate_feature
@@ -145,6 +167,8 @@ class OperationsStore(FeastPostgresAdapter):
             """, (index_version,))
 
     async def publish(self, index_version: str, bundle: VerifiedSection03) -> dict:
+        """Store the customer rows, then copy them and the index chunks to Feast. Return the row counts."""
+
         with bundle.training_path.open(encoding="utf-8", newline="") as stream:
             rows = [
                 {
@@ -186,6 +210,8 @@ class OperationsStore(FeastPostgresAdapter):
     async def search_verified_index(
         self, index_version: str, vector, *, top_k: int, category: str | None, effective_at: datetime,
     ) -> list[SearchMatch]:
+        """Rank the passages in effect at the given time and check each one against the online store."""
+
         query = _vector_literal(_validated_vector(vector))
         async with self._connection() as connection:
             ranked = await _fetch_all(connection, """
@@ -198,6 +224,8 @@ class OperationsStore(FeastPostgresAdapter):
         return await self.check_online_rows(index_version, ranked)
 
     async def check_online_rows(self, index_version: str, rows: list[dict]) -> list[SearchMatch]:
+        """Return rows as matches. Raise CitationIntegrityError when the online text, citation or vector differs."""
+
         online = await asyncio.to_thread(
             lambda: FeastOnline(self.feast_repo).chunks(index_version, [row["chunk_id"] for row in rows])
         ) if rows else {}
@@ -220,6 +248,8 @@ class OperationsStore(FeastPostgresAdapter):
         return matches
 
     async def get_verified_chunk(self, *, chunk_id: str, content_sha256: str) -> SearchMatch | None:
+        """Return the active passage with this ID and content hash if it is in effect now, otherwise None."""
+
         index_version = await self.active_version()
         if index_version is None or not await self.is_validated(index_version):
             return None
@@ -234,6 +264,8 @@ class OperationsStore(FeastPostgresAdapter):
         return matches[0] if matches else None
 
     async def lookup_chunk(self, index_version: str, chunk_id: str) -> SearchMatch | None:
+        """Return a passage in effect now, or None when it is missing or the given index is not active."""
+
         async with self._connection() as connection:
             rows = await _fetch_all(connection, """
                 SELECT chunk.* FROM edai2_rag_candidate_feature AS chunk
@@ -246,6 +278,8 @@ class OperationsStore(FeastPostgresAdapter):
         return matches[0] if matches else None
 
     async def validate_release(self, report: IndexBuildReport) -> list[SearchMatch]:
+        """Compare the stored and online rows with the build report. Raise an error on any difference."""
+
         rows = await self.candidate_rows(report.index_version)
         content_hashes = {row["chunk_id"]: row["content_sha256"] for row in rows}
         vector_hashes = {row["chunk_id"]: vector_sha256(row["embedding"]) for row in rows}
@@ -254,6 +288,8 @@ class OperationsStore(FeastPostgresAdapter):
         return await self.check_online_rows(report.index_version, rows)
 
     async def cases(self, index_version: str, embedder, effective_at: datetime) -> list[dict]:
+        """Run the fixed test questions and report whether each one found all its expected documents."""
+
         comparisons = []
         for query, category, expected in CASE_QUERIES:
             request = SearchRequest(query=query, category=category, effective_at=effective_at)
@@ -272,7 +308,11 @@ class OperationsStore(FeastPostgresAdapter):
         return comparisons
 
     async def customer_examples(self, bundle: VerifiedSection03) -> dict:
+        """Read one known and one unknown customer online, as evidence for both outcomes."""
+
         def read():
+            """Do both blocking Feast reads in one worker thread."""
+
             store = FeastOnline(self.feast_repo)
             return {
                 "known": store.customer(CUSTOMER_ID, bundle.manifest_sha256),
@@ -282,6 +322,8 @@ class OperationsStore(FeastPostgresAdapter):
         return await asyncio.to_thread(read)
 
     async def record_governance(self, run_id: str, index: str, validation_sha: str) -> None:
+        """Record the governance run and mark its index as validated. Reusing a run ID for other values raises."""
+
         async with self._connection() as connection:
             async with connection.transaction():
                 records = await _fetch_all(connection, """
@@ -300,6 +342,8 @@ class OperationsStore(FeastPostgresAdapter):
                 """, (validation_sha, index))
 
     async def publish_active_if_current(self, index: str, run_id: str, publish) -> dict:
+        """Run publish while the active index is locked. Raise when another index or run is active."""
+
         async with self._connection() as connection:
             async with connection.transaction():
                 rows = await _fetch_all(connection, """
@@ -310,6 +354,8 @@ class OperationsStore(FeastPostgresAdapter):
                 return await asyncio.to_thread(publish)
 
     async def activate(self, run_id: str, index: str, expected: str | None) -> None:
+        """Make a governed index active if the expected one still is. Repeating a completed run changes nothing."""
+
         async with self._connection() as connection:
             async with connection.transaction():
                 rows = await _fetch_all(connection, """

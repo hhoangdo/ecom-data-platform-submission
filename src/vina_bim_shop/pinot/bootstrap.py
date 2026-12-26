@@ -103,8 +103,8 @@ def apply_assets(
     """Create or update Pinot assets and return the captured bootstrap manifest.
 
     Inputs are the controller endpoint, evidence destination, and optional request
-    adapter. HTTP and asset-validation failures propagate instead of producing a
-    successful bootstrap record.
+    adapter. Failures while loading or applying assets propagate. Table status is
+    only recorded, so read ``table_status`` before trusting a manifest.
     """
 
     request_fn = request or _request_factory(controller_url=controller_url)

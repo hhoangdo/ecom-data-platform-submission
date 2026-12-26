@@ -1,3 +1,5 @@
+"""Publish DataHub lineage and tags for the Iceberg tables that the Spark batch jobs build."""
+
 from __future__ import annotations
 
 from vina_bim_shop.datahub_lineage.emitter import DataHubLineageEmitter, ice_urn
@@ -52,6 +54,10 @@ MEDALLION_TAGS: dict[str, str] = {
 
 
 def emit_spark_batch_lineage(gms_url: str = "http://datahub-gms:8080") -> dict[str, str]:
+    """Send lineage for the Gold tables; return a success or warning text for each table.
+
+    Tag failures are ignored. Serving tables keep only the `official` tag, which replaces `gold`.
+    """
     emitter = DataHubLineageEmitter(gms_url)
     results: dict[str, str] = {}
 

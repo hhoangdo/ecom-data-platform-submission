@@ -1,3 +1,5 @@
+"""Compare Spark baselines with fixes for skewed and high-cardinality data, using synthetic rows only."""
+
 from __future__ import annotations
 
 import json
@@ -59,6 +61,7 @@ def _city_expression(config: GeneratorConfig):
 
 
 def build_coursework_experiment_frame(spark: SparkSession, config: GeneratorConfig) -> DataFrame:
+    """Build one repeatable synthetic row per configured order, with cities spread by their configured weights."""
     customer_count = int(config.entities["customers"])
     product_count = int(config.entities["products"])
     order_count = int(config.entities["orders"])
@@ -85,6 +88,7 @@ def build_coursework_experiment_frame(spark: SparkSession, config: GeneratorConf
 
 
 def add_targeted_salt(frame: DataFrame) -> DataFrame:
+    """Spread rows from the two hot cities over 16 salt buckets by customer; other cities stay in bucket 0."""
     return frame.withColumn(
         "salt_bucket",
         F.when(
@@ -384,6 +388,10 @@ def run_optimization_variant(
     variant: str,
     evidence_root: str | Path,
 ) -> dict[str, Any]:
+    """Run one variant, save its metrics, and return them.
+
+    An optimized variant needs its baseline metrics on disk and raises RuntimeError if the results differ.
+    """
     if variant not in VARIANTS:
         raise ValueError(f"Unknown optimization variant {variant!r}.")
     if scale != "coursework":

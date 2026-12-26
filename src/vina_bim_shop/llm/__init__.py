@@ -1,4 +1,4 @@
-"""EDAI2 contract foundation; runtime behavior is implemented by successor topics."""
+"""Data operations assistant: retrieval, drift, coordinator and chat code. Re-exports the contracts."""
 
 from .contracts import *
 from .coordinator import CommerceAgentCoordinator

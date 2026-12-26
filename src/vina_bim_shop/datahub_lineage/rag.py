@@ -26,6 +26,7 @@ query RAGAssertions($urn: String!) {
 
 def _assets(index: str) -> dict:
     def dataset(platform: str, name: str) -> str:
+        """Return the dataset URN of a RAG asset; the index version is part of the name."""
         return f"urn:li:dataset:(urn:li:dataPlatform:{platform},vina_bim_shop.{name}.{index},PROD)"
 
     source = dataset("file", "operational_knowledge")
@@ -51,6 +52,7 @@ def _candidate_job(stage: str, index: str) -> str:
 
 
 def publish_candidate(gms_url: str, run_id: str, index: str, sources: dict, checks: dict) -> None:
+    """Send lineage, schema, assertions and contract of a candidate index; needs all three check results."""
     if set(checks) != set(CHECKS) or any(not isinstance(value, bool) for value in checks.values()):
         raise ValueError("RAG assertions require three actual check results")
     emitter = DataHubLineageEmitter(gms_url)
@@ -79,6 +81,7 @@ def publish_candidate(gms_url: str, run_id: str, index: str, sources: dict, chec
 
 
 def read_candidate(gms_url: str, run_id: str, index: str) -> dict:
+    """Read the candidate metadata back from DataHub; raise when any part is missing, differs or did not pass."""
     import requests
     from datahub.ingestion.graph.client import DatahubClientConfig, DataHubGraph
     from datahub.metadata.schema_classes import (
@@ -90,6 +93,7 @@ def read_candidate(gms_url: str, run_id: str, index: str) -> dict:
     graph = DataHubGraph(config=DatahubClientConfig(server=gms_url))
 
     def require(urn: str, aspect_type):
+        """Return one aspect of an entity, or raise when DataHub does not have it."""
         aspect = graph.get_aspect(entity_urn=urn, aspect_type=aspect_type)
         if aspect is None:
             raise RuntimeError(f"DataHub aspect {aspect_type.__name__} is missing for {urn}")
@@ -145,6 +149,7 @@ def read_candidate(gms_url: str, run_id: str, index: str) -> dict:
 
 
 def publish_active(gms_url: str, index: str, run_id: str) -> dict:
+    """Record the active index on the promotion job, then read it back and raise if it differs."""
     from datahub.ingestion.graph.client import DatahubClientConfig, DataHubGraph
     from datahub.metadata.schema_classes import DataJobInfoClass, DataJobInputOutputClass
 

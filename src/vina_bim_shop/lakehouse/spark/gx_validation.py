@@ -1,3 +1,5 @@
+"""Check key Silver and Gold tables with Great Expectations."""
+
 from __future__ import annotations
 
 import json
@@ -37,6 +39,7 @@ def _validate_dataframe(
 
 
 def run_gx_validations(*, spark: SparkSession, evidence_root: str | Path) -> dict[str, Any]:
+    """Check four Silver and Gold tables, save the report, then raise RuntimeError if any expectation failed."""
     context = gx.get_context(mode="ephemeral")
     validations = {
         "stg_orders": _validate_dataframe(

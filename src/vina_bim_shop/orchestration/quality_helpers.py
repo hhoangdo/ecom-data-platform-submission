@@ -4,11 +4,11 @@ These are used by more than one DAG runtime:
 
 - ``_validate_pandas_dataframe`` runs an ephemeral GX context against an
   in-memory ``pandas.DataFrame`` and returns a ``ValidationReport`` that the
-  policy module can interpret. Used by ``hourly_batch`` and ``reconciliation``.
+  policy module can interpret. Used by ``mini_coursework_pipeline`` and ``reconciliation``.
 - ``_render_docs`` publishes the rendered reports into the local GX Data Docs
-  site. Used by ``hourly_batch``, ``reconciliation``, and ``datahub_ingestion``.
+  site. Used by ``mini_coursework_pipeline``, ``reconciliation``, and ``datahub_ingestion``.
 - ``_window_payload`` serialises a ``BatchWindow`` into the JSON shape that
-  manifests expect. Used by ``hourly_batch`` and ``reconciliation``.
+  manifests expect. Used by ``mini_coursework_pipeline`` and ``reconciliation``.
 
 The heavy ``great_expectations`` import is kept inside
 ``_validate_pandas_dataframe`` to preserve the existing lazy-load contract.

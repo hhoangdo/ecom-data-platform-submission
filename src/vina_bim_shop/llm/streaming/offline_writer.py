@@ -32,11 +32,20 @@ class WriterStore(Protocol):
     async def persist_outbox(self, consumer_group: str, event_id: str, event: dict[str, object]) -> bool:
         """Return False only when the destination already confirmed this event."""
 
-    async def acknowledge_destination(self, destination: str, event: dict[str, object]) -> None: ...
+    async def acknowledge_destination(self, destination: str, event: dict[str, object]) -> None:
+        """Save the event in its destination and remember that it was confirmed."""
 
-    async def advance_checkpoint(self, consumer_group: str, topic: str, partition: int, offset: int) -> None: ...
+        ...
 
-    async def publish_dlq(self, envelope: dict[str, object]) -> None: ...
+    async def advance_checkpoint(self, consumer_group: str, topic: str, partition: int, offset: int) -> None:
+        """Record that this offset was handled."""
+
+        ...
+
+    async def publish_dlq(self, envelope: dict[str, object]) -> None:
+        """Publish the description of a rejected message."""
+
+        ...
 
 
 @dataclass(frozen=True)
@@ -85,6 +94,8 @@ class _FeatureWriter:
         source_offset: int = 0,
         observed_at: str | None = None,
     ) -> WriterResult:
+        """Save one event, then move the checkpoint. The status is applied, duplicate or dlq."""
+
         payload = dict(event)
         if not _valid_event(payload):
             return await self.reject(

@@ -1,3 +1,5 @@
+"""Reset the streaming stack before a clean-room run and stop it afterwards."""
+
 from __future__ import annotations
 
 import shutil
@@ -39,6 +41,10 @@ def reset_cleanroom_state(
     curated_output_bucket: str,
     curated_output_prefix: str,
 ) -> dict[str, Any]:
+    """Stop the services, recreate the Kafka topics, and delete old checkpoints, output files, and the run folder.
+
+    Any evidence already saved in run_root is lost, including the preflight manifest.
+    """
     delete_prefix = delete_object_prefix or (lambda bucket, prefix: _delete_minio_prefix(bucket, prefix, run_command=run_command))
     if run_root.exists():
         remove_tree(run_root)
@@ -75,6 +81,10 @@ def cleanup_runtime_state(
     run_command: RunCommand = _run_command,
     capture_storage_snapshot: Callable[[], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    """Remove the stack's containers and return disk usage before and after.
+
+    Also prunes dangling images and week-old build cache for the whole Docker host, not just this project.
+    """
     snapshot_fn = capture_storage_snapshot or (lambda: _capture_storage_snapshot(run_command=run_command))
     before = snapshot_fn()
     run_command(["docker", "compose", "stop", *RUNTIME_CLEANUP_SERVICES])

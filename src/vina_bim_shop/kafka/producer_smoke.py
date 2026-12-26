@@ -1,3 +1,5 @@
+"""Generate a small data set, publish it to Kafka and record what was produced."""
+
 from __future__ import annotations
 
 import json
@@ -15,6 +17,10 @@ def run_producer_smoke(
     evidence_root: str | Path = "evidence/03_kafka_ingestion",
     bootstrap_servers: str = "localhost:9092",
 ) -> dict[str, Any]:
+    """Run the smoke-scale generator with Kafka publishing on and return a summary, also saved as JSON.
+
+    Earlier generator output is cleaned first. Raises when a topic has no JSONL file.
+    """
     evidence_path = Path(evidence_root)
     result = run_generation(
         config_path=Path(config_path),

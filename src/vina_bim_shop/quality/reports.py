@@ -1,3 +1,5 @@
+"""Store data-quality results as JSON and show them as static HTML pages."""
+
 from __future__ import annotations
 
 import json
@@ -9,6 +11,8 @@ from typing import Any
 
 @dataclass
 class ValidationReport:
+    """Hold the result of one validation suite and its effect on the DAG."""
+
     layer: str
     suite_name: str
     success: bool
@@ -22,16 +26,22 @@ class ValidationReport:
     window: dict[str, str] | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """Return the report as a plain dict, ready to write as JSON."""
         return asdict(self)
 
 
 def write_validation_report(*, report: ValidationReport, output_path: Path) -> Path:
+    """Write the report as JSON, creating parent folders, and return the path."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report.to_dict(), indent=2, sort_keys=True), encoding="utf-8")
     return output_path
 
 
 def render_validation_docs(*, reports: list[ValidationReport], docs_root: Path) -> Path:
+    """Write an index page and one detail page per report, and return the index path.
+
+    The index lists only the reports given; it does not keep earlier ones.
+    """
     docs_root.mkdir(parents=True, exist_ok=True)
     reports_root = docs_root / "reports"
     reports_root.mkdir(exist_ok=True)

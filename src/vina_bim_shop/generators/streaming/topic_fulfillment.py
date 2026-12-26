@@ -1,3 +1,5 @@
+"""Build the fulfillment_events topic from shipments."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -104,6 +106,10 @@ def _fulfillment_topic_events(config: GeneratorConfig, shipments: pd.DataFrame) 
 
 
 def fulfillment_topic_events(config: GeneratorConfig, shipments: pd.DataFrame) -> pd.DataFrame:
+    """Return shipment events from creation to delivery, delay, or payment block.
+
+    If no shipment has one of those last three statuses, one other shipment stands in for it.
+    """
     return _fulfillment_topic_events(config, shipments)
 
 

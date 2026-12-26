@@ -21,9 +21,15 @@ from .contracts import (
 class EmbeddingPort(Protocol):
     """Encode text into finite 384-dimensional vectors."""
 
-    async def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+    async def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        """Return one vector for each passage, in the same order."""
 
-    async def embed_query(self, query: str) -> list[float]: ...
+        ...
+
+    async def embed_query(self, query: str) -> list[float]:
+        """Return the vector of one search question, which may be encoded differently from a passage."""
+
+        ...
 
 
 class FeastPort(Protocol):
@@ -36,34 +42,52 @@ class FeastPort(Protocol):
         top_k: int,
         category: str | None,
         effective_at: UtcDateTime,
-    ) -> list[SearchMatch]: ...
+    ) -> list[SearchMatch]:
+        """Return the closest passages of the active index that are in effect at the given time."""
+
+        ...
 
     async def get_verified_chunk(
         self,
         *,
         chunk_id: str,
         content_sha256: str,
-    ) -> SearchMatch | None: ...
+    ) -> SearchMatch | None:
+        """Return the active passage with this ID and content hash, or None when there is none."""
+
+        ...
 
     async def read_feature_health(
         self,
         *,
         feature_name: str,
         window: TimeWindow,
-    ) -> Sequence[FeatureHealthPoint]: ...
+    ) -> Sequence[FeatureHealthPoint]:
+        """Return the daily health rows in the window. The end date is not included."""
+
+        ...
 
     async def read_customer_snapshot(
         self,
         *,
         id: str,
         as_of: UtcDateTime,
-    ) -> Section03FeatureRow | None: ...
+    ) -> Section03FeatureRow | None:
+        """Return the customer's latest row at or before the given time, or None."""
+
+        ...
 
     async def read_published_feature_health(
         self, *, feature_name: str, manifest_sha256: str, baseline_date: date, comparison: TimeWindow,
-    ) -> Sequence[FeatureHealthPoint]: ...
+    ) -> Sequence[FeatureHealthPoint]:
+        """Return the baseline day and the comparison days, only from the given manifest."""
 
-    async def customer_lookup_ready(self) -> bool: ...
+        ...
+
+    async def customer_lookup_ready(self) -> bool:
+        """Return True when customer snapshots can be read. An unavailable store may raise instead."""
+
+        ...
 
 
 class InferencePort(Protocol):
@@ -73,7 +97,10 @@ class InferencePort(Protocol):
         self,
         messages: Sequence[dict[str, str]],
         model: str,
-    ) -> ObservedGeneration: ...
+    ) -> ObservedGeneration:
+        """Return the model's answer with its measured tokens and timings."""
+
+        ...
 
 
 class McpClientPort(Protocol):
@@ -86,7 +113,10 @@ class McpClientPort(Protocol):
             "search_ecommerce_knowledge", "detect_customer_order_drift"
         ],
         arguments: dict[str, object],
-    ) -> dict[str, object]: ...
+    ) -> dict[str, object]:
+        """Call the tool with these arguments and return its result as a dictionary."""
+
+        ...
 
 
 class CoordinatorAgentPort(Protocol):
@@ -98,7 +128,10 @@ class CoordinatorAgentPort(Protocol):
         request: ChatRequest,
         runtime_variant: Literal["v1-primary", "v2-primary", "v1-comparison"],
         route_hint: ChatRoute,
-    ) -> ChatResponse: ...
+    ) -> ChatResponse:
+        """Send the question to one coordinator variant and return its reply."""
+
+        ...
 
 
 __all__ = [

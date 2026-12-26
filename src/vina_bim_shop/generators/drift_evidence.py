@@ -1,3 +1,5 @@
+"""Build the Section 03 drift, label, and training-join evidence bundle."""
+
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -101,6 +103,7 @@ REPORT_HEADINGS: tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class DriftEvidenceResult:
+    """Paths of the artifacts in one evidence bundle, plus the candidate manifest that points to it."""
     config_snapshot: Path
     labels: Path
     feature_health_daily: Path
@@ -131,6 +134,10 @@ def build_feature_health_daily(
     window: DriftWindow,
     drift: DriftConfig,
 ) -> pd.DataFrame:
+    """Return one PSI row per day for 7-day order counts against the fixed baseline date.
+
+    Only customers created by the end of the baseline date are counted.
+    """
     if "customer_id" not in customers or "created_ts" not in customers:
         raise ValueError("customers must contain customer_id and created_ts")
     if customers["customer_id"].isna().any() or customers["customer_id"].astype("string").duplicated().any():
@@ -163,6 +170,7 @@ def build_feature_health_daily(
             raise ValueError("orders health timestamps must be valid")
 
     def distribution(monitoring_date: date) -> pd.Series:
+        """Count each cohort customer's orders in the 7 days ending on the date, with 0 for no orders."""
         window_start = _utc(monitoring_date) - pd.Timedelta(days=6)
         window_end = _utc(monitoring_date) + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1)
         selected = order_frame.loc[
@@ -209,6 +217,7 @@ def build_feature_drift_alerts(
     *,
     alert_threshold: float,
 ) -> pd.DataFrame:
+    """Return one alert row for each health row whose PSI is at or above the threshold."""
     if tuple(feature_health.columns) != HEALTH_COLUMNS:
         raise ValueError("feature_health has an unexpected schema")
     selected = feature_health.loc[feature_health["psi_vs_baseline"].ge(alert_threshold)].copy()
@@ -830,6 +839,10 @@ def write_section03_evidence(
     *,
     clean: bool = False,
 ) -> DriftEvidenceResult:
+    """Write a content-addressed bundle and candidate manifest under a file lock; raise if a check fails.
+
+    With clean=True, also delete old bundles that no manifest or this run needs.
+    """
     with _section03_lock(config.section03_evidence_root):
         return _write_section03_evidence_unlocked(
             config,

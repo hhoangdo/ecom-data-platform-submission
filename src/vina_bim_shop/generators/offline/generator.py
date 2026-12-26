@@ -3,9 +3,9 @@
 The legacy module exposed a single ``generate_offline`` entry point backed by a
 flat list of private helpers.  The helpers now live in dedicated submodules
 grouped by responsibility.  This file remains as a thin public surface and a
-backwards-compatible re-export of every symbol that used to be defined here, so
-that any ``from vina_bim_shop.generators.offline.generator import ...`` import
-keeps working.
+backwards-compatible re-export of the symbols that used to be defined here.
+``_category_attributes`` is the exception: use ``category_attributes`` in
+``schema_evolution``.
 """
 
 from __future__ import annotations
@@ -53,11 +53,13 @@ from vina_bim_shop.generators.profiles import (
 
 @dataclass
 class OfflineGeneration:
+    """Source tables by name, plus the data-quality issues injected into them."""
     datasets: dict[str, pd.DataFrame]
     issue_records: list[dict[str, Any]]
 
 
 def generate_offline(config: GeneratorConfig) -> OfflineGeneration:
+    """Generate all ten source tables from the config seed, with duplicate order items added last."""
     rng = np.random.default_rng(config.random_seed)
     start_ts, end_ts, cutoff_ts = time_bounds(config)
     cities = pd.DataFrame(config.geography["cities"])

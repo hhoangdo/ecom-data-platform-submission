@@ -1,3 +1,5 @@
+"""Inspect and wait for Docker, Kafka, MinIO, Flink, and Pinot during the clean-room verification."""
+
 from __future__ import annotations
 
 import json
@@ -14,6 +16,8 @@ from ._constants import COMPOSE_PROJECT_NAME, DERIVED_TOPICS, RunCommand
 
 
 class TopicProbeError(RuntimeError):
+    """Report a failed Kafka offset check, keeping the topic, command, and output for the evidence file."""
+
     def __init__(self, *, topic: str, command: list[str], stderr: str = "", stdout: str = ""):
         message = f"Kafka offset probe failed for {topic} using {' '.join(command)}"
         details = stderr.strip() or stdout.strip()
@@ -37,6 +41,7 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def capture_storage_snapshot(*, run_command: RunCommand = _run_command) -> dict[str, Any]:
+    """Return the free space on the current drive and Docker's own disk usage report."""
     anchor = Path.cwd().anchor or "/"
     usage = shutil.disk_usage(anchor)
     return {

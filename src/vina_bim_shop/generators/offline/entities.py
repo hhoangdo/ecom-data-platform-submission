@@ -1,3 +1,5 @@
+"""Generate the customer, seller, product, and category-map tables."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -200,6 +202,7 @@ def generate_customers(
     start_ts: pd.Timestamp,
     end_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return customers with weighted cities and segments; signups can predate the history window."""
     return _generate_customers(config, rng, cities, start_ts, end_ts)
 
 
@@ -209,6 +212,7 @@ def generate_sellers(
     cities: pd.DataFrame,
     start_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return sellers whose rating, speed, and reliability are drawn around their tier's averages."""
     return _generate_sellers(config, rng, cities, start_ts)
 
 
@@ -220,6 +224,7 @@ def generate_products(
     end_ts: pd.Timestamp,
     cutoff_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return products; category_attributes and fulfillment_channel stay null before cutoff_ts."""
     return _generate_products(config, rng, sellers, start_ts, end_ts, cutoff_ts)
 
 
@@ -229,6 +234,7 @@ def generate_product_category_map(
     products: pd.DataFrame,
     start_ts: pd.Timestamp,
 ) -> pd.DataFrame:
+    """Return one primary row per product, plus a second subcategory for about 22% of them."""
     return _generate_product_category_map(config, rng, products, start_ts)
 
 

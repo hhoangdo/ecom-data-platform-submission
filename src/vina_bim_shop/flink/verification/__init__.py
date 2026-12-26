@@ -1,3 +1,5 @@
+"""Clean-room verification that replays fixed events through Flink and Pinot and checks the results."""
+
 from __future__ import annotations
 
 from typing import Any, Callable

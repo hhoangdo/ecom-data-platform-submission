@@ -144,6 +144,8 @@ STAGE_DETAILS = {
 
 @dataclass(frozen=True)
 class CourseworkPipelineSettings:
+    """Hold the connections, paths and Section 03 options shared by the six stages."""
+
     minio_endpoint: str
     minio_access_key: str
     minio_secret_key: str
@@ -164,6 +166,7 @@ class CourseworkPipelineSettings:
 
     @classmethod
     def for_tests(cls) -> "CourseworkPipelineSettings":
+        """Return the default settings of the local Compose stack, also used as fallback for the environment."""
         return cls(
             minio_endpoint="http://minio:9000",
             minio_access_key="vina_minio",
@@ -195,6 +198,10 @@ def settings_from_airflow(
     get_variable: Callable[..., Any],
     dag_run_conf: Mapping[str, Any] | None = None,
 ) -> CourseworkPipelineSettings:
+    """Build settings from Airflow connections and variables.
+
+    A `dag_run_conf` turns on strict Section 03 mode and must hold exactly the three locked fields.
+    """
     minio = get_connection("vbs_minio")
     trino = get_connection("vbs_trino")
     kafka = get_connection("vbs_kafka")
@@ -240,6 +247,7 @@ def settings_from_airflow(
 
 
 def settings_from_environment() -> CourseworkPipelineSettings:
+    """Build settings from `VBS_*` environment variables, with the local stack values as defaults."""
     import os
 
     defaults = CourseworkPipelineSettings.for_tests()
@@ -260,6 +268,7 @@ def settings_from_environment() -> CourseworkPipelineSettings:
 
 
 def build_coursework_run_root(*, run_id: str, settings: CourseworkPipelineSettings) -> Path:
+    """Create and return the evidence folder of a run; unsafe characters in the run ID become `_`."""
     path = Path(settings.spark_evidence_root) / _slugify_run_id(run_id)
     path.mkdir(parents=True, exist_ok=True)
     return path
@@ -607,6 +616,10 @@ def _copy_to_bronze(
 def ingest_raw_to_bronze(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Copy the raw files to Bronze and record their hashes.
+
+    Missing sources are only listed here; `validate_bronze` fails on them.
+    """
     window = _stage_window(start_ts, end_ts, settings)
     date = window.start_ts.date().isoformat()
     batch_files = _raw_files(settings)
@@ -738,6 +751,7 @@ def _check_bronze_objects(
 def validate_bronze(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Download each Bronze object and check its hash and fields; raise if one fails or a source is missing."""
     window = _stage_window(start_ts, end_ts, settings)
     ingest = json.loads((run_root / "dp1_ingest.json").read_text(encoding="utf-8"))
     records = _check_bronze_objects(ingest["source_inventory"], settings)
@@ -787,6 +801,7 @@ def _prepare_spark_evidence_root(run_root: Path) -> None:
 def transform_bronze_to_silver_gold(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Run the Spark job that builds the Silver and core Gold tables, and save its summary."""
     window = _stage_window(start_ts, end_ts, settings)
     spark_root = run_root / "spark_core"
     _prepare_spark_evidence_root(spark_root)
@@ -827,6 +842,7 @@ def _trino_count(table_name: str, settings: CourseworkPipelineSettings) -> int:
 def validate_silver_gold(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Raise unless all core Gold tables exist and `fact_order` has rows. Silver tables are only counted."""
     window = _stage_window(start_ts, end_ts, settings)
     gold_inventory = execute_trino_query(
         "show tables from iceberg.gold", trino_url=settings.trino_url, user=settings.trino_user
@@ -882,6 +898,7 @@ def validate_silver_gold(
 def compute_offline_features(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Run the Spark feature job and record the columns of each feature table."""
     strict_context = _section03_context(settings)
     window = strict_context["window"] if strict_context else _window(start_ts, end_ts)
     spark_root = run_root / "spark_features"
@@ -945,6 +962,10 @@ def compute_offline_features(
 def validate_offline_features(
     *, run_id: str, start_ts: str, end_ts: str, settings: CourseworkPipelineSettings, run_root: Path
 ) -> dict[str, Any]:
+    """Check each feature table's columns, unique keys and values; raise when one breaks its contract.
+
+    Outside strict Section 03 mode, dates are compared with a placeholder cutoff and baseline.
+    """
     strict_context = _section03_context(settings)
     window = strict_context["window"] if strict_context else _window(start_ts, end_ts)
     compute_metadata = (

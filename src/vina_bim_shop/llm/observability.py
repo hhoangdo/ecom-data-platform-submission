@@ -37,6 +37,8 @@ def request_scope(request_id: UUID) -> Iterator[None]:
 
 
 def current_request_id() -> UUID | None:
+    """Return the ID of the request being handled, or None outside a request."""
+
     return _REQUEST_ID.get()
 
 

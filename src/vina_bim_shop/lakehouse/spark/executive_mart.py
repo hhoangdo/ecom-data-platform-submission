@@ -1,3 +1,5 @@
+"""Copy the Gold tables from Trino into a single DuckDB file for the executive dashboard."""
+
 from __future__ import annotations
 
 import json
@@ -174,6 +176,7 @@ def export_executive_mart(
     execute_query: ExecuteQuery = execute_trino_query,
     exported_at: str | None = None,
 ) -> dict[str, Any]:
+    """Copy the Gold tables into a temporary DuckDB file, then swap it in so a failed export keeps the old mart."""
     destination = Path(duckdb_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     temp_destination = destination.with_name(f"{destination.stem}.tmp{destination.suffix}")

@@ -7,12 +7,16 @@ from enum import Enum
 
 
 class ValidationSeverity(str, Enum):
+    """Name how serious a quality result is; the values are written to reports as text."""
+
     WARNING = "warning"
     ERROR = "error"
 
 
 @dataclass(frozen=True)
 class GateOutcome:
+    """Say what a layer result means for the DAG: block it, ask for quarantine, or only warn."""
+
     layer: str
     success: bool
     severity: ValidationSeverity
@@ -24,8 +28,8 @@ class GateOutcome:
 def gate_outcome_for_layer(layer: str, *, success: bool, critical: bool = False) -> GateOutcome:
     """Return the quality-gate policy for one layer result.
 
-    The returned outcome states severity and DAG blocking behavior; unsupported layers
-    raise ``ValueError`` so callers cannot silently apply an undefined policy.
+    The returned outcome states severity and DAG blocking behavior. A failed result for an
+    unsupported layer raises ``ValueError``; a successful result accepts any layer name.
     """
 
     normalized = layer.strip().lower()
@@ -84,4 +88,5 @@ def gate_outcome_for_layer(layer: str, *, success: bool, critical: bool = False)
 
 
 def should_fail_reconciliation(*, pinot_success: bool, reconciliation_success: bool) -> bool:
+    """Return true when reconciliation failed; `pinot_success` is accepted but not used."""
     return not reconciliation_success

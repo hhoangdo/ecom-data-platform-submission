@@ -27,6 +27,7 @@ from .subprocess_helpers import _get_json
 
 
 def run_local_evidence_build(*, run_id: str) -> dict[str, Any]:
+    """Save Airflow health and the list of run manifests found on disk; return the manifest."""
     run_root = build_run_root("local_evidence_build", run_id)
     airflow_health = _get_json("http://airflow-webserver:8080/health")
     docs_index = DOCS_ROOT / "index.html"

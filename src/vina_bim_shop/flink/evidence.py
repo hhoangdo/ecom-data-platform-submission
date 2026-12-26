@@ -1,3 +1,5 @@
+"""Collect proof that the Flink jobs are running and writing output."""
+
 from __future__ import annotations
 
 import json
@@ -32,6 +34,7 @@ def capture_evidence(
     get_json: GetJson = _get_json,
     run_command: RunCommand = _run_command,
 ) -> dict[str, Any]:
+    """Save Flink status, one sample per output topic, and storage listings, and return the manifest."""
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
 

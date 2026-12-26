@@ -30,6 +30,8 @@ class Section03Stores:
         self._valkey = valkey
 
     async def apply_feast(self, manifest_sha256: str | None) -> None:
+        """Register the customer view and mark this bundle as active. None removes only the marker."""
+
         await asyncio.to_thread(self._apply_feast, manifest_sha256)
 
     def _apply_feast(self, manifest_sha256: str | None) -> None:
@@ -84,9 +86,13 @@ class Section03Stores:
         self._valkey.set(MARKER_KEY, manifest_sha256)
 
     async def feast_fingerprint(self) -> str:
+        """Return `feast:` and the marked manifest hash, or `feast:None` when no bundle is marked."""
+
         return f"feast:{await asyncio.to_thread(self._feast_marker)}"
 
     async def valkey_fingerprint(self) -> str:
+        """Return `valkey:` and the marked manifest hash, or `valkey:None` when no bundle is marked."""
+
         return f"valkey:{await asyncio.to_thread(self._valkey.get, MARKER_KEY)}"
 
 

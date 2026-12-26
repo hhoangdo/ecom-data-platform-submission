@@ -1,3 +1,5 @@
+"""Save the state of Kafka, Schema Registry and Kafka Connect as evidence files."""
+
 from __future__ import annotations
 
 import json
@@ -37,12 +39,14 @@ def capture_evidence(
     get_json: GetJson = _get_json,
     run_command: RunCommand = _run_command,
 ) -> dict[str, Any]:
+    """Try every capture step and write the manifest, then raise if any step failed."""
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
     artifacts: list[str] = []
     failures: list[dict[str, str]] = []
 
     def record_failure(step: str, exc: Exception) -> None:
+        """Keep a failed step for the manifest so that the next steps still run."""
         failures.append({"step": step, "error": str(exc)})
 
     try:

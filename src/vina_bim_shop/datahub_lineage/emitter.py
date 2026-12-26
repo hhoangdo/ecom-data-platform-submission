@@ -35,18 +35,22 @@ def _now_ms() -> int:
 
 
 def ice_urn(table_name: str) -> str:
+    """Return the PROD dataset URN of an Iceberg table, under the `vina_bim_shop` prefix."""
     return f"urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.{table_name},PROD)"
 
 
 def kafka_urn(topic_name: str) -> str:
+    """Return the PROD dataset URN of a Kafka topic."""
     return f"urn:li:dataset:(urn:li:dataPlatform:kafka,{topic_name},PROD)"
 
 
 def pinot_urn(table_name: str) -> str:
+    """Return the PROD dataset URN of a Pinot table."""
     return f"urn:li:dataset:(urn:li:dataPlatform:pinot,{table_name},PROD)"
 
 
 def datajob_urn(dag_id: str, task_id: str = "") -> str:
+    """Return the DataJob URN of a task, or the URN of the whole DAG when no task is given."""
     if task_id:
         return f"urn:li:dataJob:(urn:li:dataFlow:(airflow,{dag_id},vina-bim-shop-local),{task_id})"
     return f"urn:li:dataFlow:(airflow,{dag_id},vina-bim-shop-local)"
@@ -71,6 +75,7 @@ class DataHubLineageEmitter:
         self._emitter = DataHubRestEmitter(gms_url)
 
     def emit_upstream_lineage(self, child_urn: str, parent_urns: list[str]) -> None:
+        """Set the full list of parents of a dataset; parents sent earlier are replaced."""
         now = _now_ms()
         self._emitter.emit(
             MetadataChangeProposalWrapper(
@@ -92,6 +97,7 @@ class DataHubLineageEmitter:
         )
 
     def emit_dataflow(self, *, entity_urn: str, name: str, description: str) -> None:
+        """Send the name and description of an Airflow DAG as a PROD DataFlow."""
         self._emitter.emit(
             MetadataChangeProposalWrapper(
                 entityUrn=entity_urn,
@@ -113,6 +119,7 @@ class DataHubLineageEmitter:
         input_urns: list[str],
         output_urns: list[str],
     ) -> None:
+        """Send a task's description and its input and output datasets, sorted and without duplicates."""
         self._emitter.emit(
             MetadataChangeProposalWrapper(
                 entityUrn=entity_urn,
@@ -136,6 +143,7 @@ class DataHubLineageEmitter:
         )
 
     def emit_dataset_properties(self, entity_urn: str, name: str, properties: dict[str, str]) -> None:
+        """Set the display name and custom properties of a dataset, replacing the earlier ones."""
         from datahub.metadata.schema_classes import DatasetPropertiesClass
 
         self._emitter.emit(MetadataChangeProposalWrapper(
@@ -144,9 +152,11 @@ class DataHubLineageEmitter:
         ))
 
     def emit_tag(self, entity_urn: str, tag_name: str) -> None:
+        """Set one tag on an entity. This replaces every tag sent earlier; use `emit_tags` to keep several."""
         self.emit_tags(entity_urn, [tag_name])
 
     def emit_tags(self, entity_urn: str, tag_names: list[str]) -> None:
+        """Set the full list of tags on an entity; tags sent earlier are replaced."""
         self._emitter.emit(
             MetadataChangeProposalWrapper(
                 entityUrn=entity_urn,
@@ -167,6 +177,7 @@ class DataHubLineageEmitter:
         schema_name: str,
         native_types: dict[str, str],
     ) -> None:
+        """Send a dataset's columns, all as nullable; a type outside the known list is sent as a string."""
         from datahub.metadata.schema_classes import BooleanTypeClass, DateTypeClass, NumberTypeClass, TimeTypeClass
 
         field_types = {
@@ -207,6 +218,7 @@ class DataHubLineageEmitter:
         )
 
     def emit_data_contract(self, *, urn: str, dataset_urn: str, quality_assertions: list[str]) -> None:
+        """Send an active data contract that ties a dataset to its quality assertions."""
         from datahub.metadata.schema_classes import (
             DataContractPropertiesClass,
             DataContractStateClass,
@@ -227,6 +239,7 @@ class DataHubLineageEmitter:
             self._emitter.emit(MetadataChangeProposalWrapper(entityUrn=urn, aspect=aspect))
 
     def emit_ownership(self, entity_urn: str, owner_urn: str, owner_type: str = "TECHNICAL_OWNER") -> None:
+        """Set one owner on an entity, replacing earlier owners. An unknown owner type raises."""
         self._emitter.emit(
             MetadataChangeProposalWrapper(
                 entityUrn=entity_urn,
@@ -251,6 +264,7 @@ class DataHubLineageEmitter:
         run_id: str | None = None,
         timestamp_ms: int | None = None,
     ) -> None:
+        """Send an assertion definition and one run result; `column` may hold several comma-separated names."""
         from datahub.metadata.schema_classes import (
             AssertionInfoClass,
             AssertionResultClass,

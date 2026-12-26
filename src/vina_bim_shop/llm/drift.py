@@ -29,7 +29,7 @@ class FeatureUnavailableError(LookupError):
         self.detail = detail
 
 class DependencyTimeoutError(TimeoutError):
-    """Raised when one bounded dependency attempt and retry cannot complete."""
+    """Raised when a dependency call passes its time limit. Timeouts are not retried."""
 
 
 class DependencyFailureError(ConnectionError):
@@ -38,6 +38,8 @@ class DependencyFailureError(ConnectionError):
 
 @dataclass(frozen=True)
 class DriftPublication:
+    """The hashes, dates, cohort size and alert limits of one published feature-health dataset."""
+
     manifest_sha256: str
     health_sha256: str
     baseline_date: date
@@ -50,6 +52,8 @@ class DriftPublication:
 
     @classmethod
     def from_verified(cls, bundle: VerifiedSection03) -> "DriftPublication":
+        """Read the published values from the manifest of a verified Section 03 bundle."""
+
         health = bundle.manifest["consumer_contract"]["feature_health"]
         return cls(
             bundle.manifest_sha256, health["sha256"], date.fromisoformat(health["baseline_date"]),
@@ -58,6 +62,8 @@ class DriftPublication:
         )
 
     def metadata(self) -> dict[str, str]:
+        """Return the manifest hash and published dates as text for the readiness reply."""
+
         return {
             "manifest_sha256": self.manifest_sha256,
             "baseline_date": self.baseline_date.isoformat(),
@@ -258,6 +264,8 @@ class DriftDetectionService:
 
 
 def drift_result_hash(response: DriftDetectResponse) -> str:
+    """Hash the drift result. Request ID, time, customer context and the evidence itself are left out."""
+
     payload = response.model_dump_json(exclude={
         "evidence", "observed_at", "request_id", "customer_context", "customer_context_status",
     })

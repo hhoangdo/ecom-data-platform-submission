@@ -30,6 +30,7 @@ def _slugify_run_id(run_id: str) -> str:
 
 
 def build_run_root(dag_id: str, run_id: str) -> Path:
+    """Create and return the evidence folder of a DAG run; unsafe characters in the run ID become `_`."""
     path = RUNS_ROOT / dag_id / _slugify_run_id(run_id)
     path.mkdir(parents=True, exist_ok=True)
     return path

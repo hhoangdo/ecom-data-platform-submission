@@ -85,23 +85,44 @@ class CandidateStorePort(Protocol):
         chunks: Sequence[KnowledgeChunk],
         vectors: Sequence[Sequence[float]],
         report: IndexBuildReport,
-    ) -> None: ...
+    ) -> None:
+        """Store the index with its documents, chunks and vectors. Existing content must not change."""
 
-    async def register_feast_feature_view(self, index_version: str) -> str: ...
+        ...
 
-    async def candidate_complete(self, index_version: str) -> bool: ...
+    async def register_feast_feature_view(self, index_version: str) -> str:
+        """Return the name of the Feast service for this index."""
+
+        ...
+
+    async def candidate_complete(self, index_version: str) -> bool:
+        """Return True when every chunk that the index declares is stored with its vector."""
+
+        ...
 
     async def mark_validated(
         self, index_version: str, report: IndexValidationReport
-    ) -> None: ...
+    ) -> None:
+        """Record that the index passed validation, which promotion requires."""
 
-    async def is_validated(self, index_version: str) -> bool: ...
+        ...
 
-    async def active_version(self) -> str | None: ...
+    async def is_validated(self, index_version: str) -> bool:
+        """Return True when a passed validation is recorded for this index."""
+
+        ...
+
+    async def active_version(self) -> str | None:
+        """Return the active index version, or None when nothing is active."""
+
+        ...
 
     async def compare_and_swap_active(
         self, expected: str | None, next_version: str | None
-    ) -> str | None: ...
+    ) -> str | None:
+        """Change the active index only if it is still the expected one, and return the new version."""
+
+        ...
 
 
 class IndexCatalogPort(Protocol):
@@ -113,14 +134,20 @@ class IndexCatalogPort(Protocol):
         report: IndexBuildReport,
         versions: Sequence[KnowledgeDocumentVersion],
         chunks: Sequence[KnowledgeChunk],
-    ) -> str: ...
+    ) -> str:
+        """Record which sources, documents and chunks produced an index, and return the lineage ID."""
+
+        ...
 
     async def emit_active(
         self,
         *,
         index_version: str,
         previous_index_version: str | None,
-    ) -> str: ...
+    ) -> str:
+        """Record that an index became active and which one it replaced, and return the lineage ID."""
+
+        ...
 
     async def emit_rollback(
         self,
@@ -128,9 +155,15 @@ class IndexCatalogPort(Protocol):
         failed_index_version: str,
         restored_index_version: str | None,
         reason: str,
-    ) -> str: ...
+    ) -> str:
+        """Record why an index was withdrawn and which one was restored, and return the lineage ID."""
 
-    async def read_back(self, *, index_version: str) -> bool: ...
+        ...
+
+    async def read_back(self, *, index_version: str) -> bool:
+        """Check that the recorded lineage of an active index can be read back."""
+
+        ...
 
 
 class PinnedBgeEmbedder:
@@ -213,6 +246,8 @@ def _validated_vector(vector: Sequence[float]) -> list[float]:
 
 
 def vector_sha256(vector: Sequence[float]) -> str:
+    """Hash a vector as 32-bit floats. Raise when it is not 384 finite, normalized numbers."""
+
     return hashlib.sha256(struct.pack("<384f", *_validated_vector(vector))).hexdigest()
 
 
@@ -240,6 +275,8 @@ def parse_sources(source_root: str | Path) -> list[KnowledgeDocumentVersion]:
 
 
 def parse_operations_sources(source_root: str | Path) -> list[KnowledgeDocumentVersion]:
+    """Parse the three operations documents. Raise SourceParseError when a file is missing, extra or malformed."""
+
     root = Path(source_root)
     files = {path.name for path in root.iterdir() if path.is_file()} if root.is_dir() else set()
     if files != OPERATIONS_SOURCES.keys():
@@ -274,6 +311,8 @@ def operations_index_version(
     *,
     model_files: dict[str, str] | None = None,
 ) -> str:
+    """Return an index ID that changes when the sources, model files or chunk settings change."""
+
     identity = {
         "schema": 1,
         "sources": sorted((item.source_path.name, item.source_sha256) for item in versions),
@@ -629,6 +668,8 @@ class RagIndexPipeline:
         return [_validated_vector(vector) for vector in vectors]
 
     async def embed_query(self, query: str) -> list[float]:
+        """Embed one search question with the pipeline's embedder."""
+
         return await self._embedder.embed_query(query)
 
     def build_candidate_report(

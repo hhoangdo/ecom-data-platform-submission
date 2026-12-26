@@ -35,6 +35,8 @@ def create_contract_app(service_name: str) -> FastAPI:
         request: Request,
         exc: RequestValidationError,
     ) -> JSONResponse:
+        """Return a 422 error that does not repeat the rejected input."""
+
         del request, exc
         return JSONResponse(status_code=422, content=_error_body("validation_error", "request validation failed"))
 
@@ -43,6 +45,8 @@ def create_contract_app(service_name: str) -> FastAPI:
         request: Request,
         exc: DependencyUnavailable,
     ) -> JSONResponse:
+        """Return a 409 error with the code and message of the unavailable dependency."""
+
         del request
         return JSONResponse(status_code=409, content=_error_body(exc.code, exc.message))
 

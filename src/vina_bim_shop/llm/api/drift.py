@@ -34,6 +34,8 @@ for _status in ("200", "409", "422", "503"):
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
+    """Serve a new MCP server from this app while it runs, then remove its route."""
+
     from ..mcp.drift import create_mcp
 
     server = create_mcp()
@@ -69,6 +71,8 @@ def create_drift_service_from_environment(
     store = OperationsStore(dsn, feast_repo)
 
     async def snapshot(customer_id: str):
+        """Read a customer from the online store, only if the row belongs to the published manifest."""
+
         return await store.lookup_customer(customer_id, publication.manifest_sha256)
 
     return DriftDetectionService(

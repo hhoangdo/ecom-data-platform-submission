@@ -18,7 +18,7 @@ ReadPort = Callable[[str], Awaitable[dict[str, object]]]
 
 
 class DatahubIndexCatalogAdapter:
-    """Emit and verify lineage through injected local test doubles only."""
+    """Emit and verify index lineage through the injected emit and read functions."""
 
     def __init__(
         self,

@@ -102,6 +102,10 @@ def build_spark_submit_command(
     generator_scale: str = "medium",
     section03_manifest: str | Path | None = None,
 ) -> list[str]:
+    """Build the command that submits the batch job.
+
+    Uses the driver service or local spark-submit when VBS_SPARK_SUBMIT_BIN is set, otherwise Docker Compose.
+    """
     submit_bin = os.getenv("VBS_SPARK_SUBMIT_BIN")
     if submit_bin:
         deploy_mode = os.getenv("VBS_SPARK_DEPLOY_MODE", "client")
@@ -215,6 +219,7 @@ def build_section03_dbt_command(
     generator_config: str | Path,
     generator_scale: str,
 ) -> list[str]:
+    """Build the command that runs the dbt Gold models with the given generator config and scale."""
     return [
         sys.executable,
         "scripts/analytics/run_section03_dbt.py",
@@ -231,6 +236,7 @@ def build_section03_dbt_command(
 
 
 def persist_run_summary(*, evidence_root: str | Path, summary: dict[str, Any]) -> Path:
+    """Write the summary to run_batch_summary.json and return its path."""
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
     destination = evidence_path / "run_batch_summary.json"
@@ -367,6 +373,7 @@ def run_spark_stage(
     section03_manifest: str | Path | None = None,
     run_command: RunCommand = _run_command,
 ) -> dict[str, Any]:
+    """Submit one Spark stage for a window and return its command, output, and Spark application ID."""
     window = BatchWindow.from_args(start_ts=start_ts, end_ts=end_ts, mode=mode)
     command = build_spark_submit_command(
         window,
@@ -402,8 +409,10 @@ def run_spark_stage(
 
 
 def run_core_transform(**kwargs: Any) -> dict[str, Any]:
+    """Run only the Spark stage that builds Silver and the core Gold tables."""
     return run_spark_stage(stage="core", **kwargs)
 
 
 def run_feature_compute(**kwargs: Any) -> dict[str, Any]:
+    """Run only the Spark stage that builds feature and ML tables from the saved Silver and Gold tables."""
     return run_spark_stage(stage="features", **kwargs)

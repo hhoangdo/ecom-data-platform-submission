@@ -1,3 +1,5 @@
+"""Order-frequency drift: time windows, timestamp sampling, and PSI calculation."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -49,6 +51,7 @@ _CUSTOMER_FREQUENCY_ASSIGNMENT_NAMESPACE = b"section03-customer-frequency-assign
 
 @dataclass(frozen=True)
 class DriftWindow:
+    """Time boundaries shared by drift injection, feature health, and labels."""
     start_ts: pd.Timestamp
     end_ts: pd.Timestamp
     drift_start_ts: pd.Timestamp
@@ -59,6 +62,7 @@ class DriftWindow:
 
 @dataclass(frozen=True)
 class DriftRateSummary:
+    """Order or event counts and daily rates on each side of the drift start."""
     pre_count: int
     post_count: int
     pre_duration_days: float
@@ -79,12 +83,17 @@ def calculate_psi(
     quantile_bins: int = 10,
     epsilon: float = 1e-6,
 ) -> float:
+    """Return the PSI of current against baseline, using bins cut at the baseline quantiles.
+
+    Ignore non-finite values, and raise ValueError if either side has none left.
+    """
     if isinstance(quantile_bins, bool) or quantile_bins < 2:
         raise ValueError("quantile_bins must be at least 2")
     if not np.isfinite(epsilon) or not 0 < epsilon < 1:
         raise ValueError("epsilon must be between 0 and 1")
 
     def finite_values(values: pd.Series, name: str) -> np.ndarray:
+        """Return the finite numeric values, or raise ValueError if there are none."""
         numeric = pd.to_numeric(values, errors="coerce").to_numpy(dtype=np.float64)
         numeric = numeric[np.isfinite(numeric)]
         if numeric.size == 0:
@@ -121,6 +130,7 @@ def calculate_psi(
 
 
 def resolve_drift_window(config: GeneratorConfig) -> DriftWindow:
+    """Derive the drift, feature, and label cutoffs; raise if drift lacks seven full baseline days."""
     start_ts, end_ts, _ = time_bounds(config)
     drift_start_ts = start_ts + (end_ts - start_ts) * config.drift.cutoff_fraction
     feature_cutoff_ts = end_ts - pd.Timedelta(days=config.drift.label_horizon_days)
@@ -165,6 +175,10 @@ def assign_customer_frequency_drift_timestamps(
     drift_start_ts: pd.Timestamp,
     random_seed: int,
 ) -> pd.Series:
+    """Reassign the timestamps so frequent customers are more likely to get post-drift ones.
+
+    The set of timestamps, and so the pre and post counts, stays the same.
+    """
     if timestamps.empty:
         raise ValueError("timestamps and customer_ids must be nonempty")
     if len(timestamps) != len(customer_ids):
@@ -232,6 +246,10 @@ def generate_order_timestamps_with_drift(
     size: int,
     drift: DriftConfig,
 ) -> pd.Series:
+    """Sample order times with a higher weight per minute after the drift start.
+
+    The caller's rng advances exactly as it would with drift disabled, so later draws do not shift.
+    """
     if not drift.enabled:
         return random_timestamps(rng, start_ts, end_ts, size, evening_bias=True)
 
@@ -263,6 +281,7 @@ def summarize_drift_rates(
     *,
     window: DriftWindow,
 ) -> DriftRateSummary:
+    """Compare daily rates before and after the drift start; raise ValueError if either side is empty."""
     parsed = pd.to_datetime(timestamps, errors="raise")
     pre_count = int((parsed < window.drift_start_ts).sum())
     post_count = int((parsed >= window.drift_start_ts).sum())

@@ -1,3 +1,5 @@
+"""Publish DataHub lineage from raw Kafka topics through the derived topics to the Pinot tables."""
+
 from __future__ import annotations
 
 from vina_bim_shop.datahub_lineage.emitter import DataHubLineageEmitter, kafka_urn, pinot_urn
@@ -29,6 +31,10 @@ PINOT_TABLES = [
 
 
 def emit_flink_streaming_lineage(gms_url: str = "http://datahub-gms:8080") -> dict[str, str]:
+    """Send streaming lineage and tags; return a success or warning text for each derived topic.
+
+    Failures on raw topic tags and on Pinot tables are ignored and do not appear in the result.
+    """
     emitter = DataHubLineageEmitter(gms_url)
     results: dict[str, str] = {}
 

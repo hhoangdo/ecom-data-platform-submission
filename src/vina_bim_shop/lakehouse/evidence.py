@@ -1,3 +1,5 @@
+"""Probe the local lakehouse services and save the results as evidence files."""
+
 from __future__ import annotations
 
 import json
@@ -20,6 +22,7 @@ RunCommand = Callable[[list[str]], str]
 
 
 def bronze_layout_examples() -> dict[str, str]:
+    """Return one sample batch key and one sample event key that show the Bronze layout."""
     return {
         "batch": "bronze/batch/customers/snapshot_date=2026-06-01/part-000.parquet",
         "events": "bronze/events/commerce_events/ingest_date=2026-06-01/000000.jsonl",
@@ -33,6 +36,7 @@ def _get_json(url: str) -> Any:
 
 
 def get_http_artifact(url: str, *, get: Callable[..., Any] = requests.get) -> dict[str, Any]:
+    """Fetch a URL and return its status and body, as JSON when it parses and as text otherwise."""
     response = get(url, timeout=30)
     response.raise_for_status()
     try:
@@ -52,6 +56,7 @@ def _write_json(path: Path, payload: Any) -> None:
 
 
 def parse_bucket_listing(listing: str) -> list[str]:
+    """Extract bucket names from `mc ls` output, ignoring lines that do not end with a slash."""
     buckets = []
     for line in listing.splitlines():
         stripped = line.strip()
@@ -70,6 +75,7 @@ def capture_bronze_landing_evidence(
     listing_path: str | Path | None = None,
     run_command: RunCommand | None = None,
 ) -> dict[str, Any]:
+    """Sort Bronze object paths from a listing into batch and event examples and save them as JSON."""
     if listing_text is None:
         if listing_path is not None:
             listing_text = Path(listing_path).read_text(encoding="utf-8")
@@ -109,11 +115,13 @@ def capture_evidence(
     get_http: Callable[[str], dict[str, Any]] = get_http_artifact,
     run_command: RunCommand = _run_command,
 ) -> dict[str, Any]:
+    """Probe MinIO, Postgres, Hive, and Trino, save every result, then raise RuntimeError if any probe failed."""
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
     failures: list[dict[str, str]] = []
 
     def record_failure(step: str, exc: Exception | str) -> None:
+        """Remember a failed step so the remaining probes can still run."""
         failures.append({"step": step, "error": str(exc)})
 
     try:

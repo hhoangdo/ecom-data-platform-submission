@@ -1,3 +1,5 @@
+"""Build the ops_events topic from session events."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -102,6 +104,7 @@ def _ops_topic_events(config: GeneratorConfig, session_events: pd.DataFrame) -> 
 
 
 def ops_topic_events(config: GeneratorConfig, session_events: pd.DataFrame) -> pd.DataFrame:
+    """Return five fixed-type ops events with burst, late, and duplicate counts, even when a count is 0."""
     return _ops_topic_events(config, session_events)
 
 

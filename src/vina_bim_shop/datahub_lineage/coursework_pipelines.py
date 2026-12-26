@@ -68,26 +68,32 @@ FEATURE_TABLES = (
 
 
 def ice_urn(table_name: str, *, env: str = ENVIRONMENT) -> str:
+    """Return the dataset URN of an Iceberg table, under the `vina_bim_shop` prefix."""
     return f"urn:li:dataset:(urn:li:dataPlatform:iceberg,vina_bim_shop.{table_name},{env})"
 
 
 def kafka_urn(topic_name: str, *, env: str = ENVIRONMENT) -> str:
+    """Return the dataset URN of a Kafka topic."""
     return f"urn:li:dataset:(urn:li:dataPlatform:kafka,{topic_name},{env})"
 
 
 def pinot_urn(table_name: str, *, env: str = ENVIRONMENT) -> str:
+    """Return the dataset URN of a Pinot table."""
     return f"urn:li:dataset:(urn:li:dataPlatform:pinot,{table_name},{env})"
 
 
 def s3_urn(prefix_name: str, *, env: str = ENVIRONMENT) -> str:
+    """Return the dataset URN of a storage prefix, given a dotted name such as `bronze.batch`."""
     return f"urn:li:dataset:(urn:li:dataPlatform:s3,{prefix_name},{env})"
 
 
 def dataflow_urn(dag_id: str = DATAFLOW_ID) -> str:
+    """Return the DataFlow URN of a DAG on the local Airflow cluster."""
     return f"urn:li:dataFlow:(airflow,{dag_id},{AIRFLOW_CLUSTER})"
 
 
 def datajob_urn(dag_id: str, task_id: str = "") -> str:
+    """Return the DataJob URN of a task, or the URN of the whole DAG when no task is given."""
     flow_urn = dataflow_urn(dag_id)
     return f"urn:li:dataJob:({flow_urn},{task_id})" if task_id else flow_urn
 

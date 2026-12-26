@@ -59,7 +59,7 @@ class DirectCoordinatorAdapter:
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(self.deadline_seconds))
 
     async def is_ready(self) -> bool:
-        """Report ready only when the pinned local model answers its health probe."""
+        """Report whether the model answers its health probe. A client without ``get`` counts as ready."""
 
         get = getattr(self._client, "get", None)
         if get is None:
@@ -77,6 +77,8 @@ class DirectCoordinatorAdapter:
         runtime_variant: Literal["v1-primary", "v2-primary", "v1-comparison"],
         route_hint: Literal["support", "drift", "abstain"],
     ) -> ChatResponse:
+        """Answer from retrieved passages. Raise ValueError off the support route, RuntimeError when nothing matches."""
+
         del runtime_variant
         if route_hint != "support":
             raise ValueError("direct coordinator supports the support route only")

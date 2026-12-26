@@ -1,3 +1,5 @@
+"""Build the records that correct a metric after late events arrive."""
+
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -6,6 +8,7 @@ from typing import Any
 
 
 def next_correction_version(*, previous_version: int) -> int:
+    """Return the version after the previous one; the original metric counts as version 0."""
     return previous_version + 1
 
 
@@ -17,6 +20,7 @@ def build_correction_record(
     correction_reason: str,
     created_ts: str,
 ) -> dict[str, Any]:
+    """Wrap the recalculated metric with its version, reason, and a hash of its dimensions."""
     dimensions = {
         "primary_category": metric_snapshot.get("primary_category"),
         "source": metric_snapshot.get("source"),

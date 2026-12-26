@@ -1,3 +1,5 @@
+"""Clean and write the raw generator outputs."""
+
 from __future__ import annotations
 
 import shutil
@@ -23,6 +25,7 @@ CLEANABLE_GENERATOR_OUTPUTS: list[str] = [
 
 
 def clean_outputs(raw_root: Path, evidence_root: Path) -> None:
+    """Delete known raw datasets and everything in the evidence root except `section03`."""
     for dataset in CLEANABLE_GENERATOR_OUTPUTS:
         dataset_path = raw_root / dataset
         if dataset_path.exists():
@@ -42,6 +45,7 @@ def write_raw_outputs(
     datasets: dict[str, pd.DataFrame],
     topic_events: dict[str, pd.DataFrame],
 ) -> None:
+    """Write datasets as Parquet, but bad_snapshots and each Kafka topic as JSON Lines."""
     raw_root.mkdir(parents=True, exist_ok=True)
     for name, frame in datasets.items():
         dataset_path = raw_root / name

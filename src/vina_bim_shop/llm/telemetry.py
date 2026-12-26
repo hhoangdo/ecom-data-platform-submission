@@ -64,6 +64,8 @@ def active_agents(route: str) -> Iterator[None]:
 
 
 def count_coordinator(agent_config: str, *, failed: bool) -> None:
+    """Count one coordinator call, and also one failure when it failed."""
+
     AGENT_CALLS.labels(agent="coordinator", agent_config=agent_config).inc()
     if failed:
         AGENT_FAILURES.labels(agent="coordinator", agent_config=agent_config).inc()
@@ -106,6 +108,8 @@ class InMemoryTelemetrySink:
         self.events: list[TelemetryEvent] = []
 
     def record(self, event: TelemetryEvent) -> None:
+        """Keep the event in memory, in the order received."""
+
         self.events.append(event)
 
 
@@ -122,6 +126,8 @@ class TelemetryRecorder:
         generation: ObservedGeneration,
         messages: Sequence[dict[str, str]],
     ) -> None:
+        """Record token counts, timings and a hash of the prompt, never the prompt or the answer."""
+
         digest = hashlib.sha256(
             "\n".join(message.get("content", "") for message in messages).encode("utf-8")
         ).hexdigest()

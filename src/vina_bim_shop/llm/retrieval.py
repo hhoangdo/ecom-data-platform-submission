@@ -41,11 +41,20 @@ class DependencyTimeoutError(RuntimeError):
 class _ActiveIndexPort(Protocol):
     """Local structural requirements for a verified active retrieval index."""
 
-    async def active_version(self) -> str | None: ...
+    async def active_version(self) -> str | None:
+        """Return the active index version, or None when nothing is active."""
 
-    async def candidate_complete(self, index_version: str) -> bool: ...
+        ...
 
-    async def is_validated(self, index_version: str) -> bool: ...
+    async def candidate_complete(self, index_version: str) -> bool:
+        """Return True when the index has all its chunks and vectors."""
+
+        ...
+
+    async def is_validated(self, index_version: str) -> bool:
+        """Return True when the index passed validation."""
+
+        ...
 
 
 class FeastRetrievalService:
@@ -148,6 +157,8 @@ class FeastRetrievalService:
         return True
 
     async def lookup_customer(self, customer_id: str) -> CustomerSnapshot | None:
+        """Return the customer's snapshot or None. Raise ConnectionError when no customer source is configured."""
+
         lookup = getattr(self._feast, "lookup_customer", None)
         if lookup is None or self._section03_manifest_sha256 is None:
             raise ConnectionError("customer lookup is unavailable")
@@ -155,6 +166,8 @@ class FeastRetrievalService:
             return await lookup(customer_id, self._section03_manifest_sha256)
 
     async def lookup_chunk(self, index_version: str, chunk_id: str) -> SearchMatch | None:
+        """Return one passage, or None when it is missing or the given index is not the active one."""
+
         async with asyncio.timeout(DEPENDENCY_TIMEOUT_SECONDS):
             active_index = await self._active_index_version()
             if active_index != index_version:

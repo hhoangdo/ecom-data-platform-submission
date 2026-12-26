@@ -140,6 +140,10 @@ def _run_custom_lineage_emission() -> dict[str, Any]:
 
 
 def run_datahub_ingestion(*, run_id: str) -> dict[str, Any]:
+    """Run the ingestion recipes and custom lineage, then save and return a manifest.
+
+    Failures do not raise: read `status` in the manifest. A missing recipe file is skipped and does not fail it.
+    """
     run_root = build_run_root("datahub_ingestion", run_id)
     recipes_dir = Path("/opt/airflow/recipes")
     if not recipes_dir.exists():

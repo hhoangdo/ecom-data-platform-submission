@@ -70,6 +70,8 @@ app.state.coordinator = create_coordinator_from_environment()
 
 
 def get_coordinator() -> CommerceAgentCoordinator:
+    """Return the coordinator stored on the app, so a test can replace it."""
+
     return app.state.coordinator
 
 
@@ -98,12 +100,16 @@ def _observe(status_code: int, started: float) -> None:
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Return a 422 error that does not repeat the rejected input."""
+
     del exc
     return _invalid(request, "validation_error", "request validation failed")
 
 
 @app.exception_handler(ContextTooLargeError)
 async def context_too_large_handler(request: Request, exc: ContextTooLargeError) -> JSONResponse:
+    """Return a 422 error when the fixed part of the prompt is over the token budget."""
+
     del exc
     return _invalid(request, "context_too_large", "fixed chat context exceeds token budget")
 
@@ -116,6 +122,8 @@ async def context_too_large_handler(request: Request, exc: ContextTooLargeError)
     tags=["chat"],
 )
 async def chat(request: ChatRequest, http_request: Request, http_response: Response) -> ChatResponse:
+    """Answer one question. The reply header carries the caller's request ID, or a new one."""
+
     request_id = _request_id(http_request)
     http_response.headers[REQUEST_ID_HEADER] = str(request_id)
     context = extract(http_request.headers)
@@ -141,11 +149,15 @@ async def page() -> HTMLResponse:
 
 @app.get("/healthz", tags=["probes"])
 async def healthz() -> dict[str, str]:
+    """Report that the process is running. This does not check the agents."""
+
     return {"status": "ok", "service": SERVICE_NAME}
 
 
 @app.get("/readyz", tags=["probes"])
 async def readyz() -> dict[str, str]:
+    """Return 200 when the coordinator agent is reachable, otherwise 503."""
+
     if await get_coordinator().is_ready():
         return {"status": "ready", "service": SERVICE_NAME}
     return JSONResponse(status_code=503, content={"status": "not_ready", "service": SERVICE_NAME})
@@ -153,6 +165,8 @@ async def readyz() -> dict[str, str]:
 
 @app.get("/metrics", tags=["probes"])
 async def metrics() -> Response:
+    """Return the Prometheus metrics of this process."""
+
     return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 

@@ -1,3 +1,5 @@
+"""Build and publish a small fixed set of events that exercises every Flink output."""
+
 from __future__ import annotations
 
 import json
@@ -19,6 +21,7 @@ def run_streaming_smoke_publish(
     evidence_root: str | Path = "evidence/06_flink_streaming",
     publish_topic_events: PublishTopicEvents = _publish_topic_events,
 ) -> dict[str, Any]:
+    """Publish all smoke events at once and save a summary of the counts and expected output topics."""
     topic_events = build_streaming_smoke_topic_events()
     published_counts = publish_topic_events(
         topic_events=topic_events,
@@ -40,6 +43,7 @@ def run_streaming_smoke_publish(
 
 
 def build_streaming_smoke_topic_events(*, base: datetime | None = None) -> dict[str, pd.DataFrame]:
+    """Build the fixed events per topic, including a duplicate, a late order, and payment failures."""
     base_time = base or datetime(2026, 5, 1, 10, 0, 0, tzinfo=timezone.utc)
     return {
         "commerce_events": pd.DataFrame(_commerce_events(base_time)),
@@ -50,6 +54,7 @@ def build_streaming_smoke_topic_events(*, base: datetime | None = None) -> dict[
 
 
 def build_cleanroom_smoke_phases(*, base: datetime | None = None) -> list[dict[str, Any]]:
+    """Split the smoke events into three ordered phases: normal, one that closes the window, and a late order."""
     topic_events = build_streaming_smoke_topic_events(base=base)
     commerce_records = topic_events["commerce_events"].to_dict("records")
     initial_records = [record for record in commerce_records if record["event_id"] != "evt-8"]

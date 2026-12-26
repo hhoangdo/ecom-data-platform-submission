@@ -1,3 +1,5 @@
+"""Build shopping-session events from orders and from abandoned sessions."""
+
 from __future__ import annotations
 
 import json
@@ -218,6 +220,7 @@ def events_from_orders(
     orders: pd.DataFrame,
     order_items: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return the view-to-order events that lead to each order; orders without items are skipped."""
     return _events_from_orders(config, rng, orders, order_items)
 
 
@@ -228,16 +231,23 @@ def abandoned_sessions(
     products: pd.DataFrame,
     orders: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Return sessions that may reach the cart or checkout but never place an order."""
     return _abandoned_sessions(config, rng, customers, products, orders)
 
 
 def finalize_event_frame(config: GeneratorConfig, events: pd.DataFrame) -> pd.DataFrame:
+    """Add date, hour, burst, and device columns to the given frame in place, and return it.
+
+    device_os and app_version stay null before the schema-evolution cutoff.
+    """
     return _finalize_event_frame(config, events)
 
 
 def is_burst_timestamp(value: pd.Timestamp) -> bool:
+    """Return True from 12:00 to 12:20 and 20:00 to 20:20, both end minutes included."""
     return _is_burst_timestamp(value)
 
 
 def device_os(device_type: str | None) -> str | None:
+    """Map a device type to ios, android, or web, and anything else to None."""
     return _device_os(device_type)

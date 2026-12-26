@@ -1,3 +1,5 @@
+"""Load the generator YAML into frozen, validated config objects."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -15,6 +17,7 @@ DriftMode = Literal["abrupt"]
 
 @dataclass(frozen=True)
 class DriftConfig:
+    """Settings for the order-frequency drift; only `enabled` can vary, the loader pins the rest."""
     enabled: bool
     scenario: DriftScenario
     mode: DriftMode
@@ -27,6 +30,7 @@ class DriftConfig:
 
 @dataclass(frozen=True)
 class Taxonomy:
+    """Level 1 category codes with their display names and subcategories."""
     level_1_categories: list[str]
     category_names: dict[str, str]
     subcategories: dict[str, list[str]]
@@ -34,6 +38,7 @@ class Taxonomy:
 
 @dataclass(frozen=True)
 class GeneratorConfig:
+    """Resolved settings for one run at one scale, with absolute paths and weights that sum to 1."""
     platform_name: str
     random_seed: int
     scale: str
@@ -129,6 +134,7 @@ def _parse_drift_config(value: Any) -> DriftConfig:
         raise ValueError("drift.mode must equal 'abrupt'")
 
     def fixed_float(key: str, expected: float) -> float:
+        """Return the drift setting as a float, or raise ValueError unless it equals the expected value."""
         candidate = value[key]
         if (
             isinstance(candidate, bool)
@@ -167,6 +173,10 @@ def load_generator_config(
     evidence_root: str | Path | None = None,
     seed: int | None = None,
 ) -> GeneratorConfig:
+    """Load the YAML config, apply the overrides, and resolve relative paths from the repo root.
+
+    Raise ValueError for an unknown scale or any drift setting that differs from its fixed value.
+    """
     config_path = Path(config_path).resolve()
     repo_root = _repo_root_from_config(config_path)
     data = _load_yaml(config_path)

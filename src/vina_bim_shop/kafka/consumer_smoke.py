@@ -1,3 +1,5 @@
+"""Check that every source topic holds a readable message that matches its JSON schema."""
+
 from __future__ import annotations
 
 import json
@@ -53,6 +55,10 @@ def run_consumer_smoke(
     timeout_seconds: int = 120,
     message_iter: MessageIter | None = None,
 ) -> dict[str, Any]:
+    """Read until each source topic gives a valid event, then save samples and a summary.
+
+    Raises when an event breaks its schema or a topic gives no message before the timeout.
+    """
     topics = source_topic_names()
     repo_root = Path(__file__).resolve().parents[3]
     schemas = {topic: _schema_for(repo_root, topic) for topic in topics}

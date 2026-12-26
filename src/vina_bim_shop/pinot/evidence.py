@@ -1,3 +1,5 @@
+"""Save the health, table status and row counts of the local Pinot cluster as evidence files."""
+
 from __future__ import annotations
 
 import json
@@ -36,6 +38,10 @@ def capture_evidence(
     get_json: Callable[[str], Any] = _get_json,
     post_json: Callable[[str, dict[str, Any]], Any] = _post_json,
 ) -> dict[str, Any]:
+    """Query the Pinot controller and broker, save each response and return the manifest.
+
+    A failed request raises before any new file is written.
+    """
     evidence_path = Path(evidence_root)
     evidence_path.mkdir(parents=True, exist_ok=True)
 
