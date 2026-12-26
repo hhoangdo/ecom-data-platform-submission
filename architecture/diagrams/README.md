@@ -2,14 +2,18 @@
 
 ## Reviewer Navigation and Arrow Conventions
 
-- **Reviewer-facing primary diagram:** `detailed-architecture.svg`, embedded by the root README for the complete staged platform view.
-- **Editable paired lifecycle view:** `detailed-architecture.excalidraw`. Keep the reviewer SVG and its detailed Excalidraw view aligned when a deployable unit or flow changes; the SVG is the review render, not an automatically regenerated artifact.
+- **Reviewer-facing primary diagram:** `platform-overview.svg`, embedded by the root README. It shows the data platform and the data operations assistant, with two numbered flows.
+- **LLM deployment view:** `llm-deployment.svg`. It shows the assistant on Google Cloud, with the analyst, knowledge index and developer flows.
+- **Files for both:** the `.excalidraw` file is the source. Change it first, then export SVG and PNG from it, so all three show the same boxes and arrows. The Excalidraw extension for VS Code (`pomdtr.excalidraw-editor`) can do both exports.
+- **Data platform detail view:** `detailed-architecture.svg` and its source `detailed-architecture.excalidraw`. They show the data platform only. Keep the two aligned when a deployable unit or flow changes.
 - **Companion sources:** `detailed-lambda_architecture.puml` gives the textual detailed architecture, while `architecture.excalidraw` and `lambda_architecture.puml` remain the general editable architecture views.
 - **Service order:** sources feed ingestion, then branch to the realtime speed path and lakehouse batch truth path; orchestration, quality, governance, and evidence observe those paths rather than replacing them.
 
 ### Arrow conventions
 
-Every arrow must identify its source, target, and flow label, and must preserve the shown left-to-right or top-to-bottom execution direction. Solid black arrows are primary data flow. Dashed green arrows are schema, contract, or quality flow; purple arrows are metadata; orange arrows are Airflow control; teal arrows are evidence/audit; blue arrows are local analytics; and gray arrows are BI consumption.
+Every arrow must identify its source, target, and flow label, and must preserve the shown left-to-right or top-to-bottom execution direction. In `platform-overview` and `llm-deployment`, each main flow has one color and numbered steps, and thin gray arrows are supporting flows. The legend in each picture names them. No arrow is dashed.
+
+In `detailed-architecture`, solid black arrows are primary data flow. Dashed green arrows are schema, contract, or quality flow; purple arrows are metadata; orange arrows are Airflow control; teal arrows are evidence/audit; blue arrows are local analytics; and gray arrows are BI consumption.
 
 ## Excalidraw
 
